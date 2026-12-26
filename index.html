@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>반응형 OCR 영어 단어장 추출기 (사점·곡면 자동 보정)</title>
+  <title>추출단어장 · 반응형 OCR 영어 단어장 추출기 (사점·곡면 자동 보정)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,18 +63,22 @@
 
   <!-- 상단 고정 헤더 + 3개 탭 바 -->
   <header class="sticky top-0 z-40 bg-slate-900/95 border-b border-slate-800 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20">
           EN
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">영어 단어장 추출기</h1>
-          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 자동 보정 → 텍스트 추출 → 사전 자동 단어장</p>
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">추출단어장 생성기</h1>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 자동 보정 → OCR 추출 → 단어·발음기호·뜻·용례 → ./voca 저장</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <a href="./voca.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600/90 to-teal-600/90 hover:from-emerald-500 hover:to-teal-500 text-white text-[11px] sm:text-xs font-bold shadow transition" title="종합 단어장(voca.html)으로 이동">
+          <span>단어장</span>
+          <span aria-hidden="true">↗</span>
+        </a>
         <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
           <option value="eng+kor" selected>영+한</option>
           <option value="eng">영어만</option>
@@ -83,7 +87,7 @@
       </div>
     </div>
 
-    <nav aria-label="화면 전환 탭" class="max-w-5xl mx-auto px-3 sm:px-4 pb-2">
+    <nav aria-label="화면 전환 탭" class="max-w-6xl mx-auto px-3 sm:px-4 pb-2">
       <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
         <button id="tabBtnImage" type="button" data-tab="image" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition">
           <span class="truncate">이미지·보정</span>
@@ -93,7 +97,7 @@
           <span id="tabBadgeText" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-cyan-300">0</span>
         </button>
         <button id="tabBtnVocab" type="button" data-tab="vocab" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
-          <span class="truncate">영어 단어장</span>
+          <span class="truncate">추출단어장</span>
           <span id="tabBadgeVocab" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-300">0</span>
         </button>
       </div>
@@ -101,7 +105,7 @@
   </header>
 
   <!-- 메인 콘텐츠 -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 safe-bottom flex flex-col">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 safe-bottom flex flex-col">
 
     <!-- ===================================== -->
     <!-- 탭 1: 이미지 확보 · 확대/축소 · 사점/곡면 자동 보정 -->
@@ -151,7 +155,7 @@
         </div>
       </div>
 
-      <!-- 인터랙티브 캔버스 뷰어 (확대/축소 + 이동 + 사점/곡면 드래그) -->
+      <!-- 인터랙티브 캔버스 뷰어 -->
       <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950 overflow-hidden h-[46dvh] min-h-[270px] sm:h-[50dvh] sm:min-h-[340px] flex items-center justify-center transition">
         <div id="uploadPrompt" class="text-center py-8 px-4 cursor-pointer select-none z-10">
           <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-cyan-400">
@@ -165,11 +169,9 @@
 
         <canvas id="editorCanvas" class="hidden absolute inset-0 w-full h-full touch-none select-none cursor-grab active:cursor-grabbing"></canvas>
 
-        <!-- 감지 모드 / 크기 배지 -->
         <span id="detectedModeBadge" class="hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/40 text-[11px] font-bold text-cyan-200 backdrop-blur pointer-events-none z-10 shadow"></span>
         <span id="imgInfoBadge" class="hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-900/85 border border-slate-700 text-[10px] font-mono text-slate-300 backdrop-blur pointer-events-none z-10"></span>
 
-        <!-- OCR 진행 오버레이 -->
         <div id="ocrOverlay" class="hidden absolute inset-0 rounded-2xl bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 z-20 p-4">
           <div class="w-9 h-9 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
           <p id="ocrStatusText" class="text-sm font-semibold text-cyan-200 text-center">OCR 엔진 준비 중...</p>
@@ -180,7 +182,7 @@
         </div>
       </div>
 
-      <!-- 사점 인식 / 곡면 인식 자동 전환 패널 (회전·가로/세로 Skew 제거됨) -->
+      <!-- 사점 인식 / 곡면 인식 자동 전환 패널 -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -197,7 +199,6 @@
           </div>
         </div>
 
-        <!-- 모드 전환 버튼: 자동 인식(자동 전환) / 사점(4점) / 곡면(8점) -->
         <div class="grid grid-cols-3 gap-1.5">
           <button id="modeAutoBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white border border-fuchsia-400/50 disabled:opacity-40 transition">
             자동 재인식
@@ -236,21 +237,21 @@
           </div>
         </div>
 
-        <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 직접 영문 텍스트를 붙여넣거나 오타를 고친 뒤 아래 버튼으로 영어 단어장을 생성할 수 있습니다." class="w-full flex-1 min-h-[300px] sm:min-h-[400px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
+        <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 직접 영문 텍스트를 붙여넣거나 오타를 고친 뒤 아래 버튼으로 추출단어장을 생성할 수 있습니다." class="w-full flex-1 min-h-[300px] sm:min-h-[400px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-bold transition">
-            이 텍스트로 단어장 다시 추출 · 사전 조회
+            이 텍스트로 추출단어장 다시 생성 · 사전 조회
           </button>
           <button id="goToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
-            영어 단어장 탭으로 이동 →
+            추출단어장 탭으로 이동 →
           </button>
         </div>
       </div>
     </section>
 
     <!-- ===================================== -->
-    <!-- 탭 3: 영어 단어장 화면 -->
+    <!-- 탭 3: 추출단어장 화면 -->
     <!-- ===================================== -->
     <section id="tabPanelVocab" class="tab-panel hidden flex flex-col gap-3 flex-1 min-w-0">
 
@@ -258,25 +259,41 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h2 class="text-sm sm:text-base font-bold text-white">영어 단어장</h2>
+            <h2 class="text-sm sm:text-base font-bold text-white">추출단어장</h2>
             <span id="wordCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">0/0</span>
             <span id="removedTypoBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-mono text-rose-300"></span>
+            <span id="saveTargetBadge" class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300">저장: 확인 중</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
+            <button id="connectVocaDirBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-500/40 text-[11px] sm:text-xs font-semibold transition" title="./voca 폴더를 연결하면 직접 txt 저장 및 동일 날짜 일련번호를 자동 체크합니다">
+              ./voca 폴더 연결
+            </button>
             <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600/25 hover:bg-fuchsia-600/40 text-fuchsia-200 border border-fuchsia-500/40 text-[11px] sm:text-xs font-semibold transition">
               사전 다시 조회
             </button>
             <button id="copyWordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">복사</button>
-            <button id="exportTxtBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-[11px] sm:text-xs font-medium transition">TXT</button>
+            <button id="exportTxtBtn" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-[11px] sm:text-xs font-bold shadow transition" title="./voca/년도-날짜.txt (동일 날짜 시 일련번호 자동 추가)로 저장">
+              ./voca TXT 저장
+            </button>
             <button id="exportCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-semibold transition">CSV</button>
+            <a href="./voca.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[11px] sm:text-xs font-bold shadow transition">
+              <span>종합 단어장 (voca.html)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
+        </div>
+
+        <!-- 저장 경로 및 파일명 안내 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 bg-slate-950/70 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
+          <span id="savePreviewText" class="font-mono text-cyan-300/90">저장 예정 파일: ./voca/YYYY-MM-DD.txt (생성 날짜·시간 포함)</span>
+          <span class="text-[10px] text-slate-500">동일 날짜 파일 존재 시 _01, _02 일련번호 자동 부여</span>
         </div>
 
         <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-fuchsia-500/30 rounded-xl px-3 py-2">
           <div class="flex items-center gap-2 text-[11px] text-fuchsia-300">
             <div class="w-3.5 h-3.5 border-2 border-fuchsia-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
-            <span id="dictProgressText" class="truncate">사전 의미 자동 연동 및 철자 검수 중...</span>
+            <span id="dictProgressText" class="truncate">단어·발음기호·뜻·용례 자동 검색 중...</span>
             <span id="dictProgressCount" class="ml-auto font-mono text-slate-300 shrink-0">0/0</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -284,7 +301,7 @@
           </div>
         </div>
 
-        <!-- Lv.1~5 한 줄 좌우 슬라이더 (라벨 삭제) -->
+        <!-- Lv.1~5 한 줄 좌우 슬라이더 -->
         <div id="levelSlider" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-800 select-none cursor-grab active:cursor-grabbing touch-pan-x snap-x">
           <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white border border-cyan-400/60 transition">전체</button>
           <button type="button" data-lv="1" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">Lv.1 기초</button>
@@ -331,29 +348,32 @@
         </div>
 
         <form id="addWordForm" class="flex items-center gap-2 pt-2 border-t border-slate-800">
-          <input id="newWordInput" type="text" inputmode="latin" autocomplete="off" autocapitalize="none" placeholder="영어 단어 추가 (사전 뜻 자동 검색)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
+          <input id="newWordInput" type="text" inputmode="latin" autocomplete="off" autocapitalize="none" placeholder="영어 단어 추가 (단어·발음기호·뜻·용례 자동 검색)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
           <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition">추가</button>
         </form>
       </div>
 
-      <!-- 단어장 테이블 (좌우 슬라이딩으로 긴 뜻 전체 열람) -->
+      <!-- 추출단어장 테이블 (단어 · 발음기호/액센트 · 난이도 · 빈도 · 뜻 · 용례) -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex-1 flex flex-col min-h-[380px]">
         <div id="vocabScrollWrap" class="table-scroll overflow-x-auto overflow-y-auto flex-1 max-h-[65dvh] touch-pan-x touch-pan-y">
           <table class="min-w-full w-max text-left border-collapse text-xs sm:text-sm">
             <thead class="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800 z-20">
               <tr>
-                <th class="sticky left-0 z-30 bg-slate-950 py-2.5 px-3 border-r border-slate-800/80 whitespace-nowrap">영어 단어</th>
+                <th class="sticky left-0 z-30 bg-slate-950 py-2.5 px-3 border-r border-slate-800/80 whitespace-nowrap">영어 단어 · 발음</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">발음기호</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">액센트 (강세)</th>
                 <th class="py-2.5 px-2.5 text-center whitespace-nowrap">난이도</th>
                 <th class="py-2.5 px-2.5 text-center whitespace-nowrap">빈도</th>
-                <th class="py-2.5 px-3.5 whitespace-nowrap">뜻 (사전 자동 연동 · 좌우 슬라이딩)</th>
+                <th class="py-2.5 px-3.5 whitespace-nowrap">뜻 (사전 자동 연동)</th>
+                <th class="py-2.5 px-3.5 whitespace-nowrap">용례 (예문)</th>
                 <th class="py-2.5 px-2.5 text-center whitespace-nowrap">삭제</th>
               </tr>
             </thead>
             <tbody id="vocabTableBody" class="divide-y divide-slate-800/70">
               <tr>
-                <td colspan="5" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
-                  이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하면<br />
-                  오타가 제거되고 사전 뜻이 자동 채워진 단어장이 표시됩니다.
+                <td colspan="8" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
+                  이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하거나<br />
+                  위 입력창으로 단어를 추가하면 <strong class="text-slate-300">단어·발음기호·액센트·뜻·용례</strong>가 자동 조회되어 표시됩니다.
                 </td>
               </tr>
             </tbody>
@@ -440,26 +460,28 @@
       5: 'bg-rose-500/20 text-rose-300 border-rose-500/40'
     };
 
-    const MAX_CANVAS_SIDE = 1900; // 모바일 Safari 메모리 보호 + 선명한 OCR 해상도
+    const MAX_CANVAS_SIDE = 1900;
     const MIN_ZOOM = 0.5;
     const MAX_ZOOM = 4.0;
+    const LOCAL_CACHE_KEY = 'vocavoca_saved_files_v1';
+    const IDB_NAME = 'VocaAppDB';
+    const IDB_STORE = 'handles';
 
     // 전역 상태
     let sourceImage = null;
-    let sourceCanvas = document.createElement('canvas'); // 원본 픽셀 캐시 (최대 MAX_CANVAS_SIDE)
-    let sourceImageData = null; // 픽셀 보간용 캐시
-    let rectifiedCanvas = document.createElement('canvas'); // OCR 전달 & 보정 결과 캔버스
+    let sourceCanvas = document.createElement('canvas');
+    let sourceImageData = null;
+    let rectifiedCanvas = document.createElement('canvas');
     let rectifiedDirty = true;
 
-    // 기하 보정 상태: 'quad' (사점 4개) 또는 'curve' (상단 4개 + 하단 4개)
     let geoMode = 'quad';
     let autoDetectedMode = 'quad';
     let autoDetectReason = '';
-    let viewMode = 'edit'; // 'edit' | 'result'
+    let viewMode = 'edit';
     let quadPts = [
       { x: 0.05, y: 0.05 }, { x: 0.95, y: 0.05 },
       { x: 0.95, y: 0.95 }, { x: 0.05, y: 0.95 }
-    ]; // [TL, TR, BR, BL] normalized 0..1
+    ];
     let curvePts = {
       top: [
         { x: 0.05, y: 0.08 }, { x: 0.35, y: 0.04 },
@@ -471,16 +493,14 @@
       ]
     };
 
-    // 확대/축소 & 이동 상태
     let zoom = 1.0;
     let panX = 0;
     let panY = 0;
 
-    // 포인터/터치 상태
     const activePointers = new Map();
-    let dragHandle = null; // { type: 'quad', index } | { type: 'curve', edge: 'top'|'bot', index }
-    let panStart = null; // { x, y, panX, panY }
-    let pinchStart = null; // { dist, midX, midY, zoom, panX, panY }
+    let dragHandle = null;
+    let panStart = null;
+    let pinchStart = null;
 
     // 단어장 상태
     let vocabList = [];
@@ -491,6 +511,11 @@
     let cameraStream = null;
     let currentFacingMode = 'environment';
     const dictCache = new Map();
+
+    // 저장 연동 상태
+    let serverAvailable = false;
+    let vocaDirHandle = null;
+    let currentAudioEl = null;
 
     const els = {
       tabBtnImage: document.getElementById('tabBtnImage'),
@@ -544,6 +569,9 @@
       rawTextArea: document.getElementById('rawTextArea'),
       wordCountBadge: document.getElementById('wordCountBadge'),
       removedTypoBadge: document.getElementById('removedTypoBadge'),
+      saveTargetBadge: document.getElementById('saveTargetBadge'),
+      savePreviewText: document.getElementById('savePreviewText'),
+      connectVocaDirBtn: document.getElementById('connectVocaDirBtn'),
       recheckDictBtn: document.getElementById('recheckDictBtn'),
       copyWordsBtn: document.getElementById('copyWordsBtn'),
       exportTxtBtn: document.getElementById('exportTxtBtn'),
@@ -569,11 +597,266 @@
       els.toast.textContent = msg;
       els.toast.classList.remove('opacity-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 2800);
+      toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 3200);
     }
 
     function setStatus(text) { els.statusPill.textContent = text; }
     function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    /* ============================
+       날짜/시간 & 발음 강세(액센트) 유틸
+    ============================ */
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function getLocalDateStr(d = new Date()) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function getLocalDateTimeStr(d = new Date()) {
+      return `${getLocalDateStr(d)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+
+    function splitSyllablesByStress(ipaRaw) {
+      if (!ipaRaw) return [];
+      const clean = String(ipaRaw).trim().replace(/^[/[\s]+|[/\]\s]+$/g, '');
+      if (!clean) return [];
+      // 1차 분리: 강세 기호와 음절 구분점
+      const rough = clean.split(/(?=[ˈˌ.])/).map(s => s.replace(/^\./, '').trim()).filter(Boolean);
+      const IPA_VOWEL_RE = /(iː|uː|ɑː|ɔː|ɜː|ɪə|eə|ʊə|eɪ|aɪ|ɔɪ|aʊ|oʊ|əʊ|ɪ|ʊ|e|ə|ɛ|æ|ʌ|ɒ|ɔ|ɑ|i|u|ɜ|ɝ|ɚ|a|o|ː)/g;
+      const result = [];
+      for (const chunk of rough) {
+        let stress = 'none';
+        let body = chunk;
+        if (body.startsWith('ˈ')) { stress = 'primary'; body = body.slice(1); }
+        else if (body.startsWith('ˌ')) { stress = 'secondary'; body = body.slice(1); }
+        if (!body) continue;
+
+        // 모음핵이 2개 이상 붙어있고 점(.)이 없다면 강세 음절만 분리해 강조
+        const matches = [...body.matchAll(IPA_VOWEL_RE)].filter(m => m[0] !== 'ː');
+        if (stress !== 'none' && matches.length >= 2) {
+          const firstEnd = matches[0].index + matches[0][0].length;
+          const secondStart = matches[1].index;
+          const between = body.slice(firstEnd, secondStart);
+          // 다음 모음 앞 자음은 가능하면 뒤 음절 초성으로 (1자음 남기기)
+          let cut = firstEnd;
+          if (between.length >= 2) cut = firstEnd + 1;
+          else if (between.length === 1 && !/^[ŋʃʒθð]/.test(between)) cut = firstEnd;
+          result.push({ text: body.slice(0, cut), stress });
+          const rest = body.slice(cut);
+          if (rest) result.push({ text: rest, stress: 'none' });
+        } else {
+          result.push({ text: body, stress });
+        }
+      }
+      return result;
+    }
+
+    function parseStressInfo(word, ipa) {
+      const segs = splitSyllablesByStress(ipa);
+      if (segs.length === 0) {
+        return { segments: [], primaryIndex: -1, textSummary: '', dots: '' };
+      }
+      let primaryIndex = segs.findIndex(s => s.stress === 'primary');
+      if (primaryIndex === -1 && segs.length === 1) primaryIndex = 0;
+      const textSummary = segs.map(s => {
+        if (s.stress === 'primary') return `[${s.text}]`;
+        if (s.stress === 'secondary') return `(${s.text})`;
+        return s.text;
+      }).join('·');
+      const dots = segs.map(s => s.stress === 'primary' ? '●' : s.stress === 'secondary' ? '◐' : '○').join(' ');
+      const posLabel = segs.length === 1
+        ? '단음절'
+        : primaryIndex >= 0 ? `${primaryIndex + 1}음절 강세` : '';
+      return {
+        segments: segs,
+        primaryIndex,
+        textSummary: posLabel ? `${textSummary} (${posLabel})` : textSummary,
+        posLabel,
+        dots
+      };
+    }
+
+    function renderAccentHtml(word, ipa, savedAccent = '') {
+      const info = parseStressInfo(word, ipa);
+      if (info.segments.length === 0) {
+        if (savedAccent) return `<span class="text-xs font-mono text-slate-300">${escapeHtml(savedAccent)}</span>`;
+        return `<span class="text-[11px] text-slate-600">-</span>`;
+      }
+      const sylHtml = info.segments.map(s => {
+        if (s.stress === 'primary') {
+          return `<span class="inline-block px-1 py-0.5 rounded bg-rose-500/25 border border-rose-400/50 text-rose-200 font-bold underline decoration-rose-400 decoration-2 underline-offset-2">${escapeHtml(s.text)}</span>`;
+        }
+        if (s.stress === 'secondary') {
+          return `<span class="inline-block px-1 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-200 font-semibold">${escapeHtml(s.text)}</span>`;
+        }
+        return `<span class="text-slate-400">${escapeHtml(s.text)}</span>`;
+      }).join('<span class="text-slate-600 mx-0.5">·</span>');
+      const dotHtml = info.segments.map(s => {
+        if (s.stress === 'primary') return `<span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-400" title="주강세"></span>`;
+        if (s.stress === 'secondary') return `<span class="inline-block w-2 h-2 rounded-full bg-sky-400" title="부강세"></span>`;
+        return `<span class="inline-block w-1.5 h-1.5 rounded-full bg-slate-600" title="약세"></span>`;
+      }).join('');
+      return `
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center flex-wrap font-mono text-[11px]">${sylHtml}</div>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-flex items-center gap-1">${dotHtml}</span>
+            ${info.posLabel ? `<span class="text-[10px] text-slate-400">${escapeHtml(info.posLabel)}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function playPronunciation(word, audioUrl) {
+      if (currentAudioEl) {
+        try { currentAudioEl.pause(); currentAudioEl = null; } catch {}
+      }
+      const fallbackTTS = () => {
+        if (!('speechSynthesis' in window)) return showToast('이 브라우저는 음성 합성을 지원하지 않습니다.');
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      };
+      if (audioUrl && /^https?:\/\//.test(audioUrl)) {
+        try {
+          const audio = new Audio(audioUrl);
+          currentAudioEl = audio;
+          audio.play().catch(() => fallbackTTS());
+          return;
+        } catch {}
+      }
+      fallbackTTS();
+    }
+
+    /* ============================
+       IndexedDB (공유 ./voca 디렉토리 핸들) & 서버 연결 감지
+    ============================ */
+    function idbOpen() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbGet(key) {
+      try {
+        const db = await idbOpen();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const r = tx.objectStore(IDB_STORE).get(key);
+          r.onsuccess = () => res(r.result || null);
+          r.onerror = () => rej(r.error);
+        });
+      } catch { return null; }
+    }
+    async function idbSet(key, val) {
+      try {
+        const db = await idbOpen();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const r = tx.objectStore(IDB_STORE).put(val, key);
+          r.onsuccess = () => res();
+          r.onerror = () => rej(r.error);
+        });
+      } catch {}
+    }
+
+    function computeNextFilename(existingNames, dateStr) {
+      const lowerSet = new Set(existingNames.map(n => n.toLowerCase()));
+      const base = `${dateStr}.txt`;
+      if (!lowerSet.has(base.toLowerCase())) return base;
+      let seq = 1;
+      while (lowerSet.has(`${dateStr}_${pad2(seq)}.txt`.toLowerCase())) seq++;
+      return `${dateStr}_${pad2(seq)}.txt`;
+    }
+
+    function getLocalCachedFiles() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY) || '{}') || {}; }
+      catch { return {}; }
+    }
+    function setLocalCachedFile(filename, content) {
+      try {
+        const map = getLocalCachedFiles();
+        map[filename] = content;
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    async function updateSaveTargetUI() {
+      const dateStr = getLocalDateStr();
+      let previewName = `${dateStr}.txt`;
+      if (serverAvailable) {
+        els.saveTargetBadge.textContent = '저장: 서버(./voca 직접)';
+        els.saveTargetBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-mono text-emerald-300';
+        els.connectVocaDirBtn.classList.add('hidden');
+        try {
+          const res = await fetch('/api/voca/list');
+          if (res.ok) {
+            const data = await res.json();
+            const names = (data.vocabFiles || []).map(f => f.filename);
+            previewName = computeNextFilename(names, dateStr);
+          }
+        } catch {}
+      } else if (vocaDirHandle) {
+        els.saveTargetBadge.textContent = `저장: 폴더(${vocaDirHandle.name})`;
+        els.saveTargetBadge.className = 'px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-[10px] font-mono text-cyan-300';
+        els.connectVocaDirBtn.textContent = './voca 변경';
+        els.connectVocaDirBtn.classList.remove('hidden');
+        try {
+          const perm = await vocaDirHandle.queryPermission({ mode: 'readwrite' });
+          if (perm === 'granted') {
+            const names = [];
+            for await (const [name] of vocaDirHandle.entries()) names.push(name);
+            previewName = computeNextFilename(names, dateStr);
+          }
+        } catch {}
+      } else {
+        els.saveTargetBadge.textContent = '저장: 다운로드 폴백';
+        els.saveTargetBadge.className = 'px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-[10px] font-mono text-amber-200';
+        els.connectVocaDirBtn.classList.toggle('hidden', !('showDirectoryPicker' in window));
+        const localNames = Object.keys(getLocalCachedFiles());
+        previewName = computeNextFilename(localNames, dateStr);
+      }
+      els.savePreviewText.textContent = `저장 예정 파일: ./voca/${previewName} (생성 날짜·시간 포함)`;
+    }
+
+    async function initStorageConnections() {
+      // 1) 로컬 서버 감지 (http/https 프로토콜일 때)
+      if (/^https?:/.test(location.protocol)) {
+        try {
+          const res = await fetch('/api/health', { cache: 'no-store' });
+          if (res.ok) {
+            const d = await res.json();
+            if (d?.ok) serverAvailable = true;
+          }
+        } catch {}
+      }
+      // 2) IndexedDB 저장된 ./voca 폴더 핸들 복원
+      if (!serverAvailable && 'showDirectoryPicker' in window) {
+        const saved = await idbGet('vocaDir');
+        if (saved) vocaDirHandle = saved;
+      }
+      await updateSaveTargetUI();
+    }
+
+    els.connectVocaDirBtn.addEventListener('click', async () => {
+      if (!('showDirectoryPicker' in window)) {
+        return showToast('이 브라우저는 직접 폴더 선택을 지원하지 않습니다. voca_server.py 실행 또는 파일 다운로드를 이용하세요.');
+      }
+      try {
+        const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        vocaDirHandle = handle;
+        await idbSet('vocaDir', handle);
+        await updateSaveTargetUI();
+        showToast(`'${handle.name}' 폴더가 연결되었습니다. TXT 저장 시 직접 저장됩니다.`);
+      } catch (err) {
+        if (err?.name !== 'AbortError') showToast('폴더 연결에 실패했습니다.');
+      }
+    });
 
     /* ============================
        1. 탭 전환 관리
@@ -594,6 +877,7 @@
       if (tab === 'image' && sourceImage) {
         requestAnimationFrame(() => { resizeEditorCanvas(); renderEditor(); });
       }
+      if (tab === 'vocab') updateSaveTargetUI();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -658,7 +942,6 @@
       resizeEditorCanvas();
       resetZoom();
 
-      // 이미지 로드 직후 사점/곡면 자동 판별 및 자동 전환 실행
       runAutoDetectAndSwitch();
     }
 
@@ -713,7 +996,6 @@
       }
     });
 
-    // 실시간 카메라 모달
     function stopCameraStream() {
       if (cameraStream) {
         cameraStream.getTracks().forEach(t => t.stop());
@@ -799,7 +1081,6 @@
     }
 
     function fitLine(pts, swapXY = false) {
-      // swapXY=false -> y = m*x + c, swapXY=true -> x = m*y + c
       if (pts.length < 2) return null;
       const runOLS = (arr) => {
         let sx = 0, sy = 0, sxx = 0, sxy = 0;
@@ -817,7 +1098,6 @@
       };
       let model = runOLS(pts);
       if (!model) return null;
-      // 1회 아웃라이어 제거 후 재적합 (손가락/노이즈 방어)
       if (pts.length >= 6) {
         const res = pts.map(p => {
           const x = swapXY ? p.y : p.x;
@@ -831,7 +1111,6 @@
     }
 
     function intersectLines(L1, L2) {
-      // L1: horizontal (y = m1*x + c1), L2: vertical (x = m2*y + c2)
       if (!L1 || !L2) return null;
       const denom = 1 - L1.m * L2.m;
       if (Math.abs(denom) < 1e-6) return null;
@@ -842,7 +1121,6 @@
     }
 
     function fitQuadratic(pts) {
-      // pts: [{x, y}] -> y = a*x^2 + b*x + c
       if (pts.length < 4) return null;
       let s0 = pts.length, s1 = 0, s2 = 0, s3 = 0, s4 = 0, sy = 0, sxy = 0, sx2y = 0;
       for (const p of pts) {
@@ -865,7 +1143,6 @@
       return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
     }
 
-    // 4개 점 Catmull-Rom 곡선 평가 (t: 0..1)
     function evalCatmullRom4(pts, u) {
       const p0 = pts[0], p1 = pts[1], p2 = pts[2], p3 = pts[3];
       const pm1 = { x: 2 * p0.x - p1.x, y: 2 * p0.y - p1.y };
@@ -886,7 +1163,6 @@
       };
     }
 
-    // 목적지 사각형 -> 원본 사점 역 호모그래피 (3x3 행렬)
     function computeInverseHomography(outW, outH, srcQuadPx) {
       const dst = [
         [0, 0], [outW - 1, 0], [outW - 1, outH - 1], [0, outH - 1]
@@ -908,7 +1184,6 @@
        4. 사점(Quad) / 곡면(Curve) 자동 감지 및 자동 전환
     ============================ */
     function detectDocumentQuadAndBow(gray, dw, dh) {
-      // 가장자리 배경 밝기 vs 중앙 문서 밝기 비교
       let bgSum = 0, bgCnt = 0;
       const border = Math.max(2, Math.floor(Math.min(dw, dh) * 0.04));
       for (let y = 0; y < dh; y++) {
@@ -928,11 +1203,8 @@
       }
       const bgMean = bgSum / Math.max(1, bgCnt);
       const fgMean = fgSum / Math.max(1, fgCnt);
-      if (Math.abs(fgMean - bgMean) < 20 || fgMean <= bgMean) {
-        return null; // 배경과 뚜렷하게 분리되는 밝은 문서가 없음
-      }
+      if (Math.abs(fgMean - bgMean) < 20 || fgMean <= bgMean) return null;
 
-      // 1/2 해상도 마스크에서 최대 연결 요소(문서 종이) 추출
       const mw = Math.max(32, Math.floor(dw / 2));
       const mh = Math.max(32, Math.floor(dh / 2));
       const thresh = bgMean + (fgMean - bgMean) * 0.45;
@@ -972,7 +1244,6 @@
       const areaRatio = bestArea / (mw * mh);
       if (bestLabel === -1 || areaRatio < 0.14 || areaRatio > 0.94) return null;
 
-      // 외곽 경계 픽셀 수집 & 4개 극점 탐색
       const edgePts = [];
       let tl = null, tr = null, br = null, bl = null;
       let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
@@ -996,7 +1267,6 @@
       }
       if (!tl || !tr || !br || !bl) return null;
 
-      // 4개 변을 따라 내측 경계점을 모아 직선 피팅 및 곡률 측정
       const gatherSidePts = (pA, pB) => {
         const dx = pB.x - pA.x, dy = pB.y - pA.y;
         const len2 = dx * dx + dy * dy;
@@ -1006,7 +1276,6 @@
         for (const p of edgePts) {
           const t = ((p.x - pA.x) * dx + (p.y - pA.y) * dy) / len2;
           if (t < 0.12 || t > 0.88) continue;
-          // 직선에서 수직 거리(부호 포함)
           const perp = ((p.x - pA.x) * (-dy) + (p.y - pA.y) * dx) / len;
           if (Math.abs(perp) < 0.09) out.push({ x: p.x, y: p.y, t, perp });
         }
@@ -1018,7 +1287,6 @@
       const botSide = gatherSidePts(bl, br);
       const leftSide = gatherSidePts(tl, bl);
 
-      // 직선 교점으로 정밀 사점 계산
       const topL = fitLine(topSide, false);
       const botL = fitLine(botSide, false);
       const leftL = fitLine(leftSide, true);
@@ -1037,7 +1305,6 @@
         safeCorner(iBR, br), safeCorner(iBL, bl)
       ];
 
-      // 상단·하단 경계 곡률(휘어짐 정도) 계산 + 곡면 점 생성
       const buildEdgeProfile = (sidePts, pA, pB) => {
         if (sidePts.length < 10) return { bow: 0, pts: null };
         const bins = 7;
@@ -1048,9 +1315,7 @@
         }
         const centers = [];
         for (let i = 0; i < bins; i++) {
-          if (grouped[i].length >= 2) {
-            centers.push({ x: (i + 0.5) / bins, y: median(grouped[i]) });
-          }
+          if (grouped[i].length >= 2) centers.push({ x: (i + 0.5) / bins, y: median(grouped[i]) });
         }
         if (centers.length < 5) return { bow: 0, pts: null };
         const qFit = fitQuadratic(centers);
@@ -1060,33 +1325,17 @@
         const nx = -dy / len, ny = dx / len;
         const sampleAt = (t) => {
           const off = qFit.a * t * t + qFit.b * t + qFit.c;
-          return {
-            x: clamp(pA.x + dx * t + nx * off, 0.005, 0.995),
-            y: clamp(pA.y + dy * t + ny * off, 0.005, 0.995)
-          };
+          return { x: clamp(pA.x + dx * t + nx * off, 0.005, 0.995), y: clamp(pA.y + dy * t + ny * off, 0.005, 0.995) };
         };
-        const bow = Math.abs(qFit.a) * 0.25; // 중앙 휘어짐 높이
-        return {
-          bow,
-          qFit,
-          pts: [sampleAt(0), sampleAt(1 / 3), sampleAt(2 / 3), sampleAt(1)]
-        };
+        return { bow: Math.abs(qFit.a) * 0.25, qFit, pts: [sampleAt(0), sampleAt(1 / 3), sampleAt(2 / 3), sampleAt(1)] };
       };
 
       const topProf = buildEdgeProfile(topSide, quad[0], quad[1]);
       const botProf = buildEdgeProfile(botSide, quad[3], quad[2]);
-      const maxEdgeBow = Math.max(topProf.bow, botProf.bow);
-
-      return {
-        quad,
-        edgeBow: maxEdgeBow,
-        topCurve: topProf.pts,
-        botCurve: botProf.pts
-      };
+      return { quad, edgeBow: Math.max(topProf.bow, botProf.bow), topCurve: topProf.pts, botCurve: botProf.pts };
     }
 
     function analyzeTextCurvature(gray, dw, dh) {
-      // 적분 이미지로 적응형 텍스트(잉크) 이진화
       const stride = dw + 1;
       const integral = new Float64Array(stride * (dh + 1));
       for (let y = 0; y < dh; y++) {
@@ -1132,7 +1381,6 @@
         y1: clamp((inkMaxY / dh) + 0.03, 0.1, 0.99)
       };
 
-      // 수평 RLSA 스미어링으로 같은 줄 글자를 막대 컴포넌트로 결합
       const gap = clamp(Math.round(dw * 0.026), 3, 10);
       const smear = new Uint8Array(ink);
       for (let y = mY; y < dh - mY; y++) {
@@ -1175,7 +1423,6 @@
         const bh = maxY - minY + 1;
         if (bw < dw * 0.28 || bh < 2 || bh > dh * 0.085) continue;
 
-        // 7개 가로 구간별 중앙 Y좌표로 직선 vs 2차 곡선 적합 비교
         const bins = 7;
         const binYs = Array.from({ length: bins }, () => []);
         for (let k = 0; k < tail; k++) {
@@ -1186,12 +1433,7 @@
         }
         const centers = [];
         for (let b = 0; b < bins; b++) {
-          if (binYs[b].length >= 2) {
-            centers.push({
-              x: (minX + (b + 0.5) * (bw / bins)) / dw,
-              y: median(binYs[b])
-            });
-          }
+          if (binYs[b].length >= 2) centers.push({ x: (minX + (b + 0.5) * (bw / bins)) / dw, y: median(binYs[b]) });
         }
         if (centers.length < 5) continue;
 
@@ -1212,35 +1454,23 @@
         if (quadRmse < 0.015) {
           lineFits.push({
             midY: median(centers.map(c => c.y)),
-            bow,
-            signedA: quad.a,
-            linRmse,
-            quadRmse,
+            bow, signedA: quad.a, linRmse, quadRmse,
             improveRatio: linRmse > 1e-5 ? quadRmse / linRmse : 1,
             quad
           });
         }
       }
 
-      if (lineFits.length === 0) {
-        return { curved: false, linesCount: 0, textBow: 0, bounds, topFit: null, botFit: null };
-      }
-
+      if (lineFits.length === 0) return { curved: false, linesCount: 0, textBow: 0, bounds, topFit: null, botFit: null };
       lineFits.sort((a, b) => a.midY - b.midY);
       const medBow = median(lineFits.map(l => l.bow));
       const medImprove = median(lineFits.map(l => l.improveRatio));
-      // 유의미한 곡률 + 직선 대비 2차 곡선 오차가 뚜렷이 줄어든 경우에만 곡면 판정
       const curved = medBow >= 0.0085 && medImprove <= 0.68 && lineFits.length >= 2;
-
       const topLines = lineFits.slice(0, Math.max(1, Math.ceil(lineFits.length / 2)));
       const botLines = lineFits.slice(Math.floor(lineFits.length / 2));
       const avgCoeff = (arr, key) => median(arr.map(l => l.quad[key]));
-
       return {
-        curved,
-        linesCount: lineFits.length,
-        textBow: medBow,
-        bounds,
+        curved, linesCount: lineFits.length, textBow: medBow, bounds,
         topFit: { a: avgCoeff(topLines, 'a'), b: avgCoeff(topLines, 'b') },
         botFit: { a: avgCoeff(botLines, 'a'), b: avgCoeff(botLines, 'b') }
       };
@@ -1268,23 +1498,14 @@
       const doc = detectDocumentQuadAndBow(gray, dw, dh);
       const textInfo = analyzeTextCurvature(gray, dw, dh);
 
-      // 기본 사점 설정
-      if (doc && doc.quad) {
-        quadPts = doc.quad;
-      } else if (textInfo.bounds) {
+      if (doc && doc.quad) quadPts = doc.quad;
+      else if (textInfo.bounds) {
         const b = textInfo.bounds;
-        quadPts = [
-          { x: b.x0, y: b.y0 }, { x: b.x1, y: b.y0 },
-          { x: b.x1, y: b.y1 }, { x: b.x0, y: b.y1 }
-        ];
+        quadPts = [{ x: b.x0, y: b.y0 }, { x: b.x1, y: b.y0 }, { x: b.x1, y: b.y1 }, { x: b.x0, y: b.y1 }];
       } else {
-        quadPts = [
-          { x: 0.04, y: 0.04 }, { x: 0.96, y: 0.04 },
-          { x: 0.96, y: 0.96 }, { x: 0.04, y: 0.96 }
-        ];
+        quadPts = [{ x: 0.04, y: 0.04 }, { x: 0.96, y: 0.04 }, { x: 0.96, y: 0.96 }, { x: 0.04, y: 0.96 }];
       }
 
-      // 곡면 모드 전환 여부 자동 판정
       const edgeIsCurved = !!doc && doc.edgeBow >= 0.016;
       const textIsCurved = textInfo.curved;
 
@@ -1295,7 +1516,6 @@
           curvePts = { top: doc.topCurve, bot: doc.botCurve };
           autoDetectReason = '문서 외곽 휘어짐 감지';
         } else {
-          // 텍스트 줄 휘어짐으로부터 상·하단 4점 곡선 생성
           const [tl, tr, br, bl] = quadPts;
           const makeEdgeFromFit = (pA, pB, fit) => {
             const pts = [];
@@ -1329,8 +1549,7 @@
       if (viewMode === 'result') rebuildRectifiedCanvas();
       renderEditor();
 
-      const label = geoMode === 'curve' ? '곡면 인식' : '사점 인식';
-      showToast(`자동 전환: ${label} (${autoDetectReason})`);
+      showToast(`자동 전환: ${geoMode === 'curve' ? '곡면 인식' : '사점 인식'} (${autoDetectReason})`);
     }
 
     function syncCurveFromQuad() {
@@ -1341,7 +1560,6 @@
         bot: [0, 1 / 3, 2 / 3, 1].map(t => lerp(bl, br, t))
       };
     }
-
     function syncQuadFromCurve() {
       quadPts = [
         { ...curvePts.top[0] }, { ...curvePts.top[3] },
@@ -1358,9 +1576,7 @@
 
       els.modeQuadBtn.className = geoMode === 'quad' ? activeCls : idleCls;
       els.modeCurveBtn.className = geoMode === 'curve' ? activeCls : idleCls;
-      els.modeIndicatorDot.className = isCurve
-        ? 'w-2.5 h-2.5 rounded-full bg-fuchsia-400'
-        : 'w-2.5 h-2.5 rounded-full bg-cyan-400';
+      els.modeIndicatorDot.className = isCurve ? 'w-2.5 h-2.5 rounded-full bg-fuchsia-400' : 'w-2.5 h-2.5 rounded-full bg-cyan-400';
 
       if (sourceImage) {
         const badgeText = isCurve ? '곡면 보정 (8점)' : '사점 보정 (4점)';
@@ -1377,36 +1593,23 @@
       }
     }
 
-    els.modeAutoBtn.addEventListener('click', () => {
-      if (!sourceImage) return;
-      runAutoDetectAndSwitch();
-    });
+    els.modeAutoBtn.addEventListener('click', () => { if (sourceImage) runAutoDetectAndSwitch(); });
     els.modeQuadBtn.addEventListener('click', () => {
       if (!sourceImage || geoMode === 'quad') return;
-      syncQuadFromCurve();
-      geoMode = 'quad';
-      rectifiedDirty = true;
-      updateModeUI();
+      syncQuadFromCurve(); geoMode = 'quad'; rectifiedDirty = true; updateModeUI();
       if (viewMode === 'result') rebuildRectifiedCanvas();
       renderEditor();
     });
     els.modeCurveBtn.addEventListener('click', () => {
       if (!sourceImage || geoMode === 'curve') return;
-      syncCurveFromQuad();
-      geoMode = 'curve';
-      rectifiedDirty = true;
-      updateModeUI();
+      syncCurveFromQuad(); geoMode = 'curve'; rectifiedDirty = true; updateModeUI();
       if (viewMode === 'result') rebuildRectifiedCanvas();
       renderEditor();
     });
-    els.resetGeoBtn.addEventListener('click', () => {
-      if (!sourceImage) return;
-      resetZoom();
-      runAutoDetectAndSwitch();
-    });
+    els.resetGeoBtn.addEventListener('click', () => { if (sourceImage) { resetZoom(); runAutoDetectAndSwitch(); } });
 
     /* ============================
-       5. 사점(Homography) & 곡면(Spline Dewarp) 실제 정자 펴기
+       5. 사점(Homography) & 곡면(Spline Dewarp)
     ============================ */
     function rebuildRectifiedCanvas() {
       if (!sourceImage || !sourceImageData) return;
@@ -1436,27 +1639,21 @@
           rectifiedDirty = false;
           return;
         }
-
         const outImg = rCtx.createImageData(outW, outH);
         const dst = outImg.data;
         const [h0, h1, h2, h3, h4, h5, h6, h7] = Hinv;
-
         for (let y = 0; y < outH; y++) {
           let rowOff = y * outW * 4;
           for (let x = 0; x < outW; x++) {
             const denom = h6 * x + h7 * y + 1;
-            const xs = (h0 * x + h1 * y + h2) / denom;
-            const ys = (h3 * x + h4 * y + h5) / denom;
-            sampleBilinearWhiteBG(srcBuf, srcW, srcH, xs, ys, dst, rowOff);
+            sampleBilinearWhiteBG(srcBuf, srcW, srcH, (h0 * x + h1 * y + h2) / denom, (h3 * x + h4 * y + h5) / denom, dst, rowOff);
             rowOff += 4;
           }
         }
         rCtx.putImageData(outImg, 0, 0);
       } else {
-        // 곡면 펴기 (호 길이 등분 + Catmull-Rom + Bilinear 보간)
         const topPx = curvePts.top.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
         const botPx = curvePts.bot.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
-
         const M = 180;
         const topSamples = [], botSamples = [];
         const topArc = new Float64Array(M + 1), botArc = new Float64Array(M + 1);
@@ -1471,7 +1668,6 @@
             botArc[i] = botArc[i - 1] + Math.hypot(pb.x - botSamples[i - 1].x, pb.y - botSamples[i - 1].y);
           }
         }
-
         const topLen = topArc[M], botLen = botArc[M];
         let vDistSum = 0;
         for (let i = 0; i <= 10; i++) {
@@ -1485,8 +1681,7 @@
         outH = Math.max(80, Math.round(outH * down));
 
         const buildArcLUT = (samples, arcArr, totalLen) => {
-          const lutX = new Float32Array(outW);
-          const lutY = new Float32Array(outW);
+          const lutX = new Float32Array(outW), lutY = new Float32Array(outW);
           let j = 0;
           for (let x = 0; x < outW; x++) {
             const target = (x / Math.max(1, outW - 1)) * totalLen;
@@ -1498,7 +1693,6 @@
           }
           return { lutX, lutY };
         };
-
         const topLUT = buildArcLUT(topSamples, topArc, topLen);
         const botLUT = buildArcLUT(botSamples, botArc, botLen);
 
@@ -1507,21 +1701,16 @@
         const rCtx = rectifiedCanvas.getContext('2d');
         const outImg = rCtx.createImageData(outW, outH);
         const dst = outImg.data;
-
         for (let y = 0; y < outH; y++) {
-          const v = y / Math.max(1, outH - 1);
-          const iv = 1 - v;
+          const v = y / Math.max(1, outH - 1), iv = 1 - v;
           let rowOff = y * outW * 4;
           for (let x = 0; x < outW; x++) {
-            const xs = iv * topLUT.lutX[x] + v * botLUT.lutX[x];
-            const ys = iv * topLUT.lutY[x] + v * botLUT.lutY[x];
-            sampleBilinearWhiteBG(srcBuf, srcW, srcH, xs, ys, dst, rowOff);
+            sampleBilinearWhiteBG(srcBuf, srcW, srcH, iv * topLUT.lutX[x] + v * botLUT.lutX[x], iv * topLUT.lutY[x] + v * botLUT.lutY[x], dst, rowOff);
             rowOff += 4;
           }
         }
         rCtx.putImageData(outImg, 0, 0);
       }
-
       els.imgInfoBadge.textContent = `${rectifiedCanvas.width}×${rectifiedCanvas.height}`;
       els.imgInfoBadge.classList.remove('hidden');
       rectifiedDirty = false;
@@ -1535,10 +1724,7 @@
       const x0 = Math.floor(x), y0 = Math.floor(y);
       const fx = x - x0, fy = y - y0;
       const fx1 = 1 - fx, fy1 = 1 - fy;
-      const i00 = (y0 * srcW + x0) * 4;
-      const i10 = i00 + 4;
-      const i01 = i00 + srcW * 4;
-      const i11 = i01 + 4;
+      const i00 = (y0 * srcW + x0) * 4, i10 = i00 + 4, i01 = i00 + srcW * 4, i11 = i01 + 4;
       const w00 = fx1 * fy1, w10 = fx * fy1, w01 = fx1 * fy, w11 = fx * fy;
       dst[dOff] = src[i00] * w00 + src[i10] * w10 + src[i01] * w01 + src[i11] * w11;
       dst[dOff + 1] = src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11;
@@ -1547,25 +1733,22 @@
     }
 
     /* ============================
-       6. 인터랙티브 캔버스 렌더링 + 확대/축소 + 이동 + 핸들 드래그
+       6. 인터랙티브 캔버스 렌더링 + 확대/축소 + 핸들 드래그
     ============================ */
     let viewW = 1, viewH = 1;
     function resizeEditorCanvas() {
       const rect = els.dropZone.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      viewW = rect.width;
-      viewH = rect.height;
+      viewW = rect.width; viewH = rect.height;
       els.editorCanvas.width = Math.round(viewW * dpr);
       els.editorCanvas.height = Math.round(viewH * dpr);
-      const ctx = els.editorCanvas.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      els.editorCanvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     const ro = new ResizeObserver(() => {
       if (sourceImage && !els.tabPanelImage.classList.contains('hidden')) {
-        resizeEditorCanvas();
-        renderEditor();
+        resizeEditorCanvas(); renderEditor();
       }
     });
     ro.observe(els.dropZone);
@@ -1580,77 +1763,45 @@
 
     function getDrawTransform() {
       const c = getActiveCanvas();
-      const iw = c.width || 1, ih = c.height || 1;
-      const pad = 18;
+      const iw = c.width || 1, ih = c.height || 1, pad = 18;
       const baseScale = Math.min((viewW - pad * 2) / iw, (viewH - pad * 2) / ih);
       const scale = Math.max(0.05, baseScale * zoom);
       const dw = iw * scale, dh = ih * scale;
-      // 과도한 화면 이탈 방지
-      const maxPanX = Math.max(60, dw * 0.65);
-      const maxPanY = Math.max(60, dh * 0.65);
+      const maxPanX = Math.max(60, dw * 0.65), maxPanY = Math.max(60, dh * 0.65);
       panX = clamp(panX, -maxPanX, maxPanX);
       panY = clamp(panY, -maxPanY, maxPanY);
-      const ox = viewW / 2 + panX - dw / 2;
-      const oy = viewH / 2 + panY - dh / 2;
-      return { ox, oy, dw, dh, iw, ih, scale };
+      return { ox: viewW / 2 + panX - dw / 2, oy: viewH / 2 + panY - dh / 2, dw, dh, iw, ih, scale };
     }
 
     function renderEditor() {
       if (!sourceImage) return;
       const ctx = els.editorCanvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
-
       const c = getActiveCanvas();
       const { ox, oy, dw, dh } = getDrawTransform();
-
-      // 이미지 그림자 및 본체
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.45)';
-      ctx.shadowBlur = 16;
-      ctx.drawImage(c, ox, oy, dw, dh);
-      ctx.restore();
-
-      const toSX = (nx) => ox + nx * dw;
-      const toSY = (ny) => oy + ny * dh;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.drawImage(c, ox, oy, dw, dh); ctx.restore();
+      const toSX = (nx) => ox + nx * dw, toSY = (ny) => oy + ny * dh;
 
       if (viewMode === 'result') {
-        // 정자 변환 결과 수평 확인선 표시
         if (els.showGuideChk.checked) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([4, 4]);
+          ctx.save(); ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
           const step = Math.max(24, Math.min(48, dh / 10));
           for (let y = oy + step; y < oy + dh; y += step) {
-            ctx.beginPath();
-            ctx.moveTo(ox, y);
-            ctx.lineTo(ox + dw, y);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + dw, y); ctx.stroke();
           }
           ctx.restore();
         }
         return;
       }
 
-      // 영역 조정 오버레이 (사점 4점 또는 곡면 8점)
       if (geoMode === 'quad') {
         const sPts = quadPts.map(p => ({ x: toSX(p.x), y: toSY(p.y) }));
-        // 반투명 내부 & 테두리
         ctx.save();
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.10)';
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(sPts[0].x, sPts[0].y);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.10)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(sPts[0].x, sPts[0].y);
         for (let i = 1; i < 4; i++) ctx.lineTo(sPts[i].x, sPts[i].y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // 내부 3등분 수평 보조 격자
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
         for (let k = 1; k <= 2; k++) {
           const t = k / 3;
           ctx.beginPath();
@@ -1659,36 +1810,23 @@
           ctx.stroke();
         }
         ctx.restore();
-
-        const labels = ['1', '2', '3', '4'];
-        sPts.forEach((p, idx) => drawHandle(ctx, p.x, p.y, '#0ea5e9', labels[idx]));
+        ['1', '2', '3', '4'].forEach((lbl, idx) => drawHandle(ctx, sPts[idx].x, sPts[idx].y, '#0ea5e9', lbl));
       } else {
-        const N = 40;
-        const topLine = [], botLine = [];
+        const N = 40, topLine = [], botLine = [];
         for (let i = 0; i <= N; i++) {
           const u = i / N;
-          const pt = evalCatmullRom4(curvePts.top, u);
-          const pb = evalCatmullRom4(curvePts.bot, u);
+          const pt = evalCatmullRom4(curvePts.top, u), pb = evalCatmullRom4(curvePts.bot, u);
           topLine.push({ x: toSX(pt.x), y: toSY(pt.y) });
           botLine.push({ x: toSX(pb.x), y: toSY(pb.y) });
         }
-
-        ctx.save();
-        ctx.fillStyle = 'rgba(217, 70, 239, 0.10)';
-        ctx.beginPath();
-        ctx.moveTo(topLine[0].x, topLine[0].y);
+        ctx.save(); ctx.fillStyle = 'rgba(217, 70, 239, 0.10)';
+        ctx.beginPath(); ctx.moveTo(topLine[0].x, topLine[0].y);
         for (let i = 1; i <= N; i++) ctx.lineTo(topLine[i].x, topLine[i].y);
         for (let i = N; i >= 0; i--) ctx.lineTo(botLine[i].x, botLine[i].y);
-        ctx.closePath();
-        ctx.fill();
-
-        // 중간 등분 곡선 (곡률 정렬 확인)
-        ctx.strokeStyle = 'rgba(217, 70, 239, 0.4)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(217, 70, 239, 0.4)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
         for (let k = 1; k <= 2; k++) {
-          const v = k / 3;
-          ctx.beginPath();
+          const v = k / 3; ctx.beginPath();
           for (let i = 0; i <= N; i++) {
             const x = topLine[i].x + (botLine[i].x - topLine[i].x) * v;
             const y = topLine[i].y + (botLine[i].y - topLine[i].y) * v;
@@ -1696,25 +1834,16 @@
           }
           ctx.stroke();
         }
-        ctx.setLineDash([]);
-
-        // 상단·하단 외곽 곡선 & 좌우 연결선
-        ctx.strokeStyle = '#e879f9';
-        ctx.lineWidth = 2.4;
+        ctx.setLineDash([]); ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 2.4;
         [topLine, botLine].forEach(arr => {
-          ctx.beginPath();
-          ctx.moveTo(arr[0].x, arr[0].y);
+          ctx.beginPath(); ctx.moveTo(arr[0].x, arr[0].y);
           for (let i = 1; i <= N; i++) ctx.lineTo(arr[i].x, arr[i].y);
           ctx.stroke();
         });
         ctx.beginPath();
-        ctx.moveTo(topLine[0].x, topLine[0].y);
-        ctx.lineTo(botLine[0].x, botLine[0].y);
-        ctx.moveTo(topLine[N].x, topLine[N].y);
-        ctx.lineTo(botLine[N].x, botLine[N].y);
-        ctx.stroke();
-        ctx.restore();
-
+        ctx.moveTo(topLine[0].x, topLine[0].y); ctx.lineTo(botLine[0].x, botLine[0].y);
+        ctx.moveTo(topLine[N].x, topLine[N].y); ctx.lineTo(botLine[N].x, botLine[N].y);
+        ctx.stroke(); ctx.restore();
         curvePts.top.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#d946ef', `T${idx + 1}`));
         curvePts.bot.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#a855f7', `B${idx + 1}`));
       }
@@ -1722,49 +1851,28 @@
 
     function drawHandle(ctx, x, y, color, label) {
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(x, y, 12, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 9px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, x, y + 0.5);
+      ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x, y + 0.5);
       ctx.restore();
     }
 
-    function updateZoomLabel() {
-      els.zoomLabelBtn.textContent = `${Math.round(zoom * 100)}%`;
-    }
-
+    function updateZoomLabel() { els.zoomLabelBtn.textContent = `${Math.round(zoom * 100)}%`; }
     function setZoomCentered(newZoom, pivotX = viewW / 2, pivotY = viewH / 2) {
       const target = clamp(newZoom, MIN_ZOOM, MAX_ZOOM);
       const ratio = target / zoom;
       panX = (pivotX - viewW / 2) - (pivotX - viewW / 2 - panX) * ratio;
       panY = (pivotY - viewH / 2) - (pivotY - viewH / 2 - panY) * ratio;
-      zoom = target;
-      updateZoomLabel();
-      renderEditor();
+      zoom = target; updateZoomLabel(); renderEditor();
     }
-
-    function resetZoom() {
-      zoom = 1.0;
-      panX = 0;
-      panY = 0;
-      updateZoomLabel();
-      renderEditor();
-    }
+    function resetZoom() { zoom = 1.0; panX = 0; panY = 0; updateZoomLabel(); renderEditor(); }
 
     els.zoomInBtn.addEventListener('click', () => setZoomCentered(zoom * 1.25));
     els.zoomOutBtn.addEventListener('click', () => setZoomCentered(zoom / 1.25));
     els.zoomFitBtn.addEventListener('click', resetZoom);
     els.zoomLabelBtn.addEventListener('click', resetZoom);
 
-    // 영역 조정 <-> 보정 결과 보기 전환
     function setViewMode(mode) {
       viewMode = mode;
       const isEdit = mode === 'edit';
@@ -1781,29 +1889,23 @@
     els.viewResultBtn.addEventListener('click', () => setViewMode('result'));
     els.showGuideChk.addEventListener('change', renderEditor);
 
-    // 마우스 휠 확대/축소
     els.editorCanvas.addEventListener('wheel', (e) => {
       if (!sourceImage) return;
       e.preventDefault();
       const rect = els.editorCanvas.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
-      setZoomCentered(zoom * factor, px, py);
+      setZoomCentered(zoom * (e.deltaY < 0 ? 1.14 : 1 / 1.14), e.clientX - rect.left, e.clientY - rect.top);
     }, { passive: false });
 
     function findNearestHandle(sx, sy) {
       if (viewMode !== 'edit') return null;
       const { ox, oy, dw, dh } = getDrawTransform();
-      const hitRadius = 28; // 모바일 터치 배려
-      let best = null, bestDist = hitRadius;
+      let best = null, bestDist = 28;
       const check = (pt, meta) => {
         const d = Math.hypot(ox + pt.x * dw - sx, oy + pt.y * dh - sy);
         if (d < bestDist) { bestDist = d; best = meta; }
       };
-      if (geoMode === 'quad') {
-        quadPts.forEach((p, idx) => check(p, { type: 'quad', index: idx }));
-      } else {
+      if (geoMode === 'quad') quadPts.forEach((p, idx) => check(p, { type: 'quad', index: idx }));
+      else {
         curvePts.top.forEach((p, idx) => check(p, { type: 'curve', edge: 'top', index: idx }));
         curvePts.bot.forEach((p, idx) => check(p, { type: 'curve', edge: 'bot', index: idx }));
       }
@@ -1814,65 +1916,45 @@
       if (!sourceImage) return;
       els.editorCanvas.setPointerCapture(e.pointerId);
       const rect = els.editorCanvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
       activePointers.set(e.pointerId, { x: sx, y: sy });
-
       if (activePointers.size === 2) {
-        dragHandle = null;
-        panStart = null;
+        dragHandle = null; panStart = null;
         const pts = Array.from(activePointers.values());
         pinchStart = {
           dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1,
-          midX: (pts[0].x + pts[1].x) / 2,
-          midY: (pts[0].y + pts[1].y) / 2,
+          midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2,
           zoom, panX, panY
         };
         return;
       }
-
       const handle = findNearestHandle(sx, sy);
-      if (handle) {
-        dragHandle = handle;
-      } else {
-        panStart = { x: sx, y: sy, panX, panY };
-      }
+      if (handle) dragHandle = handle;
+      else panStart = { x: sx, y: sy, panX, panY };
     });
 
     els.editorCanvas.addEventListener('pointermove', (e) => {
       if (!activePointers.has(e.pointerId)) return;
       const rect = els.editorCanvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
       activePointers.set(e.pointerId, { x: sx, y: sy });
-
-      // 두 손가락 핀치 확대/축소 + 이동
       if (activePointers.size === 2 && pinchStart) {
         const pts = Array.from(activePointers.values());
         const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-        const midX = (pts[0].x + pts[1].x) / 2;
-        const midY = (pts[0].y + pts[1].y) / 2;
+        const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
         const newZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), MIN_ZOOM, MAX_ZOOM);
         const ratio = newZoom / pinchStart.zoom;
         panX = (midX - viewW / 2) - (pinchStart.midX - viewW / 2 - pinchStart.panX) * ratio;
         panY = (midY - viewH / 2) - (pinchStart.midY - viewH / 2 - pinchStart.panY) * ratio;
-        zoom = newZoom;
-        updateZoomLabel();
-        renderEditor();
+        zoom = newZoom; updateZoomLabel(); renderEditor();
         return;
       }
-
       if (dragHandle) {
         const { ox, oy, dw, dh } = getDrawTransform();
-        const nx = clamp((sx - ox) / dw, 0.002, 0.998);
-        const ny = clamp((sy - oy) / dh, 0.002, 0.998);
-        if (dragHandle.type === 'quad') {
-          quadPts[dragHandle.index] = { x: nx, y: ny };
-        } else {
-          curvePts[dragHandle.edge][dragHandle.index] = { x: nx, y: ny };
-        }
-        rectifiedDirty = true;
-        renderEditor();
+        const nx = clamp((sx - ox) / dw, 0.002, 0.998), ny = clamp((sy - oy) / dh, 0.002, 0.998);
+        if (dragHandle.type === 'quad') quadPts[dragHandle.index] = { x: nx, y: ny };
+        else curvePts[dragHandle.edge][dragHandle.index] = { x: nx, y: ny };
+        rectifiedDirty = true; renderEditor();
       } else if (panStart) {
         panX = panStart.panX + (sx - panStart.x);
         panY = panStart.panY + (sy - panStart.y);
@@ -1883,16 +1965,13 @@
     const releasePointer = (e) => {
       activePointers.delete(e.pointerId);
       if (activePointers.size < 2) pinchStart = null;
-      if (activePointers.size === 0) {
-        dragHandle = null;
-        panStart = null;
-      }
+      if (activePointers.size === 0) { dragHandle = null; panStart = null; }
     };
     els.editorCanvas.addEventListener('pointerup', releasePointer);
     els.editorCanvas.addEventListener('pointercancel', releasePointer);
 
     /* ============================
-       7. OCR 실행 (보정된 rectifiedCanvas 전달)
+       7. OCR 실행
     ============================ */
     function collectOcrWords(data) {
       if (Array.isArray(data?.words) && data.words.length > 0) return data.words;
@@ -1912,7 +1991,6 @@
     async function runOCR() {
       if (!sourceImage) return;
       const lang = els.ocrLangSelect.value;
-
       els.ocrOverlay.classList.remove('hidden');
       els.runOcrBtn.disabled = true;
       els.ocrStatusText.textContent = '사점·곡면 보정 이미지 생성 중...';
@@ -1955,7 +2033,7 @@
 
         extractEnglishWords(rawText, { useOcrConfidence: true });
         switchTab('text');
-        showToast('추출 완료! 단어장 탭에서 사전 뜻 자동 연동이 진행 중입니다.');
+        showToast('추출 완료! 추출단어장 탭에서 발음기호·뜻·용례 조회가 진행 중입니다.');
         runAutoDictionaryLookup();
       } catch (err) {
         console.error(err);
@@ -1980,10 +2058,7 @@
       } catch { showToast('클립보드 복사에 실패했습니다.'); }
     });
     els.clearRawBtn.addEventListener('click', () => {
-      els.rawTextArea.value = '';
-      ocrLowConfSet.clear();
-      updateTabBadges();
-      showToast('텍스트를 비웠습니다.');
+      els.rawTextArea.value = ''; ocrLowConfSet.clear(); updateTabBadges(); showToast('텍스트를 비웠습니다.');
     });
     els.reparseToVocabBtn.addEventListener('click', () => {
       ocrLowConfSet.clear();
@@ -2062,7 +2137,12 @@
             count: 1,
             order: order++,
             level: estimateWordLevel(key, hasCache ? cached.freq : null),
+            phonetic: hasCache ? cached.phonetic : '',
+            accent: hasCache ? cached.accent : '',
+            audio: hasCache ? cached.audio : '',
             meaning: hasCache ? cached.meaning : '',
+            example: hasCache ? cached.example : '',
+            exampleKo: hasCache ? (cached.exampleKo || '') : '',
             verified: hasCache ? cached.valid : null,
             status: hasCache ? 'done' : 'pending'
           });
@@ -2077,12 +2157,19 @@
     }
 
     /* ============================
-       10. 사전 자동 연동 (Datamuse + FreeDict + MyMemory)
+       10. 사전 자동 연동 (단어 + 발음기호 + 액센트 + 오디오 + 뜻 + 용례)
     ============================ */
     function decodeHtmlEntities(str) {
       const txt = document.createElement('textarea');
       txt.innerHTML = str;
       return txt.value;
+    }
+
+    function normalizeAudioUrl(url) {
+      if (!url) return '';
+      const u = String(url).trim();
+      if (u.startsWith('//')) return 'https:' + u;
+      return u;
     }
 
     function getLemmaCandidates(lower) {
@@ -2110,26 +2197,73 @@
       return Array.from(cands).filter(c => c.length >= 2).slice(0, 3);
     }
 
-    function parseFreeDictMeaning(data) {
+    function parseFreeDictFull(data) {
       const entries = Array.isArray(data) ? data : [];
       const parts = [];
+      let phonetic = '';
+      let audio = '';
+      let example = '';
+
+      // 발음기호 & 오디오 추출 (미국 발음 우선, 없으면 첫 유효값)
+      for (const entry of entries) {
+        const phs = Array.isArray(entry.phonetics) ? entry.phonetics : [];
+        for (const p of phs) {
+          const au = normalizeAudioUrl(p.audio);
+          const tx = (p.text || '').trim();
+          if (au && /-us(\.|_|-)/i.test(au) && !audio) audio = au;
+          if (tx && au && /-us(\.|_|-)/i.test(au) && !phonetic) phonetic = tx;
+        }
+        for (const p of phs) {
+          const au = normalizeAudioUrl(p.audio);
+          const tx = (p.text || '').trim();
+          if (!audio && au) audio = au;
+          if (!phonetic && tx) phonetic = tx;
+        }
+        if (!phonetic && entry.phonetic) phonetic = String(entry.phonetic).trim();
+      }
+
+      // 뜻 + 용례 추출
       for (const entry of entries) {
         for (const m of entry.meanings || []) {
           const posLabel = POS_KO[m.partOfSpeech] || m.partOfSpeech || '';
-          const defs = (m.definitions || []).map(d => (d.definition || '').trim()).filter(Boolean).slice(0, 2);
-          if (defs.length > 0) parts.push(`${posLabel ? `[${posLabel}] ` : ''}${defs.join('; ')}`);
-          if (parts.length >= 2) break;
+          const defsArr = Array.isArray(m.definitions) ? m.definitions : [];
+          const defs = defsArr.map(d => (d.definition || '').trim()).filter(Boolean).slice(0, 2);
+          if (defs.length > 0 && parts.length < 2) {
+            parts.push(`${posLabel ? `[${posLabel}] ` : ''}${defs.join('; ')}`);
+          }
+          if (!example) {
+            for (const d of defsArr) {
+              const ex = (d.example || '').replace(/\s+/g, ' ').trim();
+              if (ex && ex.length >= 10) { example = ex; break; }
+            }
+          }
         }
-        if (parts.length >= 2) break;
       }
-      return parts.join(' | ');
+
+      return { meaning: parts.join(' | '), phonetic, audio, example };
     }
 
     async function fetchFreeDict(word) {
       const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
-      if (res.status === 404) return { ok: false, notFound: true, meaning: '' };
-      if (!res.ok) return { ok: false, notFound: false, meaning: '' };
-      return { ok: true, notFound: false, meaning: parseFreeDictMeaning(await res.json()) };
+      if (res.status === 404) return { ok: false, notFound: true, meaning: '', phonetic: '', audio: '', example: '' };
+      if (!res.ok) return { ok: false, notFound: false, meaning: '', phonetic: '', audio: '', example: '' };
+      const parsed = parseFreeDictFull(await res.json());
+      return { ok: true, notFound: false, ...parsed };
+    }
+
+    async function fetchTatoebaExample(word) {
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 3500);
+        const url = `https://api.tatoeba.org/v1/sentences?lang=eng&q=${encodeURIComponent(`=${word}`)}&sort=relevance&limit=2`;
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(tid);
+        if (!res.ok) return '';
+        const json = await res.json();
+        const rows = Array.isArray(json?.data) ? json.data : (Array.isArray(json?.results) ? json.results : []);
+        const pick = rows.find(r => r?.text && r.text.length >= 15 && r.text.length <= 160);
+        return pick ? pick.text.replace(/\s+/g, ' ').trim() : '';
+      } catch { return ''; }
     }
 
     async function fetchDatamuseCheck(word) {
@@ -2142,16 +2276,16 @@
       return { ok: true, exactMatch: true, freq: Number.isFinite(freq) ? freq : null };
     }
 
-    async function fetchKoreanGloss(word) {
+    async function fetchKoreanGloss(word, maxLen = 40) {
       try {
         const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|ko`);
         if (!res.ok) return '';
         const data = await res.json();
         const rawMain = decodeHtmlEntities((data?.responseData?.translatedText || '').trim());
         const glosses = [];
-        const isCleanKor = (s) => s && !/MYMEMORY WARNING/i.test(s) && /[가-힣]/.test(s) && s.toLowerCase() !== word && s.length <= 40;
+        const isCleanKor = (s) => s && !/MYMEMORY WARNING/i.test(s) && /[가-힣]/.test(s) && s.toLowerCase() !== word.toLowerCase() && s.length <= maxLen;
         if (isCleanKor(rawMain)) glosses.push(rawMain);
-        if (Array.isArray(data?.matches)) {
+        if (maxLen <= 50 && Array.isArray(data?.matches)) {
           for (const m of data.matches) {
             if ((m.quality ?? 0) < 60) continue;
             const tr = decodeHtmlEntities((m.translation || '').trim());
@@ -2159,7 +2293,7 @@
             if (glosses.length >= 3) break;
           }
         }
-        return glosses.join(', ');
+        return maxLen <= 50 ? glosses.join(', ') : (glosses[0] || '');
       } catch { return ''; }
     }
 
@@ -2167,7 +2301,7 @@
       const lower = word.toLowerCase();
       if (dictCache.has(lower) && !dictCache.get(lower).networkError) return dictCache.get(lower);
 
-      let freeRes = { ok: false, notFound: false, meaning: '' };
+      let freeRes = { ok: false, notFound: false, meaning: '', phonetic: '', audio: '', example: '' };
       let dmRes = { ok: false, exactMatch: false, freq: null };
       let netErrCount = 0;
 
@@ -2177,31 +2311,68 @@
       ]);
 
       if (netErrCount === 2) {
-        const resObj = { valid: true, meaning: '', freq: null, networkError: true };
+        const resObj = { valid: true, phonetic: '', accent: '', audio: '', meaning: '', example: '', exampleKo: '', freq: null, networkError: true };
         dictCache.set(lower, resObj);
         return resObj;
       }
 
       let valid = true;
       let engMeaning = freeRes.meaning;
+      let phonetic = freeRes.phonetic;
+      let audio = freeRes.audio;
+      let example = freeRes.example;
+
       if (freeRes.notFound) {
-        if (dmRes.ok && !dmRes.exactMatch) {
-          valid = false;
-        } else if (dmRes.ok && dmRes.exactMatch && dmRes.freq !== null && dmRes.freq < 0.05) {
-          valid = false;
-        } else if (dmRes.ok && dmRes.exactMatch) {
+        if (dmRes.ok && !dmRes.exactMatch) valid = false;
+        else if (dmRes.ok && dmRes.exactMatch && dmRes.freq !== null && dmRes.freq < 0.05) valid = false;
+        else if (dmRes.ok && dmRes.exactMatch) {
           for (const lemma of getLemmaCandidates(lower)) {
             try {
               const lRes = await fetchFreeDict(lemma);
-              if (lRes.ok && lRes.meaning) { engMeaning = lRes.meaning; break; }
+              if (lRes.ok) {
+                if (!engMeaning && lRes.meaning) engMeaning = lRes.meaning;
+                if (!phonetic && lRes.phonetic) phonetic = lRes.phonetic;
+                if (!audio && lRes.audio) audio = lRes.audio;
+                if (!example && lRes.example) example = lRes.example;
+                if (engMeaning) break;
+              }
             } catch {}
           }
         }
+      } else if (!example || !phonetic) {
+        // 원형 보완 검색 (예문 또는 발음기호 비어있을 때)
+        for (const lemma of getLemmaCandidates(lower)) {
+          try {
+            const lRes = await fetchFreeDict(lemma);
+            if (lRes.ok) {
+              if (!phonetic && lRes.phonetic) phonetic = lRes.phonetic;
+              if (!audio && lRes.audio) audio = lRes.audio;
+              if (!example && lRes.example) example = lRes.example;
+              if (example && phonetic) break;
+            }
+          } catch {}
+        }
+      }
+
+      if (valid && !example) {
+        example = await fetchTatoebaExample(lower);
       }
 
       const korMeaning = valid ? await fetchKoreanGloss(lower) : '';
       const fullMeaning = [korMeaning, engMeaning].filter(Boolean).join(' · ');
-      const result = { valid, meaning: fullMeaning || (valid ? '사전 뜻 없음' : ''), freq: dmRes.freq, networkError: false };
+      const accent = parseStressInfo(lower, phonetic).textSummary;
+
+      const result = {
+        valid,
+        phonetic: phonetic || '',
+        accent: accent || '',
+        audio: audio || '',
+        meaning: fullMeaning || (valid ? '사전 뜻 없음' : ''),
+        example: example || '',
+        exampleKo: '',
+        freq: dmRes.freq,
+        networkError: false
+      };
       dictCache.set(lower, result);
       return result;
     }
@@ -2230,14 +2401,18 @@
         while (cursor < targets.length) {
           if (runId !== lookupRunId) return;
           const item = targets[cursor++];
-          els.dictProgressText.textContent = `'${item.word}' 사전 뜻 연동 및 철자 검수 중...`;
+          els.dictProgressText.textContent = `'${item.word}' 발음기호·뜻·용례 조회 중...`;
           const info = await lookupWordFull(item.word);
           if (runId !== lookupRunId) return;
 
           if (!info.networkError) {
             item.verified = info.valid;
             item.level = estimateWordLevel(item.word, info.freq);
+            item.phonetic = info.phonetic;
+            item.accent = info.accent;
+            item.audio = info.audio;
             item.meaning = info.meaning;
+            item.example = info.example;
             item.status = 'done';
             if (!info.valid && removeTypos) {
               vocabList = vocabList.filter(v => v.word !== item.word);
@@ -2263,7 +2438,7 @@
       if (runId !== lookupRunId) return;
       els.dictProgressWrap.classList.add('hidden');
       setStatus('완료');
-      showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '사전 뜻 자동 연동이 완료되었습니다.');
+      showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '단어·발음기호·뜻·용례 자동 연동이 완료되었습니다.');
     }
 
     els.recheckDictBtn.addEventListener('click', () => {
@@ -2272,7 +2447,7 @@
     });
 
     /* ============================
-       11. 난이도 한 줄 좌우 슬라이더
+       11. 난이도 슬라이더
     ============================ */
     function updateLevelFilterButtons() {
       const isAll = selectedLevels.size === 5;
@@ -2315,9 +2490,8 @@
       btn.addEventListener('click', (e) => {
         if (sliderMoved) { e.preventDefault(); sliderMoved = false; return; }
         const lv = btn.dataset.lv;
-        if (lv === 'all') {
-          selectedLevels = new Set([1, 2, 3, 4, 5]);
-        } else {
+        if (lv === 'all') selectedLevels = new Set([1, 2, 3, 4, 5]);
+        else {
           const num = parseInt(lv, 10);
           if (selectedLevels.size === 5) selectedLevels = new Set([num]);
           else if (selectedLevels.has(num)) {
@@ -2331,7 +2505,7 @@
     });
 
     /* ============================
-       12. 단어장 필터/정렬/렌더링/내보내기
+       12. 추출단어장 필터/정렬/렌더링/./voca TXT 저장
     ============================ */
     [els.minLenSelect, els.excludeFuncWordsChk, els.removeTyposChk, els.lowercaseChk].forEach(el => {
       el.addEventListener('change', () => {
@@ -2352,11 +2526,18 @@
       return filtered;
     }
 
+    function highlightWordInSentence(sentence, word) {
+      if (!sentence) return '';
+      const escaped = escapeHtml(sentence);
+      const safeW = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return escaped.replace(new RegExp(`\\b(${safeW}[a-z]*)\\b`, 'gi'), '<mark class="bg-cyan-500/20 text-cyan-200 px-0.5 rounded">$1</mark>');
+    }
+
     function renderTable() {
       const sorted = getFilteredVocabList();
       els.wordCountBadge.textContent = `${sorted.length}/${vocabList.length}`;
       if (sorted.length === 0) {
-        els.vocabTableBody.innerHTML = `<tr><td colspan="5" class="py-16 px-4 text-center text-slate-500 whitespace-normal">표시할 영어 단어가 없습니다. 이미지를 추출하거나 필터를 조정해 보세요.</td></tr>`;
+        els.vocabTableBody.innerHTML = `<tr><td colspan="8" class="py-16 px-4 text-center text-slate-500 whitespace-normal">표시할 영어 단어가 없습니다. 이미지를 추출하거나 단어를 추가해 보세요.</td></tr>`;
         return;
       }
 
@@ -2364,23 +2545,52 @@
       sorted.forEach((item) => {
         const lvCls = LEVEL_BADGE_CLS[item.level] || LEVEL_BADGE_CLS[3];
         let meaningHtml = '';
+        let exampleHtml = '';
+        let phoneticHtml = `<span class="font-mono text-xs text-slate-500">-</span>`;
+
         if (item.status === 'loading' || item.status === 'pending') {
-          meaningHtml = `<span class="inline-flex items-center gap-1.5 text-fuchsia-300/80 text-xs"><span class="w-3 h-3 border border-fuchsia-400 border-t-transparent rounded-full animate-spin"></span>사전 조회 중...</span>`;
+          meaningHtml = `<span class="inline-flex items-center gap-1.5 text-fuchsia-300/80 text-xs"><span class="w-3 h-3 border border-fuchsia-400 border-t-transparent rounded-full animate-spin"></span>조회 중...</span>`;
+          exampleHtml = `<span class="text-slate-500 text-xs">...</span>`;
         } else if (item.status === 'failed') {
           meaningHtml = `<span class="text-amber-300/80 text-xs">${escapeHtml(item.meaning || '조회 실패')}</span>`;
+          exampleHtml = `<span class="text-slate-600 text-xs">-</span>`;
         } else {
+          phoneticHtml = item.phonetic
+            ? `<span class="font-mono text-xs text-sky-300 select-text">${escapeHtml(item.phonetic)}</span>`
+            : `<span class="text-slate-600 text-xs">-</span>`;
           meaningHtml = `<span class="text-slate-100 select-text">${escapeHtml(item.meaning || '사전 뜻 없음')}</span>`;
+          if (item.example) {
+            exampleHtml = `
+              <div class="flex flex-col gap-0.5 max-w-[380px] whitespace-normal">
+                <span class="text-slate-200 text-xs leading-relaxed select-text">${highlightWordInSentence(item.example, item.word)}</span>
+                ${item.exampleKo
+                  ? `<span class="text-emerald-300/90 text-[11px] leading-snug select-text">${escapeHtml(item.exampleKo)}</span>`
+                  : `<button type="button" data-tr="${escapeAttr(item.word)}" class="tr-ex-btn self-start text-[10px] text-cyan-400 hover:text-cyan-300 underline decoration-dotted">해석 보기</button>`}
+              </div>`;
+          } else {
+            exampleHtml = `<span class="text-slate-600 text-xs">용례 없음</span>`;
+          }
         }
 
         const tr = document.createElement('tr');
         tr.className = 'group hover:bg-slate-800/50 transition';
         tr.innerHTML = `
-          <td class="sticky left-0 z-10 bg-slate-900 group-hover:bg-slate-800/95 border-r border-slate-800/80 py-2.5 px-3 font-mono font-semibold text-cyan-300 whitespace-nowrap select-text">${escapeHtml(item.word)}</td>
+          <td class="sticky left-0 z-10 bg-slate-900 group-hover:bg-slate-800/95 border-r border-slate-800/80 py-2.5 px-3 whitespace-nowrap">
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-play="${escapeAttr(item.word)}" data-audio="${escapeAttr(item.audio || '')}" class="play-btn w-6 h-6 shrink-0 rounded-full bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/40 text-cyan-300 flex items-center justify-center transition" title="발음 듣기">
+                <svg class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <span class="font-mono font-semibold text-cyan-300 select-text">${escapeHtml(item.word)}</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 whitespace-nowrap">${phoneticHtml}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">${renderAccentHtml(item.word, item.phonetic, item.accent)}</td>
           <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
             <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs font-mono font-bold ${lvCls}">${item.level}</span>
           </td>
           <td class="py-2.5 px-2.5 text-center font-mono text-slate-400 whitespace-nowrap">${item.count}</td>
-          <td class="py-2.5 px-3.5 whitespace-nowrap">${meaningHtml}</td>
+          <td class="py-2.5 px-3.5 max-w-[360px] whitespace-normal">${meaningHtml}</td>
+          <td class="py-2.5 px-3.5">${exampleHtml}</td>
           <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
             <button type="button" data-del="${escapeAttr(item.word)}" class="del-btn text-slate-500 hover:text-rose-400 font-bold px-2 py-0.5 rounded transition" title="삭제">✕</button>
           </td>
@@ -2388,6 +2598,23 @@
         els.vocabTableBody.appendChild(tr);
       });
 
+      els.vocabTableBody.querySelectorAll('.play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          playPronunciation(e.currentTarget.dataset.play, e.currentTarget.dataset.audio);
+        });
+      });
+      els.vocabTableBody.querySelectorAll('.tr-ex-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const w = e.currentTarget.dataset.tr;
+          const entry = vocabList.find(v => v.word === w);
+          if (!entry || !entry.example) return;
+          e.currentTarget.textContent = '번역 중...';
+          const ko = await fetchKoreanGloss(entry.example, 240);
+          entry.exampleKo = ko || '해석을 가져오지 못했습니다.';
+          if (dictCache.has(w.toLowerCase())) dictCache.get(w.toLowerCase()).exampleKo = entry.exampleKo;
+          renderTable();
+        });
+      });
       els.vocabTableBody.querySelectorAll('.del-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           vocabList = vocabList.filter(v => v.word !== e.currentTarget.dataset.del);
@@ -2406,13 +2633,15 @@
       const word = els.lowercaseChk.checked ? raw.toLowerCase() : raw;
       const existing = vocabList.find(v => v.word.toLowerCase() === word.toLowerCase());
       if (existing) {
-        existing.count += 1;
-        els.newWordInput.value = '';
-        renderTable();
+        existing.count += 1; els.newWordInput.value = ''; renderTable();
         return showToast(`'${word}' 빈도가 증가했습니다.`);
       }
 
-      const entry = { word, count: 1, order: vocabList.length, level: estimateWordLevel(word), meaning: '', verified: null, status: 'loading' };
+      const entry = {
+        word, count: 1, order: vocabList.length, level: estimateWordLevel(word),
+        phonetic: '', accent: '', audio: '', meaning: '', example: '', exampleKo: '',
+        verified: null, status: 'loading'
+      };
       vocabList.push(entry);
       els.newWordInput.value = '';
       updateTabBadges();
@@ -2421,39 +2650,135 @@
       const info = await lookupWordFull(word);
       if (!info.networkError && !info.valid && els.removeTyposChk.checked) {
         vocabList = vocabList.filter(v => v.word !== word);
-        updateTabBadges();
-        renderTable();
+        updateTabBadges(); renderTable();
         return showToast(`'${word}'은(는) 사전에 없는 오타로 판단되어 제외되었습니다.`);
       }
       entry.verified = info.valid;
       entry.level = estimateWordLevel(word, info.freq);
+      entry.phonetic = info.phonetic;
+      entry.accent = info.accent;
+      entry.audio = info.audio;
       entry.meaning = info.meaning;
+      entry.example = info.example;
       entry.status = info.networkError ? 'failed' : 'done';
       renderTable();
-      showToast(`'${word}' 추가 및 사전 뜻 연동 완료!`);
+      showToast(`'${word}' 단어·발음기호·뜻·용례 연동 완료!`);
     });
+
+    function cleanPipeField(str) {
+      return String(str || '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '¦').trim();
+    }
+
+    function buildVocabTxtContent(list, filename, createdAt) {
+      const header = [
+        '# 추출단어장',
+        `생성일시: ${createdAt}`,
+        `파일명: ${filename}`,
+        `단어수: ${list.length}`,
+        '형식: 번호 | 단어 | 발음기호 | 액센트 | 난이도 | 빈도 | 뜻 | 용례 | 오디오URL',
+        '-'.repeat(80)
+      ];
+      const rows = list.map((v, i) => [
+        i + 1,
+        cleanPipeField(v.word),
+        cleanPipeField(v.phonetic),
+        cleanPipeField(v.accent || parseStressInfo(v.word, v.phonetic).textSummary),
+        v.level,
+        v.count,
+        cleanPipeField(v.meaning),
+        cleanPipeField(v.example),
+        cleanPipeField(v.audio)
+      ].join(' | '));
+      return header.concat(rows).join('\n') + '\n';
+    }
+
+    async function saveVocabToVocaFolder() {
+      const list = getFilteredVocabList();
+      if (list.length === 0) return showToast('저장할 단어가 없습니다.');
+      const now = new Date();
+      const dateStr = getLocalDateStr(now);
+      const createdAt = getLocalDateTimeStr(now);
+
+      // 1순위: 로컬 서버(voca_server.py)를 통해 ./voca 에 직접 저장
+      if (serverAvailable) {
+        try {
+          const tempContent = buildVocabTxtContent(list, `${dateStr}.txt`, createdAt);
+          const res = await fetch('/api/voca/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kind: 'vocab', date: dateStr, createdAt, content: tempContent })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            if (d?.ok && d.filename) {
+              setLocalCachedFile(d.filename, d.savedContent || tempContent.replace(`파일명: ${dateStr}.txt`, `파일명: ${d.filename}`));
+              await updateSaveTargetUI();
+              return showToast(`./voca/${d.filename} 저장 완료! (${createdAt})`);
+            }
+          }
+        } catch (err) { console.error(err); }
+      }
+
+      // 2순위: File System Access API (Chrome/Edge에서 지정한 ./voca 폴더에 직접 쓰기)
+      if (vocaDirHandle) {
+        try {
+          let perm = await vocaDirHandle.queryPermission({ mode: 'readwrite' });
+          if (perm !== 'granted') perm = await vocaDirHandle.requestPermission({ mode: 'readwrite' });
+          if (perm === 'granted') {
+            const existingNames = [];
+            for await (const [name] of vocaDirHandle.entries()) existingNames.push(name);
+            const filename = computeNextFilename(existingNames, dateStr);
+            const content = buildVocabTxtContent(list, filename, createdAt);
+            const fh = await vocaDirHandle.getFileHandle(filename, { create: true });
+            const writable = await fh.createWritable();
+            await writable.write(content);
+            await writable.close();
+            setLocalCachedFile(filename, content);
+            await updateSaveTargetUI();
+            return showToast(`${vocaDirHandle.name}/${filename} 직접 저장 완료!`);
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('폴더 쓰기 권한이 없어 다운로드로 저장합니다.');
+        }
+      }
+
+      // 3순위: 브라우저 다운로드 폴백 + localStorage 임시 동기화
+      const localMap = getLocalCachedFiles();
+      const filename = computeNextFilename(Object.keys(localMap), dateStr);
+      const content = buildVocabTxtContent(list, filename, createdAt);
+      setLocalCachedFile(filename, content);
+      downloadFile(content, filename, 'text/plain;charset=utf-8');
+      await updateSaveTargetUI();
+      showToast(`'${filename}' 다운로드됨 — ./voca 폴더로 이동해 주세요.`);
+    }
 
     els.copyWordsBtn.addEventListener('click', async () => {
       const list = getFilteredVocabList();
       if (list.length === 0) return showToast('복사할 단어가 없습니다.');
+      const txt = list.map(v => {
+        const ph = v.phonetic ? ` ${v.phonetic}` : '';
+        const ex = v.example ? `\n   예문: ${v.example}` : '';
+        return `[Lv.${v.level}] ${v.word}${ph} - ${v.meaning}${ex}`;
+      }).join('\n');
       try {
-        await navigator.clipboard.writeText(list.map(v => `[${v.level}] ${v.word} - ${v.meaning}`).join('\n'));
-        showToast('필터링된 단어장을 복사했습니다.');
+        await navigator.clipboard.writeText(txt);
+        showToast('단어·발음기호·뜻·용례를 복사했습니다.');
       } catch { showToast('클립보드 복사에 실패했습니다.'); }
     });
 
-    els.exportTxtBtn.addEventListener('click', () => {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return showToast('저장할 단어가 없습니다.');
-      downloadFile(list.map((v, i) => `${i + 1}. [${v.level}] ${v.word} : ${v.meaning} (${v.count})`).join('\n'), 'english_vocab.txt', 'text/plain;charset=utf-8');
-    });
+    els.exportTxtBtn.addEventListener('click', saveVocabToVocaFolder);
 
     els.exportCsvBtn.addEventListener('click', () => {
       const list = getFilteredVocabList();
       if (list.length === 0) return showToast('저장할 단어가 없습니다.');
-      const rows = [['번호', '영어단어', '난이도', '빈도', '뜻']];
-      list.forEach((v, i) => rows.push([i + 1, v.word, v.level, v.count, `"${(v.meaning || '').replace(/"/g, '""')}"`]));
-      downloadFile('\uFEFF' + rows.map(r => r.join(',')).join('\n'), 'english_vocab.csv', 'text/csv;charset=utf-8');
+      const now = new Date();
+      const filename = `추출단어장_${getLocalDateStr(now)}.csv`;
+      const q = (s) => `"${String(s || '').replace(/"/g, '""')}"`;
+      const rows = [['번호', '영어단어', '발음기호', '액센트', '난이도', '빈도', '뜻', '용례', '오디오URL', '생성일시']];
+      const ts = getLocalDateTimeStr(now);
+      list.forEach((v, i) => rows.push([i + 1, q(v.word), q(v.phonetic), q(v.accent), v.level, v.count, q(v.meaning), q(v.example), q(v.audio), q(ts)]));
+      downloadFile('\uFEFF' + rows.map(r => r.join(',')).join('\n'), filename, 'text/csv;charset=utf-8');
     });
 
     function downloadFile(content, filename, mimeType) {
@@ -2463,13 +2788,15 @@
       a.href = url; a.download = filename;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
-      showToast(`'${filename}' 저장 완료!`);
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
     function escapeAttr(str) { return escapeHtml(str); }
+
+    // 초기화
+    initStorageConnections();
   </script>
 </body>
 </html>
