@@ -70,7 +70,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">단어추출기</h1>
-          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·뜻·용례 → ./voca 저장</p>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·뜻·용례 → voca 자동 저장</p>
         </div>
       </div>
 
@@ -109,12 +109,8 @@
   <!-- 메인 콘텐츠 -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 safe-bottom flex flex-col">
 
-    <!-- ===================================== -->
     <!-- 탭 1: 이미지 확보 · 확대/축소 · 사점/곡면 자동 보정 -->
-    <!-- ===================================== -->
     <section id="tabPanelImage" class="tab-panel flex flex-col gap-3 flex-1">
-
-      <!-- 이미지 입력 버튼 -->
       <div class="grid grid-cols-3 gap-2">
         <button id="openCameraBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/20 transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -142,7 +138,6 @@
         <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
       </div>
 
-      <!-- 뷰어 상단 툴바: 화면 전환(영역 조정 / 보정 결과) + 확대/축소 -->
       <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2">
         <div class="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
           <button id="viewEditBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition">영역 조정</button>
@@ -157,7 +152,6 @@
         </div>
       </div>
 
-      <!-- 인터랙티브 캔버스 뷰어 -->
       <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950 overflow-hidden h-[46dvh] min-h-[270px] sm:h-[50dvh] sm:min-h-[340px] flex items-center justify-center transition">
         <div id="uploadPrompt" class="text-center py-8 px-4 cursor-pointer select-none z-10">
           <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-cyan-400">
@@ -170,12 +164,9 @@
         </div>
 
         <canvas id="editorCanvas" class="hidden absolute inset-0 w-full h-full touch-none select-none cursor-grab active:cursor-grabbing"></canvas>
-
-        <!-- 감지 모드 / 크기 배지 -->
         <span id="detectedModeBadge" class="hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/40 text-[11px] font-bold text-cyan-200 backdrop-blur pointer-events-none z-10 shadow"></span>
         <span id="imgInfoBadge" class="hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-900/85 border border-slate-700 text-[10px] font-mono text-slate-300 backdrop-blur pointer-events-none z-10"></span>
 
-        <!-- OCR 진행 오버레이 -->
         <div id="ocrOverlay" class="hidden absolute inset-0 rounded-2xl bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 z-20 p-4">
           <div class="w-9 h-9 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
           <p id="ocrStatusText" class="text-sm font-semibold text-cyan-200 text-center">OCR 엔진 준비 중...</p>
@@ -186,7 +177,6 @@
         </div>
       </div>
 
-      <!-- 사점 인식 / 곡면 인식 자동 전환 패널 -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -204,15 +194,9 @@
         </div>
 
         <div class="grid grid-cols-3 gap-1.5">
-          <button id="modeAutoBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white border border-fuchsia-400/50 disabled:opacity-40 transition">
-            자동 재인식
-          </button>
-          <button id="modeQuadBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">
-            사점 (4점)
-          </button>
-          <button id="modeCurveBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">
-            곡면 (8점)
-          </button>
+          <button id="modeAutoBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white border border-fuchsia-400/50 disabled:opacity-40 transition">자동 재인식</button>
+          <button id="modeQuadBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">사점 (4점)</button>
+          <button id="modeCurveBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">곡면 (8점)</button>
         </div>
 
         <p id="geoHintText" class="text-[11px] text-slate-400 leading-snug">
@@ -220,14 +204,12 @@
         </p>
 
         <button id="runOcrBtn" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-[0.99] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-bold text-sm shadow-lg transition">
-          보정된 이미지로 글자 추출 (OCR 실행)
+          보정된 이미지로 글자 추출 (OCR 실행 · voca 자동 저장)
         </button>
       </div>
     </section>
 
-    <!-- ===================================== -->
     <!-- 탭 2: 추출된 텍스트 화면 -->
-    <!-- ===================================== -->
     <section id="tabPanelText" class="tab-panel hidden flex flex-col gap-3 flex-1">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3 flex-1">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -241,11 +223,11 @@
           </div>
         </div>
 
-        <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 직접 영문 텍스트를 붙여넣거나 오타를 고친 뒤 아래 버튼으로 단어추출기을 생성할 수 있습니다." class="w-full flex-1 min-h-[300px] sm:min-h-[400px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
+        <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 직접 영문 텍스트를 붙여넣거나 오타를 고친 뒤 아래 버튼으로 단어추출기를 생성할 수 있습니다." class="w-full flex-1 min-h-[300px] sm:min-h-[400px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-bold transition">
-            이 텍스트로 단어장 다시 추출 · 사전 조회
+            이 텍스트로 단어장 다시 추출 · voca 자동 저장
           </button>
           <button id="goToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
             단어추출기 탭으로 이동 →
@@ -254,20 +236,16 @@
       </div>
     </section>
 
-    <!-- ===================================== -->
     <!-- 탭 3: 단어추출기 화면 -->
-    <!-- ===================================== -->
     <section id="tabPanelVocab" class="tab-panel hidden flex flex-col gap-3 flex-1 min-w-0">
-
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5">
-
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h2 class="text-sm sm:text-base font-bold text-white">단어추출기</h2>
             <span id="wordCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">0/0</span>
             <span id="removedTypoBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-mono text-rose-300"></span>
-            <span id="vocaFolderStatusBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-slate-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ./voca 미연결
+            <span id="autoSaveStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-slate-300" title="https://ybcho.github.io/englibook/voca/ 자동 저장 상태">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> voca 자동저장 대기
             </span>
           </div>
 
@@ -276,11 +254,6 @@
               사전 재조회
             </button>
             <button id="copyWordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">복사</button>
-            <button id="exportCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">CSV</button>
-            <button id="saveSettingsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition" title="./voca 폴더 연결 및 GitHub 저장 설정">⚙ 저장설정</button>
-            <button id="saveVocaTxtBtn" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-[11px] sm:text-xs font-bold shadow transition">
-              ./voca TXT 저장
-            </button>
             <a href="./voca.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-bold shadow transition whitespace-nowrap">
               voca.html →
             </a>
@@ -317,27 +290,22 @@
               <option value="4">4자</option>
             </select>
           </label>
-
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input id="excludeFuncWordsChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
             <span>조사·전치사·관사 제외</span>
           </label>
-
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input id="removeTyposChk" type="checkbox" checked class="accent-rose-500 w-3.5 h-3.5" />
             <span>오타·철자오류 제거</span>
           </label>
-
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input id="lowercaseChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
             <span>소문자</span>
           </label>
-
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input id="translateExampleChk" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5" />
             <span>용례 해석 포함</span>
           </label>
-
           <label class="flex items-center gap-1 ml-auto">
             <select id="sortSelect" aria-label="정렬 기준" class="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white">
               <option value="levelDesc" selected>난이도 높은순</option>
@@ -349,7 +317,6 @@
           </label>
         </div>
 
-        <!-- 단어 검색·추가 (단어·발음기호·뜻·용례 자동 검색) + 추출 목록 내 검색 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 border-t border-slate-800">
           <form id="addWordForm" class="flex items-center gap-2">
             <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (단어·발음기호·뜻·용례 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
@@ -362,7 +329,6 @@
         </div>
       </div>
 
-      <!-- 단어장 테이블 (단어 · 발음기호/강세 · 난이도 · 빈도 · 뜻 · 용례 · 관리) -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex-1 flex flex-col min-h-[380px]">
         <div id="vocabScrollWrap" class="table-scroll overflow-x-auto overflow-y-auto flex-1 max-h-[65dvh] touch-pan-x touch-pan-y">
           <table class="min-w-full w-max text-left border-collapse text-xs sm:text-sm">
@@ -380,8 +346,8 @@
             <tbody id="vocabTableBody" class="divide-y divide-slate-800/70">
               <tr>
                 <td colspan="7" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
-                  이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하거나<br />
-                  위 검색창에 영어 단어를 입력하면 <strong class="text-cyan-300">단어 · 발음기호 · 뜻 · 용례</strong>가 자동 연동됩니다.
+                  이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하면<br />
+                  <strong class="text-cyan-300">단어 · 발음기호 · 뜻 · 용례</strong> 연동 후 <code class="text-emerald-300">https://ybcho.github.io/englibook/voca/</code>에 자동 저장됩니다.
                 </td>
               </tr>
             </tbody>
@@ -400,12 +366,10 @@
         <button id="closeCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-semibold transition">닫기</button>
       </div>
     </div>
-
     <div class="relative flex-1 flex items-center justify-center overflow-hidden bg-black">
       <video id="cameraVideo" playsinline autoplay muted class="w-full h-full object-contain"></video>
       <div class="pointer-events-none absolute inset-6 border border-cyan-400/50 rounded-xl cam-guide"></div>
     </div>
-
     <div class="py-5 px-4 bg-black/80 border-t border-white/10 flex flex-col items-center gap-2 safe-bottom">
       <button id="capturePhotoBtn" type="button" aria-label="사진 찍기" class="w-16 h-16 rounded-full bg-white border-4 border-cyan-400 shadow-lg active:scale-90 transition flex items-center justify-center">
         <span class="w-12 h-12 rounded-full bg-slate-100 border border-slate-300"></span>
@@ -414,100 +378,7 @@
     </div>
   </div>
 
-  <!-- ./voca 저장 설정 모달 -->
-  <div id="saveSettingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg max-h-[88dvh] overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 shadow-2xl">
-      <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
-        <div>
-          <h3 class="text-sm sm:text-base font-bold text-white">./voca 폴더 저장 & 서버 연동 설정</h3>
-          <p class="text-[11px] text-slate-400 mt-0.5 font-mono break-all">https://ybcho.github.io/englibook/voca/</p>
-        </div>
-        <button id="closeSettingsBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
-      </div>
-
-      <!-- 방법 1: 로컬 폴더 직접 연결 (Chrome/Edge) -->
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-cyan-300">1. 로컬 ./voca 폴더 직접 연결 (PC Chrome/Edge)</span>
-          <span id="dirStatusText" class="text-[10px] font-mono text-amber-300">미연결</span>
-        </div>
-        <p class="text-[11px] text-slate-400 leading-relaxed">
-          로컬의 <code class="text-slate-200">voca</code> 폴더를 한 번 지정하면 동일 날짜 파일 존재 여부를 확인해 <code class="text-cyan-200">YYYY-MM-DD.txt</code> / <code class="text-cyan-200">YYYY-MM-DD-01.txt</code>로 직접 저장하고 <code class="text-slate-200">index.json</code>도 자동 갱신합니다.
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <button id="connectDirBtn" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition">./voca 폴더 선택</button>
-          <button id="disconnectDirBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition">연결 해제</button>
-          <button id="exportIndexJsonBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs transition">index.json 내려받기</button>
-        </div>
-      </div>
-
-      <!-- 방법 2: GitHub 저장소 자동 업로드 (선택) -->
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2">
-        <span class="text-xs font-bold text-fuchsia-300">2. GitHub Pages 원격 저장 (선택 · 모바일 지원)</span>
-        <p class="text-[11px] text-slate-400 leading-relaxed">
-          정적 호스팅(GitHub Pages)은 브라우저에서 서버 디스크에 직접 쓸 수 없으므로, GitHub Token(<code class="text-slate-200">contents: write</code>)을 입력하면 <code class="text-slate-200">voca/*.txt</code>와 <code class="text-slate-200">voca/index.json</code>을 저장소에 바로 커밋합니다. (토큰은 현재 브라우저에만 저장됩니다.)
-        </p>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <label class="flex flex-col gap-1">
-            <span class="text-slate-400 text-[10px]">Owner</span>
-            <input id="ghOwnerInput" type="text" value="ybcho" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono" />
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-slate-400 text-[10px]">Repository</span>
-            <input id="ghRepoInput" type="text" value="englibook" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono" />
-          </label>
-        </div>
-        <div class="grid grid-cols-3 gap-2 text-xs">
-          <label class="flex flex-col gap-1">
-            <span class="text-slate-400 text-[10px]">Branch</span>
-            <input id="ghBranchInput" type="text" value="main" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono" />
-          </label>
-          <label class="col-span-2 flex flex-col gap-1">
-            <span class="text-slate-400 text-[10px]">GitHub Token (선택)</span>
-            <input id="ghTokenInput" type="password" autocomplete="off" placeholder="ghp_... 또는 github_pat_..." class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono" />
-          </label>
-        </div>
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
-            <input id="ghAutoPushChk" type="checkbox" class="accent-fuchsia-500 w-3.5 h-3.5" />
-            <span>TXT 저장 시 GitHub에도 자동 업로드</span>
-          </label>
-          <button id="saveGhSettingsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-semibold transition">설정 저장</button>
-        </div>
-      </div>
-
-      <!-- 브라우저 내 저장 파일 목록 -->
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-emerald-300">브라우저 저장 내역 (voca.html 공유용)</span>
-          <span id="savedCountLabel" class="text-[10px] font-mono text-slate-400">0개</span>
-        </div>
-        <div id="savedHistoryList" class="max-h-36 overflow-y-auto flex flex-col gap-1 text-[11px] text-slate-300">
-          <span class="text-slate-500">아직 저장된 파일이 없습니다.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 저장 완료 안내 모달 -->
-  <div id="saveDoneModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl w-full max-w-md p-5 flex flex-col gap-3 shadow-2xl">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold mb-1">저장 완료</span>
-          <h3 id="saveDoneTitle" class="text-base font-bold text-white font-mono">2026-12-26.txt</h3>
-        </div>
-        <button id="closeSaveDoneBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
-      </div>
-      <div id="saveDoneSummary" class="text-xs text-slate-300 leading-relaxed bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col gap-1"></div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button id="saveDoneDownloadBtn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-xs font-semibold transition">TXT 다시 받기</button>
-        <a href="./voca.html" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition">voca.html 열기 →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 단어 편집 모달 (발음기호·강세·뜻·용례 수동 보완) -->
+  <!-- 단어 편집 모달 -->
   <div id="editWordModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-5 flex flex-col gap-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
@@ -549,12 +420,16 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 max-w-[90vw] px-4 py-2.5 rounded-xl bg-slate-800/95 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60] text-center"></div>
 
   <script>
+    /* ============================
+       원격 저장 대상 설정 (로컬 저장·설정 UI 제거됨)
+       ※ GitHub Pages는 정적 호스팅이므로 GitHub Token을 서버 비밀키로 보관하는
+          중계 API(Cloudflare Worker 등) URL을 아래 VOCA_SAVE_ENDPOINT에 지정하세요.
+          예: 'https://englibook-voca-saver.yourname.workers.dev/save-voca'
+    ============================ */
     const BASE_URL = 'https://ybcho.github.io/englibook/';
-    const VOCA_DIR_PATH = './voca/';
     const VOCA_REMOTE_URL = `${BASE_URL}voca/`;
-    const DB_NAME = 'englibook_voca_db';
-    const DB_VERSION = 1;
-    const LS_NAMES_KEY = 'englibook_voca_saved_names';
+    const GITHUB_TARGET = { owner: 'ybcho', repo: 'englibook', branch: 'main', dir: 'voca' };
+    const VOCA_SAVE_ENDPOINT = '';
 
     const FUNCTION_WORDS = new Set([
       'a','an','the',
@@ -627,21 +502,15 @@
       { x: 0.95, y: 0.95 }, { x: 0.05, y: 0.95 }
     ];
     let curvePts = {
-      top: [
-        { x: 0.05, y: 0.08 }, { x: 0.35, y: 0.04 },
-        { x: 0.65, y: 0.04 }, { x: 0.95, y: 0.08 }
-      ],
-      bot: [
-        { x: 0.05, y: 0.92 }, { x: 0.35, y: 0.96 },
-        { x: 0.65, y: 0.96 }, { x: 0.95, y: 0.92 }
-      ]
+      top: [{ x: 0.05, y: 0.08 }, { x: 0.35, y: 0.04 }, { x: 0.65, y: 0.04 }, { x: 0.95, y: 0.08 }],
+      bot: [{ x: 0.05, y: 0.92 }, { x: 0.35, y: 0.96 }, { x: 0.65, y: 0.96 }, { x: 0.95, y: 0.92 }]
     };
 
     let zoom = 1.0, panX = 0, panY = 0;
     const activePointers = new Map();
     let dragHandle = null, panStart = null, pinchStart = null;
 
-    // 단어장 상태
+    // 단어장 및 원격 자동 저장 상태
     let vocabList = [];
     let selectedLevels = new Set([1, 2, 3, 4, 5]);
     let removedAutoCount = 0;
@@ -650,9 +519,9 @@
     let cameraStream = null;
     let currentFacingMode = 'environment';
     let editingWordKey = null;
-    let lastSavedPayload = { filename: '', content: '' };
-    let vocaDirHandle = null;
-    let ghSettings = { owner: 'ybcho', repo: 'englibook', branch: 'main', token: '', autoPush: false };
+    let isRemoteSaving = false;
+    let pendingRemoteSave = false;
+    let lastSavedSignature = '';
     const dictCache = new Map();
     const translationCache = new Map();
     let currentAudio = null;
@@ -709,12 +578,9 @@
       rawTextArea: document.getElementById('rawTextArea'),
       wordCountBadge: document.getElementById('wordCountBadge'),
       removedTypoBadge: document.getElementById('removedTypoBadge'),
-      vocaFolderStatusBadge: document.getElementById('vocaFolderStatusBadge'),
+      autoSaveStatusBadge: document.getElementById('autoSaveStatusBadge'),
       recheckDictBtn: document.getElementById('recheckDictBtn'),
       copyWordsBtn: document.getElementById('copyWordsBtn'),
-      exportCsvBtn: document.getElementById('exportCsvBtn'),
-      saveSettingsBtn: document.getElementById('saveSettingsBtn'),
-      saveVocaTxtBtn: document.getElementById('saveVocaTxtBtn'),
       dictProgressWrap: document.getElementById('dictProgressWrap'),
       dictProgressText: document.getElementById('dictProgressText'),
       dictProgressBar: document.getElementById('dictProgressBar'),
@@ -731,25 +597,6 @@
       vocabFilterInput: document.getElementById('vocabFilterInput'),
       clearFilterBtn: document.getElementById('clearFilterBtn'),
       vocabTableBody: document.getElementById('vocabTableBody'),
-      saveSettingsModal: document.getElementById('saveSettingsModal'),
-      closeSettingsBtn: document.getElementById('closeSettingsBtn'),
-      dirStatusText: document.getElementById('dirStatusText'),
-      connectDirBtn: document.getElementById('connectDirBtn'),
-      disconnectDirBtn: document.getElementById('disconnectDirBtn'),
-      exportIndexJsonBtn: document.getElementById('exportIndexJsonBtn'),
-      ghOwnerInput: document.getElementById('ghOwnerInput'),
-      ghRepoInput: document.getElementById('ghRepoInput'),
-      ghBranchInput: document.getElementById('ghBranchInput'),
-      ghTokenInput: document.getElementById('ghTokenInput'),
-      ghAutoPushChk: document.getElementById('ghAutoPushChk'),
-      saveGhSettingsBtn: document.getElementById('saveGhSettingsBtn'),
-      savedCountLabel: document.getElementById('savedCountLabel'),
-      savedHistoryList: document.getElementById('savedHistoryList'),
-      saveDoneModal: document.getElementById('saveDoneModal'),
-      closeSaveDoneBtn: document.getElementById('closeSaveDoneBtn'),
-      saveDoneTitle: document.getElementById('saveDoneTitle'),
-      saveDoneSummary: document.getElementById('saveDoneSummary'),
-      saveDoneDownloadBtn: document.getElementById('saveDoneDownloadBtn'),
       editWordModal: document.getElementById('editWordModal'),
       closeEditWordBtn: document.getElementById('closeEditWordBtn'),
       cancelEditWordBtn: document.getElementById('cancelEditWordBtn'),
@@ -768,10 +615,13 @@
       els.toast.textContent = msg;
       els.toast.classList.remove('opacity-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 3200);
+      toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 3600);
     }
 
     function setStatus(text) { els.statusPill.textContent = text; }
+    function setAutoSaveBadge(dotColorCls, text) {
+      els.autoSaveStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColorCls}"></span> ${escapeHtml(text)}`;
+    }
     function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
     function pad2(n) { return String(n).padStart(2, '0'); }
     function formatLocalDate(d = new Date()) {
@@ -780,7 +630,6 @@
     function formatLocalDateTime(d = new Date()) {
       return `${formatLocalDate(d)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
     }
-
     function escapeHtml(str) {
       return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
@@ -792,139 +641,7 @@
     }
 
     /* ============================
-       0. IndexedDB (voca.html 공유 & ./voca 폴더 핸들 보관)
-    ============================ */
-    function openVocaDB() {
-      return new Promise((resolve, reject) => {
-        if (!('indexedDB' in window)) return reject(new Error('IndexedDB unsupported'));
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'name' });
-          if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles', { keyPath: 'id' });
-          if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'id' });
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function idbPut(storeName, value) {
-      try {
-        const db = await openVocaDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, 'readwrite');
-          tx.objectStore(storeName).put(value);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch { return false; }
-    }
-
-    async function idbGet(storeName, key) {
-      try {
-        const db = await openVocaDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, 'readonly');
-          const req = tx.objectStore(storeName).get(key);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => reject(req.error);
-        });
-      } catch { return null; }
-    }
-
-    async function idbGetAll(storeName) {
-      try {
-        const db = await openVocaDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, 'readonly');
-          const req = tx.objectStore(storeName).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-      } catch { return []; }
-    }
-
-    async function idbDelete(storeName, key) {
-      try {
-        const db = await openVocaDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, 'readwrite');
-          tx.objectStore(storeName).delete(key);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch { return false; }
-    }
-
-    function recordSavedNameFallback(name) {
-      try {
-        const arr = JSON.parse(localStorage.getItem(LS_NAMES_KEY) || '[]');
-        if (!arr.includes(name)) {
-          arr.push(name);
-          localStorage.setItem(LS_NAMES_KEY, JSON.stringify(arr));
-        }
-      } catch {}
-    }
-
-    function getSavedNamesFallback() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(LS_NAMES_KEY) || '[]');
-        return Array.isArray(arr) ? arr : [];
-      } catch { return []; }
-    }
-
-    function updateDirStatusUI() {
-      if (vocaDirHandle) {
-        const name = vocaDirHandle.name || 'voca';
-        els.vocaFolderStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ./${escapeHtml(name)} 연결됨`;
-        els.dirStatusText.textContent = `연결됨 (${name})`;
-        els.dirStatusText.className = 'text-[10px] font-mono text-emerald-300';
-      } else if (ghSettings.autoPush && ghSettings.token) {
-        els.vocaFolderStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400"></span> GitHub 자동저장`;
-        els.dirStatusText.textContent = '미연결';
-        els.dirStatusText.className = 'text-[10px] font-mono text-amber-300';
-      } else {
-        els.vocaFolderStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ./voca 미연결`;
-        els.dirStatusText.textContent = '미연결';
-        els.dirStatusText.className = 'text-[10px] font-mono text-amber-300';
-      }
-    }
-
-    async function initStorageState() {
-      const savedGh = await idbGet('settings', 'github');
-      if (savedGh) ghSettings = { ...ghSettings, ...savedGh };
-      els.ghOwnerInput.value = ghSettings.owner || 'ybcho';
-      els.ghRepoInput.value = ghSettings.repo || 'englibook';
-      els.ghBranchInput.value = ghSettings.branch || 'main';
-      els.ghTokenInput.value = ghSettings.token || '';
-      els.ghAutoPushChk.checked = !!ghSettings.autoPush;
-
-      const handleRec = await idbGet('handles', 'vocaDir');
-      if (handleRec?.handle) vocaDirHandle = handleRec.handle;
-      updateDirStatusUI();
-      refreshSavedHistory();
-    }
-
-    async function refreshSavedHistory() {
-      const files = (await idbGetAll('files'))
-        .filter(f => f.source !== 'sample')
-        .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-      els.savedCountLabel.textContent = `${files.length}개`;
-      if (files.length === 0) {
-        els.savedHistoryList.innerHTML = '<span class="text-slate-500">아직 저장된 파일이 없습니다.</span>';
-        return;
-      }
-      els.savedHistoryList.innerHTML = files.slice(0, 20).map(f => `
-        <div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-slate-900 border border-slate-800">
-          <span class="font-mono text-cyan-300 truncate">${escapeHtml(f.name)}</span>
-          <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml((f.createdAt || '').slice(0, 16))}</span>
-        </div>
-      `).join('');
-    }
-
-    /* ============================
-       1. 발음 재생 & 강세(액센트) 분석 유틸
+       1. 발음 재생 & 강세(액센트) 분석
     ============================ */
     let cachedVoices = [];
     function loadVoices() {
@@ -971,10 +688,7 @@
       let cur = [];
       for (const t of tokens) {
         cur.push(t);
-        if (/[012]$/.test(t)) {
-          syls.push(cur.join(' '));
-          cur = [];
-        }
+        if (/[012]$/.test(t)) { syls.push(cur.join(' ')); cur = []; }
       }
       if (cur.length && syls.length) syls[syls.length - 1] += ' ' + cur.join(' ');
       if (syls.length === 0) return '';
@@ -1100,29 +814,14 @@
 
     els.openFileBtn.addEventListener('click', () => els.fileInput.click());
     els.openNativeCamBtn.addEventListener('click', () => els.nativeCameraInput.click());
-    els.fileInput.addEventListener('change', (e) => {
-      if (e.target.files[0]) loadImageFile(e.target.files[0]);
-      e.target.value = '';
-    });
-    els.nativeCameraInput.addEventListener('change', (e) => {
-      if (e.target.files[0]) loadImageFile(e.target.files[0]);
-      e.target.value = '';
-    });
+    els.fileInput.addEventListener('change', (e) => { if (e.target.files[0]) loadImageFile(e.target.files[0]); e.target.value = ''; });
+    els.nativeCameraInput.addEventListener('change', (e) => { if (e.target.files[0]) loadImageFile(e.target.files[0]); e.target.value = ''; });
 
     ['dragover', 'drop'].forEach(evt => window.addEventListener(evt, (e) => e.preventDefault()));
-    els.dropZone.addEventListener('click', (e) => {
-      if (!sourceImage && e.target.closest('#uploadPrompt')) els.fileInput.click();
-    });
-    ['dragenter', 'dragover'].forEach(evt => {
-      els.dropZone.addEventListener(evt, (e) => { e.preventDefault(); els.dropZone.classList.add('drop-active'); });
-    });
-    ['dragleave', 'drop'].forEach(evt => {
-      els.dropZone.addEventListener(evt, (e) => { e.preventDefault(); els.dropZone.classList.remove('drop-active'); });
-    });
-    els.dropZone.addEventListener('drop', (e) => {
-      const file = e.dataTransfer?.files?.[0];
-      if (file) loadImageFile(file);
-    });
+    els.dropZone.addEventListener('click', (e) => { if (!sourceImage && e.target.closest('#uploadPrompt')) els.fileInput.click(); });
+    ['dragenter', 'dragover'].forEach(evt => els.dropZone.addEventListener(evt, (e) => { e.preventDefault(); els.dropZone.classList.add('drop-active'); }));
+    ['dragleave', 'drop'].forEach(evt => els.dropZone.addEventListener(evt, (e) => { e.preventDefault(); els.dropZone.classList.remove('drop-active'); }));
+    els.dropZone.addEventListener('drop', (e) => { const file = e.dataTransfer?.files?.[0]; if (file) loadImageFile(file); });
     window.addEventListener('paste', (e) => {
       const items = e.clipboardData?.items;
       if (!items) return;
@@ -1267,10 +966,7 @@
         s1 += x; s2 += x2; s3 += x2 * x; s4 += x2 * x2;
         sy += y; sxy += x * y; sx2y += x2 * y;
       }
-      const sol = solveLinearSystem(
-        [[s4, s3, s2], [s3, s2, s1], [s2, s1, s0]],
-        [sx2y, sxy, sy]
-      );
+      const sol = solveLinearSystem([[s4, s3, s2], [s3, s2, s1], [s2, s1, s0]], [sx2y, sxy, sy]);
       if (!sol) return null;
       return { a: sol[0], b: sol[1], c: sol[2] };
     }
@@ -1319,16 +1015,14 @@
       for (let y = 0; y < dh; y++) {
         for (let x = 0; x < dw; x++) {
           if (x < border || x >= dw - border || y < border || y >= dh - border) {
-            bgSum += gray[y * dw + x];
-            bgCnt++;
+            bgSum += gray[y * dw + x]; bgCnt++;
           }
         }
       }
       let fgSum = 0, fgCnt = 0;
       for (let y = Math.floor(dh * 0.3); y < Math.floor(dh * 0.7); y++) {
         for (let x = Math.floor(dw * 0.3); x < Math.floor(dw * 0.7); x++) {
-          fgSum += gray[y * dw + x];
-          fgCnt++;
+          fgSum += gray[y * dw + x]; fgCnt++;
         }
       }
       const bgMean = bgSum / Math.max(1, bgCnt);
@@ -1341,8 +1035,7 @@
       const mask = new Uint8Array(mw * mh);
       for (let y = 0; y < mh; y++) {
         for (let x = 0; x < mw; x++) {
-          const sx = Math.min(dw - 1, x * 2);
-          const sy = Math.min(dh - 1, y * 2);
+          const sx = Math.min(dw - 1, x * 2), sy = Math.min(dh - 1, y * 2);
           if (gray[sy * dw + sx] >= thresh) mask[y * mw + x] = 1;
         }
       }
@@ -1359,8 +1052,7 @@
         let head = 0, tail = 0;
         q[tail++] = i; visited[i] = 1; labels[i] = curLabel;
         while (head < tail) {
-          const idx = q[head++];
-          const cx = idx % mw, cy = (idx - cx) / mw;
+          const idx = q[head++], cx = idx % mw, cy = (idx - cx) / mw;
           if (cx > 0 && mask[idx - 1] && !visited[idx - 1]) { visited[idx - 1] = 1; labels[idx - 1] = curLabel; q[tail++] = idx - 1; }
           if (cx < mw - 1 && mask[idx + 1] && !visited[idx + 1]) { visited[idx + 1] = 1; labels[idx + 1] = curLabel; q[tail++] = idx + 1; }
           if (cy > 0 && mask[idx - mw] && !visited[idx - mw]) { visited[idx - mw] = 1; labels[idx - mw] = curLabel; q[tail++] = idx - mw; }
@@ -1375,7 +1067,6 @@
       const edgePts = [];
       let tl = null, tr = null, br = null, bl = null;
       let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
-
       for (let y = 0; y < mh; y++) {
         for (let x = 0; x < mw; x++) {
           const idx = y * mw + x;
@@ -1396,9 +1087,7 @@
       if (!tl || !tr || !br || !bl) return null;
 
       const gatherSidePts = (pA, pB) => {
-        const dx = pB.x - pA.x, dy = pB.y - pA.y;
-        const len2 = dx * dx + dy * dy;
-        const len = Math.sqrt(len2);
+        const dx = pB.x - pA.x, dy = pB.y - pA.y, len2 = dx * dx + dy * dy, len = Math.sqrt(len2);
         if (len < 0.08) return [];
         const out = [];
         for (const p of edgePts) {
@@ -1410,19 +1099,12 @@
         return out;
       };
 
-      const topSide = gatherSidePts(tl, tr);
-      const rightSide = gatherSidePts(tr, br);
-      const botSide = gatherSidePts(bl, br);
-      const leftSide = gatherSidePts(tl, bl);
-
-      const topL = fitLine(topSide, false);
-      const botL = fitLine(botSide, false);
-      const leftL = fitLine(leftSide, true);
-      const rightL = fitLine(rightSide, true);
-      const safeCorner = (p, fallback) => {
-        if (!p || p.x < -0.04 || p.x > 1.04 || p.y < -0.04 || p.y > 1.04) return fallback;
-        return { x: clamp(p.x, 0.005, 0.995), y: clamp(p.y, 0.005, 0.995) };
-      };
+      const topSide = gatherSidePts(tl, tr), rightSide = gatherSidePts(tr, br);
+      const botSide = gatherSidePts(bl, br), leftSide = gatherSidePts(tl, bl);
+      const topL = fitLine(topSide, false), botL = fitLine(botSide, false);
+      const leftL = fitLine(leftSide, true), rightL = fitLine(rightSide, true);
+      const safeCorner = (p, fallback) => (!p || p.x < -0.04 || p.x > 1.04 || p.y < -0.04 || p.y > 1.04)
+        ? fallback : { x: clamp(p.x, 0.005, 0.995), y: clamp(p.y, 0.005, 0.995) };
       const quad = [
         safeCorner(intersectLines(topL, leftL), tl),
         safeCorner(intersectLines(topL, rightL), tr),
@@ -1432,18 +1114,14 @@
 
       const buildEdgeProfile = (sidePts, pA, pB) => {
         if (sidePts.length < 10) return { bow: 0, pts: null };
-        const bins = 7;
-        const grouped = Array.from({ length: bins }, () => []);
+        const bins = 7, grouped = Array.from({ length: bins }, () => []);
         for (const p of sidePts) grouped[clamp(Math.floor(p.t * bins), 0, bins - 1)].push(p.perp);
         const centers = [];
-        for (let i = 0; i < bins; i++) {
-          if (grouped[i].length >= 2) centers.push({ x: (i + 0.5) / bins, y: median(grouped[i]) });
-        }
+        for (let i = 0; i < bins; i++) if (grouped[i].length >= 2) centers.push({ x: (i + 0.5) / bins, y: median(grouped[i]) });
         if (centers.length < 5) return { bow: 0, pts: null };
         const qFit = fitQuadratic(centers);
         if (!qFit) return { bow: 0, pts: null };
-        const dx = pB.x - pA.x, dy = pB.y - pA.y;
-        const len = Math.hypot(dx, dy) || 1;
+        const dx = pB.x - pA.x, dy = pB.y - pA.y, len = Math.hypot(dx, dy) || 1;
         const nx = -dy / len, ny = dx / len;
         const sampleAt = (t) => {
           const off = qFit.a * t * t + qFit.b * t + qFit.c;
@@ -1458,8 +1136,7 @@
     }
 
     function analyzeTextCurvature(gray, dw, dh) {
-      const stride = dw + 1;
-      const integral = new Float64Array(stride * (dh + 1));
+      const stride = dw + 1, integral = new Float64Array(stride * (dh + 1));
       for (let y = 0; y < dh; y++) {
         let rowSum = 0;
         for (let x = 0; x < dw; x++) {
@@ -1467,7 +1144,6 @@
           integral[(y + 1) * stride + (x + 1)] = integral[y * stride + (x + 1)] + rowSum;
         }
       }
-
       const rad = Math.max(6, Math.round(Math.min(dw, dh) * 0.035));
       const ink = new Uint8Array(dw * dh);
       let inkMinX = dw, inkMaxX = 0, inkMinY = dh, inkMaxY = 0, inkCnt = 0;
@@ -1478,58 +1154,39 @@
         for (let x = mX; x < dw - mX; x++) {
           const x0 = Math.max(0, x - rad), x1 = Math.min(dw - 1, x + rad);
           const area = (x1 - x0 + 1) * (y1 - y0 + 1);
-          const sum = integral[(y1 + 1) * stride + (x1 + 1)]
-            - integral[y0 * stride + (x1 + 1)]
-            - integral[(y1 + 1) * stride + x0]
-            + integral[y0 * stride + x0];
+          const sum = integral[(y1 + 1) * stride + (x1 + 1)] - integral[y0 * stride + (x1 + 1)] - integral[(y1 + 1) * stride + x0] + integral[y0 * stride + x0];
           if (gray[y * dw + x] < (sum / area) - 16) {
-            ink[y * dw + x] = 1;
-            inkCnt++;
-            if (x < inkMinX) inkMinX = x;
-            if (x > inkMaxX) inkMaxX = x;
-            if (y < inkMinY) inkMinY = y;
-            if (y > inkMaxY) inkMaxY = y;
+            ink[y * dw + x] = 1; inkCnt++;
+            if (x < inkMinX) inkMinX = x; if (x > inkMaxX) inkMaxX = x;
+            if (y < inkMinY) inkMinY = y; if (y > inkMaxY) inkMaxY = y;
           }
         }
       }
-
       if (inkCnt < 60) return { curved: false, linesCount: 0, textBow: 0, bounds: null, topFit: null, botFit: null };
       const bounds = {
-        x0: clamp((inkMinX / dw) - 0.025, 0.01, 0.9),
-        y0: clamp((inkMinY / dh) - 0.03, 0.01, 0.9),
-        x1: clamp((inkMaxX / dw) + 0.025, 0.1, 0.99),
-        y1: clamp((inkMaxY / dh) + 0.03, 0.1, 0.99)
+        x0: clamp((inkMinX / dw) - 0.025, 0.01, 0.9), y0: clamp((inkMinY / dh) - 0.03, 0.01, 0.9),
+        x1: clamp((inkMaxX / dw) + 0.025, 0.1, 0.99), y1: clamp((inkMaxY / dh) + 0.03, 0.1, 0.99)
       };
 
-      const gap = clamp(Math.round(dw * 0.026), 3, 10);
-      const smear = new Uint8Array(ink);
+      const gap = clamp(Math.round(dw * 0.026), 3, 10), smear = new Uint8Array(ink);
       for (let y = mY; y < dh - mY; y++) {
-        let lastX = -100;
-        const off = y * dw;
+        let lastX = -100; const off = y * dw;
         for (let x = mX; x < dw - mX; x++) {
           if (ink[off + x]) {
-            if (x - lastX <= gap && x - lastX > 1) {
-              for (let k = lastX + 1; k < x; k++) smear[off + k] = 1;
-            }
+            if (x - lastX <= gap && x - lastX > 1) for (let k = lastX + 1; k < x; k++) smear[off + k] = 1;
             lastX = x;
           }
         }
       }
 
-      const visited = new Uint8Array(dw * dh);
-      const q = new Int32Array(dw * dh);
-      const lineFits = [];
-
+      const visited = new Uint8Array(dw * dh), q = new Int32Array(dw * dh), lineFits = [];
       for (let i = 0; i < dw * dh; i++) {
         if (!smear[i] || visited[i]) continue;
-        let head = 0, tail = 0;
-        q[tail++] = i; visited[i] = 1;
+        let head = 0, tail = 0; q[tail++] = i; visited[i] = 1;
         let minX = dw, maxX = 0, minY = dh, maxY = 0;
         while (head < tail) {
-          const idx = q[head++];
-          const cx = idx % dw, cy = (idx - cx) / dw;
-          if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
-          if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+          const idx = q[head++], cx = idx % dw, cy = (idx - cx) / dw;
+          if (cx < minX) minX = cx; if (cx > maxX) maxX = cx; if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
           if (cx > 0 && smear[idx - 1] && !visited[idx - 1]) { visited[idx - 1] = 1; q[tail++] = idx - 1; }
           if (cx < dw - 1 && smear[idx + 1] && !visited[idx + 1]) { visited[idx + 1] = 1; q[tail++] = idx + 1; }
           if (cy > 0 && smear[idx - dw] && !visited[idx - dw]) { visited[idx - dw] = 1; q[tail++] = idx - dw; }
@@ -1538,20 +1195,15 @@
         const bw = maxX - minX + 1, bh = maxY - minY + 1;
         if (bw < dw * 0.28 || bh < 2 || bh > dh * 0.085) continue;
 
-        const bins = 7;
-        const binYs = Array.from({ length: bins }, () => []);
+        const bins = 7, binYs = Array.from({ length: bins }, () => []);
         for (let k = 0; k < tail; k++) {
-          const idx = q[k];
-          const cx = idx % dw, cy = (idx - cx) / dw;
+          const idx = q[k], cx = idx % dw, cy = (idx - cx) / dw;
           binYs[clamp(Math.floor(((cx - minX) / bw) * bins), 0, bins - 1)].push(cy / dh);
         }
         const centers = [];
-        for (let b = 0; b < bins; b++) {
-          if (binYs[b].length >= 2) centers.push({ x: (minX + (b + 0.5) * (bw / bins)) / dw, y: median(binYs[b]) });
-        }
+        for (let b = 0; b < bins; b++) if (binYs[b].length >= 2) centers.push({ x: (minX + (b + 0.5) * (bw / bins)) / dw, y: median(binYs[b]) });
         if (centers.length < 5) continue;
-        const lin = fitLine(centers, false);
-        const quad = fitQuadratic(centers);
+        const lin = fitLine(centers, false), quad = fitQuadratic(centers);
         if (!lin || !quad) continue;
 
         let linSq = 0, quadSq = 0;
@@ -1559,33 +1211,20 @@
           linSq += (p.y - (lin.m * p.x + lin.c)) ** 2;
           quadSq += (p.y - (quad.a * p.x * p.x + quad.b * p.x + quad.c)) ** 2;
         }
-        const linRmse = Math.sqrt(linSq / centers.length);
-        const quadRmse = Math.sqrt(quadSq / centers.length);
+        const linRmse = Math.sqrt(linSq / centers.length), quadRmse = Math.sqrt(quadSq / centers.length);
         const xSpan = centers[centers.length - 1].x - centers[0].x;
         const bow = Math.abs(quad.a) * (xSpan * xSpan * 0.25);
-
-        if (quadRmse < 0.015) {
-          lineFits.push({
-            midY: median(centers.map(c => c.y)),
-            bow,
-            improveRatio: linRmse > 1e-5 ? quadRmse / linRmse : 1,
-            quad
-          });
-        }
+        if (quadRmse < 0.015) lineFits.push({ midY: median(centers.map(c => c.y)), bow, improveRatio: linRmse > 1e-5 ? quadRmse / linRmse : 1, quad });
       }
 
       if (lineFits.length === 0) return { curved: false, linesCount: 0, textBow: 0, bounds, topFit: null, botFit: null };
       lineFits.sort((a, b) => a.midY - b.midY);
-      const medBow = median(lineFits.map(l => l.bow));
-      const medImprove = median(lineFits.map(l => l.improveRatio));
+      const medBow = median(lineFits.map(l => l.bow)), medImprove = median(lineFits.map(l => l.improveRatio));
       const curved = medBow >= 0.0085 && medImprove <= 0.68 && lineFits.length >= 2;
       const topLines = lineFits.slice(0, Math.max(1, Math.ceil(lineFits.length / 2)));
       const botLines = lineFits.slice(Math.floor(lineFits.length / 2));
       return {
-        curved,
-        linesCount: lineFits.length,
-        textBow: medBow,
-        bounds,
+        curved, linesCount: lineFits.length, textBow: medBow, bounds,
         topFit: { a: median(topLines.map(l => l.quad.a)), b: median(topLines.map(l => l.quad.b)) },
         botFit: { a: median(botLines.map(l => l.quad.a)), b: median(botLines.map(l => l.quad.b)) }
       };
@@ -1595,19 +1234,13 @@
       if (!sourceImage) return;
       const origW = sourceCanvas.width, origH = sourceCanvas.height;
       const scale = Math.min(1, 300 / Math.max(origW, origH));
-      const dw = Math.max(60, Math.round(origW * scale));
-      const dh = Math.max(60, Math.round(origH * scale));
-
-      const detCanvas = document.createElement('canvas');
-      detCanvas.width = dw; detCanvas.height = dh;
+      const dw = Math.max(60, Math.round(origW * scale)), dh = Math.max(60, Math.round(origH * scale));
+      const detCanvas = document.createElement('canvas'); detCanvas.width = dw; detCanvas.height = dh;
       const dCtx = detCanvas.getContext('2d', { willReadFrequently: true });
       dCtx.drawImage(sourceCanvas, 0, 0, dw, dh);
       const dData = dCtx.getImageData(0, 0, dw, dh).data;
-
       const gray = new Float32Array(dw * dh);
-      for (let i = 0, p = 0; i < dData.length; i += 4, p++) {
-        gray[p] = 0.299 * dData[i] + 0.587 * dData[i + 1] + 0.114 * dData[i + 2];
-      }
+      for (let i = 0, p = 0; i < dData.length; i += 4, p++) gray[p] = 0.299 * dData[i] + 0.587 * dData[i + 1] + 0.114 * dData[i + 2];
 
       const doc = detectDocumentQuadAndBow(gray, dw, dh);
       const textInfo = analyzeTextCurvature(gray, dw, dh);
@@ -1622,38 +1255,27 @@
 
       const edgeIsCurved = !!doc && doc.edgeBow >= 0.016;
       const textIsCurved = textInfo.curved;
-
       if (edgeIsCurved || textIsCurved) {
-        autoDetectedMode = 'curve';
-        geoMode = 'curve';
+        autoDetectedMode = 'curve'; geoMode = 'curve';
         if (edgeIsCurved && doc.topCurve && doc.botCurve) {
           curvePts = { top: doc.topCurve, bot: doc.botCurve };
           autoDetectReason = '문서 외곽 휘어짐 감지';
         } else {
           const [tl, tr, br, bl] = quadPts;
           const makeEdgeFromFit = (pA, pB, fit) => [0, 1, 2, 3].map(i => {
-            const t = i / 3;
-            const bx = pA.x + (pB.x - pA.x) * t;
-            const by = pA.y + (pB.y - pA.y) * t;
-            const mx = (pA.x + pB.x) / 2;
+            const t = i / 3, bx = pA.x + (pB.x - pA.x) * t, by = pA.y + (pB.y - pA.y) * t, mx = (pA.x + pB.x) / 2;
             const dy = clamp((fit.a * bx * bx + fit.b * bx) - (fit.a * mx * mx + fit.b * mx), -0.14, 0.14);
             return { x: clamp(bx, 0.005, 0.995), y: clamp(by + dy, 0.005, 0.995) };
           });
-          curvePts = {
-            top: makeEdgeFromFit(tl, tr, textInfo.topFit || { a: 0, b: 0 }),
-            bot: makeEdgeFromFit(bl, br, textInfo.botFit || { a: 0, b: 0 })
-          };
+          curvePts = { top: makeEdgeFromFit(tl, tr, textInfo.topFit || { a: 0, b: 0 }), bot: makeEdgeFromFit(bl, br, textInfo.botFit || { a: 0, b: 0 }) };
           autoDetectReason = '텍스트 줄 곡률 감지';
         }
       } else {
-        autoDetectedMode = 'quad';
-        geoMode = 'quad';
-        syncCurveFromQuad();
+        autoDetectedMode = 'quad'; geoMode = 'quad'; syncCurveFromQuad();
         autoDetectReason = doc ? '평면·사다리꼴 문서 감지' : '직선 텍스트 배치 감지';
       }
 
-      rectifiedDirty = true;
-      updateModeUI();
+      rectifiedDirty = true; updateModeUI();
       if (viewMode === 'result') rebuildRectifiedCanvas();
       renderEditor();
       showToast(`자동 전환: ${geoMode === 'curve' ? '곡면 인식' : '사점 인식'} (${autoDetectReason})`);
@@ -1662,17 +1284,10 @@
     function syncCurveFromQuad() {
       const [tl, tr, br, bl] = quadPts;
       const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-      curvePts = {
-        top: [0, 1 / 3, 2 / 3, 1].map(t => lerp(tl, tr, t)),
-        bot: [0, 1 / 3, 2 / 3, 1].map(t => lerp(bl, br, t))
-      };
+      curvePts = { top: [0, 1 / 3, 2 / 3, 1].map(t => lerp(tl, tr, t)), bot: [0, 1 / 3, 2 / 3, 1].map(t => lerp(bl, br, t)) };
     }
-
     function syncQuadFromCurve() {
-      quadPts = [
-        { ...curvePts.top[0] }, { ...curvePts.top[3] },
-        { ...curvePts.bot[3] }, { ...curvePts.bot[0] }
-      ];
+      quadPts = [{ ...curvePts.top[0] }, { ...curvePts.top[3] }, { ...curvePts.bot[3] }, { ...curvePts.bot[0] }];
     }
 
     function updateModeUI() {
@@ -1681,7 +1296,6 @@
         ? 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-400/70 shadow transition'
         : 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-cyan-600/30 text-cyan-200 border border-cyan-400/70 shadow transition';
       const idleCls = 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition';
-
       els.modeQuadBtn.className = geoMode === 'quad' ? activeCls : idleCls;
       els.modeCurveBtn.className = geoMode === 'curve' ? activeCls : idleCls;
       els.modeIndicatorDot.className = isCurve ? 'w-2.5 h-2.5 rounded-full bg-fuchsia-400' : 'w-2.5 h-2.5 rounded-full bg-cyan-400';
@@ -1704,21 +1318,18 @@
     els.modeQuadBtn.addEventListener('click', () => {
       if (!sourceImage || geoMode === 'quad') return;
       syncQuadFromCurve(); geoMode = 'quad'; rectifiedDirty = true; updateModeUI();
-      if (viewMode === 'result') rebuildRectifiedCanvas();
-      renderEditor();
+      if (viewMode === 'result') rebuildRectifiedCanvas(); renderEditor();
     });
     els.modeCurveBtn.addEventListener('click', () => {
       if (!sourceImage || geoMode === 'curve') return;
       syncCurveFromQuad(); geoMode = 'curve'; rectifiedDirty = true; updateModeUI();
-      if (viewMode === 'result') rebuildRectifiedCanvas();
-      renderEditor();
+      if (viewMode === 'result') rebuildRectifiedCanvas(); renderEditor();
     });
     els.resetGeoBtn.addEventListener('click', () => { if (!sourceImage) return; resetZoom(); runAutoDetectAndSwitch(); });
 
     function rebuildRectifiedCanvas() {
       if (!sourceImage || !sourceImageData) return;
-      const srcW = sourceCanvas.width, srcH = sourceCanvas.height;
-      const srcBuf = sourceImageData.data;
+      const srcW = sourceCanvas.width, srcH = sourceCanvas.height, srcBuf = sourceImageData.data;
 
       if (geoMode === 'quad') {
         const pxQuad = quadPts.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
@@ -1730,16 +1341,14 @@
         let outW = Math.max(80, Math.round(Math.max(wTop, wBot)));
         let outH = Math.max(80, Math.round(Math.max(hLeft, hRight)));
         const down = Math.min(1, MAX_CANVAS_SIDE / Math.max(outW, outH));
-        outW = Math.max(80, Math.round(outW * down));
-        outH = Math.max(80, Math.round(outH * down));
+        outW = Math.max(80, Math.round(outW * down)); outH = Math.max(80, Math.round(outH * down));
 
         const Hinv = computeInverseHomography(outW, outH, pxQuad);
         rectifiedCanvas.width = outW; rectifiedCanvas.height = outH;
         const rCtx = rectifiedCanvas.getContext('2d');
         if (!Hinv) { rCtx.drawImage(sourceCanvas, 0, 0, outW, outH); rectifiedDirty = false; return; }
 
-        const outImg = rCtx.createImageData(outW, outH);
-        const dst = outImg.data;
+        const outImg = rCtx.createImageData(outW, outH), dst = outImg.data;
         const [h0, h1, h2, h3, h4, h5, h6, h7] = Hinv;
         for (let y = 0; y < outH; y++) {
           let rowOff = y * outW * 4;
@@ -1753,13 +1362,10 @@
       } else {
         const topPx = curvePts.top.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
         const botPx = curvePts.bot.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
-        const M = 180;
-        const topSamples = [], botSamples = [];
+        const M = 180, topSamples = [], botSamples = [];
         const topArc = new Float64Array(M + 1), botArc = new Float64Array(M + 1);
         for (let i = 0; i <= M; i++) {
-          const u = i / M;
-          const pt = evalCatmullRom4(topPx, u);
-          const pb = evalCatmullRom4(botPx, u);
+          const u = i / M, pt = evalCatmullRom4(topPx, u), pb = evalCatmullRom4(botPx, u);
           topSamples.push(pt); botSamples.push(pb);
           if (i > 0) {
             topArc[i] = topArc[i - 1] + Math.hypot(pt.x - topSamples[i - 1].x, pt.y - topSamples[i - 1].y);
@@ -1775,8 +1381,7 @@
         let outW = Math.max(80, Math.round(Math.max(topLen, botLen)));
         let outH = Math.max(80, Math.round(vDistSum / 11));
         const down = Math.min(1, MAX_CANVAS_SIDE / Math.max(outW, outH));
-        outW = Math.max(80, Math.round(outW * down));
-        outH = Math.max(80, Math.round(outH * down));
+        outW = Math.max(80, Math.round(outW * down)); outH = Math.max(80, Math.round(outH * down));
 
         const buildArcLUT = (samples, arcArr, totalLen) => {
           const lutX = new Float32Array(outW), lutY = new Float32Array(outW);
@@ -1790,13 +1395,11 @@
           }
           return { lutX, lutY };
         };
-        const topLUT = buildArcLUT(topSamples, topArc, topLen);
-        const botLUT = buildArcLUT(botSamples, botArc, botLen);
+        const topLUT = buildArcLUT(topSamples, topArc, topLen), botLUT = buildArcLUT(botSamples, botArc, botLen);
 
         rectifiedCanvas.width = outW; rectifiedCanvas.height = outH;
         const rCtx = rectifiedCanvas.getContext('2d');
-        const outImg = rCtx.createImageData(outW, outH);
-        const dst = outImg.data;
+        const outImg = rCtx.createImageData(outW, outH), dst = outImg.data;
         for (let y = 0; y < outH; y++) {
           const v = y / Math.max(1, outH - 1), iv = 1 - v;
           let rowOff = y * outW * 4;
@@ -1818,9 +1421,7 @@
         dst[dOff] = 255; dst[dOff + 1] = 255; dst[dOff + 2] = 255; dst[dOff + 3] = 255;
         return;
       }
-      const x0 = Math.floor(x), y0 = Math.floor(y);
-      const fx = x - x0, fy = y - y0;
-      const fx1 = 1 - fx, fy1 = 1 - fy;
+      const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, fx1 = 1 - fx, fy1 = 1 - fy;
       const i00 = (y0 * srcW + x0) * 4, i10 = i00 + 4, i01 = i00 + srcW * 4, i11 = i01 + 4;
       const w00 = fx1 * fy1, w10 = fx * fy1, w01 = fx1 * fy, w11 = fx * fy;
       dst[dOff] = src[i00] * w00 + src[i10] * w10 + src[i01] * w01 + src[i11] * w11;
@@ -1844,9 +1445,7 @@
     }
 
     new ResizeObserver(() => {
-      if (sourceImage && !els.tabPanelImage.classList.contains('hidden')) {
-        resizeEditorCanvas(); renderEditor();
-      }
+      if (sourceImage && !els.tabPanelImage.classList.contains('hidden')) { resizeEditorCanvas(); renderEditor(); }
     }).observe(els.dropZone);
 
     function getActiveCanvas() {
@@ -1855,9 +1454,7 @@
     }
 
     function getDrawTransform() {
-      const c = getActiveCanvas();
-      const iw = c.width || 1, ih = c.height || 1;
-      const pad = 18;
+      const c = getActiveCanvas(), iw = c.width || 1, ih = c.height || 1, pad = 18;
       const scale = Math.max(0.05, Math.min((viewW - pad * 2) / iw, (viewH - pad * 2) / ih) * zoom);
       const dw = iw * scale, dh = ih * scale;
       panX = clamp(panX, -Math.max(60, dw * 0.65), Math.max(60, dw * 0.65));
@@ -1869,27 +1466,15 @@
       if (!sourceImage) return;
       const ctx = els.editorCanvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
-      const c = getActiveCanvas();
-      const { ox, oy, dw, dh } = getDrawTransform();
-
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.45)';
-      ctx.shadowBlur = 16;
-      ctx.drawImage(c, ox, oy, dw, dh);
-      ctx.restore();
-
-      const toSX = (nx) => ox + nx * dw;
-      const toSY = (ny) => oy + ny * dh;
+      const c = getActiveCanvas(), { ox, oy, dw, dh } = getDrawTransform();
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.drawImage(c, ox, oy, dw, dh); ctx.restore();
+      const toSX = (nx) => ox + nx * dw, toSY = (ny) => oy + ny * dh;
 
       if (viewMode === 'result') {
         if (els.showGuideChk.checked) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
-          ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+          ctx.save(); ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
           const step = Math.max(24, Math.min(48, dh / 10));
-          for (let y = oy + step; y < oy + dh; y += step) {
-            ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + dw, y); ctx.stroke();
-          }
+          for (let y = oy + step; y < oy + dh; y += step) { ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + dw, y); ctx.stroke(); }
           ctx.restore();
         }
         return;
@@ -1897,18 +1482,12 @@
 
       if (geoMode === 'quad') {
         const sPts = quadPts.map(p => ({ x: toSX(p.x), y: toSY(p.y) }));
-        ctx.save();
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.10)';
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(sPts[0].x, sPts[0].y);
-        for (let i = 1; i < 4; i++) ctx.lineTo(sPts[i].x, sPts[i].y);
+        ctx.save(); ctx.fillStyle = 'rgba(56, 189, 248, 0.10)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(sPts[0].x, sPts[0].y); for (let i = 1; i < 4; i++) ctx.lineTo(sPts[i].x, sPts[i].y);
         ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-        ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
         for (let k = 1; k <= 2; k++) {
-          const t = k / 3;
-          ctx.beginPath();
+          const t = k / 3; ctx.beginPath();
           ctx.moveTo(sPts[0].x + (sPts[3].x - sPts[0].x) * t, sPts[0].y + (sPts[3].y - sPts[0].y) * t);
           ctx.lineTo(sPts[1].x + (sPts[2].x - sPts[1].x) * t, sPts[1].y + (sPts[2].y - sPts[1].y) * t);
           ctx.stroke();
@@ -1916,45 +1495,28 @@
         ctx.restore();
         ['1', '2', '3', '4'].forEach((l, idx) => drawHandle(ctx, sPts[idx].x, sPts[idx].y, '#0ea5e9', l));
       } else {
-        const N = 40;
-        const topLine = [], botLine = [];
+        const N = 40, topLine = [], botLine = [];
         for (let i = 0; i <= N; i++) {
-          const u = i / N;
-          const pt = evalCatmullRom4(curvePts.top, u);
-          const pb = evalCatmullRom4(curvePts.bot, u);
-          topLine.push({ x: toSX(pt.x), y: toSY(pt.y) });
-          botLine.push({ x: toSX(pb.x), y: toSY(pb.y) });
+          const u = i / N, pt = evalCatmullRom4(curvePts.top, u), pb = evalCatmullRom4(curvePts.bot, u);
+          topLine.push({ x: toSX(pt.x), y: toSY(pt.y) }); botLine.push({ x: toSX(pb.x), y: toSY(pb.y) });
         }
-        ctx.save();
-        ctx.fillStyle = 'rgba(217, 70, 239, 0.10)';
+        ctx.save(); ctx.fillStyle = 'rgba(217, 70, 239, 0.10)';
         ctx.beginPath(); ctx.moveTo(topLine[0].x, topLine[0].y);
         for (let i = 1; i <= N; i++) ctx.lineTo(topLine[i].x, topLine[i].y);
         for (let i = N; i >= 0; i--) ctx.lineTo(botLine[i].x, botLine[i].y);
         ctx.closePath(); ctx.fill();
-
-        ctx.strokeStyle = 'rgba(217, 70, 239, 0.4)';
-        ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(217, 70, 239, 0.4)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
         for (let k = 1; k <= 2; k++) {
-          const v = k / 3;
-          ctx.beginPath();
+          const v = k / 3; ctx.beginPath();
           for (let i = 0; i <= N; i++) {
-            const x = topLine[i].x + (botLine[i].x - topLine[i].x) * v;
-            const y = topLine[i].y + (botLine[i].y - topLine[i].y) * v;
+            const x = topLine[i].x + (botLine[i].x - topLine[i].x) * v, y = topLine[i].y + (botLine[i].y - topLine[i].y) * v;
             if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           ctx.stroke();
         }
-        ctx.setLineDash([]);
-        ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 2.4;
-        [topLine, botLine].forEach(arr => {
-          ctx.beginPath(); ctx.moveTo(arr[0].x, arr[0].y);
-          for (let i = 1; i <= N; i++) ctx.lineTo(arr[i].x, arr[i].y);
-          ctx.stroke();
-        });
-        ctx.beginPath();
-        ctx.moveTo(topLine[0].x, topLine[0].y); ctx.lineTo(botLine[0].x, botLine[0].y);
-        ctx.moveTo(topLine[N].x, topLine[N].y); ctx.lineTo(botLine[N].x, botLine[N].y);
-        ctx.stroke();
+        ctx.setLineDash([]); ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 2.4;
+        [topLine, botLine].forEach(arr => { ctx.beginPath(); ctx.moveTo(arr[0].x, arr[0].y); for (let i = 1; i <= N; i++) ctx.lineTo(arr[i].x, arr[i].y); ctx.stroke(); });
+        ctx.beginPath(); ctx.moveTo(topLine[0].x, topLine[0].y); ctx.lineTo(botLine[0].x, botLine[0].y); ctx.moveTo(topLine[N].x, topLine[N].y); ctx.lineTo(botLine[N].x, botLine[N].y); ctx.stroke();
         ctx.restore();
         curvePts.top.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#d946ef', `T${idx + 1}`));
         curvePts.bot.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#a855f7', `B${idx + 1}`));
@@ -1962,20 +1524,15 @@
     }
 
     function drawHandle(ctx, x, y, color, label) {
-      ctx.save();
-      ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
-      ctx.fillStyle = color; ctx.fill();
-      ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, x, y + 0.5);
-      ctx.restore();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x, y + 0.5); ctx.restore();
     }
 
     function updateZoomLabel() { els.zoomLabelBtn.textContent = `${Math.round(zoom * 100)}%`; }
     function setZoomCentered(newZoom, pivotX = viewW / 2, pivotY = viewH / 2) {
-      const target = clamp(newZoom, MIN_ZOOM, MAX_ZOOM);
-      const ratio = target / zoom;
+      const target = clamp(newZoom, MIN_ZOOM, MAX_ZOOM), ratio = target / zoom;
       panX = (pivotX - viewW / 2) - (pivotX - viewW / 2 - panX) * ratio;
       panY = (pivotY - viewH / 2) - (pivotY - viewH / 2 - panY) * ratio;
       zoom = target; updateZoomLabel(); renderEditor();
@@ -1988,36 +1545,29 @@
     els.zoomLabelBtn.addEventListener('click', resetZoom);
 
     function setViewMode(mode) {
-      viewMode = mode;
-      const isEdit = mode === 'edit';
+      viewMode = mode; const isEdit = mode === 'edit';
       els.viewEditBtn.className = isEdit
         ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition'
         : 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition';
       els.viewResultBtn.className = !isEdit
         ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-emerald-600 text-white disabled:opacity-40 transition'
         : 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition';
-      if (!isEdit && rectifiedDirty) rebuildRectifiedCanvas();
-      renderEditor();
+      if (!isEdit && rectifiedDirty) rebuildRectifiedCanvas(); renderEditor();
     }
     els.viewEditBtn.addEventListener('click', () => setViewMode('edit'));
     els.viewResultBtn.addEventListener('click', () => setViewMode('result'));
     els.showGuideChk.addEventListener('change', renderEditor);
 
     els.editorCanvas.addEventListener('wheel', (e) => {
-      if (!sourceImage) return;
-      e.preventDefault();
+      if (!sourceImage) return; e.preventDefault();
       const rect = els.editorCanvas.getBoundingClientRect();
       setZoomCentered(zoom * (e.deltaY < 0 ? 1.14 : 1 / 1.14), e.clientX - rect.left, e.clientY - rect.top);
     }, { passive: false });
 
     function findNearestHandle(sx, sy) {
       if (viewMode !== 'edit') return null;
-      const { ox, oy, dw, dh } = getDrawTransform();
-      let best = null, bestDist = 28;
-      const check = (pt, meta) => {
-        const d = Math.hypot(ox + pt.x * dw - sx, oy + pt.y * dh - sy);
-        if (d < bestDist) { bestDist = d; best = meta; }
-      };
+      const { ox, oy, dw, dh } = getDrawTransform(); let best = null, bestDist = 28;
+      const check = (pt, meta) => { const d = Math.hypot(ox + pt.x * dw - sx, oy + pt.y * dh - sy); if (d < bestDist) { bestDist = d; best = meta; } };
       if (geoMode === 'quad') quadPts.forEach((p, idx) => check(p, { type: 'quad', index: idx }));
       else {
         curvePts.top.forEach((p, idx) => check(p, { type: 'curve', edge: 'top', index: idx }));
@@ -2027,56 +1577,38 @@
     }
 
     els.editorCanvas.addEventListener('pointerdown', (e) => {
-      if (!sourceImage) return;
-      els.editorCanvas.setPointerCapture(e.pointerId);
-      const rect = els.editorCanvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      if (!sourceImage) return; els.editorCanvas.setPointerCapture(e.pointerId);
+      const rect = els.editorCanvas.getBoundingClientRect(), sx = e.clientX - rect.left, sy = e.clientY - rect.top;
       activePointers.set(e.pointerId, { x: sx, y: sy });
-
       if (activePointers.size === 2) {
-        dragHandle = null; panStart = null;
-        const pts = Array.from(activePointers.values());
-        pinchStart = {
-          dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1,
-          midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2,
-          zoom, panX, panY
-        };
+        dragHandle = null; panStart = null; const pts = Array.from(activePointers.values());
+        pinchStart = { dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1, midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2, zoom, panX, panY };
         return;
       }
       const handle = findNearestHandle(sx, sy);
-      if (handle) dragHandle = handle;
-      else panStart = { x: sx, y: sy, panX, panY };
+      if (handle) dragHandle = handle; else panStart = { x: sx, y: sy, panX, panY };
     });
 
     els.editorCanvas.addEventListener('pointermove', (e) => {
       if (!activePointers.has(e.pointerId)) return;
-      const rect = els.editorCanvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      const rect = els.editorCanvas.getBoundingClientRect(), sx = e.clientX - rect.left, sy = e.clientY - rect.top;
       activePointers.set(e.pointerId, { x: sx, y: sy });
-
       if (activePointers.size === 2 && pinchStart) {
-        const pts = Array.from(activePointers.values());
-        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        const pts = Array.from(activePointers.values()), dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
         const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
-        const newZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), MIN_ZOOM, MAX_ZOOM);
-        const ratio = newZoom / pinchStart.zoom;
+        const newZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), MIN_ZOOM, MAX_ZOOM), ratio = newZoom / pinchStart.zoom;
         panX = (midX - viewW / 2) - (pinchStart.midX - viewW / 2 - pinchStart.panX) * ratio;
         panY = (midY - viewH / 2) - (pinchStart.midY - viewH / 2 - pinchStart.panY) * ratio;
-        zoom = newZoom; updateZoomLabel(); renderEditor();
-        return;
+        zoom = newZoom; updateZoomLabel(); renderEditor(); return;
       }
-
       if (dragHandle) {
         const { ox, oy, dw, dh } = getDrawTransform();
-        const nx = clamp((sx - ox) / dw, 0.002, 0.998);
-        const ny = clamp((sy - oy) / dh, 0.002, 0.998);
+        const nx = clamp((sx - ox) / dw, 0.002, 0.998), ny = clamp((sy - oy) / dh, 0.002, 0.998);
         if (dragHandle.type === 'quad') quadPts[dragHandle.index] = { x: nx, y: ny };
         else curvePts[dragHandle.edge][dragHandle.index] = { x: nx, y: ny };
         rectifiedDirty = true; renderEditor();
       } else if (panStart) {
-        panX = panStart.panX + (sx - panStart.x);
-        panY = panStart.panY + (sy - panStart.y);
-        renderEditor();
+        panX = panStart.panX + (sx - panStart.x); panY = panStart.panY + (sy - panStart.y); renderEditor();
       }
     });
 
@@ -2089,18 +1621,12 @@
     els.editorCanvas.addEventListener('pointercancel', releasePointer);
 
     /* ============================
-       6. OCR 실행
+       6. OCR 실행 → 단어추출 → 자동 사전 조회 → 자동 원격 voca 저장
     ============================ */
     function collectOcrWords(data) {
       if (Array.isArray(data?.words) && data.words.length > 0) return data.words;
       const out = [];
-      for (const blk of data?.blocks || []) {
-        for (const par of blk.paragraphs || []) {
-          for (const line of par.lines || []) {
-            for (const w of line.words || []) out.push(w);
-          }
-        }
-      }
+      for (const blk of data?.blocks || []) for (const par of blk.paragraphs || []) for (const line of par.lines || []) for (const w of line.words || []) out.push(w);
       return out;
     }
 
@@ -2132,8 +1658,7 @@
         });
 
         ocrLowConfSet = new Set();
-        const ocrWords = collectOcrWords(result.data);
-        const goodSeen = new Set();
+        const ocrWords = collectOcrWords(result.data), goodSeen = new Set();
         for (const w of ocrWords) {
           const clean = (w.text || '').replace(/[^A-Za-z]/g, '').toLowerCase();
           if (clean && (w.confidence ?? 100) >= 55) goodSeen.add(clean);
@@ -2149,8 +1674,9 @@
 
         extractEnglishWords(rawText, { useOcrConfidence: true });
         switchTab('text');
-        showToast('추출 완료! 단어추출기 탭에서 발음기호·뜻·용례 연동 중입니다.');
-        runAutoDictionaryLookup();
+        showToast('추출 완료! 사전 연동 후 voca 폴더에 자동 저장합니다.');
+        lastSavedSignature = '';
+        runAutoDictionaryLookup({ force: false, autoSave: true });
       } catch (err) {
         console.error(err);
         showToast('OCR 추출 중 오류가 발생했습니다.');
@@ -2168,22 +1694,18 @@
     els.rawTextArea.addEventListener('input', updateTabBadges);
     els.copyRawBtn.addEventListener('click', async () => {
       if (!els.rawTextArea.value.trim()) return showToast('복사할 텍스트가 없습니다.');
-      try {
-        await navigator.clipboard.writeText(els.rawTextArea.value);
-        showToast('추출된 텍스트를 복사했습니다.');
-      } catch { showToast('클립보드 복사에 실패했습니다.'); }
+      try { await navigator.clipboard.writeText(els.rawTextArea.value); showToast('추출된 텍스트를 복사했습니다.'); }
+      catch { showToast('클립보드 복사에 실패했습니다.'); }
     });
     els.clearRawBtn.addEventListener('click', () => {
-      els.rawTextArea.value = '';
-      ocrLowConfSet.clear();
-      updateTabBadges();
-      showToast('텍스트를 비웠습니다.');
+      els.rawTextArea.value = ''; ocrLowConfSet.clear(); lastSavedSignature = ''; updateTabBadges(); showToast('텍스트를 비웠습니다.');
     });
     els.reparseToVocabBtn.addEventListener('click', () => {
       ocrLowConfSet.clear();
       extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
       switchTab('vocab');
-      runAutoDictionaryLookup();
+      lastSavedSignature = '';
+      runAutoDictionaryLookup({ force: false, autoSave: true });
     });
 
     /* ============================
@@ -2191,9 +1713,7 @@
     ============================ */
     function isLikelyOcrTypo(word) {
       const w = word.toLowerCase();
-      if (w.length < 2) return true;
-      if (!/[aeiouy]/.test(w)) return true;
-      if (/(.)\1\1/.test(w)) return true;
+      if (w.length < 2 || !/[aeiouy]/.test(w) || /(.)\1\1/.test(w)) return true;
       if (/[^aeiouy]{5,}/.test(w) || /[aeiou]{4,}/.test(w)) return true;
       if (/q(?!u)/.test(w) && !/^(iraq|qat|qatar|faq)$/.test(w)) return true;
       if (w.length === 2 && !VALID_TWO_LETTER.has(w)) return true;
@@ -2205,11 +1725,7 @@
       const w = word.toLowerCase();
       if (LEVEL1_WORDS.has(w)) return 1;
       if (typeof freq === 'number' && !Number.isNaN(freq)) {
-        if (freq >= 150) return 1;
-        if (freq >= 40) return 2;
-        if (freq >= 10) return 3;
-        if (freq >= 2) return 4;
-        return 5;
+        if (freq >= 150) return 1; if (freq >= 40) return 2; if (freq >= 10) return 3; if (freq >= 2) return 4; return 5;
       }
       let score = w.length <= 4 ? 1 : w.length <= 6 ? 2 : w.length <= 8 ? 3 : w.length <= 10 ? 4 : 5;
       if (w.length >= 7 && ACADEMIC_SUFFIXES.test(w)) score = Math.min(5, score + 1);
@@ -2218,12 +1734,8 @@
     }
 
     function updateRemovedBadge() {
-      if (removedAutoCount > 0) {
-        els.removedTypoBadge.textContent = `오타 ${removedAutoCount}개 제거`;
-        els.removedTypoBadge.classList.remove('hidden');
-      } else {
-        els.removedTypoBadge.classList.add('hidden');
-      }
+      if (removedAutoCount > 0) { els.removedTypoBadge.textContent = `오타 ${removedAutoCount}개 제거`; els.removedTypoBadge.classList.remove('hidden'); }
+      else els.removedTypoBadge.classList.add('hidden');
     }
 
     function extractEnglishWords(text, { useOcrConfidence = false } = {}) {
@@ -2231,11 +1743,9 @@
       const excludeFunc = els.excludeFuncWordsChk.checked;
       const removeTypos = els.removeTyposChk.checked;
       const toLower = els.lowercaseChk.checked;
-
       const normalized = text.replace(/([A-Za-z])-\s*\r?\n\s*([A-Za-z])/g, '$1$2');
       const tokens = normalized.match(/[A-Za-z0-9]+/g) || [];
-      const map = new Map();
-      let order = 0, removed = 0;
+      const map = new Map(); let order = 0, removed = 0;
 
       for (const tok of tokens) {
         if (/\d/.test(tok) || tok.length < minLen) continue;
@@ -2244,883 +1754,11 @@
         if (removeTypos && useOcrConfidence && ocrLowConfSet.has(lower)) { removed++; continue; }
         if (removeTypos && isLikelyOcrTypo(tok)) { removed++; continue; }
         if (removeTypos && dictCache.has(lower) && !dictCache.get(lower).valid && !dictCache.get(lower).networkError) { removed++; continue; }
-
         const key = toLower ? lower : tok;
-        if (map.has(key)) {
-          map.get(key).count += 1;
-        } else {
-          const cached = dictCache.get(lower);
-          const hasCache = !!cached && !cached.networkError;
-          map.set(key, {
-            word: key,
-            count: 1,
-            order: order++,
-            level: estimateWordLevel(key, hasCache ? cached.freq : null),
-            phonetic: hasCache ? cached.phonetic : '',
-            stress: hasCache ? cached.stress : '',
-            audioUrl: hasCache ? cached.audioUrl : '',
-            meaning: hasCache ? cached.meaning : '',
-            example: hasCache ? cached.example : '',
-            exampleKo: hasCache ? cached.exampleKo : '',
-            verified: hasCache ? cached.valid : null,
-            status: hasCache ? 'done' : 'pending'
-          });
-        }
-      }
-
-      vocabList = Array.from(map.values());
-      removedAutoCount = removed;
-      updateRemovedBadge();
-      updateTabBadges();
-      renderTable();
-    }
-
-    /* ============================
-       9. 확장 사전 자동 연동 (단어 · 발음기호 · 강세 · 오디오 · 뜻 · 용례 · 용례해석)
-    ============================ */
-    function decodeHtmlEntities(str) {
-      const txt = document.createElement('textarea');
-      txt.innerHTML = str;
-      return txt.value;
-    }
-
-    async function fetchWithTimeout(url, ms = 7000) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), ms);
-      try {
-        return await fetch(url, { signal: ctrl.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    function getLemmaCandidates(lower) {
-      const cands = new Set();
-      if (lower.length > 4 && lower.endsWith('ies')) cands.add(lower.slice(0, -3) + 'y');
-      if (lower.length > 4 && lower.endsWith('es')) cands.add(lower.slice(0, -2));
-      if (lower.length > 3 && lower.endsWith('s') && !lower.endsWith('ss')) cands.add(lower.slice(0, -1));
-      if (lower.length > 4 && lower.endsWith('ied')) cands.add(lower.slice(0, -3) + 'y');
-      if (lower.length > 4 && lower.endsWith('ed')) {
-        cands.add(lower.slice(0, -2));
-        cands.add(lower.slice(0, -1));
-        if (lower.length > 5 && lower[lower.length - 3] === lower[lower.length - 4]) cands.add(lower.slice(0, -3));
-      }
-      if (lower.length > 5 && lower.endsWith('ing')) {
-        cands.add(lower.slice(0, -3));
-        cands.add(lower.slice(0, -3) + 'e');
-        if (lower.length > 6 && lower[lower.length - 4] === lower[lower.length - 5]) cands.add(lower.slice(0, -4));
-      }
-      if (lower.length > 4 && lower.endsWith('ly')) cands.add(lower.slice(0, -2));
-      if (lower.length > 4 && lower.endsWith('ier')) cands.add(lower.slice(0, -3) + 'y');
-      if (lower.length > 4 && lower.endsWith('iest')) cands.add(lower.slice(0, -4) + 'y');
-      if (lower.length > 4 && lower.endsWith('er')) cands.add(lower.slice(0, -2));
-      if (lower.length > 5 && lower.endsWith('est')) cands.add(lower.slice(0, -3));
-      cands.delete(lower);
-      return Array.from(cands).filter(c => c.length >= 2).slice(0, 3);
-    }
-
-    function parseFreeDictEntry(data) {
-      const entries = Array.isArray(data) ? data : [];
-      const parts = [];
-      let phonetic = '';
-      let audioUrl = '';
-      let example = '';
-
-      for (const entry of entries) {
-        if (!phonetic && entry.phonetic) phonetic = entry.phonetic.trim();
-        for (const ph of entry.phonetics || []) {
-          if (!phonetic && ph.text && ph.text.trim()) phonetic = ph.text.trim();
-          const a = safeUrl((ph.audio || '').trim());
-          if (a) {
-            if (!audioUrl) audioUrl = a;
-            else if (/-us\.mp3/i.test(a) && !/-us\.mp3/i.test(audioUrl)) audioUrl = a;
-          }
-          if (/-us\.mp3/i.test(a) && ph.text && ph.text.trim()) phonetic = ph.text.trim();
-        }
-        for (const m of entry.meanings || []) {
-          const posLabel = POS_KO[m.partOfSpeech] || m.partOfSpeech || '';
-          const defs = (m.definitions || []).map(d => (d.definition || '').trim()).filter(Boolean).slice(0, 2);
-          if (parts.length < 2 && defs.length > 0) {
-            parts.push(`${posLabel ? `[${posLabel}] ` : ''}${defs.join('; ')}`);
-          }
-          if (!example) {
-            for (const d of m.definitions || []) {
-              const ex = (d.example || '').trim();
-              if (ex && ex.length >= 8) { example = ex; break; }
-            }
-          }
-        }
-      }
-      if (phonetic && !phonetic.startsWith('/')) phonetic = `/${phonetic.replace(/\//g, '')}/`;
-      return { meaning: parts.join(' | '), phonetic, audioUrl, example };
-    }
-
-    async function fetchFreeDict(word) {
-      const res = await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`, 6500);
-      if (res.status === 404) return { ok: false, notFound: true, meaning: '', phonetic: '', audioUrl: '', example: '' };
-      if (!res.ok) return { ok: false, notFound: false, meaning: '', phonetic: '', audioUrl: '', example: '' };
-      return { ok: true, notFound: false, ...parseFreeDictEntry(await res.json()) };
-    }
-
-    async function fetchDatamuseCheck(word) {
-      const res = await fetchWithTimeout(`https://api.datamuse.com/words?sp=${encodeURIComponent(word)}&md=dfr&ipa=1&max=1`, 6500);
-      if (!res.ok) return { ok: false, exactMatch: false, freq: null, ipa: '', arpabet: '', defs: '' };
-      const first = (await res.json())?.[0];
-      if (!first || first.word?.toLowerCase() !== word) return { ok: true, exactMatch: false, freq: null, ipa: '', arpabet: '', defs: '' };
-      const tags = first.tags || [];
-      const fTag = tags.find(t => t.startsWith('f:'));
-      const freq = fTag ? parseFloat(fTag.slice(2)) : null;
-      const ipaTag = tags.find(t => t.startsWith('ipa_pron:'));
-      let ipa = ipaTag ? ipaTag.slice(9).trim() : '';
-      if (ipa && !ipa.startsWith('/')) ipa = `/${ipa}/`;
-      const pronTag = tags.find(t => t.startsWith('pron:'));
-      const arpabet = pronTag ? pronTag.slice(5).trim() : '';
-      const defs = (first.defs || []).slice(0, 2).map(d => {
-        const sp = d.split('\t');
-        const pos = POS_KO[sp[0]] || sp[0] || '';
-        return `${pos ? `[${pos}] ` : ''}${sp.slice(1).join(' ').trim()}`;
-      }).filter(Boolean).join(' | ');
-      return { ok: true, exactMatch: true, freq: Number.isFinite(freq) ? freq : null, ipa, arpabet, defs };
-    }
-
-    async function fetchKoreanGloss(text, isSentence = false) {
-      const clean = (text || '').trim();
-      if (!clean) return '';
-      const cacheKey = `${isSentence ? 'S:' : 'W:'}${clean.toLowerCase()}`;
-      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
-      try {
-        const res = await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0, 240))}&langpair=en|ko`, 6500);
-        if (!res.ok) return '';
-        const data = await res.json();
-        const rawMain = decodeHtmlEntities((data?.responseData?.translatedText || '').trim());
-        const isCleanKor = (s) => s && !/MYMEMORY WARNING/i.test(s) && /[가-힣]/.test(s) && s.toLowerCase() !== clean.toLowerCase();
-        if (isSentence) {
-          const out = isCleanKor(rawMain) ? rawMain : '';
-          translationCache.set(cacheKey, out);
-          return out;
-        }
-        const glosses = [];
-        if (isCleanKor(rawMain) && rawMain.length <= 45) glosses.push(rawMain);
-        if (Array.isArray(data?.matches)) {
-          for (const m of data.matches) {
-            if ((m.quality ?? 0) < 60) continue;
-            const tr = decodeHtmlEntities((m.translation || '').trim());
-            if (isCleanKor(tr) && tr.length <= 45 && !glosses.includes(tr)) glosses.push(tr);
-            if (glosses.length >= 3) break;
-          }
-        }
-        const out = glosses.join(', ');
-        translationCache.set(cacheKey, out);
-        return out;
-      } catch { return ''; }
-    }
-
-    async function lookupWordFull(word) {
-      const lower = word.toLowerCase();
-      if (dictCache.has(lower) && !dictCache.get(lower).networkError) return dictCache.get(lower);
-
-      let freeRes = { ok: false, notFound: false, meaning: '', phonetic: '', audioUrl: '', example: '' };
-      let dmRes = { ok: false, exactMatch: false, freq: null, ipa: '', arpabet: '', defs: '' };
-      let netErrCount = 0;
-
-      await Promise.all([
-        fetchFreeDict(lower).then(r => { freeRes = r; }).catch(() => { netErrCount++; }),
-        fetchDatamuseCheck(lower).then(r => { dmRes = r; }).catch(() => { netErrCount++; })
-      ]);
-
-      if (netErrCount === 2) {
-        const resObj = { valid: true, phonetic: '', stress: '', audioUrl: '', meaning: '', example: '', exampleKo: '', freq: null, networkError: true };
-        dictCache.set(lower, resObj);
-        return resObj;
-      }
-
-      let valid = true;
-      let engMeaning = freeRes.meaning || dmRes.defs;
-      let phonetic = freeRes.phonetic || dmRes.ipa;
-      let audioUrl = freeRes.audioUrl;
-      let example = freeRes.example;
-
-      if (freeRes.notFound || (!engMeaning || !example || !phonetic)) {
-        if (freeRes.notFound && dmRes.ok && !dmRes.exactMatch) {
-          valid = false;
-        } else if (freeRes.notFound && dmRes.ok && dmRes.exactMatch && dmRes.freq !== null && dmRes.freq < 0.05) {
-          valid = false;
-        } else if (valid) {
-          for (const lemma of getLemmaCandidates(lower)) {
-            if (engMeaning && phonetic && example && audioUrl) break;
-            try {
-              const lRes = await fetchFreeDict(lemma);
-              if (lRes.ok) {
-                if (!engMeaning && lRes.meaning) engMeaning = lRes.meaning;
-                if (!phonetic && lRes.phonetic) phonetic = lRes.phonetic;
-                if (!audioUrl && lRes.audioUrl) audioUrl = lRes.audioUrl;
-                if (!example && lRes.example) example = lRes.example;
-                break;
-              }
-            } catch {}
-          }
-        }
-      }
-
-      const [korMeaning, exampleKo] = valid
-        ? await Promise.all([
-            fetchKoreanGloss(lower, false),
-            (example && els.translateExampleChk.checked) ? fetchKoreanGloss(example, true) : Promise.resolve('')
-          ])
-        : ['', ''];
-
-      const fullMeaning = [korMeaning, engMeaning].filter(Boolean).join(' · ');
-      const stress = deriveStressLabel(lower, phonetic, dmRes.arpabet);
-      const result = {
-        valid,
-        phonetic: phonetic || '',
-        stress: stress || '',
-        audioUrl: audioUrl || '',
-        meaning: fullMeaning || (valid ? '사전 뜻 없음' : ''),
-        example: example || '',
-        exampleKo: exampleKo || '',
-        freq: dmRes.freq,
-        networkError: false
-      };
-      dictCache.set(lower, result);
-      return result;
-    }
-
-    async function runAutoDictionaryLookup({ force = false } = {}) {
-      const runId = ++lookupRunId;
-      const targets = vocabList.filter(item => force || item.status !== 'done');
-      if (targets.length === 0) {
-        els.dictProgressWrap.classList.add('hidden');
-        setStatus('완료');
-        return;
-      }
-
-      targets.forEach(t => { t.status = 'loading'; });
-      renderTable();
-
-      els.dictProgressWrap.classList.remove('hidden');
-      els.dictProgressBar.style.width = '0%';
-      els.dictProgressCount.textContent = `0/${targets.length}`;
-      setStatus('사전 조회 중');
-
-      const removeTypos = els.removeTyposChk.checked;
-      let done = 0, removedHere = 0, cursor = 0;
-
-      const worker = async () => {
-        while (cursor < targets.length) {
-          if (runId !== lookupRunId) return;
-          const item = targets[cursor++];
-          els.dictProgressText.textContent = `'${item.word}' 발음기호·뜻·용례 연동 중...`;
-          const info = await lookupWordFull(item.word);
-          if (runId !== lookupRunId) return;
-
-          if (!info.networkError) {
-            item.verified = info.valid;
-            item.level = estimateWordLevel(item.word, info.freq);
-            item.phonetic = info.phonetic;
-            item.stress = info.stress;
-            item.audioUrl = info.audioUrl;
-            item.meaning = info.meaning;
-            item.example = info.example;
-            item.exampleKo = info.exampleKo;
-            item.status = 'done';
-            if (!info.valid && removeTypos) {
-              vocabList = vocabList.filter(v => v.word !== item.word);
-              removedHere++;
-              removedAutoCount++;
-              updateRemovedBadge();
-            }
-          } else {
-            item.status = 'failed';
-            item.meaning = '네트워크 오류 (재조회 필요)';
-          }
-
-          done++;
-          els.dictProgressBar.style.width = `${Math.round((done / targets.length) * 100)}%`;
-          els.dictProgressCount.textContent = `${done}/${targets.length}`;
-          updateTabBadges();
-          renderTable();
-          await new Promise(r => setTimeout(r, 120));
-        }
-      };
-
-      await Promise.all(Array.from({ length: Math.min(2, targets.length) }, worker));
-      if (runId !== lookupRunId) return;
-      els.dictProgressWrap.classList.add('hidden');
-      setStatus('완료');
-      showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '단어·발음기호·뜻·용례 연동 완료!');
-    }
-
-    els.recheckDictBtn.addEventListener('click', () => {
-      dictCache.clear();
-      translationCache.clear();
-      runAutoDictionaryLookup({ force: true });
-    });
-
-    /* ============================
-       10. 난이도 한 줄 좌우 슬라이더
-    ============================ */
-    function updateLevelFilterButtons() {
-      const isAll = selectedLevels.size === 5;
-      els.levelSlider.querySelectorAll('.lv-filter-btn').forEach(btn => {
-        const lv = btn.dataset.lv;
-        if (lv === 'all') {
-          btn.className = isAll
-            ? 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white border border-cyan-400/60 transition'
-            : 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
-        } else {
-          const num = parseInt(lv, 10);
-          const active = !isAll && selectedLevels.has(num);
-          btn.className = active
-            ? `lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold border ring-1 ring-white/70 ${LEVEL_BADGE_CLS[num]} transition`
-            : 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-400 border border-slate-700 hover:bg-slate-700 transition';
-        }
-      });
-    }
-
-    let sliderDragging = false, sliderMoved = false, sliderStartX = 0, sliderStartScroll = 0;
-    els.levelSlider.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      sliderDragging = true; sliderMoved = false; sliderStartX = e.clientX; sliderStartScroll = els.levelSlider.scrollLeft;
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!sliderDragging) return;
-      const dx = e.clientX - sliderStartX;
-      if (Math.abs(dx) > 4) sliderMoved = true;
-      els.levelSlider.scrollLeft = sliderStartScroll - dx;
-    });
-    window.addEventListener('pointerup', () => { sliderDragging = false; });
-    els.levelSlider.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && els.levelSlider.scrollWidth > els.levelSlider.clientWidth) {
-        e.preventDefault(); els.levelSlider.scrollLeft += e.deltaY;
-      }
-    }, { passive: false });
-
-    els.levelSlider.querySelectorAll('.lv-filter-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        if (sliderMoved) { e.preventDefault(); sliderMoved = false; return; }
-        const lv = btn.dataset.lv;
-        if (lv === 'all') selectedLevels = new Set([1, 2, 3, 4, 5]);
+        if (map.has(key)) map.get(key).count += 1;
         else {
-          const num = parseInt(lv, 10);
-          if (selectedLevels.size === 5) selectedLevels = new Set([num]);
-          else if (selectedLevels.has(num)) {
-            selectedLevels.delete(num);
-            if (selectedLevels.size === 0) selectedLevels = new Set([1, 2, 3, 4, 5]);
-          } else selectedLevels.add(num);
-        }
-        updateLevelFilterButtons(); renderTable();
-      });
-    });
-
-    /* ============================
-       11. 필터 · 정렬 · 렌더링 · 수동 편집
-    ============================ */
-    [els.minLenSelect, els.excludeFuncWordsChk, els.removeTyposChk, els.lowercaseChk].forEach(el => {
-      el.addEventListener('change', () => {
-        extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
-        if (vocabList.some(v => v.status !== 'done')) runAutoDictionaryLookup();
-      });
-    });
-    els.sortSelect.addEventListener('change', renderTable);
-    els.vocabFilterInput.addEventListener('input', renderTable);
-    els.clearFilterBtn.addEventListener('click', () => { els.vocabFilterInput.value = ''; renderTable(); });
-
-    function getFilteredVocabList() {
-      const q = (els.vocabFilterInput.value || '').trim().toLowerCase();
-      const filtered = vocabList.filter(item => {
-        if (!selectedLevels.has(item.level)) return false;
-        if (!q) return true;
-        return item.word.toLowerCase().includes(q)
-          || (item.phonetic || '').toLowerCase().includes(q)
-          || (item.stress || '').toLowerCase().includes(q)
-          || (item.meaning || '').toLowerCase().includes(q)
-          || (item.example || '').toLowerCase().includes(q)
-          || (item.exampleKo || '').toLowerCase().includes(q);
-      });
-      const sortMode = els.sortSelect.value;
-      if (sortMode === 'levelDesc') filtered.sort((a, b) => b.level - a.level || a.word.localeCompare(b.word));
-      else if (sortMode === 'levelAsc') filtered.sort((a, b) => a.level - b.level || a.word.localeCompare(b.word));
-      else if (sortMode === 'alpha') filtered.sort((a, b) => a.word.toLowerCase().localeCompare(b.word.toLowerCase()));
-      else if (sortMode === 'freq') filtered.sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
-      else filtered.sort((a, b) => a.order - b.order);
-      return filtered;
-    }
-
-    function renderTable() {
-      const sorted = getFilteredVocabList();
-      els.wordCountBadge.textContent = `${sorted.length}/${vocabList.length}`;
-      if (sorted.length === 0) {
-        els.vocabTableBody.innerHTML = `<tr><td colspan="7" class="py-16 px-4 text-center text-slate-500 whitespace-normal">표시할 영어 단어가 없습니다. 이미지를 추출하거나 위 검색창에 단어를 입력해 보세요.</td></tr>`;
-        return;
-      }
-
-      els.vocabTableBody.innerHTML = '';
-      sorted.forEach((item) => {
-        const lvCls = LEVEL_BADGE_CLS[item.level] || LEVEL_BADGE_CLS[3];
-        const isLoading = item.status === 'loading' || item.status === 'pending';
-
-        let meaningHtml = '';
-        if (isLoading) {
-          meaningHtml = `<span class="inline-flex items-center gap-1.5 text-fuchsia-300/80 text-xs"><span class="w-3 h-3 border border-fuchsia-400 border-t-transparent rounded-full animate-spin"></span>조회 중...</span>`;
-        } else if (item.status === 'failed') {
-          meaningHtml = `<span class="text-amber-300/80 text-xs">${escapeHtml(item.meaning || '조회 실패')}</span>`;
-        } else {
-          meaningHtml = `<div class="text-slate-100 select-text max-w-[340px] whitespace-normal leading-snug">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>`;
-        }
-
-        const phoneticHtml = isLoading
-          ? `<span class="text-slate-500 text-xs font-mono">...</span>`
-          : `<div class="flex flex-col gap-0.5 select-text">
-               <span class="font-mono text-xs text-sky-300 whitespace-nowrap">${escapeHtml(item.phonetic || '-')}</span>
-               ${item.stress ? `<span class="inline-flex w-fit items-center px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[10px] font-mono text-amber-300 whitespace-nowrap">강세 ${escapeHtml(item.stress)}</span>` : ''}
-             </div>`;
-
-        const exampleHtml = isLoading
-          ? `<span class="text-slate-500 text-xs">용례 검색 중...</span>`
-          : item.example
-            ? `<div class="flex flex-col gap-0.5 max-w-[380px] whitespace-normal select-text leading-snug">
-                 <span class="text-slate-200 text-xs">${escapeHtml(item.example)}</span>
-                 ${item.exampleKo ? `<span class="text-emerald-300/90 text-[11px]">${escapeHtml(item.exampleKo)}</span>` : ''}
-               </div>`
-            : `<span class="text-slate-500 text-xs">용례 없음</span>`;
-
-        const tr = document.createElement('tr');
-        tr.className = 'group hover:bg-slate-800/50 transition align-top';
-        tr.innerHTML = `
-          <td class="sticky left-0 z-10 bg-slate-900 group-hover:bg-slate-800/95 border-r border-slate-800/80 py-2.5 px-3 whitespace-nowrap">
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-play="${escapeAttr(item.word)}" class="play-btn w-6 h-6 shrink-0 rounded-full bg-cyan-500/20 hover:bg-cyan-500/40 text-cyan-300 border border-cyan-500/40 flex items-center justify-center text-[10px] transition" title="발음 듣기">▶</button>
-              <span class="font-mono font-semibold text-cyan-300 select-text">${escapeHtml(item.word)}</span>
-            </div>
-          </td>
-          <td class="py-2.5 px-3 whitespace-nowrap">${phoneticHtml}</td>
-          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs font-mono font-bold ${lvCls}">${item.level}</span>
-          </td>
-          <td class="py-2.5 px-2.5 text-center font-mono text-slate-400 whitespace-nowrap">${item.count}</td>
-          <td class="py-2.5 px-3.5">${meaningHtml}</td>
-          <td class="py-2.5 px-3.5">${exampleHtml}</td>
-          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
-            <div class="inline-flex items-center gap-1">
-              <button type="button" data-edit="${escapeAttr(item.word)}" class="edit-btn text-slate-400 hover:text-amber-300 px-1.5 py-0.5 rounded text-xs transition" title="편집">✎</button>
-              <button type="button" data-del="${escapeAttr(item.word)}" class="del-btn text-slate-500 hover:text-rose-400 font-bold px-1.5 py-0.5 rounded transition" title="삭제">✕</button>
-            </div>
-          </td>
-        `;
-        els.vocabTableBody.appendChild(tr);
-      });
-
-      els.vocabTableBody.querySelectorAll('.play-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const w = e.currentTarget.dataset.play;
-          const found = vocabList.find(v => v.word === w);
-          speakWord(w, found?.audioUrl || '');
-        });
-      });
-      els.vocabTableBody.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => openEditWordModal(e.currentTarget.dataset.edit));
-      });
-      els.vocabTableBody.querySelectorAll('.del-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          vocabList = vocabList.filter(v => v.word !== e.currentTarget.dataset.del);
-          updateTabBadges(); renderTable();
-        });
-      });
-    }
-
-    function openEditWordModal(wordKey) {
-      const item = vocabList.find(v => v.word === wordKey);
-      if (!item) return;
-      editingWordKey = wordKey;
-      els.editWordTitle.textContent = item.word;
-      els.editPhoneticInput.value = item.phonetic || '';
-      els.editStressInput.value = item.stress || '';
-      els.editMeaningInput.value = item.meaning || '';
-      els.editExampleInput.value = item.example || '';
-      els.editExampleKoInput.value = item.exampleKo || '';
-      els.editWordModal.classList.remove('hidden');
-    }
-
-    function closeEditWordModal() {
-      editingWordKey = null;
-      els.editWordModal.classList.add('hidden');
-    }
-    els.closeEditWordBtn.addEventListener('click', closeEditWordModal);
-    els.cancelEditWordBtn.addEventListener('click', closeEditWordModal);
-    els.editWordForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const item = vocabList.find(v => v.word === editingWordKey);
-      if (item) {
-        item.phonetic = els.editPhoneticInput.value.trim();
-        item.stress = els.editStressInput.value.trim();
-        item.meaning = els.editMeaningInput.value.trim();
-        item.example = els.editExampleInput.value.trim();
-        item.exampleKo = els.editExampleKoInput.value.trim();
-        item.status = 'done';
-        const lower = item.word.toLowerCase();
-        const prev = dictCache.get(lower) || {};
-        dictCache.set(lower, {
-          ...prev,
-          valid: true,
-          phonetic: item.phonetic,
-          stress: item.stress,
-          audioUrl: item.audioUrl || prev.audioUrl || '',
-          meaning: item.meaning,
-          example: item.example,
-          exampleKo: item.exampleKo,
-          networkError: false
-        });
-        renderTable();
-        showToast(`'${item.word}' 정보를 수정했습니다.`);
-      }
-      closeEditWordModal();
-    });
-
-    els.addWordForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const raw = els.newWordInput.value.trim().replace(/[^A-Za-z]/g, '');
-      if (!raw) return showToast('검색·추가할 영어 단어를 입력해 주세요.');
-      if (els.removeTyposChk.checked && isLikelyOcrTypo(raw)) return showToast('철자 오류로 보이는 단어는 추가할 수 없습니다.');
-
-      const word = els.lowercaseChk.checked ? raw.toLowerCase() : raw;
-      const existing = vocabList.find(v => v.word.toLowerCase() === word.toLowerCase());
-      if (existing) {
-        existing.count += 1;
-        els.newWordInput.value = '';
-        renderTable();
-        return showToast(`'${word}' 빈도가 증가했습니다.`);
-      }
-
-      const entry = {
-        word, count: 1, order: vocabList.length, level: estimateWordLevel(word),
-        phonetic: '', stress: '', audioUrl: '', meaning: '', example: '', exampleKo: '',
-        verified: null, status: 'loading'
-      };
-      vocabList.push(entry);
-      els.newWordInput.value = '';
-      updateTabBadges(); renderTable();
-
-      const info = await lookupWordFull(word);
-      if (!info.networkError && !info.valid && els.removeTyposChk.checked) {
-        vocabList = vocabList.filter(v => v.word !== word);
-        updateTabBadges(); renderTable();
-        return showToast(`'${word}'은(는) 사전에 없는 오타로 판단되어 제외되었습니다.`);
-      }
-      entry.verified = info.valid;
-      entry.level = estimateWordLevel(word, info.freq);
-      entry.phonetic = info.phonetic;
-      entry.stress = info.stress;
-      entry.audioUrl = info.audioUrl;
-      entry.meaning = info.meaning;
-      entry.example = info.example;
-      entry.exampleKo = info.exampleKo;
-      entry.status = info.networkError ? 'failed' : 'done';
-      renderTable();
-      showToast(`'${word}' 발음기호·뜻·용례 연동 완료!`);
-    });
-
-    /* ============================
-       12. ./voca 폴더 TXT 저장 (년도-날짜.txt + 동일 날짜 일련번호)
-    ============================ */
-    async function collectExistingFilenames() {
-      const names = new Set();
-      // 0) localStorage 폴백 이력
-      getSavedNamesFallback().forEach(n => { if (typeof n === 'string' && n.endsWith('.txt')) names.add(n); });
-      // 1) IndexedDB 저장 파일
-      try {
-        const localFiles = await idbGetAll('files');
-        localFiles.forEach(f => { if (f?.name && f.name.endsWith('.txt')) names.add(f.name); });
-      } catch {}
-      // 2) 연결된 로컬 ./voca 폴더
-      if (vocaDirHandle) {
-        try {
-          const perm = await vocaDirHandle.queryPermission({ mode: 'read' });
-          if (perm === 'granted') {
-            for await (const [entryName, handle] of vocaDirHandle.entries()) {
-              if (handle.kind === 'file' && entryName.endsWith('.txt')) names.add(entryName);
-            }
-          }
-        } catch {}
-      }
-      // 3) 동일 오리진 ./voca/index.json
-      try {
-        const res = await fetchWithTimeout(`${VOCA_DIR_PATH}index.json?t=${Date.now()}`, 3000);
-        if (res.ok) {
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (data.files || []);
-          list.forEach(n => { if (typeof n === 'string' && n.endsWith('.txt')) names.add(n); });
-        }
-      } catch {}
-      // 4) GitHub Contents API (public 저장소는 토큰 없이도 목록 조회 가능)
-      if (ghSettings.owner && ghSettings.repo) {
-        try {
-          const headers = ghSettings.token ? { Authorization: `Bearer ${ghSettings.token}` } : {};
-          const url = `https://api.github.com/repos/${encodeURIComponent(ghSettings.owner)}/${encodeURIComponent(ghSettings.repo)}/contents/voca?ref=${encodeURIComponent(ghSettings.branch || 'main')}`;
-          const res = await fetchWithTimeout(url, 4000);
-          if (res.ok) {
-            const arr = await res.json();
-            if (Array.isArray(arr)) arr.forEach(item => { if (item?.name?.endsWith('.txt')) names.add(item.name); });
-          }
-        } catch {}
-      }
-      return names;
-    }
-
-    function resolveNextFilename(dateStr, existingNames) {
-      const base = `${dateStr}.txt`;
-      if (!existingNames.has(base)) return base;
-      for (let i = 1; i <= 999; i++) {
-        const seq = String(i).padStart(2, '0');
-        const cand = `${dateStr}-${seq}.txt`;
-        if (!existingNames.has(cand)) return cand;
-      }
-      return `${dateStr}-${Date.now()}.txt`;
-    }
-
-    function buildVocabTxtContent(list, filename, dateStr, createdAt) {
-      const lines = [
-        '# 단어추출기',
-        `# 생성날짜: ${dateStr}`,
-        `# 생성일시: ${createdAt}`,
-        `# 파일명: ${filename}`,
-        `# 단어수: ${list.length}`,
-        `# 서버URL: ${BASE_URL}`,
-        `# 저장폴더: ${VOCA_REMOTE_URL}`,
-        '============================================================',
-        ''
-      ];
-      list.forEach((v, i) => {
-        lines.push(`${i + 1}. [Lv.${v.level}] ${v.word} (빈도: ${v.count})`);
-        lines.push(`   발음기호: ${v.phonetic || ''}`);
-        lines.push(`   강세: ${v.stress || ''}`);
-        lines.push(`   뜻: ${v.meaning || ''}`);
-        lines.push(`   용례: ${v.example || ''}`);
-        lines.push(`   용례해석: ${v.exampleKo || ''}`);
-        lines.push(`   오디오: ${v.audioUrl || ''}`);
-        lines.push('');
-      });
-      return lines.join('\n');
-    }
-
-    function buildManifestJson(names, updatedAt) {
-      const sorted = Array.from(new Set(names)).filter(n => n.endsWith('.txt')).sort();
-      return JSON.stringify({ updatedAt, baseUrl: BASE_URL, vocaUrl: VOCA_REMOTE_URL, files: sorted }, null, 2);
-    }
-
-    async function writeToLocalDir(filename, content, updatedAt) {
-      if (!vocaDirHandle) return false;
-      const perm = await vocaDirHandle.requestPermission({ mode: 'readwrite' });
-      if (perm !== 'granted') return false;
-
-      const fileHandle = await vocaDirHandle.getFileHandle(filename, { create: true });
-      const writable = await fileHandle.createWritable();
-      await writable.write(content);
-      await writable.close();
-
-      const folderNames = [];
-      for await (const [entryName, h] of vocaDirHandle.entries()) {
-        if (h.kind === 'file' && entryName.endsWith('.txt')) folderNames.push(entryName);
-      }
-      const idxHandle = await vocaDirHandle.getFileHandle('index.json', { create: true });
-      const idxWritable = await idxHandle.createWritable();
-      await idxWritable.write(buildManifestJson([...folderNames, filename], updatedAt));
-      await idxWritable.close();
-      return true;
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-
-    async function githubPutFile(path, content, commitMsg) {
-      const { owner, repo, branch, token } = ghSettings;
-      if (!owner || !repo || !token) return { ok: false, reason: '토큰 미설정' };
-      const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
-      const headers = {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      };
-      let sha = undefined;
-      try {
-        const check = await fetch(`${apiBase}?ref=${encodeURIComponent(branch || 'main')}`, { headers });
-        if (check.ok) { const j = await check.json(); sha = j.sha; }
-      } catch {}
-      const body = { message: commitMsg, content: utf8ToBase64(content), branch: branch || 'main' };
-      if (sha) body.sha = sha;
-      const putRes = await fetch(apiBase, { method: 'PUT', headers, body: JSON.stringify(body) });
-      if (!putRes.ok) {
-        const errText = await putRes.text().catch(() => '');
-        return { ok: false, reason: `HTTP ${putRes.status} ${errText.slice(0, 80)}` };
-      }
-      return { ok: true };
-    }
-
-    async function saveVocaTxt() {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return showToast('저장할 단어가 없습니다.');
-
-      const now = new Date();
-      const dateStr = formatLocalDate(now);
-      const createdAt = formatLocalDateTime(now);
-      showToast('동일 날짜 파일 및 일련번호 확인 중...');
-
-      const existingNames = await collectExistingFilenames();
-      const filename = resolveNextFilename(dateStr, existingNames);
-      const content = buildVocabTxtContent(list, filename, dateStr, createdAt);
-      lastSavedPayload = { filename, content };
-      recordSavedNameFallback(filename);
-
-      const results = [];
-
-      // 1) 브라우저 IndexedDB 저장 (voca.html 즉시 공유)
-      const idbOk = await idbPut('files', {
-        name: filename,
-        content,
-        type: 'vocab',
-        dateStr,
-        createdAt,
-        updatedAt: createdAt,
-        source: 'local'
-      });
-      if (idbOk) results.push('✅ 브라우저 저장소 기록 완료 (voca.html 즉시 열람 가능)');
-
-      // 2) 연결된 로컬 ./voca 폴더 직접 쓰기
-      let wroteLocal = false;
-      if (vocaDirHandle) {
-        try {
-          wroteLocal = await writeToLocalDir(filename, content, createdAt);
-          if (wroteLocal) results.push(`✅ 로컬 폴더 ./${vocaDirHandle.name}/${filename} 및 index.json 저장 완료`);
-        } catch (err) {
-          results.push(`⚠️ 로컬 폴더 저장 실패 (${err.message || '권한 거부'})`);
-        }
-      }
-
-      // 3) GitHub Pages 원격 커밋 (설정 시)
-      let wroteGh = false;
-      if (ghSettings.autoPush && ghSettings.token) {
-        const resTxt = await githubPutFile(`voca/${filename}`, content, `Add vocab ${filename}`);
-        if (resTxt.ok) {
-          wroteGh = true;
-          existingNames.add(filename);
-          const manifest = buildManifestJson(existingNames, createdAt);
-          await githubPutFile('voca/index.json', manifest, `Update voca/index.json for ${filename}`);
-          results.push(`✅ GitHub (${ghSettings.owner}/${ghSettings.repo}/voca/${filename}) 업로드 완료`);
-        } else {
-          results.push(`⚠️ GitHub 업로드 실패: ${resTxt.reason}`);
-        }
-      }
-
-      // 4) 직접 쓰기가 안 된 환경에서는 자동 파일 다운로드
-      if (!wroteLocal && !wroteGh) {
-        downloadFile(content, filename, 'text/plain;charset=utf-8');
-        results.push(`📥 '${filename}' 다운로드 완료 → ./voca/ 폴더에 넣어주세요.`);
-      }
-
-      refreshSavedHistory();
-      els.saveDoneTitle.textContent = filename;
-      els.saveDoneSummary.innerHTML = `
-        <div class="text-slate-400 font-mono text-[11px]">생성날짜: ${escapeHtml(dateStr)} · 일시: ${escapeHtml(createdAt)} · 단어수: ${list.length}개</div>
-        <div class="border-t border-slate-800 my-1"></div>
-        ${results.map(r => `<div>${escapeHtml(r)}</div>`).join('')}
-      `;
-      els.saveDoneModal.classList.remove('hidden');
-    }
-
-    els.saveVocaTxtBtn.addEventListener('click', saveVocaTxt);
-    els.closeSaveDoneBtn.addEventListener('click', () => els.saveDoneModal.classList.add('hidden'));
-    els.saveDoneDownloadBtn.addEventListener('click', () => {
-      if (lastSavedPayload.filename) {
-        downloadFile(lastSavedPayload.content, lastSavedPayload.filename, 'text/plain;charset=utf-8');
-      }
-    });
-
-    // 저장 설정 모달
-    els.saveSettingsBtn.addEventListener('click', () => {
-      refreshSavedHistory();
-      els.saveSettingsModal.classList.remove('hidden');
-    });
-    els.closeSettingsBtn.addEventListener('click', () => els.saveSettingsModal.classList.add('hidden'));
-
-    els.connectDirBtn.addEventListener('click', async () => {
-      if (typeof window.showDirectoryPicker !== 'function') {
-        return showToast('현재 브라우저는 폴더 직접 연결을 지원하지 않습니다. (PC Chrome/Edge 권장)');
-      }
-      try {
-        const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        vocaDirHandle = handle;
-        await idbPut('handles', { id: 'vocaDir', handle });
-        updateDirStatusUI();
-        showToast(`./${handle.name} 폴더가 연결되었습니다!`);
-      } catch (err) {
-        if (err?.name !== 'AbortError') showToast('폴더 연결이 취소되었거나 실패했습니다.');
-      }
-    });
-
-    els.disconnectDirBtn.addEventListener('click', async () => {
-      vocaDirHandle = null;
-      await idbDelete('handles', 'vocaDir');
-      updateDirStatusUI();
-      showToast('로컬 폴더 연결을 해제했습니다.');
-    });
-
-    els.exportIndexJsonBtn.addEventListener('click', async () => {
-      const names = await collectExistingFilenames();
-      const json = buildManifestJson(names, formatLocalDateTime());
-      downloadFile(json, 'index.json', 'application/json;charset=utf-8');
-    });
-
-    els.saveGhSettingsBtn.addEventListener('click', async () => {
-      ghSettings = {
-        id: 'github',
-        owner: els.ghOwnerInput.value.trim() || 'ybcho',
-        repo: els.ghRepoInput.value.trim() || 'englibook',
-        branch: els.ghBranchInput.value.trim() || 'main',
-        token: els.ghTokenInput.value.trim(),
-        autoPush: els.ghAutoPushChk.checked
-      };
-      await idbPut('settings', ghSettings);
-      updateDirStatusUI();
-      showToast('GitHub 저장 설정이 브라우저에 저장되었습니다.');
-    });
-
-    els.copyWordsBtn.addEventListener('click', async () => {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return showToast('복사할 단어가 없습니다.');
-      try {
-        const txt = list.map(v => {
-          const head = `[Lv.${v.level}] ${v.word}${v.phonetic ? ' ' + v.phonetic : ''}${v.stress ? ' (강세: ' + v.stress + ')' : ''} - ${v.meaning}`;
-          return v.example ? `${head}\n   예) ${v.example}${v.exampleKo ? ' / ' + v.exampleKo : ''}` : head;
-        }).join('\n');
-        await navigator.clipboard.writeText(txt);
-        showToast('단어·발음기호·뜻·용례를 복사했습니다.');
-      } catch { showToast('클립보드 복사에 실패했습니다.'); }
-    });
-
-    els.exportCsvBtn.addEventListener('click', () => {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return showToast('저장할 단어가 없습니다.');
-      const csvEsc = (s) => `"${String(s || '').replace(/"/g, '""')}"`;
-      const rows = [['번호', '영어단어', '발음기호', '강세', '난이도', '빈도', '뜻', '용례', '용례해석']];
-      list.forEach((v, i) => rows.push([i + 1, v.word, csvEsc(v.phonetic), csvEsc(v.stress), v.level, v.count, csvEsc(v.meaning), csvEsc(v.example), csvEsc(v.exampleKo)]));
-      downloadFile('\uFEFF' + rows.map(r => r.join(',')).join('\n'), `${formatLocalDate()}.csv`, 'text/csv;charset=utf-8');
-    });
-
-    function downloadFile(content, filename, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2500);
-      showToast(`'${filename}' 저장 완료!`);
-    }
-
-    initStorageState();
-  </script>
-</body>
-</html>
+          const cached = dictCache.get(lower), hasCache = !!cached && !cached.networkError;
+          map.set(key, {
+            word: key, count: 1, order: order++,
+            level: estimateWordLevel(key, hasCache ? cached.freq : null),
+            phonetic: has
