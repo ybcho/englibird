@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>추출단어장 · 반응형 OCR 영어 단어 추출기</title>
+  <title>단어추출기 · 반응형 OCR 영어 단어 추출기</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,7 +69,7 @@
           EN
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">추출단어장</h1>
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">단어추출기</h1>
           <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·뜻·용례 → ./voca 저장</p>
         </div>
       </div>
@@ -99,7 +99,7 @@
           <span id="tabBadgeText" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-cyan-300">0</span>
         </button>
         <button id="tabBtnVocab" type="button" data-tab="vocab" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
-          <span class="truncate">추출단어장</span>
+          <span class="truncate">단어추출기</span>
           <span id="tabBadgeVocab" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-300">0</span>
         </button>
       </div>
@@ -241,21 +241,21 @@
           </div>
         </div>
 
-        <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 직접 영문 텍스트를 붙여넣거나 오타를 고친 뒤 아래 버튼으로 추출단어장을 생성할 수 있습니다." class="w-full flex-1 min-h-[300px] sm:min-h-[400px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
+        <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 직접 영문 텍스트를 붙여넣거나 오타를 고친 뒤 아래 버튼으로 단어추출기을 생성할 수 있습니다." class="w-full flex-1 min-h-[300px] sm:min-h-[400px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-bold transition">
             이 텍스트로 단어장 다시 추출 · 사전 조회
           </button>
           <button id="goToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
-            추출단어장 탭으로 이동 →
+            단어추출기 탭으로 이동 →
           </button>
         </div>
       </div>
     </section>
 
     <!-- ===================================== -->
-    <!-- 탭 3: 추출단어장 화면 -->
+    <!-- 탭 3: 단어추출기 화면 -->
     <!-- ===================================== -->
     <section id="tabPanelVocab" class="tab-panel hidden flex flex-col gap-3 flex-1 min-w-0">
 
@@ -263,7 +263,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h2 class="text-sm sm:text-base font-bold text-white">추출단어장</h2>
+            <h2 class="text-sm sm:text-base font-bold text-white">단어추출기</h2>
             <span id="wordCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">0/0</span>
             <span id="removedTypoBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-mono text-rose-300"></span>
             <span id="vocaFolderStatusBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-slate-300">
@@ -2149,7 +2149,7 @@
 
         extractEnglishWords(rawText, { useOcrConfidence: true });
         switchTab('text');
-        showToast('추출 완료! 추출단어장 탭에서 발음기호·뜻·용례 연동 중입니다.');
+        showToast('추출 완료! 단어추출기 탭에서 발음기호·뜻·용례 연동 중입니다.');
         runAutoDictionaryLookup();
       } catch (err) {
         console.error(err);
@@ -2880,7 +2880,7 @@
 
     function buildVocabTxtContent(list, filename, dateStr, createdAt) {
       const lines = [
-        '# 추출단어장',
+        '# 단어추출기',
         `# 생성날짜: ${dateStr}`,
         `# 생성일시: ${createdAt}`,
         `# 파일명: ${filename}`,
