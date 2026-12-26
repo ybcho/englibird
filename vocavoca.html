@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>반응형 OCR 영어 단어장 추출기 (사점·곡면 자동 보정)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
+      min-height: 100dvh;
+    }
+    .drop-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.08) !important;
+    }
+    .cam-guide {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+    }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-color: #334155 #0f172a;
+      scrollbar-width: thin;
+    }
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #0f172a; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col">
+
+  <!-- 상단 고정 헤더 + 3개 탭 바 -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 border-b border-slate-800 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20">
+          EN
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">영어 단어장 추출기</h1>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 자동 보정 → 텍스트 추출 → 사전 자동 단어장</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
+          <option value="eng+kor" selected>영+한</option>
+          <option value="eng">영어만</option>
+        </select>
+        <span id="statusPill" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[10px] font-mono text-slate-300">대기</span>
+      </div>
+    </div>
+
+    <nav aria-label="화면 전환 탭" class="max-w-5xl mx-auto px-3 sm:px-4 pb-2">
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+        <button id="tabBtnImage" type="button" data-tab="image" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition">
+          <span class="truncate">이미지·보정</span>
+        </button>
+        <button id="tabBtnText" type="button" data-tab="text" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
+          <span class="truncate">추출 텍스트</span>
+          <span id="tabBadgeText" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-cyan-300">0</span>
+        </button>
+        <button id="tabBtnVocab" type="button" data-tab="vocab" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
+          <span class="truncate">영어 단어장</span>
+          <span id="tabBadgeVocab" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-300">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 safe-bottom flex flex-col">
+
+    <!-- ===================================== -->
+    <!-- 탭 1: 이미지 확보 · 확대/축소 · 사점/곡면 자동 보정 -->
+    <!-- ===================================== -->
+    <section id="tabPanelImage" class="tab-panel flex flex-col gap-3 flex-1">
+
+      <!-- 이미지 입력 버튼 -->
+      <div class="grid grid-cols-3 gap-2">
+        <button id="openCameraBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/20 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="truncate">카메라 촬영</span>
+        </button>
+
+        <button id="openNativeCamBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-100 border border-slate-700 text-xs sm:text-sm font-semibold transition" title="스마트폰 기본 카메라 앱 실행">
+          <svg class="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span class="truncate">기본 카메라</span>
+        </button>
+
+        <button id="openFileBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-cyan-600/20 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="truncate">사진 선택</span>
+        </button>
+
+        <input id="fileInput" type="file" accept="image/*" class="hidden" />
+        <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+      </div>
+
+      <!-- 뷰어 상단 툴바: 화면 전환(영역 조정 / 보정 결과) + 확대/축소 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2">
+        <div class="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+          <button id="viewEditBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition">영역 조정</button>
+          <button id="viewResultBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition">보정 결과</button>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button id="zoomOutBtn" type="button" disabled aria-label="축소" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white border border-slate-700 font-bold text-sm transition">−</button>
+          <button id="zoomLabelBtn" type="button" disabled title="100% 맞춤" class="min-w-[48px] px-1.5 h-7 sm:h-8 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-cyan-300 disabled:opacity-40 transition">100%</button>
+          <button id="zoomInBtn" type="button" disabled aria-label="확대" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white border border-slate-700 font-bold text-sm transition">+</button>
+          <button id="zoomFitBtn" type="button" disabled class="px-2 h-7 sm:h-8 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 text-[11px] font-medium transition">맞춤</button>
+        </div>
+      </div>
+
+      <!-- 인터랙티브 캔버스 뷰어 (확대/축소 + 이동 + 사점/곡면 드래그) -->
+      <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950 overflow-hidden h-[46dvh] min-h-[270px] sm:h-[50dvh] sm:min-h-[340px] flex items-center justify-center transition">
+        <div id="uploadPrompt" class="text-center py-8 px-4 cursor-pointer select-none z-10">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-cyan-400">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-white mb-1">위 버튼으로 촬영하거나 이미지를 올려주세요</p>
+          <p class="text-xs text-slate-400">PC: 드래그 앤 드롭 · Ctrl+V 붙여넣기 지원</p>
+        </div>
+
+        <canvas id="editorCanvas" class="hidden absolute inset-0 w-full h-full touch-none select-none cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- 감지 모드 / 크기 배지 -->
+        <span id="detectedModeBadge" class="hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/40 text-[11px] font-bold text-cyan-200 backdrop-blur pointer-events-none z-10 shadow"></span>
+        <span id="imgInfoBadge" class="hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-900/85 border border-slate-700 text-[10px] font-mono text-slate-300 backdrop-blur pointer-events-none z-10"></span>
+
+        <!-- OCR 진행 오버레이 -->
+        <div id="ocrOverlay" class="hidden absolute inset-0 rounded-2xl bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 z-20 p-4">
+          <div class="w-9 h-9 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+          <p id="ocrStatusText" class="text-sm font-semibold text-cyan-200 text-center">OCR 엔진 준비 중...</p>
+          <div class="w-60 max-w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="ocrProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all duration-200" style="width: 0%"></div>
+          </div>
+          <span id="ocrProgressPct" class="text-xs font-mono text-slate-300">0%</span>
+        </div>
+      </div>
+
+      <!-- 사점 인식 / 곡면 인식 자동 전환 패널 (회전·가로/세로 Skew 제거됨) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="modeIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <h2 class="text-xs sm:text-sm font-bold text-white">사점 · 곡면 자동 보정</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+              <input id="showGuideChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+              <span>수평선</span>
+            </label>
+            <button id="resetGeoBtn" type="button" disabled class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 border border-slate-700 text-[11px] font-medium transition">초기화</button>
+          </div>
+        </div>
+
+        <!-- 모드 전환 버튼: 자동 인식(자동 전환) / 사점(4점) / 곡면(8점) -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="modeAutoBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white border border-fuchsia-400/50 disabled:opacity-40 transition">
+            자동 재인식
+          </button>
+          <button id="modeQuadBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">
+            사점 (4점)
+          </button>
+          <button id="modeCurveBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">
+            곡면 (8점)
+          </button>
+        </div>
+
+        <p id="geoHintText" class="text-[11px] text-slate-400 leading-snug">
+          이미지를 넣으면 평면·사다리꼴은 <strong class="text-cyan-300">사점 인식</strong>, 휘어진 책·곡면은 <strong class="text-fuchsia-300">곡면 인식</strong>으로 자동 전환됩니다.
+        </p>
+
+        <button id="runOcrBtn" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-[0.99] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-bold text-sm shadow-lg transition">
+          보정된 이미지로 글자 추출 (OCR 실행)
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- 탭 2: 추출된 텍스트 화면 -->
+    <!-- ===================================== -->
+    <section id="tabPanelText" class="tab-panel hidden flex flex-col gap-3 flex-1">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">추출된 전체 텍스트</h2>
+            <p id="rawTextStats" class="text-[11px] text-slate-400 mt-0.5">아직 추출된 텍스트가 없습니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="copyRawBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">복사</button>
+            <button id="clearRawBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-medium transition">지우기</button>
+          </div>
+        </div>
+
+        <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 직접 영문 텍스트를 붙여넣거나 오타를 고친 뒤 아래 버튼으로 영어 단어장을 생성할 수 있습니다." class="w-full flex-1 min-h-[300px] sm:min-h-[400px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-bold transition">
+            이 텍스트로 단어장 다시 추출 · 사전 조회
+          </button>
+          <button id="goToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
+            영어 단어장 탭으로 이동 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- 탭 3: 영어 단어장 화면 -->
+    <!-- ===================================== -->
+    <section id="tabPanelVocab" class="tab-panel hidden flex flex-col gap-3 flex-1 min-w-0">
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5">
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h2 class="text-sm sm:text-base font-bold text-white">영어 단어장</h2>
+            <span id="wordCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">0/0</span>
+            <span id="removedTypoBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-mono text-rose-300"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600/25 hover:bg-fuchsia-600/40 text-fuchsia-200 border border-fuchsia-500/40 text-[11px] sm:text-xs font-semibold transition">
+              사전 다시 조회
+            </button>
+            <button id="copyWordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">복사</button>
+            <button id="exportTxtBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-[11px] sm:text-xs font-medium transition">TXT</button>
+            <button id="exportCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-semibold transition">CSV</button>
+          </div>
+        </div>
+
+        <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-fuchsia-500/30 rounded-xl px-3 py-2">
+          <div class="flex items-center gap-2 text-[11px] text-fuchsia-300">
+            <div class="w-3.5 h-3.5 border-2 border-fuchsia-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
+            <span id="dictProgressText" class="truncate">사전 의미 자동 연동 및 철자 검수 중...</span>
+            <span id="dictProgressCount" class="ml-auto font-mono text-slate-300 shrink-0">0/0</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="dictProgressBar" class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Lv.1~5 한 줄 좌우 슬라이더 (라벨 삭제) -->
+        <div id="levelSlider" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-800 select-none cursor-grab active:cursor-grabbing touch-pan-x snap-x">
+          <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white border border-cyan-400/60 transition">전체</button>
+          <button type="button" data-lv="1" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">Lv.1 기초</button>
+          <button type="button" data-lv="2" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/30 hover:bg-slate-700 transition">Lv.2 초급</button>
+          <button type="button" data-lv="3" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-amber-300 border border-amber-500/30 hover:bg-slate-700 transition">Lv.3 중급</button>
+          <button type="button" data-lv="4" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-orange-300 border border-orange-500/30 hover:bg-slate-700 transition">Lv.4 고급</button>
+          <button type="button" data-lv="5" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-rose-300 border border-rose-500/30 hover:bg-slate-700 transition">Lv.5 최상</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] sm:text-xs text-slate-300 pt-2 border-t border-slate-800">
+          <label class="flex items-center gap-1">
+            <span class="text-slate-400">최소</span>
+            <select id="minLenSelect" class="px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono">
+              <option value="2" selected>2자</option>
+              <option value="3">3자</option>
+              <option value="4">4자</option>
+            </select>
+          </label>
+
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="excludeFuncWordsChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+            <span>조사·전치사·관사 제외</span>
+          </label>
+
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="removeTyposChk" type="checkbox" checked class="accent-rose-500 w-3.5 h-3.5" />
+            <span>오타·철자오류 제거</span>
+          </label>
+
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="lowercaseChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+            <span>소문자</span>
+          </label>
+
+          <label class="flex items-center gap-1 ml-auto">
+            <select id="sortSelect" aria-label="정렬 기준" class="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white">
+              <option value="levelDesc" selected>난이도 높은순</option>
+              <option value="levelAsc">난이도 낮은순</option>
+              <option value="alpha">알파벳순</option>
+              <option value="freq">빈도순</option>
+              <option value="order">등장순</option>
+            </select>
+          </label>
+        </div>
+
+        <form id="addWordForm" class="flex items-center gap-2 pt-2 border-t border-slate-800">
+          <input id="newWordInput" type="text" inputmode="latin" autocomplete="off" autocapitalize="none" placeholder="영어 단어 추가 (사전 뜻 자동 검색)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
+          <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition">추가</button>
+        </form>
+      </div>
+
+      <!-- 단어장 테이블 (좌우 슬라이딩으로 긴 뜻 전체 열람) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex-1 flex flex-col min-h-[380px]">
+        <div id="vocabScrollWrap" class="table-scroll overflow-x-auto overflow-y-auto flex-1 max-h-[65dvh] touch-pan-x touch-pan-y">
+          <table class="min-w-full w-max text-left border-collapse text-xs sm:text-sm">
+            <thead class="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800 z-20">
+              <tr>
+                <th class="sticky left-0 z-30 bg-slate-950 py-2.5 px-3 border-r border-slate-800/80 whitespace-nowrap">영어 단어</th>
+                <th class="py-2.5 px-2.5 text-center whitespace-nowrap">난이도</th>
+                <th class="py-2.5 px-2.5 text-center whitespace-nowrap">빈도</th>
+                <th class="py-2.5 px-3.5 whitespace-nowrap">뜻 (사전 자동 연동 · 좌우 슬라이딩)</th>
+                <th class="py-2.5 px-2.5 text-center whitespace-nowrap">삭제</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody" class="divide-y divide-slate-800/70">
+              <tr>
+                <td colspan="5" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
+                  이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하면<br />
+                  오타가 제거되고 사전 뜻이 자동 채워진 단어장이 표시됩니다.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 실시간 카메라 촬영 모달 -->
+  <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col justify-between">
+    <div class="flex items-center justify-between px-4 py-3 bg-black/70 border-b border-white/10">
+      <span class="text-sm font-bold text-white">카메라 촬영</span>
+      <div class="flex items-center gap-2">
+        <button id="switchCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">전·후면 전환</button>
+        <button id="closeCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-semibold transition">닫기</button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden bg-black">
+      <video id="cameraVideo" playsinline autoplay muted class="w-full h-full object-contain"></video>
+      <div class="pointer-events-none absolute inset-6 border border-cyan-400/50 rounded-xl cam-guide"></div>
+    </div>
+
+    <div class="py-5 px-4 bg-black/80 border-t border-white/10 flex flex-col items-center gap-2 safe-bottom">
+      <button id="capturePhotoBtn" type="button" aria-label="사진 찍기" class="w-16 h-16 rounded-full bg-white border-4 border-cyan-400 shadow-lg active:scale-90 transition flex items-center justify-center">
+        <span class="w-12 h-12 rounded-full bg-slate-100 border border-slate-300"></span>
+      </button>
+      <span class="text-[11px] text-slate-300">문서 모서리나 곡면이 화면 안에 들어오게 촬영하세요</span>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 max-w-[90vw] px-4 py-2.5 rounded-xl bg-slate-800/95 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60] text-center"></div>
+
+  <script>
+    const FUNCTION_WORDS = new Set([
+      'a','an','the',
+      'in','on','at','to','for','with','by','from','of','about','as','into','like','through',
+      'after','over','between','out','against','during','without','before','under','around',
+      'among','upon','above','below','across','behind','beyond','near','off','onto','per',
+      'since','toward','towards','until','within','via','beside','besides','despite','except',
+      'and','but','or','nor','so','yet','if','because','although','though','while','whereas',
+      'unless','whether','than','that','when','where','why','how',
+      'i','me','my','mine','you','your','yours','he','him','his','she','her','hers',
+      'it','its','we','us','our','ours','they','them','their','theirs',
+      'this','that','these','those','who','whom','whose','which','what',
+      'am','is','are','was','were','be','been','being',
+      'do','does','did','have','has','had','will','would','shall','should','can','could','may','might','must',
+      'not','no','yes','there','here','all','any','some','each','every','both','either','neither','much','many','more','most','other','such'
+    ]);
+
+    const LEVEL1_WORDS = new Set([
+      'time','year','people','way','day','man','thing','woman','life','child','world','school',
+      'state','family','student','group','country','problem','hand','part','place','case','week',
+      'company','system','program','question','work','number','night','point','home','water','room',
+      'mother','area','money','story','fact','month','lot','right','study','book','eye','job',
+      'word','business','issue','side','kind','head','house','service','friend','father','power',
+      'hour','game','line','end','member','law','car','city','name','team','minute','idea','body',
+      'back','parent','face','level','office','door','health','person','art','war','history','party',
+      'good','new','first','last','long','great','little','own','old','big','high','small','large',
+      'next','early','young','few','public','bad','same','able','make','get','go','know','take',
+      'see','come','think','look','want','give','use','find','tell','ask','seem','feel','try',
+      'leave','call','keep','let','begin','help','talk','turn','start','show','hear','play','run',
+      'move','live','hold','bring','write','sit','stand','lose','pay','meet','read','learn','change'
+    ]);
+
+    const VALID_TWO_LETTER = new Set([
+      'am','an','as','at','be','by','do','go','he','hi','if','in','is','it','me','my',
+      'no','of','oh','ok','on','or','ox','so','to','up','us','we'
+    ]);
+
+    const POS_KO = {
+      noun: '명', verb: '동', adjective: '형', adverb: '부',
+      pronoun: '대', preposition: '전', conjunction: '접', interjection: '감'
+    };
+
+    const ACADEMIC_SUFFIXES = /(tion|sion|ment|ness|ity|ance|ence|logy|graphy|ism|ist|eous|ious|able|ible|ative|itive|ical|ular|ize|ise|ify)$/;
+    const LEVEL_BADGE_CLS = {
+      1: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+      2: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+      3: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      4: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+      5: 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+    };
+
+    const MAX_CANVAS_SIDE = 1900; // 모바일 Safari 메모리 보호 + 선명한 OCR 해상도
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 4.0;
+
+    // 전역 상태
+    let sourceImage = null;
+    let sourceCanvas = document.createElement('canvas'); // 원본 픽셀 캐시 (최대 MAX_CANVAS_SIDE)
+    let sourceImageData = null; // 픽셀 보간용 캐시
+    let rectifiedCanvas = document.createElement('canvas'); // OCR 전달 & 보정 결과 캔버스
+    let rectifiedDirty = true;
+
+    // 기하 보정 상태: 'quad' (사점 4개) 또는 'curve' (상단 4개 + 하단 4개)
+    let geoMode = 'quad';
+    let autoDetectedMode = 'quad';
+    let autoDetectReason = '';
+    let viewMode = 'edit'; // 'edit' | 'result'
+    let quadPts = [
+      { x: 0.05, y: 0.05 }, { x: 0.95, y: 0.05 },
+      { x: 0.95, y: 0.95 }, { x: 0.05, y: 0.95 }
+    ]; // [TL, TR, BR, BL] normalized 0..1
+    let curvePts = {
+      top: [
+        { x: 0.05, y: 0.08 }, { x: 0.35, y: 0.04 },
+        { x: 0.65, y: 0.04 }, { x: 0.95, y: 0.08 }
+      ],
+      bot: [
+        { x: 0.05, y: 0.92 }, { x: 0.35, y: 0.96 },
+        { x: 0.65, y: 0.96 }, { x: 0.95, y: 0.92 }
+      ]
+    };
+
+    // 확대/축소 & 이동 상태
+    let zoom = 1.0;
+    let panX = 0;
+    let panY = 0;
+
+    // 포인터/터치 상태
+    const activePointers = new Map();
+    let dragHandle = null; // { type: 'quad', index } | { type: 'curve', edge: 'top'|'bot', index }
+    let panStart = null; // { x, y, panX, panY }
+    let pinchStart = null; // { dist, midX, midY, zoom, panX, panY }
+
+    // 단어장 상태
+    let vocabList = [];
+    let selectedLevels = new Set([1, 2, 3, 4, 5]);
+    let removedAutoCount = 0;
+    let ocrLowConfSet = new Set();
+    let lookupRunId = 0;
+    let cameraStream = null;
+    let currentFacingMode = 'environment';
+    const dictCache = new Map();
+
+    const els = {
+      tabBtnImage: document.getElementById('tabBtnImage'),
+      tabBtnText: document.getElementById('tabBtnText'),
+      tabBtnVocab: document.getElementById('tabBtnVocab'),
+      tabPanelImage: document.getElementById('tabPanelImage'),
+      tabPanelText: document.getElementById('tabPanelText'),
+      tabPanelVocab: document.getElementById('tabPanelVocab'),
+      tabBadgeText: document.getElementById('tabBadgeText'),
+      tabBadgeVocab: document.getElementById('tabBadgeVocab'),
+      statusPill: document.getElementById('statusPill'),
+      ocrLangSelect: document.getElementById('ocrLangSelect'),
+      fileInput: document.getElementById('fileInput'),
+      nativeCameraInput: document.getElementById('nativeCameraInput'),
+      openCameraBtn: document.getElementById('openCameraBtn'),
+      openNativeCamBtn: document.getElementById('openNativeCamBtn'),
+      openFileBtn: document.getElementById('openFileBtn'),
+      viewEditBtn: document.getElementById('viewEditBtn'),
+      viewResultBtn: document.getElementById('viewResultBtn'),
+      zoomOutBtn: document.getElementById('zoomOutBtn'),
+      zoomLabelBtn: document.getElementById('zoomLabelBtn'),
+      zoomInBtn: document.getElementById('zoomInBtn'),
+      zoomFitBtn: document.getElementById('zoomFitBtn'),
+      dropZone: document.getElementById('dropZone'),
+      uploadPrompt: document.getElementById('uploadPrompt'),
+      editorCanvas: document.getElementById('editorCanvas'),
+      detectedModeBadge: document.getElementById('detectedModeBadge'),
+      imgInfoBadge: document.getElementById('imgInfoBadge'),
+      ocrOverlay: document.getElementById('ocrOverlay'),
+      ocrStatusText: document.getElementById('ocrStatusText'),
+      ocrProgressBar: document.getElementById('ocrProgressBar'),
+      ocrProgressPct: document.getElementById('ocrProgressPct'),
+      modeIndicatorDot: document.getElementById('modeIndicatorDot'),
+      showGuideChk: document.getElementById('showGuideChk'),
+      resetGeoBtn: document.getElementById('resetGeoBtn'),
+      modeAutoBtn: document.getElementById('modeAutoBtn'),
+      modeQuadBtn: document.getElementById('modeQuadBtn'),
+      modeCurveBtn: document.getElementById('modeCurveBtn'),
+      geoHintText: document.getElementById('geoHintText'),
+      runOcrBtn: document.getElementById('runOcrBtn'),
+      cameraModal: document.getElementById('cameraModal'),
+      cameraVideo: document.getElementById('cameraVideo'),
+      switchCameraBtn: document.getElementById('switchCameraBtn'),
+      closeCameraBtn: document.getElementById('closeCameraBtn'),
+      capturePhotoBtn: document.getElementById('capturePhotoBtn'),
+      rawTextStats: document.getElementById('rawTextStats'),
+      copyRawBtn: document.getElementById('copyRawBtn'),
+      clearRawBtn: document.getElementById('clearRawBtn'),
+      reparseToVocabBtn: document.getElementById('reparseToVocabBtn'),
+      goToVocabBtn: document.getElementById('goToVocabBtn'),
+      rawTextArea: document.getElementById('rawTextArea'),
+      wordCountBadge: document.getElementById('wordCountBadge'),
+      removedTypoBadge: document.getElementById('removedTypoBadge'),
+      recheckDictBtn: document.getElementById('recheckDictBtn'),
+      copyWordsBtn: document.getElementById('copyWordsBtn'),
+      exportTxtBtn: document.getElementById('exportTxtBtn'),
+      exportCsvBtn: document.getElementById('exportCsvBtn'),
+      dictProgressWrap: document.getElementById('dictProgressWrap'),
+      dictProgressText: document.getElementById('dictProgressText'),
+      dictProgressBar: document.getElementById('dictProgressBar'),
+      dictProgressCount: document.getElementById('dictProgressCount'),
+      levelSlider: document.getElementById('levelSlider'),
+      minLenSelect: document.getElementById('minLenSelect'),
+      excludeFuncWordsChk: document.getElementById('excludeFuncWordsChk'),
+      removeTyposChk: document.getElementById('removeTyposChk'),
+      lowercaseChk: document.getElementById('lowercaseChk'),
+      sortSelect: document.getElementById('sortSelect'),
+      addWordForm: document.getElementById('addWordForm'),
+      newWordInput: document.getElementById('newWordInput'),
+      vocabTableBody: document.getElementById('vocabTableBody'),
+      toast: document.getElementById('toast')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 2800);
+    }
+
+    function setStatus(text) { els.statusPill.textContent = text; }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    /* ============================
+       1. 탭 전환 관리
+    ============================ */
+    function switchTab(tab) {
+      const map = {
+        image: [els.tabBtnImage, els.tabPanelImage],
+        text: [els.tabBtnText, els.tabPanelText],
+        vocab: [els.tabBtnVocab, els.tabPanelVocab]
+      };
+      Object.entries(map).forEach(([key, [btn, panel]]) => {
+        const active = key === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.className = active
+          ? 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition'
+          : 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition';
+      });
+      if (tab === 'image' && sourceImage) {
+        requestAnimationFrame(() => { resizeEditorCanvas(); renderEditor(); });
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    [els.tabBtnImage, els.tabBtnText, els.tabBtnVocab].forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    els.goToVocabBtn.addEventListener('click', () => switchTab('vocab'));
+
+    function updateTabBadges() {
+      const textLen = els.rawTextArea.value.trim().length;
+      if (textLen > 0) {
+        const lines = els.rawTextArea.value.trim().split(/\r?\n/).filter(Boolean).length;
+        els.tabBadgeText.textContent = lines;
+        els.tabBadgeText.classList.remove('hidden');
+        els.rawTextStats.textContent = `${textLen.toLocaleString()}자 · ${lines}줄 추출됨`;
+      } else {
+        els.tabBadgeText.classList.add('hidden');
+        els.rawTextStats.textContent = '아직 추출된 텍스트가 없습니다.';
+      }
+      if (vocabList.length > 0) {
+        els.tabBadgeVocab.textContent = vocabList.length;
+        els.tabBadgeVocab.classList.remove('hidden');
+      } else {
+        els.tabBadgeVocab.classList.add('hidden');
+      }
+    }
+
+    /* ============================
+       2. 이미지 로드 & 카메라 촬영
+    ============================ */
+    function setControlsEnabled(enabled) {
+      [
+        els.viewEditBtn, els.viewResultBtn,
+        els.zoomOutBtn, els.zoomLabelBtn, els.zoomInBtn, els.zoomFitBtn,
+        els.resetGeoBtn, els.modeAutoBtn, els.modeQuadBtn, els.modeCurveBtn,
+        els.runOcrBtn
+      ].forEach(el => { el.disabled = !enabled; });
+    }
+
+    function loadImageElement(img) {
+      sourceImage = img;
+      const origW = img.naturalWidth || img.width;
+      const origH = img.naturalHeight || img.height;
+      const scale = Math.min(1, MAX_CANVAS_SIDE / Math.max(origW, origH));
+      const sw = Math.max(64, Math.round(origW * scale));
+      const sh = Math.max(64, Math.round(origH * scale));
+
+      sourceCanvas.width = sw;
+      sourceCanvas.height = sh;
+      const sCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, sw, sh);
+      sCtx.drawImage(img, 0, 0, sw, sh);
+      sourceImageData = sCtx.getImageData(0, 0, sw, sh);
+
+      els.uploadPrompt.classList.add('hidden');
+      els.editorCanvas.classList.remove('hidden');
+      els.dropZone.classList.remove('border-dashed');
+      els.dropZone.classList.add('border-solid', 'border-slate-800');
+      setControlsEnabled(true);
+      switchTab('image');
+      resizeEditorCanvas();
+      resetZoom();
+
+      // 이미지 로드 직후 사점/곡면 자동 판별 및 자동 전환 실행
+      runAutoDetectAndSwitch();
+    }
+
+    function loadImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        return showToast('이미지 파일만 불러올 수 있습니다.');
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => loadImageElement(img);
+        img.onerror = () => showToast('이미지를 읽을 수 없습니다.');
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    els.openFileBtn.addEventListener('click', () => els.fileInput.click());
+    els.openNativeCamBtn.addEventListener('click', () => els.nativeCameraInput.click());
+    els.fileInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadImageFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    els.nativeCameraInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadImageFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    ['dragover', 'drop'].forEach(evt => window.addEventListener(evt, (e) => e.preventDefault()));
+    els.dropZone.addEventListener('click', (e) => {
+      if (!sourceImage && e.target.closest('#uploadPrompt')) els.fileInput.click();
+    });
+    ['dragenter', 'dragover'].forEach(evt => {
+      els.dropZone.addEventListener(evt, (e) => { e.preventDefault(); els.dropZone.classList.add('drop-active'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      els.dropZone.addEventListener(evt, (e) => { e.preventDefault(); els.dropZone.classList.remove('drop-active'); });
+    });
+    els.dropZone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) loadImageFile(file);
+    });
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) loadImageFile(file);
+          break;
+        }
+      }
+    });
+
+    // 실시간 카메라 모달
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      els.cameraVideo.srcObject = null;
+    }
+
+    async function startCamera(facingMode) {
+      stopCameraStream();
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          audio: false
+        });
+        els.cameraVideo.srcObject = cameraStream;
+        await els.cameraVideo.play();
+      } catch (err) {
+        console.error(err);
+        closeCameraModal();
+        showToast('실시간 카메라를 열 수 없어 기본 카메라 앱으로 전환합니다.');
+        els.nativeCameraInput.click();
+      }
+    }
+
+    function openCameraModal() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('현재 환경에서는 기본 카메라 앱으로 촬영합니다.');
+        els.nativeCameraInput.click();
+        return;
+      }
+      els.cameraModal.classList.remove('hidden');
+      startCamera(currentFacingMode);
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      els.cameraModal.classList.add('hidden');
+    }
+
+    els.openCameraBtn.addEventListener('click', openCameraModal);
+    els.closeCameraBtn.addEventListener('click', closeCameraModal);
+    els.switchCameraBtn.addEventListener('click', () => {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      startCamera(currentFacingMode);
+    });
+    els.capturePhotoBtn.addEventListener('click', () => {
+      const video = els.cameraVideo;
+      if (!video.videoWidth || !video.videoHeight) return showToast('카메라 화면이 아직 준비되지 않았습니다.');
+      const cap = document.createElement('canvas');
+      cap.width = video.videoWidth;
+      cap.height = video.videoHeight;
+      cap.getContext('2d').drawImage(video, 0, 0, cap.width, cap.height);
+      const dataUrl = cap.toDataURL('image/jpeg', 0.95);
+      closeCameraModal();
+      const img = new Image();
+      img.onload = () => loadImageElement(img);
+      img.src = dataUrl;
+    });
+
+    /* ============================
+       3. 수학 유틸 (선형/2차 회귀, 호모그래피, Catmull-Rom 곡선)
+    ============================ */
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let col = 0; col < n; col++) {
+        let maxRow = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(M[r][col]) > Math.abs(M[maxRow][col])) maxRow = r;
+        }
+        if (Math.abs(M[maxRow][col]) < 1e-12) return null;
+        [M[col], M[maxRow]] = [M[maxRow], M[col]];
+        const piv = M[col][col];
+        for (let c = col; c <= n; c++) M[col][c] /= piv;
+        for (let r = 0; r < n; r++) {
+          if (r === col) continue;
+          const factor = M[r][col];
+          for (let c = col; c <= n; c++) M[r][c] -= factor * M[col][c];
+        }
+      }
+      return M.map(row => row[n]);
+    }
+
+    function fitLine(pts, swapXY = false) {
+      // swapXY=false -> y = m*x + c, swapXY=true -> x = m*y + c
+      if (pts.length < 2) return null;
+      const runOLS = (arr) => {
+        let sx = 0, sy = 0, sxx = 0, sxy = 0;
+        for (const p of arr) {
+          const x = swapXY ? p.y : p.x;
+          const y = swapXY ? p.x : p.y;
+          sx += x; sy += y; sxx += x * x; sxy += x * y;
+        }
+        const n = arr.length;
+        const denom = n * sxx - sx * sx;
+        if (Math.abs(denom) < 1e-9) return null;
+        const m = (n * sxy - sx * sy) / denom;
+        const c = (sy - m * sx) / n;
+        return { m, c };
+      };
+      let model = runOLS(pts);
+      if (!model) return null;
+      // 1회 아웃라이어 제거 후 재적합 (손가락/노이즈 방어)
+      if (pts.length >= 6) {
+        const res = pts.map(p => {
+          const x = swapXY ? p.y : p.x;
+          const y = swapXY ? p.x : p.y;
+          return { p, err: Math.abs(y - (model.m * x + model.c)) };
+        }).sort((a, b) => a.err - b.err);
+        const keep = res.slice(0, Math.max(4, Math.floor(res.length * 0.72))).map(r => r.p);
+        model = runOLS(keep) || model;
+      }
+      return { ...model, swapXY };
+    }
+
+    function intersectLines(L1, L2) {
+      // L1: horizontal (y = m1*x + c1), L2: vertical (x = m2*y + c2)
+      if (!L1 || !L2) return null;
+      const denom = 1 - L1.m * L2.m;
+      if (Math.abs(denom) < 1e-6) return null;
+      const y = (L1.m * L2.c + L1.c) / denom;
+      const x = L2.m * y + L2.c;
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      return { x, y };
+    }
+
+    function fitQuadratic(pts) {
+      // pts: [{x, y}] -> y = a*x^2 + b*x + c
+      if (pts.length < 4) return null;
+      let s0 = pts.length, s1 = 0, s2 = 0, s3 = 0, s4 = 0, sy = 0, sxy = 0, sx2y = 0;
+      for (const p of pts) {
+        const x = p.x, x2 = x * x, y = p.y;
+        s1 += x; s2 += x2; s3 += x2 * x; s4 += x2 * x2;
+        sy += y; sxy += x * y; sx2y += x2 * y;
+      }
+      const sol = solveLinearSystem(
+        [[s4, s3, s2], [s3, s2, s1], [s2, s1, s0]],
+        [sx2y, sxy, sy]
+      );
+      if (!sol) return null;
+      return { a: sol[0], b: sol[1], c: sol[2] };
+    }
+
+    function median(arr) {
+      if (!arr.length) return 0;
+      const s = [...arr].sort((a, b) => a - b);
+      const m = Math.floor(s.length / 2);
+      return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    }
+
+    // 4개 점 Catmull-Rom 곡선 평가 (t: 0..1)
+    function evalCatmullRom4(pts, u) {
+      const p0 = pts[0], p1 = pts[1], p2 = pts[2], p3 = pts[3];
+      const pm1 = { x: 2 * p0.x - p1.x, y: 2 * p0.y - p1.y };
+      const p4 = { x: 2 * p3.x - p2.x, y: 2 * p3.y - p2.y };
+      const segs = [
+        [pm1, p0, p1, p2],
+        [p0, p1, p2, p3],
+        [p1, p2, p3, p4]
+      ];
+      const scaled = clamp(u, 0, 1) * 3;
+      const idx = Math.min(2, Math.floor(scaled));
+      const t = scaled - idx;
+      const t2 = t * t, t3 = t2 * t;
+      const [a, b, c, d] = segs[idx];
+      return {
+        x: 0.5 * ((2 * b.x) + (-a.x + c.x) * t + (2 * a.x - 5 * b.x + 4 * c.x - d.x) * t2 + (-a.x + 3 * b.x - 3 * c.x + d.x) * t3),
+        y: 0.5 * ((2 * b.y) + (-a.y + c.y) * t + (2 * a.y - 5 * b.y + 4 * c.y - d.y) * t2 + (-a.y + 3 * b.y - 3 * c.y + d.y) * t3)
+      };
+    }
+
+    // 목적지 사각형 -> 원본 사점 역 호모그래피 (3x3 행렬)
+    function computeInverseHomography(outW, outH, srcQuadPx) {
+      const dst = [
+        [0, 0], [outW - 1, 0], [outW - 1, outH - 1], [0, outH - 1]
+      ];
+      const A = [], b = [];
+      for (let i = 0; i < 4; i++) {
+        const [xd, yd] = dst[i];
+        const { x: xs, y: ys } = srcQuadPx[i];
+        A.push([xd, yd, 1, 0, 0, 0, -xd * xs, -yd * xs]);
+        b.push(xs);
+        A.push([0, 0, 0, xd, yd, 1, -xd * ys, -yd * ys]);
+        b.push(ys);
+      }
+      const h = solveLinearSystem(A, b);
+      return h ? [...h, 1] : null;
+    }
+
+    /* ============================
+       4. 사점(Quad) / 곡면(Curve) 자동 감지 및 자동 전환
+    ============================ */
+    function detectDocumentQuadAndBow(gray, dw, dh) {
+      // 가장자리 배경 밝기 vs 중앙 문서 밝기 비교
+      let bgSum = 0, bgCnt = 0;
+      const border = Math.max(2, Math.floor(Math.min(dw, dh) * 0.04));
+      for (let y = 0; y < dh; y++) {
+        for (let x = 0; x < dw; x++) {
+          if (x < border || x >= dw - border || y < border || y >= dh - border) {
+            bgSum += gray[y * dw + x];
+            bgCnt++;
+          }
+        }
+      }
+      let fgSum = 0, fgCnt = 0;
+      for (let y = Math.floor(dh * 0.3); y < Math.floor(dh * 0.7); y++) {
+        for (let x = Math.floor(dw * 0.3); x < Math.floor(dw * 0.7); x++) {
+          fgSum += gray[y * dw + x];
+          fgCnt++;
+        }
+      }
+      const bgMean = bgSum / Math.max(1, bgCnt);
+      const fgMean = fgSum / Math.max(1, fgCnt);
+      if (Math.abs(fgMean - bgMean) < 20 || fgMean <= bgMean) {
+        return null; // 배경과 뚜렷하게 분리되는 밝은 문서가 없음
+      }
+
+      // 1/2 해상도 마스크에서 최대 연결 요소(문서 종이) 추출
+      const mw = Math.max(32, Math.floor(dw / 2));
+      const mh = Math.max(32, Math.floor(dh / 2));
+      const thresh = bgMean + (fgMean - bgMean) * 0.45;
+      const mask = new Uint8Array(mw * mh);
+      for (let y = 0; y < mh; y++) {
+        for (let x = 0; x < mw; x++) {
+          const sx = Math.min(dw - 1, x * 2);
+          const sy = Math.min(dh - 1, y * 2);
+          if (gray[sy * dw + sx] >= thresh) mask[y * mw + x] = 1;
+        }
+      }
+
+      const visited = new Uint8Array(mw * mh);
+      const q = new Int32Array(mw * mh);
+      let bestArea = 0, bestLabel = -1;
+      const labels = new Int32Array(mw * mh);
+      let curLabel = 0;
+
+      for (let i = 0; i < mw * mh; i++) {
+        if (!mask[i] || visited[i]) continue;
+        curLabel++;
+        let head = 0, tail = 0;
+        q[tail++] = i;
+        visited[i] = 1;
+        labels[i] = curLabel;
+        while (head < tail) {
+          const idx = q[head++];
+          const cx = idx % mw, cy = (idx - cx) / mw;
+          if (cx > 0 && mask[idx - 1] && !visited[idx - 1]) { visited[idx - 1] = 1; labels[idx - 1] = curLabel; q[tail++] = idx - 1; }
+          if (cx < mw - 1 && mask[idx + 1] && !visited[idx + 1]) { visited[idx + 1] = 1; labels[idx + 1] = curLabel; q[tail++] = idx + 1; }
+          if (cy > 0 && mask[idx - mw] && !visited[idx - mw]) { visited[idx - mw] = 1; labels[idx - mw] = curLabel; q[tail++] = idx - mw; }
+          if (cy < mh - 1 && mask[idx + mw] && !visited[idx + mw]) { visited[idx + mw] = 1; labels[idx + mw] = curLabel; q[tail++] = idx + mw; }
+        }
+        if (tail > bestArea) { bestArea = tail; bestLabel = curLabel; }
+      }
+
+      const areaRatio = bestArea / (mw * mh);
+      if (bestLabel === -1 || areaRatio < 0.14 || areaRatio > 0.94) return null;
+
+      // 외곽 경계 픽셀 수집 & 4개 극점 탐색
+      const edgePts = [];
+      let tl = null, tr = null, br = null, bl = null;
+      let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
+
+      for (let y = 0; y < mh; y++) {
+        for (let x = 0; x < mw; x++) {
+          const idx = y * mw + x;
+          if (labels[idx] !== bestLabel) continue;
+          const isBorder = x === 0 || x === mw - 1 || y === 0 || y === mh - 1 ||
+            labels[idx - 1] !== bestLabel || labels[idx + 1] !== bestLabel ||
+            labels[idx - mw] !== bestLabel || labels[idx + mw] !== bestLabel;
+          if (!isBorder) continue;
+          const nx = x / (mw - 1), ny = y / (mh - 1);
+          edgePts.push({ x: nx, y: ny });
+          const sum = nx + ny, diff = nx - ny;
+          if (sum < minSum) { minSum = sum; tl = { x: nx, y: ny }; }
+          if (sum > maxSum) { maxSum = sum; br = { x: nx, y: ny }; }
+          if (diff > maxDiff) { maxDiff = diff; tr = { x: nx, y: ny }; }
+          if (diff < minDiff) { minDiff = diff; bl = { x: nx, y: ny }; }
+        }
+      }
+      if (!tl || !tr || !br || !bl) return null;
+
+      // 4개 변을 따라 내측 경계점을 모아 직선 피팅 및 곡률 측정
+      const gatherSidePts = (pA, pB) => {
+        const dx = pB.x - pA.x, dy = pB.y - pA.y;
+        const len2 = dx * dx + dy * dy;
+        const len = Math.sqrt(len2);
+        if (len < 0.08) return [];
+        const out = [];
+        for (const p of edgePts) {
+          const t = ((p.x - pA.x) * dx + (p.y - pA.y) * dy) / len2;
+          if (t < 0.12 || t > 0.88) continue;
+          // 직선에서 수직 거리(부호 포함)
+          const perp = ((p.x - pA.x) * (-dy) + (p.y - pA.y) * dx) / len;
+          if (Math.abs(perp) < 0.09) out.push({ x: p.x, y: p.y, t, perp });
+        }
+        return out;
+      };
+
+      const topSide = gatherSidePts(tl, tr);
+      const rightSide = gatherSidePts(tr, br);
+      const botSide = gatherSidePts(bl, br);
+      const leftSide = gatherSidePts(tl, bl);
+
+      // 직선 교점으로 정밀 사점 계산
+      const topL = fitLine(topSide, false);
+      const botL = fitLine(botSide, false);
+      const leftL = fitLine(leftSide, true);
+      const rightL = fitLine(rightSide, true);
+      const iTL = intersectLines(topL, leftL);
+      const iTR = intersectLines(topL, rightL);
+      const iBR = intersectLines(botL, rightL);
+      const iBL = intersectLines(botL, leftL);
+
+      const safeCorner = (p, fallback) => {
+        if (!p || p.x < -0.04 || p.x > 1.04 || p.y < -0.04 || p.y > 1.04) return fallback;
+        return { x: clamp(p.x, 0.005, 0.995), y: clamp(p.y, 0.005, 0.995) };
+      };
+      const quad = [
+        safeCorner(iTL, tl), safeCorner(iTR, tr),
+        safeCorner(iBR, br), safeCorner(iBL, bl)
+      ];
+
+      // 상단·하단 경계 곡률(휘어짐 정도) 계산 + 곡면 점 생성
+      const buildEdgeProfile = (sidePts, pA, pB) => {
+        if (sidePts.length < 10) return { bow: 0, pts: null };
+        const bins = 7;
+        const grouped = Array.from({ length: bins }, () => []);
+        for (const p of sidePts) {
+          const bi = clamp(Math.floor(p.t * bins), 0, bins - 1);
+          grouped[bi].push(p.perp);
+        }
+        const centers = [];
+        for (let i = 0; i < bins; i++) {
+          if (grouped[i].length >= 2) {
+            centers.push({ x: (i + 0.5) / bins, y: median(grouped[i]) });
+          }
+        }
+        if (centers.length < 5) return { bow: 0, pts: null };
+        const qFit = fitQuadratic(centers);
+        if (!qFit) return { bow: 0, pts: null };
+        const dx = pB.x - pA.x, dy = pB.y - pA.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const sampleAt = (t) => {
+          const off = qFit.a * t * t + qFit.b * t + qFit.c;
+          return {
+            x: clamp(pA.x + dx * t + nx * off, 0.005, 0.995),
+            y: clamp(pA.y + dy * t + ny * off, 0.005, 0.995)
+          };
+        };
+        const bow = Math.abs(qFit.a) * 0.25; // 중앙 휘어짐 높이
+        return {
+          bow,
+          qFit,
+          pts: [sampleAt(0), sampleAt(1 / 3), sampleAt(2 / 3), sampleAt(1)]
+        };
+      };
+
+      const topProf = buildEdgeProfile(topSide, quad[0], quad[1]);
+      const botProf = buildEdgeProfile(botSide, quad[3], quad[2]);
+      const maxEdgeBow = Math.max(topProf.bow, botProf.bow);
+
+      return {
+        quad,
+        edgeBow: maxEdgeBow,
+        topCurve: topProf.pts,
+        botCurve: botProf.pts
+      };
+    }
+
+    function analyzeTextCurvature(gray, dw, dh) {
+      // 적분 이미지로 적응형 텍스트(잉크) 이진화
+      const stride = dw + 1;
+      const integral = new Float64Array(stride * (dh + 1));
+      for (let y = 0; y < dh; y++) {
+        let rowSum = 0;
+        for (let x = 0; x < dw; x++) {
+          rowSum += gray[y * dw + x];
+          integral[(y + 1) * stride + (x + 1)] = integral[y * stride + (x + 1)] + rowSum;
+        }
+      }
+
+      const rad = Math.max(6, Math.round(Math.min(dw, dh) * 0.035));
+      const ink = new Uint8Array(dw * dh);
+      let inkMinX = dw, inkMaxX = 0, inkMinY = dh, inkMaxY = 0, inkCnt = 0;
+      const mX = Math.floor(dw * 0.04), mY = Math.floor(dh * 0.04);
+
+      for (let y = mY; y < dh - mY; y++) {
+        const y0 = Math.max(0, y - rad), y1 = Math.min(dh - 1, y + rad);
+        for (let x = mX; x < dw - mX; x++) {
+          const x0 = Math.max(0, x - rad), x1 = Math.min(dw - 1, x + rad);
+          const area = (x1 - x0 + 1) * (y1 - y0 + 1);
+          const sum = integral[(y1 + 1) * stride + (x1 + 1)]
+            - integral[y0 * stride + (x1 + 1)]
+            - integral[(y1 + 1) * stride + x0]
+            + integral[y0 * stride + x0];
+          const mean = sum / area;
+          if (gray[y * dw + x] < mean - 16) {
+            ink[y * dw + x] = 1;
+            inkCnt++;
+            if (x < inkMinX) inkMinX = x;
+            if (x > inkMaxX) inkMaxX = x;
+            if (y < inkMinY) inkMinY = y;
+            if (y > inkMaxY) inkMaxY = y;
+          }
+        }
+      }
+
+      if (inkCnt < 60) return { curved: false, linesCount: 0, textBow: 0, bounds: null, topFit: null, botFit: null };
+
+      const bounds = {
+        x0: clamp((inkMinX / dw) - 0.025, 0.01, 0.9),
+        y0: clamp((inkMinY / dh) - 0.03, 0.01, 0.9),
+        x1: clamp((inkMaxX / dw) + 0.025, 0.1, 0.99),
+        y1: clamp((inkMaxY / dh) + 0.03, 0.1, 0.99)
+      };
+
+      // 수평 RLSA 스미어링으로 같은 줄 글자를 막대 컴포넌트로 결합
+      const gap = clamp(Math.round(dw * 0.026), 3, 10);
+      const smear = new Uint8Array(ink);
+      for (let y = mY; y < dh - mY; y++) {
+        let lastX = -100;
+        const off = y * dw;
+        for (let x = mX; x < dw - mX; x++) {
+          if (ink[off + x]) {
+            if (x - lastX <= gap && x - lastX > 1) {
+              for (let k = lastX + 1; k < x; k++) smear[off + k] = 1;
+            }
+            lastX = x;
+          }
+        }
+      }
+
+      const visited = new Uint8Array(dw * dh);
+      const q = new Int32Array(dw * dh);
+      const lineFits = [];
+
+      for (let i = 0; i < dw * dh; i++) {
+        if (!smear[i] || visited[i]) continue;
+        let head = 0, tail = 0;
+        q[tail++] = i;
+        visited[i] = 1;
+        let minX = dw, maxX = 0, minY = dh, maxY = 0;
+        while (head < tail) {
+          const idx = q[head++];
+          const cx = idx % dw, cy = (idx - cx) / dw;
+          if (cx < minX) minX = cx;
+          if (cx > maxX) maxX = cx;
+          if (cy < minY) minY = cy;
+          if (cy > maxY) maxY = cy;
+          if (cx > 0 && smear[idx - 1] && !visited[idx - 1]) { visited[idx - 1] = 1; q[tail++] = idx - 1; }
+          if (cx < dw - 1 && smear[idx + 1] && !visited[idx + 1]) { visited[idx + 1] = 1; q[tail++] = idx + 1; }
+          if (cy > 0 && smear[idx - dw] && !visited[idx - dw]) { visited[idx - dw] = 1; q[tail++] = idx - dw; }
+          if (cy < dh - 1 && smear[idx + dw] && !visited[idx + dw]) { visited[idx + dw] = 1; q[tail++] = idx + dw; }
+        }
+
+        const bw = maxX - minX + 1;
+        const bh = maxY - minY + 1;
+        if (bw < dw * 0.28 || bh < 2 || bh > dh * 0.085) continue;
+
+        // 7개 가로 구간별 중앙 Y좌표로 직선 vs 2차 곡선 적합 비교
+        const bins = 7;
+        const binYs = Array.from({ length: bins }, () => []);
+        for (let k = 0; k < tail; k++) {
+          const idx = q[k];
+          const cx = idx % dw, cy = (idx - cx) / dw;
+          const bi = clamp(Math.floor(((cx - minX) / bw) * bins), 0, bins - 1);
+          binYs[bi].push(cy / dh);
+        }
+        const centers = [];
+        for (let b = 0; b < bins; b++) {
+          if (binYs[b].length >= 2) {
+            centers.push({
+              x: (minX + (b + 0.5) * (bw / bins)) / dw,
+              y: median(binYs[b])
+            });
+          }
+        }
+        if (centers.length < 5) continue;
+
+        const lin = fitLine(centers, false);
+        const quad = fitQuadratic(centers);
+        if (!lin || !quad) continue;
+
+        let linSq = 0, quadSq = 0;
+        for (const p of centers) {
+          linSq += (p.y - (lin.m * p.x + lin.c)) ** 2;
+          quadSq += (p.y - (quad.a * p.x * p.x + quad.b * p.x + quad.c)) ** 2;
+        }
+        const linRmse = Math.sqrt(linSq / centers.length);
+        const quadRmse = Math.sqrt(quadSq / centers.length);
+        const xSpan = centers[centers.length - 1].x - centers[0].x;
+        const bow = Math.abs(quad.a) * (xSpan * xSpan * 0.25);
+
+        if (quadRmse < 0.015) {
+          lineFits.push({
+            midY: median(centers.map(c => c.y)),
+            bow,
+            signedA: quad.a,
+            linRmse,
+            quadRmse,
+            improveRatio: linRmse > 1e-5 ? quadRmse / linRmse : 1,
+            quad
+          });
+        }
+      }
+
+      if (lineFits.length === 0) {
+        return { curved: false, linesCount: 0, textBow: 0, bounds, topFit: null, botFit: null };
+      }
+
+      lineFits.sort((a, b) => a.midY - b.midY);
+      const medBow = median(lineFits.map(l => l.bow));
+      const medImprove = median(lineFits.map(l => l.improveRatio));
+      // 유의미한 곡률 + 직선 대비 2차 곡선 오차가 뚜렷이 줄어든 경우에만 곡면 판정
+      const curved = medBow >= 0.0085 && medImprove <= 0.68 && lineFits.length >= 2;
+
+      const topLines = lineFits.slice(0, Math.max(1, Math.ceil(lineFits.length / 2)));
+      const botLines = lineFits.slice(Math.floor(lineFits.length / 2));
+      const avgCoeff = (arr, key) => median(arr.map(l => l.quad[key]));
+
+      return {
+        curved,
+        linesCount: lineFits.length,
+        textBow: medBow,
+        bounds,
+        topFit: { a: avgCoeff(topLines, 'a'), b: avgCoeff(topLines, 'b') },
+        botFit: { a: avgCoeff(botLines, 'a'), b: avgCoeff(botLines, 'b') }
+      };
+    }
+
+    function runAutoDetectAndSwitch() {
+      if (!sourceImage) return;
+      const origW = sourceCanvas.width, origH = sourceCanvas.height;
+      const scale = Math.min(1, 300 / Math.max(origW, origH));
+      const dw = Math.max(60, Math.round(origW * scale));
+      const dh = Math.max(60, Math.round(origH * scale));
+
+      const detCanvas = document.createElement('canvas');
+      detCanvas.width = dw;
+      detCanvas.height = dh;
+      const dCtx = detCanvas.getContext('2d', { willReadFrequently: true });
+      dCtx.drawImage(sourceCanvas, 0, 0, dw, dh);
+      const dData = dCtx.getImageData(0, 0, dw, dh).data;
+
+      const gray = new Float32Array(dw * dh);
+      for (let i = 0, p = 0; i < dData.length; i += 4, p++) {
+        gray[p] = 0.299 * dData[i] + 0.587 * dData[i + 1] + 0.114 * dData[i + 2];
+      }
+
+      const doc = detectDocumentQuadAndBow(gray, dw, dh);
+      const textInfo = analyzeTextCurvature(gray, dw, dh);
+
+      // 기본 사점 설정
+      if (doc && doc.quad) {
+        quadPts = doc.quad;
+      } else if (textInfo.bounds) {
+        const b = textInfo.bounds;
+        quadPts = [
+          { x: b.x0, y: b.y0 }, { x: b.x1, y: b.y0 },
+          { x: b.x1, y: b.y1 }, { x: b.x0, y: b.y1 }
+        ];
+      } else {
+        quadPts = [
+          { x: 0.04, y: 0.04 }, { x: 0.96, y: 0.04 },
+          { x: 0.96, y: 0.96 }, { x: 0.04, y: 0.96 }
+        ];
+      }
+
+      // 곡면 모드 전환 여부 자동 판정
+      const edgeIsCurved = !!doc && doc.edgeBow >= 0.016;
+      const textIsCurved = textInfo.curved;
+
+      if (edgeIsCurved || textIsCurved) {
+        autoDetectedMode = 'curve';
+        geoMode = 'curve';
+        if (edgeIsCurved && doc.topCurve && doc.botCurve) {
+          curvePts = { top: doc.topCurve, bot: doc.botCurve };
+          autoDetectReason = '문서 외곽 휘어짐 감지';
+        } else {
+          // 텍스트 줄 휘어짐으로부터 상·하단 4점 곡선 생성
+          const [tl, tr, br, bl] = quadPts;
+          const makeEdgeFromFit = (pA, pB, fit) => {
+            const pts = [];
+            for (let i = 0; i < 4; i++) {
+              const t = i / 3;
+              const bx = pA.x + (pB.x - pA.x) * t;
+              const by = pA.y + (pB.y - pA.y) * t;
+              const mx = (pA.x + pB.x) / 2;
+              const fMid = fit.a * mx * mx + fit.b * mx;
+              const fCur = fit.a * bx * bx + fit.b * bx;
+              const dy = clamp(fCur - fMid, -0.14, 0.14);
+              pts.push({ x: clamp(bx, 0.005, 0.995), y: clamp(by + dy, 0.005, 0.995) });
+            }
+            return pts;
+          };
+          curvePts = {
+            top: makeEdgeFromFit(tl, tr, textInfo.topFit || { a: 0, b: 0 }),
+            bot: makeEdgeFromFit(bl, br, textInfo.botFit || { a: 0, b: 0 })
+          };
+          autoDetectReason = '텍스트 줄 곡률 감지';
+        }
+      } else {
+        autoDetectedMode = 'quad';
+        geoMode = 'quad';
+        syncCurveFromQuad();
+        autoDetectReason = doc ? '평면·사다리꼴 문서 감지' : '직선 텍스트 배치 감지';
+      }
+
+      rectifiedDirty = true;
+      updateModeUI();
+      if (viewMode === 'result') rebuildRectifiedCanvas();
+      renderEditor();
+
+      const label = geoMode === 'curve' ? '곡면 인식' : '사점 인식';
+      showToast(`자동 전환: ${label} (${autoDetectReason})`);
+    }
+
+    function syncCurveFromQuad() {
+      const [tl, tr, br, bl] = quadPts;
+      const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      curvePts = {
+        top: [0, 1 / 3, 2 / 3, 1].map(t => lerp(tl, tr, t)),
+        bot: [0, 1 / 3, 2 / 3, 1].map(t => lerp(bl, br, t))
+      };
+    }
+
+    function syncQuadFromCurve() {
+      quadPts = [
+        { ...curvePts.top[0] }, { ...curvePts.top[3] },
+        { ...curvePts.bot[3] }, { ...curvePts.bot[0] }
+      ];
+    }
+
+    function updateModeUI() {
+      const isCurve = geoMode === 'curve';
+      const activeCls = isCurve
+        ? 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-400/70 shadow transition'
+        : 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-cyan-600/30 text-cyan-200 border border-cyan-400/70 shadow transition';
+      const idleCls = 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition';
+
+      els.modeQuadBtn.className = geoMode === 'quad' ? activeCls : idleCls;
+      els.modeCurveBtn.className = geoMode === 'curve' ? activeCls : idleCls;
+      els.modeIndicatorDot.className = isCurve
+        ? 'w-2.5 h-2.5 rounded-full bg-fuchsia-400'
+        : 'w-2.5 h-2.5 rounded-full bg-cyan-400';
+
+      if (sourceImage) {
+        const badgeText = isCurve ? '곡면 보정 (8점)' : '사점 보정 (4점)';
+        const prefix = geoMode === autoDetectedMode ? '자동 전환 · ' : '수동 · ';
+        els.detectedModeBadge.textContent = `${prefix}${badgeText}`;
+        els.detectedModeBadge.className = isCurve
+          ? 'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-fuchsia-400/60 text-[11px] font-bold text-fuchsia-200 backdrop-blur pointer-events-none z-10 shadow'
+          : 'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-400/60 text-[11px] font-bold text-cyan-200 backdrop-blur pointer-events-none z-10 shadow';
+        els.detectedModeBadge.classList.remove('hidden');
+
+        els.geoHintText.textContent = isCurve
+          ? '상·하단 곡선 점 8개를 드래그해 휘어진 글자 줄을 감싸세요. 확대해서 보면 더 정확합니다.'
+          : '4개 꼭짓점을 문서 모서리에 맞추세요. 확대(휠/핀치) 후 드래그하면 정밀하게 맞출 수 있습니다.';
+      }
+    }
+
+    els.modeAutoBtn.addEventListener('click', () => {
+      if (!sourceImage) return;
+      runAutoDetectAndSwitch();
+    });
+    els.modeQuadBtn.addEventListener('click', () => {
+      if (!sourceImage || geoMode === 'quad') return;
+      syncQuadFromCurve();
+      geoMode = 'quad';
+      rectifiedDirty = true;
+      updateModeUI();
+      if (viewMode === 'result') rebuildRectifiedCanvas();
+      renderEditor();
+    });
+    els.modeCurveBtn.addEventListener('click', () => {
+      if (!sourceImage || geoMode === 'curve') return;
+      syncCurveFromQuad();
+      geoMode = 'curve';
+      rectifiedDirty = true;
+      updateModeUI();
+      if (viewMode === 'result') rebuildRectifiedCanvas();
+      renderEditor();
+    });
+    els.resetGeoBtn.addEventListener('click', () => {
+      if (!sourceImage) return;
+      resetZoom();
+      runAutoDetectAndSwitch();
+    });
+
+    /* ============================
+       5. 사점(Homography) & 곡면(Spline Dewarp) 실제 정자 펴기
+    ============================ */
+    function rebuildRectifiedCanvas() {
+      if (!sourceImage || !sourceImageData) return;
+      const srcW = sourceCanvas.width;
+      const srcH = sourceCanvas.height;
+      const srcBuf = sourceImageData.data;
+
+      if (geoMode === 'quad') {
+        const pxQuad = quadPts.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
+        const wTop = Math.hypot(pxQuad[1].x - pxQuad[0].x, pxQuad[1].y - pxQuad[0].y);
+        const wBot = Math.hypot(pxQuad[2].x - pxQuad[3].x, pxQuad[2].y - pxQuad[3].y);
+        const hLeft = Math.hypot(pxQuad[3].x - pxQuad[0].x, pxQuad[3].y - pxQuad[0].y);
+        const hRight = Math.hypot(pxQuad[2].x - pxQuad[1].x, pxQuad[2].y - pxQuad[1].y);
+
+        let outW = Math.max(80, Math.round(Math.max(wTop, wBot)));
+        let outH = Math.max(80, Math.round(Math.max(hLeft, hRight)));
+        const down = Math.min(1, MAX_CANVAS_SIDE / Math.max(outW, outH));
+        outW = Math.max(80, Math.round(outW * down));
+        outH = Math.max(80, Math.round(outH * down));
+
+        const Hinv = computeInverseHomography(outW, outH, pxQuad);
+        rectifiedCanvas.width = outW;
+        rectifiedCanvas.height = outH;
+        const rCtx = rectifiedCanvas.getContext('2d');
+        if (!Hinv) {
+          rCtx.drawImage(sourceCanvas, 0, 0, outW, outH);
+          rectifiedDirty = false;
+          return;
+        }
+
+        const outImg = rCtx.createImageData(outW, outH);
+        const dst = outImg.data;
+        const [h0, h1, h2, h3, h4, h5, h6, h7] = Hinv;
+
+        for (let y = 0; y < outH; y++) {
+          let rowOff = y * outW * 4;
+          for (let x = 0; x < outW; x++) {
+            const denom = h6 * x + h7 * y + 1;
+            const xs = (h0 * x + h1 * y + h2) / denom;
+            const ys = (h3 * x + h4 * y + h5) / denom;
+            sampleBilinearWhiteBG(srcBuf, srcW, srcH, xs, ys, dst, rowOff);
+            rowOff += 4;
+          }
+        }
+        rCtx.putImageData(outImg, 0, 0);
+      } else {
+        // 곡면 펴기 (호 길이 등분 + Catmull-Rom + Bilinear 보간)
+        const topPx = curvePts.top.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
+        const botPx = curvePts.bot.map(p => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
+
+        const M = 180;
+        const topSamples = [], botSamples = [];
+        const topArc = new Float64Array(M + 1), botArc = new Float64Array(M + 1);
+        for (let i = 0; i <= M; i++) {
+          const u = i / M;
+          const pt = evalCatmullRom4(topPx, u);
+          const pb = evalCatmullRom4(botPx, u);
+          topSamples.push(pt);
+          botSamples.push(pb);
+          if (i > 0) {
+            topArc[i] = topArc[i - 1] + Math.hypot(pt.x - topSamples[i - 1].x, pt.y - topSamples[i - 1].y);
+            botArc[i] = botArc[i - 1] + Math.hypot(pb.x - botSamples[i - 1].x, pb.y - botSamples[i - 1].y);
+          }
+        }
+
+        const topLen = topArc[M], botLen = botArc[M];
+        let vDistSum = 0;
+        for (let i = 0; i <= 10; i++) {
+          const idx = Math.round((i / 10) * M);
+          vDistSum += Math.hypot(botSamples[idx].x - topSamples[idx].x, botSamples[idx].y - topSamples[idx].y);
+        }
+        let outW = Math.max(80, Math.round(Math.max(topLen, botLen)));
+        let outH = Math.max(80, Math.round(vDistSum / 11));
+        const down = Math.min(1, MAX_CANVAS_SIDE / Math.max(outW, outH));
+        outW = Math.max(80, Math.round(outW * down));
+        outH = Math.max(80, Math.round(outH * down));
+
+        const buildArcLUT = (samples, arcArr, totalLen) => {
+          const lutX = new Float32Array(outW);
+          const lutY = new Float32Array(outW);
+          let j = 0;
+          for (let x = 0; x < outW; x++) {
+            const target = (x / Math.max(1, outW - 1)) * totalLen;
+            while (j < M - 1 && arcArr[j + 1] < target) j++;
+            const segLen = Math.max(1e-6, arcArr[j + 1] - arcArr[j]);
+            const f = clamp((target - arcArr[j]) / segLen, 0, 1);
+            lutX[x] = samples[j].x + (samples[j + 1].x - samples[j].x) * f;
+            lutY[x] = samples[j].y + (samples[j + 1].y - samples[j].y) * f;
+          }
+          return { lutX, lutY };
+        };
+
+        const topLUT = buildArcLUT(topSamples, topArc, topLen);
+        const botLUT = buildArcLUT(botSamples, botArc, botLen);
+
+        rectifiedCanvas.width = outW;
+        rectifiedCanvas.height = outH;
+        const rCtx = rectifiedCanvas.getContext('2d');
+        const outImg = rCtx.createImageData(outW, outH);
+        const dst = outImg.data;
+
+        for (let y = 0; y < outH; y++) {
+          const v = y / Math.max(1, outH - 1);
+          const iv = 1 - v;
+          let rowOff = y * outW * 4;
+          for (let x = 0; x < outW; x++) {
+            const xs = iv * topLUT.lutX[x] + v * botLUT.lutX[x];
+            const ys = iv * topLUT.lutY[x] + v * botLUT.lutY[x];
+            sampleBilinearWhiteBG(srcBuf, srcW, srcH, xs, ys, dst, rowOff);
+            rowOff += 4;
+          }
+        }
+        rCtx.putImageData(outImg, 0, 0);
+      }
+
+      els.imgInfoBadge.textContent = `${rectifiedCanvas.width}×${rectifiedCanvas.height}`;
+      els.imgInfoBadge.classList.remove('hidden');
+      rectifiedDirty = false;
+    }
+
+    function sampleBilinearWhiteBG(src, srcW, srcH, x, y, dst, dOff) {
+      if (x < 0 || y < 0 || x >= srcW - 1 || y >= srcH - 1) {
+        dst[dOff] = 255; dst[dOff + 1] = 255; dst[dOff + 2] = 255; dst[dOff + 3] = 255;
+        return;
+      }
+      const x0 = Math.floor(x), y0 = Math.floor(y);
+      const fx = x - x0, fy = y - y0;
+      const fx1 = 1 - fx, fy1 = 1 - fy;
+      const i00 = (y0 * srcW + x0) * 4;
+      const i10 = i00 + 4;
+      const i01 = i00 + srcW * 4;
+      const i11 = i01 + 4;
+      const w00 = fx1 * fy1, w10 = fx * fy1, w01 = fx1 * fy, w11 = fx * fy;
+      dst[dOff] = src[i00] * w00 + src[i10] * w10 + src[i01] * w01 + src[i11] * w11;
+      dst[dOff + 1] = src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11;
+      dst[dOff + 2] = src[i00 + 2] * w00 + src[i10 + 2] * w10 + src[i01 + 2] * w01 + src[i11 + 2] * w11;
+      dst[dOff + 3] = 255;
+    }
+
+    /* ============================
+       6. 인터랙티브 캔버스 렌더링 + 확대/축소 + 이동 + 핸들 드래그
+    ============================ */
+    let viewW = 1, viewH = 1;
+    function resizeEditorCanvas() {
+      const rect = els.dropZone.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = rect.width;
+      viewH = rect.height;
+      els.editorCanvas.width = Math.round(viewW * dpr);
+      els.editorCanvas.height = Math.round(viewH * dpr);
+      const ctx = els.editorCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const ro = new ResizeObserver(() => {
+      if (sourceImage && !els.tabPanelImage.classList.contains('hidden')) {
+        resizeEditorCanvas();
+        renderEditor();
+      }
+    });
+    ro.observe(els.dropZone);
+
+    function getActiveCanvas() {
+      if (viewMode === 'result') {
+        if (rectifiedDirty) rebuildRectifiedCanvas();
+        return rectifiedCanvas;
+      }
+      return sourceCanvas;
+    }
+
+    function getDrawTransform() {
+      const c = getActiveCanvas();
+      const iw = c.width || 1, ih = c.height || 1;
+      const pad = 18;
+      const baseScale = Math.min((viewW - pad * 2) / iw, (viewH - pad * 2) / ih);
+      const scale = Math.max(0.05, baseScale * zoom);
+      const dw = iw * scale, dh = ih * scale;
+      // 과도한 화면 이탈 방지
+      const maxPanX = Math.max(60, dw * 0.65);
+      const maxPanY = Math.max(60, dh * 0.65);
+      panX = clamp(panX, -maxPanX, maxPanX);
+      panY = clamp(panY, -maxPanY, maxPanY);
+      const ox = viewW / 2 + panX - dw / 2;
+      const oy = viewH / 2 + panY - dh / 2;
+      return { ox, oy, dw, dh, iw, ih, scale };
+    }
+
+    function renderEditor() {
+      if (!sourceImage) return;
+      const ctx = els.editorCanvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+
+      const c = getActiveCanvas();
+      const { ox, oy, dw, dh } = getDrawTransform();
+
+      // 이미지 그림자 및 본체
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 16;
+      ctx.drawImage(c, ox, oy, dw, dh);
+      ctx.restore();
+
+      const toSX = (nx) => ox + nx * dw;
+      const toSY = (ny) => oy + ny * dh;
+
+      if (viewMode === 'result') {
+        // 정자 변환 결과 수평 확인선 표시
+        if (els.showGuideChk.checked) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          const step = Math.max(24, Math.min(48, dh / 10));
+          for (let y = oy + step; y < oy + dh; y += step) {
+            ctx.beginPath();
+            ctx.moveTo(ox, y);
+            ctx.lineTo(ox + dw, y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        return;
+      }
+
+      // 영역 조정 오버레이 (사점 4점 또는 곡면 8점)
+      if (geoMode === 'quad') {
+        const sPts = quadPts.map(p => ({ x: toSX(p.x), y: toSY(p.y) }));
+        // 반투명 내부 & 테두리
+        ctx.save();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.10)';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(sPts[0].x, sPts[0].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(sPts[i].x, sPts[i].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // 내부 3등분 수평 보조 격자
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        for (let k = 1; k <= 2; k++) {
+          const t = k / 3;
+          ctx.beginPath();
+          ctx.moveTo(sPts[0].x + (sPts[3].x - sPts[0].x) * t, sPts[0].y + (sPts[3].y - sPts[0].y) * t);
+          ctx.lineTo(sPts[1].x + (sPts[2].x - sPts[1].x) * t, sPts[1].y + (sPts[2].y - sPts[1].y) * t);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        const labels = ['1', '2', '3', '4'];
+        sPts.forEach((p, idx) => drawHandle(ctx, p.x, p.y, '#0ea5e9', labels[idx]));
+      } else {
+        const N = 40;
+        const topLine = [], botLine = [];
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          const pt = evalCatmullRom4(curvePts.top, u);
+          const pb = evalCatmullRom4(curvePts.bot, u);
+          topLine.push({ x: toSX(pt.x), y: toSY(pt.y) });
+          botLine.push({ x: toSX(pb.x), y: toSY(pb.y) });
+        }
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(217, 70, 239, 0.10)';
+        ctx.beginPath();
+        ctx.moveTo(topLine[0].x, topLine[0].y);
+        for (let i = 1; i <= N; i++) ctx.lineTo(topLine[i].x, topLine[i].y);
+        for (let i = N; i >= 0; i--) ctx.lineTo(botLine[i].x, botLine[i].y);
+        ctx.closePath();
+        ctx.fill();
+
+        // 중간 등분 곡선 (곡률 정렬 확인)
+        ctx.strokeStyle = 'rgba(217, 70, 239, 0.4)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        for (let k = 1; k <= 2; k++) {
+          const v = k / 3;
+          ctx.beginPath();
+          for (let i = 0; i <= N; i++) {
+            const x = topLine[i].x + (botLine[i].x - topLine[i].x) * v;
+            const y = topLine[i].y + (botLine[i].y - topLine[i].y) * v;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // 상단·하단 외곽 곡선 & 좌우 연결선
+        ctx.strokeStyle = '#e879f9';
+        ctx.lineWidth = 2.4;
+        [topLine, botLine].forEach(arr => {
+          ctx.beginPath();
+          ctx.moveTo(arr[0].x, arr[0].y);
+          for (let i = 1; i <= N; i++) ctx.lineTo(arr[i].x, arr[i].y);
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.moveTo(topLine[0].x, topLine[0].y);
+        ctx.lineTo(botLine[0].x, botLine[0].y);
+        ctx.moveTo(topLine[N].x, topLine[N].y);
+        ctx.lineTo(botLine[N].x, botLine[N].y);
+        ctx.stroke();
+        ctx.restore();
+
+        curvePts.top.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#d946ef', `T${idx + 1}`));
+        curvePts.bot.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#a855f7', `B${idx + 1}`));
+      }
+    }
+
+    function drawHandle(ctx, x, y, color, label) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, 12, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, y + 0.5);
+      ctx.restore();
+    }
+
+    function updateZoomLabel() {
+      els.zoomLabelBtn.textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    function setZoomCentered(newZoom, pivotX = viewW / 2, pivotY = viewH / 2) {
+      const target = clamp(newZoom, MIN_ZOOM, MAX_ZOOM);
+      const ratio = target / zoom;
+      panX = (pivotX - viewW / 2) - (pivotX - viewW / 2 - panX) * ratio;
+      panY = (pivotY - viewH / 2) - (pivotY - viewH / 2 - panY) * ratio;
+      zoom = target;
+      updateZoomLabel();
+      renderEditor();
+    }
+
+    function resetZoom() {
+      zoom = 1.0;
+      panX = 0;
+      panY = 0;
+      updateZoomLabel();
+      renderEditor();
+    }
+
+    els.zoomInBtn.addEventListener('click', () => setZoomCentered(zoom * 1.25));
+    els.zoomOutBtn.addEventListener('click', () => setZoomCentered(zoom / 1.25));
+    els.zoomFitBtn.addEventListener('click', resetZoom);
+    els.zoomLabelBtn.addEventListener('click', resetZoom);
+
+    // 영역 조정 <-> 보정 결과 보기 전환
+    function setViewMode(mode) {
+      viewMode = mode;
+      const isEdit = mode === 'edit';
+      els.viewEditBtn.className = isEdit
+        ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition'
+        : 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition';
+      els.viewResultBtn.className = !isEdit
+        ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-emerald-600 text-white disabled:opacity-40 transition'
+        : 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition';
+      if (!isEdit && rectifiedDirty) rebuildRectifiedCanvas();
+      renderEditor();
+    }
+    els.viewEditBtn.addEventListener('click', () => setViewMode('edit'));
+    els.viewResultBtn.addEventListener('click', () => setViewMode('result'));
+    els.showGuideChk.addEventListener('change', renderEditor);
+
+    // 마우스 휠 확대/축소
+    els.editorCanvas.addEventListener('wheel', (e) => {
+      if (!sourceImage) return;
+      e.preventDefault();
+      const rect = els.editorCanvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+      setZoomCentered(zoom * factor, px, py);
+    }, { passive: false });
+
+    function findNearestHandle(sx, sy) {
+      if (viewMode !== 'edit') return null;
+      const { ox, oy, dw, dh } = getDrawTransform();
+      const hitRadius = 28; // 모바일 터치 배려
+      let best = null, bestDist = hitRadius;
+      const check = (pt, meta) => {
+        const d = Math.hypot(ox + pt.x * dw - sx, oy + pt.y * dh - sy);
+        if (d < bestDist) { bestDist = d; best = meta; }
+      };
+      if (geoMode === 'quad') {
+        quadPts.forEach((p, idx) => check(p, { type: 'quad', index: idx }));
+      } else {
+        curvePts.top.forEach((p, idx) => check(p, { type: 'curve', edge: 'top', index: idx }));
+        curvePts.bot.forEach((p, idx) => check(p, { type: 'curve', edge: 'bot', index: idx }));
+      }
+      return best;
+    }
+
+    els.editorCanvas.addEventListener('pointerdown', (e) => {
+      if (!sourceImage) return;
+      els.editorCanvas.setPointerCapture(e.pointerId);
+      const rect = els.editorCanvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      activePointers.set(e.pointerId, { x: sx, y: sy });
+
+      if (activePointers.size === 2) {
+        dragHandle = null;
+        panStart = null;
+        const pts = Array.from(activePointers.values());
+        pinchStart = {
+          dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1,
+          midX: (pts[0].x + pts[1].x) / 2,
+          midY: (pts[0].y + pts[1].y) / 2,
+          zoom, panX, panY
+        };
+        return;
+      }
+
+      const handle = findNearestHandle(sx, sy);
+      if (handle) {
+        dragHandle = handle;
+      } else {
+        panStart = { x: sx, y: sy, panX, panY };
+      }
+    });
+
+    els.editorCanvas.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      const rect = els.editorCanvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      activePointers.set(e.pointerId, { x: sx, y: sy });
+
+      // 두 손가락 핀치 확대/축소 + 이동
+      if (activePointers.size === 2 && pinchStart) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        const newZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), MIN_ZOOM, MAX_ZOOM);
+        const ratio = newZoom / pinchStart.zoom;
+        panX = (midX - viewW / 2) - (pinchStart.midX - viewW / 2 - pinchStart.panX) * ratio;
+        panY = (midY - viewH / 2) - (pinchStart.midY - viewH / 2 - pinchStart.panY) * ratio;
+        zoom = newZoom;
+        updateZoomLabel();
+        renderEditor();
+        return;
+      }
+
+      if (dragHandle) {
+        const { ox, oy, dw, dh } = getDrawTransform();
+        const nx = clamp((sx - ox) / dw, 0.002, 0.998);
+        const ny = clamp((sy - oy) / dh, 0.002, 0.998);
+        if (dragHandle.type === 'quad') {
+          quadPts[dragHandle.index] = { x: nx, y: ny };
+        } else {
+          curvePts[dragHandle.edge][dragHandle.index] = { x: nx, y: ny };
+        }
+        rectifiedDirty = true;
+        renderEditor();
+      } else if (panStart) {
+        panX = panStart.panX + (sx - panStart.x);
+        panY = panStart.panY + (sy - panStart.y);
+        renderEditor();
+      }
+    });
+
+    const releasePointer = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStart = null;
+      if (activePointers.size === 0) {
+        dragHandle = null;
+        panStart = null;
+      }
+    };
+    els.editorCanvas.addEventListener('pointerup', releasePointer);
+    els.editorCanvas.addEventListener('pointercancel', releasePointer);
+
+    /* ============================
+       7. OCR 실행 (보정된 rectifiedCanvas 전달)
+    ============================ */
+    function collectOcrWords(data) {
+      if (Array.isArray(data?.words) && data.words.length > 0) return data.words;
+      const out = [];
+      if (Array.isArray(data?.blocks)) {
+        for (const blk of data.blocks) {
+          for (const par of blk.paragraphs || []) {
+            for (const line of par.lines || []) {
+              for (const w of line.words || []) out.push(w);
+            }
+          }
+        }
+      }
+      return out;
+    }
+
+    async function runOCR() {
+      if (!sourceImage) return;
+      const lang = els.ocrLangSelect.value;
+
+      els.ocrOverlay.classList.remove('hidden');
+      els.runOcrBtn.disabled = true;
+      els.ocrStatusText.textContent = '사점·곡면 보정 이미지 생성 중...';
+      els.ocrProgressBar.style.width = '5%';
+      els.ocrProgressPct.textContent = '5%';
+      setStatus('보정·OCR 중');
+
+      await new Promise(r => setTimeout(r, 20));
+      if (rectifiedDirty) rebuildRectifiedCanvas();
+
+      try {
+        const result = await Tesseract.recognize(rectifiedCanvas, lang, {
+          logger: (m) => {
+            if (m.status === 'recognizing text') {
+              const pct = Math.round((m.progress || 0) * 100);
+              els.ocrStatusText.textContent = '보정된 이미지에서 글자 추출 중...';
+              els.ocrProgressBar.style.width = `${pct}%`;
+              els.ocrProgressPct.textContent = `${pct}%`;
+            } else if (m.status) {
+              els.ocrStatusText.textContent = m.status;
+            }
+          }
+        });
+
+        ocrLowConfSet = new Set();
+        const ocrWords = collectOcrWords(result.data);
+        const goodSeen = new Set();
+        for (const w of ocrWords) {
+          const clean = (w.text || '').replace(/[^A-Za-z]/g, '').toLowerCase();
+          if (clean && (w.confidence ?? 100) >= 55) goodSeen.add(clean);
+        }
+        for (const w of ocrWords) {
+          const clean = (w.text || '').replace(/[^A-Za-z]/g, '').toLowerCase();
+          if (clean && !goodSeen.has(clean) && (w.confidence ?? 100) < 45) ocrLowConfSet.add(clean);
+        }
+
+        const rawText = (result.data?.text || '').trim();
+        els.rawTextArea.value = rawText;
+        updateTabBadges();
+
+        extractEnglishWords(rawText, { useOcrConfidence: true });
+        switchTab('text');
+        showToast('추출 완료! 단어장 탭에서 사전 뜻 자동 연동이 진행 중입니다.');
+        runAutoDictionaryLookup();
+      } catch (err) {
+        console.error(err);
+        showToast('OCR 추출 중 오류가 발생했습니다.');
+        setStatus('오류');
+      } finally {
+        els.ocrOverlay.classList.add('hidden');
+        els.runOcrBtn.disabled = false;
+      }
+    }
+    els.runOcrBtn.addEventListener('click', runOCR);
+
+    /* ============================
+       8. 추출 텍스트 탭 제어
+    ============================ */
+    els.rawTextArea.addEventListener('input', updateTabBadges);
+    els.copyRawBtn.addEventListener('click', async () => {
+      if (!els.rawTextArea.value.trim()) return showToast('복사할 텍스트가 없습니다.');
+      try {
+        await navigator.clipboard.writeText(els.rawTextArea.value);
+        showToast('추출된 텍스트를 복사했습니다.');
+      } catch { showToast('클립보드 복사에 실패했습니다.'); }
+    });
+    els.clearRawBtn.addEventListener('click', () => {
+      els.rawTextArea.value = '';
+      ocrLowConfSet.clear();
+      updateTabBadges();
+      showToast('텍스트를 비웠습니다.');
+    });
+    els.reparseToVocabBtn.addEventListener('click', () => {
+      ocrLowConfSet.clear();
+      extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
+      switchTab('vocab');
+      runAutoDictionaryLookup();
+    });
+
+    /* ============================
+       9. 엄격한 철자·오타 판별 & 난이도 계산
+    ============================ */
+    function isLikelyOcrTypo(word) {
+      const w = word.toLowerCase();
+      if (w.length < 2) return true;
+      if (!/[aeiouy]/.test(w)) return true;
+      if (/(.)\1\1/.test(w)) return true;
+      if (/[^aeiouy]{5,}/.test(w) || /[aeiou]{4,}/.test(w)) return true;
+      if (/q(?!u)/.test(w) && !/^(iraq|qat|qatar|faq)$/.test(w)) return true;
+      if (w.length === 2 && !VALID_TWO_LETTER.has(w)) return true;
+      if (/(vv|jj|qq|xx|zx|qz|qj|jx)/.test(w)) return true;
+      return false;
+    }
+
+    function estimateWordLevel(word, freq = null) {
+      const w = word.toLowerCase();
+      if (LEVEL1_WORDS.has(w)) return 1;
+      if (typeof freq === 'number' && !Number.isNaN(freq)) {
+        if (freq >= 150) return 1;
+        if (freq >= 40) return 2;
+        if (freq >= 10) return 3;
+        if (freq >= 2) return 4;
+        return 5;
+      }
+      let score = w.length <= 4 ? 1 : w.length <= 6 ? 2 : w.length <= 8 ? 3 : w.length <= 10 ? 4 : 5;
+      if (w.length >= 7 && ACADEMIC_SUFFIXES.test(w)) score = Math.min(5, score + 1);
+      if (w.length >= 6 && /[qxz]/.test(w)) score = Math.min(5, score + 1);
+      return Math.max(1, Math.min(5, score));
+    }
+
+    function updateRemovedBadge() {
+      if (removedAutoCount > 0) {
+        els.removedTypoBadge.textContent = `오타 ${removedAutoCount}개 제거`;
+        els.removedTypoBadge.classList.remove('hidden');
+      } else {
+        els.removedTypoBadge.classList.add('hidden');
+      }
+    }
+
+    function extractEnglishWords(text, { useOcrConfidence = false } = {}) {
+      const minLen = parseInt(els.minLenSelect.value, 10) || 2;
+      const excludeFunc = els.excludeFuncWordsChk.checked;
+      const removeTypos = els.removeTyposChk.checked;
+      const toLower = els.lowercaseChk.checked;
+
+      const normalized = text.replace(/([A-Za-z])-\s*\r?\n\s*([A-Za-z])/g, '$1$2');
+      const tokens = normalized.match(/[A-Za-z0-9]+/g) || [];
+      const map = new Map();
+      let order = 0, removed = 0;
+
+      for (const tok of tokens) {
+        if (/\d/.test(tok) || tok.length < minLen) continue;
+        const lower = tok.toLowerCase();
+        if (excludeFunc && FUNCTION_WORDS.has(lower)) continue;
+        if (removeTypos && useOcrConfidence && ocrLowConfSet.has(lower)) { removed++; continue; }
+        if (removeTypos && isLikelyOcrTypo(tok)) { removed++; continue; }
+        if (removeTypos && dictCache.has(lower) && !dictCache.get(lower).valid && !dictCache.get(lower).networkError) { removed++; continue; }
+
+        const key = toLower ? lower : tok;
+        if (map.has(key)) {
+          map.get(key).count += 1;
+        } else {
+          const cached = dictCache.get(lower);
+          const hasCache = !!cached && !cached.networkError;
+          map.set(key, {
+            word: key,
+            count: 1,
+            order: order++,
+            level: estimateWordLevel(key, hasCache ? cached.freq : null),
+            meaning: hasCache ? cached.meaning : '',
+            verified: hasCache ? cached.valid : null,
+            status: hasCache ? 'done' : 'pending'
+          });
+        }
+      }
+
+      vocabList = Array.from(map.values());
+      removedAutoCount = removed;
+      updateRemovedBadge();
+      updateTabBadges();
+      renderTable();
+    }
+
+    /* ============================
+       10. 사전 자동 연동 (Datamuse + FreeDict + MyMemory)
+    ============================ */
+    function decodeHtmlEntities(str) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = str;
+      return txt.value;
+    }
+
+    function getLemmaCandidates(lower) {
+      const cands = new Set();
+      if (lower.length > 4 && lower.endsWith('ies')) cands.add(lower.slice(0, -3) + 'y');
+      if (lower.length > 4 && lower.endsWith('es')) cands.add(lower.slice(0, -2));
+      if (lower.length > 3 && lower.endsWith('s') && !lower.endsWith('ss')) cands.add(lower.slice(0, -1));
+      if (lower.length > 4 && lower.endsWith('ied')) cands.add(lower.slice(0, -3) + 'y');
+      if (lower.length > 4 && lower.endsWith('ed')) {
+        cands.add(lower.slice(0, -2));
+        cands.add(lower.slice(0, -1));
+        if (lower.length > 5 && lower[lower.length - 3] === lower[lower.length - 4]) cands.add(lower.slice(0, -3));
+      }
+      if (lower.length > 5 && lower.endsWith('ing')) {
+        cands.add(lower.slice(0, -3));
+        cands.add(lower.slice(0, -3) + 'e');
+        if (lower.length > 6 && lower[lower.length - 4] === lower[lower.length - 5]) cands.add(lower.slice(0, -4));
+      }
+      if (lower.length > 4 && lower.endsWith('ly')) cands.add(lower.slice(0, -2));
+      if (lower.length > 4 && lower.endsWith('ier')) cands.add(lower.slice(0, -3) + 'y');
+      if (lower.length > 4 && lower.endsWith('iest')) cands.add(lower.slice(0, -4) + 'y');
+      if (lower.length > 4 && lower.endsWith('er')) cands.add(lower.slice(0, -2));
+      if (lower.length > 5 && lower.endsWith('est')) cands.add(lower.slice(0, -3));
+      cands.delete(lower);
+      return Array.from(cands).filter(c => c.length >= 2).slice(0, 3);
+    }
+
+    function parseFreeDictMeaning(data) {
+      const entries = Array.isArray(data) ? data : [];
+      const parts = [];
+      for (const entry of entries) {
+        for (const m of entry.meanings || []) {
+          const posLabel = POS_KO[m.partOfSpeech] || m.partOfSpeech || '';
+          const defs = (m.definitions || []).map(d => (d.definition || '').trim()).filter(Boolean).slice(0, 2);
+          if (defs.length > 0) parts.push(`${posLabel ? `[${posLabel}] ` : ''}${defs.join('; ')}`);
+          if (parts.length >= 2) break;
+        }
+        if (parts.length >= 2) break;
+      }
+      return parts.join(' | ');
+    }
+
+    async function fetchFreeDict(word) {
+      const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+      if (res.status === 404) return { ok: false, notFound: true, meaning: '' };
+      if (!res.ok) return { ok: false, notFound: false, meaning: '' };
+      return { ok: true, notFound: false, meaning: parseFreeDictMeaning(await res.json()) };
+    }
+
+    async function fetchDatamuseCheck(word) {
+      const res = await fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(word)}&md=f&max=1`);
+      if (!res.ok) return { ok: false, exactMatch: false, freq: null };
+      const first = (await res.json())?.[0];
+      if (!first || first.word?.toLowerCase() !== word) return { ok: true, exactMatch: false, freq: null };
+      const fTag = (first.tags || []).find(t => t.startsWith('f:'));
+      const freq = fTag ? parseFloat(fTag.slice(2)) : null;
+      return { ok: true, exactMatch: true, freq: Number.isFinite(freq) ? freq : null };
+    }
+
+    async function fetchKoreanGloss(word) {
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|ko`);
+        if (!res.ok) return '';
+        const data = await res.json();
+        const rawMain = decodeHtmlEntities((data?.responseData?.translatedText || '').trim());
+        const glosses = [];
+        const isCleanKor = (s) => s && !/MYMEMORY WARNING/i.test(s) && /[가-힣]/.test(s) && s.toLowerCase() !== word && s.length <= 40;
+        if (isCleanKor(rawMain)) glosses.push(rawMain);
+        if (Array.isArray(data?.matches)) {
+          for (const m of data.matches) {
+            if ((m.quality ?? 0) < 60) continue;
+            const tr = decodeHtmlEntities((m.translation || '').trim());
+            if (isCleanKor(tr) && !glosses.includes(tr)) glosses.push(tr);
+            if (glosses.length >= 3) break;
+          }
+        }
+        return glosses.join(', ');
+      } catch { return ''; }
+    }
+
+    async function lookupWordFull(word) {
+      const lower = word.toLowerCase();
+      if (dictCache.has(lower) && !dictCache.get(lower).networkError) return dictCache.get(lower);
+
+      let freeRes = { ok: false, notFound: false, meaning: '' };
+      let dmRes = { ok: false, exactMatch: false, freq: null };
+      let netErrCount = 0;
+
+      await Promise.all([
+        fetchFreeDict(lower).then(r => { freeRes = r; }).catch(() => { netErrCount++; }),
+        fetchDatamuseCheck(lower).then(r => { dmRes = r; }).catch(() => { netErrCount++; })
+      ]);
+
+      if (netErrCount === 2) {
+        const resObj = { valid: true, meaning: '', freq: null, networkError: true };
+        dictCache.set(lower, resObj);
+        return resObj;
+      }
+
+      let valid = true;
+      let engMeaning = freeRes.meaning;
+      if (freeRes.notFound) {
+        if (dmRes.ok && !dmRes.exactMatch) {
+          valid = false;
+        } else if (dmRes.ok && dmRes.exactMatch && dmRes.freq !== null && dmRes.freq < 0.05) {
+          valid = false;
+        } else if (dmRes.ok && dmRes.exactMatch) {
+          for (const lemma of getLemmaCandidates(lower)) {
+            try {
+              const lRes = await fetchFreeDict(lemma);
+              if (lRes.ok && lRes.meaning) { engMeaning = lRes.meaning; break; }
+            } catch {}
+          }
+        }
+      }
+
+      const korMeaning = valid ? await fetchKoreanGloss(lower) : '';
+      const fullMeaning = [korMeaning, engMeaning].filter(Boolean).join(' · ');
+      const result = { valid, meaning: fullMeaning || (valid ? '사전 뜻 없음' : ''), freq: dmRes.freq, networkError: false };
+      dictCache.set(lower, result);
+      return result;
+    }
+
+    async function runAutoDictionaryLookup({ force = false } = {}) {
+      const runId = ++lookupRunId;
+      const targets = vocabList.filter(item => force || item.status !== 'done');
+      if (targets.length === 0) {
+        els.dictProgressWrap.classList.add('hidden');
+        setStatus('완료');
+        return;
+      }
+
+      targets.forEach(t => { t.status = 'loading'; });
+      renderTable();
+
+      els.dictProgressWrap.classList.remove('hidden');
+      els.dictProgressBar.style.width = '0%';
+      els.dictProgressCount.textContent = `0/${targets.length}`;
+      setStatus('사전 조회 중');
+
+      const removeTypos = els.removeTyposChk.checked;
+      let done = 0, removedHere = 0, cursor = 0;
+
+      const worker = async () => {
+        while (cursor < targets.length) {
+          if (runId !== lookupRunId) return;
+          const item = targets[cursor++];
+          els.dictProgressText.textContent = `'${item.word}' 사전 뜻 연동 및 철자 검수 중...`;
+          const info = await lookupWordFull(item.word);
+          if (runId !== lookupRunId) return;
+
+          if (!info.networkError) {
+            item.verified = info.valid;
+            item.level = estimateWordLevel(item.word, info.freq);
+            item.meaning = info.meaning;
+            item.status = 'done';
+            if (!info.valid && removeTypos) {
+              vocabList = vocabList.filter(v => v.word !== item.word);
+              removedHere++;
+              removedAutoCount++;
+              updateRemovedBadge();
+            }
+          } else {
+            item.status = 'failed';
+            item.meaning = '네트워크 오류 (재조회 필요)';
+          }
+
+          done++;
+          els.dictProgressBar.style.width = `${Math.round((done / targets.length) * 100)}%`;
+          els.dictProgressCount.textContent = `${done}/${targets.length}`;
+          updateTabBadges();
+          renderTable();
+          await new Promise(r => setTimeout(r, 80));
+        }
+      };
+
+      await Promise.all(Array.from({ length: Math.min(3, targets.length) }, worker));
+      if (runId !== lookupRunId) return;
+      els.dictProgressWrap.classList.add('hidden');
+      setStatus('완료');
+      showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '사전 뜻 자동 연동이 완료되었습니다.');
+    }
+
+    els.recheckDictBtn.addEventListener('click', () => {
+      dictCache.clear();
+      runAutoDictionaryLookup({ force: true });
+    });
+
+    /* ============================
+       11. 난이도 한 줄 좌우 슬라이더
+    ============================ */
+    function updateLevelFilterButtons() {
+      const isAll = selectedLevels.size === 5;
+      els.levelSlider.querySelectorAll('.lv-filter-btn').forEach(btn => {
+        const lv = btn.dataset.lv;
+        if (lv === 'all') {
+          btn.className = isAll
+            ? 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white border border-cyan-400/60 transition'
+            : 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
+        } else {
+          const num = parseInt(lv, 10);
+          const active = !isAll && selectedLevels.has(num);
+          btn.className = active
+            ? `lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold border ring-1 ring-white/70 ${LEVEL_BADGE_CLS[num]} transition`
+            : 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-400 border border-slate-700 hover:bg-slate-700 transition';
+        }
+      });
+    }
+
+    let sliderDragging = false, sliderMoved = false, sliderStartX = 0, sliderStartScroll = 0;
+    els.levelSlider.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      sliderDragging = true; sliderMoved = false; sliderStartX = e.clientX; sliderStartScroll = els.levelSlider.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!sliderDragging) return;
+      const dx = e.clientX - sliderStartX;
+      if (Math.abs(dx) > 4) sliderMoved = true;
+      els.levelSlider.scrollLeft = sliderStartScroll - dx;
+    });
+    window.addEventListener('pointerup', () => { sliderDragging = false; });
+    els.levelSlider.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && els.levelSlider.scrollWidth > els.levelSlider.clientWidth) {
+        e.preventDefault();
+        els.levelSlider.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    els.levelSlider.querySelectorAll('.lv-filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (sliderMoved) { e.preventDefault(); sliderMoved = false; return; }
+        const lv = btn.dataset.lv;
+        if (lv === 'all') {
+          selectedLevels = new Set([1, 2, 3, 4, 5]);
+        } else {
+          const num = parseInt(lv, 10);
+          if (selectedLevels.size === 5) selectedLevels = new Set([num]);
+          else if (selectedLevels.has(num)) {
+            selectedLevels.delete(num);
+            if (selectedLevels.size === 0) selectedLevels = new Set([1, 2, 3, 4, 5]);
+          } else selectedLevels.add(num);
+        }
+        updateLevelFilterButtons();
+        renderTable();
+      });
+    });
+
+    /* ============================
+       12. 단어장 필터/정렬/렌더링/내보내기
+    ============================ */
+    [els.minLenSelect, els.excludeFuncWordsChk, els.removeTyposChk, els.lowercaseChk].forEach(el => {
+      el.addEventListener('change', () => {
+        extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
+        if (vocabList.some(v => v.status !== 'done')) runAutoDictionaryLookup();
+      });
+    });
+    els.sortSelect.addEventListener('change', renderTable);
+
+    function getFilteredVocabList() {
+      const filtered = vocabList.filter(item => selectedLevels.has(item.level));
+      const sortMode = els.sortSelect.value;
+      if (sortMode === 'levelDesc') filtered.sort((a, b) => b.level - a.level || a.word.localeCompare(b.word));
+      else if (sortMode === 'levelAsc') filtered.sort((a, b) => a.level - b.level || a.word.localeCompare(b.word));
+      else if (sortMode === 'alpha') filtered.sort((a, b) => a.word.toLowerCase().localeCompare(b.word.toLowerCase()));
+      else if (sortMode === 'freq') filtered.sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
+      else filtered.sort((a, b) => a.order - b.order);
+      return filtered;
+    }
+
+    function renderTable() {
+      const sorted = getFilteredVocabList();
+      els.wordCountBadge.textContent = `${sorted.length}/${vocabList.length}`;
+      if (sorted.length === 0) {
+        els.vocabTableBody.innerHTML = `<tr><td colspan="5" class="py-16 px-4 text-center text-slate-500 whitespace-normal">표시할 영어 단어가 없습니다. 이미지를 추출하거나 필터를 조정해 보세요.</td></tr>`;
+        return;
+      }
+
+      els.vocabTableBody.innerHTML = '';
+      sorted.forEach((item) => {
+        const lvCls = LEVEL_BADGE_CLS[item.level] || LEVEL_BADGE_CLS[3];
+        let meaningHtml = '';
+        if (item.status === 'loading' || item.status === 'pending') {
+          meaningHtml = `<span class="inline-flex items-center gap-1.5 text-fuchsia-300/80 text-xs"><span class="w-3 h-3 border border-fuchsia-400 border-t-transparent rounded-full animate-spin"></span>사전 조회 중...</span>`;
+        } else if (item.status === 'failed') {
+          meaningHtml = `<span class="text-amber-300/80 text-xs">${escapeHtml(item.meaning || '조회 실패')}</span>`;
+        } else {
+          meaningHtml = `<span class="text-slate-100 select-text">${escapeHtml(item.meaning || '사전 뜻 없음')}</span>`;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = 'group hover:bg-slate-800/50 transition';
+        tr.innerHTML = `
+          <td class="sticky left-0 z-10 bg-slate-900 group-hover:bg-slate-800/95 border-r border-slate-800/80 py-2.5 px-3 font-mono font-semibold text-cyan-300 whitespace-nowrap select-text">${escapeHtml(item.word)}</td>
+          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs font-mono font-bold ${lvCls}">${item.level}</span>
+          </td>
+          <td class="py-2.5 px-2.5 text-center font-mono text-slate-400 whitespace-nowrap">${item.count}</td>
+          <td class="py-2.5 px-3.5 whitespace-nowrap">${meaningHtml}</td>
+          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
+            <button type="button" data-del="${escapeAttr(item.word)}" class="del-btn text-slate-500 hover:text-rose-400 font-bold px-2 py-0.5 rounded transition" title="삭제">✕</button>
+          </td>
+        `;
+        els.vocabTableBody.appendChild(tr);
+      });
+
+      els.vocabTableBody.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          vocabList = vocabList.filter(v => v.word !== e.currentTarget.dataset.del);
+          updateTabBadges();
+          renderTable();
+        });
+      });
+    }
+
+    els.addWordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const raw = els.newWordInput.value.trim().replace(/[^A-Za-z]/g, '');
+      if (!raw) return showToast('추가할 영어 단어를 입력해 주세요.');
+      if (els.removeTyposChk.checked && isLikelyOcrTypo(raw)) return showToast('철자 오류로 보이는 단어는 추가할 수 없습니다.');
+
+      const word = els.lowercaseChk.checked ? raw.toLowerCase() : raw;
+      const existing = vocabList.find(v => v.word.toLowerCase() === word.toLowerCase());
+      if (existing) {
+        existing.count += 1;
+        els.newWordInput.value = '';
+        renderTable();
+        return showToast(`'${word}' 빈도가 증가했습니다.`);
+      }
+
+      const entry = { word, count: 1, order: vocabList.length, level: estimateWordLevel(word), meaning: '', verified: null, status: 'loading' };
+      vocabList.push(entry);
+      els.newWordInput.value = '';
+      updateTabBadges();
+      renderTable();
+
+      const info = await lookupWordFull(word);
+      if (!info.networkError && !info.valid && els.removeTyposChk.checked) {
+        vocabList = vocabList.filter(v => v.word !== word);
+        updateTabBadges();
+        renderTable();
+        return showToast(`'${word}'은(는) 사전에 없는 오타로 판단되어 제외되었습니다.`);
+      }
+      entry.verified = info.valid;
+      entry.level = estimateWordLevel(word, info.freq);
+      entry.meaning = info.meaning;
+      entry.status = info.networkError ? 'failed' : 'done';
+      renderTable();
+      showToast(`'${word}' 추가 및 사전 뜻 연동 완료!`);
+    });
+
+    els.copyWordsBtn.addEventListener('click', async () => {
+      const list = getFilteredVocabList();
+      if (list.length === 0) return showToast('복사할 단어가 없습니다.');
+      try {
+        await navigator.clipboard.writeText(list.map(v => `[${v.level}] ${v.word} - ${v.meaning}`).join('\n'));
+        showToast('필터링된 단어장을 복사했습니다.');
+      } catch { showToast('클립보드 복사에 실패했습니다.'); }
+    });
+
+    els.exportTxtBtn.addEventListener('click', () => {
+      const list = getFilteredVocabList();
+      if (list.length === 0) return showToast('저장할 단어가 없습니다.');
+      downloadFile(list.map((v, i) => `${i + 1}. [${v.level}] ${v.word} : ${v.meaning} (${v.count})`).join('\n'), 'english_vocab.txt', 'text/plain;charset=utf-8');
+    });
+
+    els.exportCsvBtn.addEventListener('click', () => {
+      const list = getFilteredVocabList();
+      if (list.length === 0) return showToast('저장할 단어가 없습니다.');
+      const rows = [['번호', '영어단어', '난이도', '빈도', '뜻']];
+      list.forEach((v, i) => rows.push([i + 1, v.word, v.level, v.count, `"${(v.meaning || '').replace(/"/g, '""')}"`]));
+      downloadFile('\uFEFF' + rows.map(r => r.join(',')).join('\n'), 'english_vocab.csv', 'text/csv;charset=utf-8');
+    });
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast(`'${filename}' 저장 완료!`);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function escapeAttr(str) { return escapeHtml(str); }
+  </script>
+</body>
+</html>
