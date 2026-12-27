@@ -1,0 +1,1056 @@
+# 단어추출기
+# 생성날짜: 2026-12-28
+# 생성일시: 2026-12-28 00:55:24
+# 파일명: 2026-12-28-02.txt
+# 단어수: 131
+# 서버URL: https://ybcho.github.io/englibook/
+# 저장폴더: https://ybcho.github.io/englibook/voca/
+============================================================
+
+1. [Lv.5] alm (빈도: 1)
+   발음기호: /ˈɑɫm/
+   강세: ['ɑɫm] · ●
+   뜻: 경보 · [명] (nonstandard) Something given to the poor as charity: a singular gift of alms. | [명] (software, development) Initialism of application lifecycle management.
+   용례: 
+   용례해석: 
+   오디오: 
+
+2. [Lv.5] anc (빈도: 1)
+   발음기호: /ˈæŋk/
+   강세: ['æŋk] · ●
+   뜻: (업대호중구수) · [명] (South Africa) Initialism of African National Congress. | [명] (healthcare) Initialism of antenatal care.
+   용례: 
+   용례해석: 
+   오디오: 
+
+3. [Lv.5] bathe (빈도: 1)
+   발음기호: /beɪð/
+   강세: 1/1음절 (●)
+   뜻: 목욕, 목욕하다, 수술 전에 머리를 목욕하고 씻으십시오. · [명] The act of swimming or bathing, especially in the sea, a lake, or a river; a swimming bath. | [동] To clean oneself by immersion in water or using water; to take a bath, have a bath.; To immerse oneself, or part of the body, in water for pleasure or refreshment; to swim.
+   용례: I'm going to have a midnight bathe tonight.
+   용례해석: 오늘 밤에 한밤중 목욕을 할 거예요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/bathe-us.mp3
+
+4. [Lv.5] blissful (빈도: 1)
+   발음기호: /bɫˈɪsfʌɫ/
+   강세: bɫ-['ɪsfʌɫ] · ○●
+   뜻: 행복, 결혼 생활 또한 행복했습니다. · [형] Extremely happy; full of joy; experiencing, indicating, causing, or characterized by bliss.; Blessed; glorified.
+   용례: 
+   용례해석: 
+   오디오: 
+
+5. [Lv.5] cordiality (빈도: 1)
+   발음기호: /kˈɔrdiˈæɫɪti/
+   강세: k-['ɔrdi]-['æɫɪti] · ○●●
+   뜻: 정겨움 · [명] (uncountable) The quality of being cordial. | [명] (countable) A friendly utterance.
+   용례: 
+   용례해석: 
+   오디오: 
+
+6. [Lv.5] dartmoor (빈도: 1)
+   발음기호: /dˈɑrtmˈʊr/
+   강세: d-['ɑrtm]-['ʊr] · ○●●
+   뜻: 다트무어 · [명] A moor and national park in Devon, southern England. | [명] A pony of a compact, hardy breed found in Devon, England.
+   용례: 
+   용례해석: 
+   오디오: 
+
+7. [Lv.5] hugs (빈도: 1)
+   발음기호: /hʌɡz/
+   강세: 1/1음절 (●)
+   뜻: 포옹, 포옹이라든가……. · [명] A close embrace, especially when charged with such an emotion as represented by: affection, joy, relief, lust, anger, agression, compassion, and the like, as opposed to being characterized by formality, equivocation or ambivalence (a half-embrace or "little hug").; A particular grip in wrestling. | [동] To crouch; huddle as with cold.; To cling closely together.
+   용례: Billy hugged Danny until he felt better.
+   용례해석: 빌리는 대니가 기분이 나아질 때까지 그를 안아 주었어요.
+   오디오: 
+
+8. [Lv.5] mals (빈도: 1)
+   발음기호: /mʌɫz/
+   강세: 
+   뜻: [N] a comune (municipality) and a village in South Tyrol in northern Italy, located about  northwest of Bolzano, on the border with Switzerland and Austria.
+   용례: a grand mal seizure
+   용례해석: 상세불명의 대발작(소발작이 있든지 없든지)
+   오디오: 
+
+9. [Lv.5] ost (빈도: 1)
+   발음기호: /ˈoʊst/
+   강세: ['oʊst] · ●
+   뜻: [명] A kiln for drying tobacco, malt and especially hops.
+   용례: 
+   용례해석: 
+   오디오: 
+
+10. [Lv.5] parcels (빈도: 1)
+   발음기호: /pˈɑrsʌɫz/
+   강세: p-['ɑrsʌɫz] · ○●
+   뜻: 택배, 소포 접수 및 배달, 소포의 수신 및 배달 · [명] A package wrapped for shipment.; An individual consignment of cargo for shipment, regardless of size and form. | [동] To wrap something up into the form of a package.; To wrap a strip around the end of a rope.
+   용례: I saw a brown paper parcel on my doorstep.
+   용례해석: 현관문에 갈색 포장지로 싼 소포가 놓여 있는 것을 보았습니다.
+   오디오: 
+
+11. [Lv.5] phyllis (빈도: 2)
+   발음기호: /fˈɪɫɪs/
+   강세: f-['ɪɫɪs] · ○●
+   뜻: 필리스 · [명] A female given name from Ancient Greek derived from the mythological character. | [명] (Greek mythology) A girl who killed herself for love, and was turned into an almond tree.
+   용례: 
+   용례해석: 
+   오디오: 
+
+12. [Lv.5] piteously (빈도: 1)
+   발음기호: /pˈaɪtiʌsɫi/
+   강세: p-['aɪtiʌsɫi] · ○●
+   뜻: 애처롭게 · [부] In a piteous manner; pathetically; plaintively.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/piteous-us.mp3
+
+13. [Lv.5] sighing (빈도: 1)
+   발음기호: /ˈsaɪ.ɪŋ/
+   강세: ['saɪ]-ɪŋ · ●○
+   뜻: 한숨 쉬기, 막스는 한숨을 내쉬며 입을 열었다. · [동] To inhale a larger quantity of air than usual, and immediately expel it; to make a deep single audible respiration, especially as the result or involuntary expression of fatigue, exhaustion, grief, sorrow, frustration, or the like.; To lament; to grieve. | [명] The utterance of a sigh.
+   용례: He sighed over the lost opportunity.
+   용례해석: 그는 놓친 기회에 한숨을 내쉬었다.
+   오디오: 
+
+14. [Lv.5] southend (빈도: 2)
+   발음기호: /sˈaʊθɛnd/
+   강세: s-['aʊθɛnd] · ○●
+   뜻: 사우선드 · [명] Used other than figuratively or idiomatically: see south, end. | [명] A village in Bradfield parish, West Berkshire district, Berkshire, England (OS grid ref SU5970).
+   용례: 
+   용례해석: 
+   오디오: 
+
+15. [Lv.5] vagueness (빈도: 1)
+   발음기호: /vˈeɪgnɪs/
+   강세: v-['eɪgnɪs] · ○●
+   뜻: 모호함 · [명] The condition of being unclear; vague.; Something which is vague, or an instance or example of vagueness.
+   용례: 
+   용례해석: 
+   오디오: 
+
+16. [Lv.4] caravan (빈도: 2)
+   발음기호: /ˈkæɹəvæn/
+   강세: ['kæɹəvæn] · ●
+   뜻: 캐러밴 · [명] A convoy or procession of travelers, their vehicles and cargo, and any pack animals, especially camels crossing a desert.; A furnished vehicle towed behind a car, etc., and used as a dwelling when stationary. | [동] To travel in a caravan (procession).; To travel and/or live in a caravan (vehicle).
+   용례: The wedding party got in their cars and caravaned from the chapel to the reception hall.
+   용례해석: 결혼식 하객들은 차에 올라타 성당에서 연회장까지 행렬을 이루며 이동했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/caravan-us.mp3
+
+17. [Lv.4] comforting (빈도: 1)
+   발음기호: /kˈʌmfɝtɪŋ/
+   강세: k-['ʌmfɝtɪŋ] · ○●
+   뜻: 위안이 되는, 카를한테도 조금은 위안이 되겠지. · [동] To relieve the distress or suffering of; to provide comfort to.; To make comfortable. | [명] The act of giving comfort.
+   용례: Rob comforted Aaron because he was lost and very sad.
+   용례해석: 롭은 길을 잃고 매우 슬퍼하는 아론을 위로해 주었어요.
+   오디오: 
+
+18. [Lv.4] daddy (빈도: 1)
+   발음기호: /ˈdædi/
+   강세: ['dædi] · ●
+   뜻: 컨버터, 아빠 · [명] (usually childish) Father.; A male lover. | [동] To father; to sire.
+   용례: Rock 'n' roll is cool, daddy, and you know it!
+   용례해석: 록앤롤은 멋져요, 아빠. 아빠도 그걸 아시잖아요!
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/daddy-us.mp3
+
+19. [Lv.4] darling (빈도: 2)
+   발음기호: /ˈdɑɹlɪŋ/
+   강세: ['dɑɹlɪŋ] · ●
+   뜻: [명] A person who is dear to one.; A kind or sweet person; sweetheart. | [형] Dear; cherished.; Charming
+   용례: Mary, the youngest daughter, was always her mother's darling.
+   용례해석: 막내딸인 메리는 항상 어머니의 사랑을 받았습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/darling-us.mp3
+
+20. [Lv.4] delightful (빈도: 1)
+   발음기호: /[dəˈlaɪ̯t̚.fəɫ]/
+   강세: [də-['laɪ̯t̚]-fəɫ] · ○●○
+   뜻: 기분 좋은 · [형] Pleasant; pleasing, bringing enjoyment, satisfaction, or pleasure.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/delightful-us.mp3
+
+21. [Lv.4] diving (빈도: 1)
+   발음기호: /ˈdaɪvɪŋ/
+   강세: ['daɪvɪŋ] · ●
+   뜻: 잠수, 다이빙, 잠수 타 는 증 · [동] To swim under water.; To jump into water head-first. | [명] The action of the verb to dive in any sense.; The sport of jumping into water, often acrobatically.
+   용례: to dive into home plate
+   용례해석: 홈 플레이트로 슬라이딩하기
+   오디오: 
+
+22. [Lv.4] dragging (빈도: 1)
+   발음기호: /ˈdɹæɡɪŋ/
+   강세: ['dɹæɡɪŋ] · ●
+   뜻: 마우스 제스처, 드래그, 끌기/확대·축소 · [동] To pull along a surface or through a medium, sometimes with difficulty.; To move onward heavily, laboriously, or slowly; to advance with weary effort; to go on lingeringly. | [동] To perform as a drag queen or drag king.
+   용례: Let's drag this load of wood over to the shed.
+   용례해석: 이 나무 더미를 창고로 옮겨봅시다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/dragging-us.mp3
+
+23. [Lv.4] fetch (빈도: 1)
+   발음기호: /fɛtʃ/
+   강세: 1/1음절 (●)
+   뜻: 가져오기, 페이지 가져오기 · [명] An act of fetching, of bringing something from a distance.; The object of fetching; the source of an attraction; a force, propensity, or quality which attracts. | [동] To retrieve; to bear towards; to go and get.; To obtain as price or equivalent; to sell for.
+   용례: If you put some new tyres on it, and clean it up a bit, the car should fetch about $5,000
+   용례해석: 새 타이어를 끼우고 조금만 손보면 이 차는 약 5,000달러에 팔릴 겁니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/fetch-us.mp3
+
+24. [Lv.4] flung (빈도: 1)
+   발음기호: /ˈflʌŋ/
+   강세: ['flʌŋ] · ●
+   뜻: 내던짐 · [동] To move (oneself) abruptly or violently; to rush or dash.; To throw with violence or quick movement; to hurl.
+   용례: The scold began to flout and fling.
+   용례해석: 그 여자는 비웃으며 물건을 던지기 시작했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/flung-us.mp3
+
+25. [Lv.4] fortunate (빈도: 1)
+   발음기호: /ˈfɔɹt͡ʃnɪt/
+   강세: ['fɔɹt͡ʃnɪt] · ●
+   뜻: 포츄네이트 · [형] Auspicious.; Happening by good luck or favorable chance.
+   용례: It is a fortunate sign if the sun shines on a newly wedded couple.
+   용례해석: 신혼부부에게 햇살이 비추는 것은 행운의 징조입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/fortunate-us.mp3
+
+26. [Lv.4] greetings (빈도: 1)
+   발음기호: /ˈɡɹiːtɪŋz/
+   강세: ['ɡɹiːtɪŋz] · ●
+   뜻: 인사말, 인삿말 · [명] A conventional phrase used to start a letter or conversation or otherwise to acknowledge a person's arrival or presence.; The action of the verb to greet. | [감] (sometimes formal, sometimes humorous) hello
+   용례: It's polite to begin a letter with a greeting, but this practice is less common in email.
+   용례해석: 편지를 인사말로 시작하는 것은 예의이지만, 이 관행은 이메일에서는 덜 일반적입니다.
+   오디오: 
+
+27. [Lv.4] hastily (빈도: 1)
+   발음기호: /ˈheɪstɪli/
+   강세: ['heɪstɪli] · ●
+   뜻: 서둘러, 뭐라고 둘러대지?’, “왜요?” · [부] In a hasty manner; quickly, hurriedly.; Soon, shortly.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hastily-us.mp3
+
+28. [Lv.4] holiday (빈도: 1)
+   발음기호: /ˈhɑləˌdeɪ/
+   강세: ['hɑlə]-(deɪ) · ●◐
+   뜻: 휴가, 홀리데이, 휴 일 · [명] A day on which a festival, religious event, or national celebration is traditionally observed.; A day declared free from work by the state or government. | [동] To take a period of time away from work or study.; To spend a period of time for travel.
+   용례: Today is a Wiccan holiday!
+   용례해석: 오늘은 위카 축일입니다!
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/holiday-us.mp3
+
+29. [Lv.4] kindly (빈도: 1)
+   발음기호: /ˈkaɪndli/
+   강세: ['kaɪndli] · ●
+   뜻: 친절하게, 감사합니다. 조디 드림 · [형] Having a kind personality; kind, warmhearted, sympathetic.; Favourable, gentle, pleasant, tidy, auspicious, beneficent. | [부] In a kind manner, out of kindness.; In a favourable way.
+   용례: A kindly old man sits on the park bench every afternoon feeding pigeons.
+   용례해석: 친절한 노인이 매일 오후 공원 벤치에 앉아 비둘기에게 먹이를 줍니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/kindly-us.mp3
+
+30. [Lv.4] longing (빈도: 1)
+   발음기호: /ˈlɔːŋɪŋ/
+   강세: ['lɔːŋɪŋ] · ●
+   뜻: 동경, 갈망, '갈망하고 있습니다' · [동] To take a long position in. | [동] To await, aspire, desire greatly (something to occur or to be true)
+   용례: She longed for him to come back.
+   용례해석: 그녀는 그가 돌아오기를 간절히 바랐습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/longing-us.mp3
+
+31. [Lv.4] picnic (빈도: 1)
+   발음기호: /ˈpɪknɪk/
+   강세: ['pɪknɪk] · ●
+   뜻: 피크닉, 소풍 · [명] An informal social gathering, usually in a natural outdoor setting, to which the participants bring their own food and drink.; The meal eaten at such a gathering. | [동] To take part in a picnic.
+   용례: We went out for a picnic in the forest.
+   용례해석: 우리는 숲속으로 소풍을 갔어요.
+   오디오: 
+
+32. [Lv.4] pony (빈도: 1)
+   발음기호: /ˈpəʊni/
+   강세: ['pəʊni] · ●
+   뜻: 조랑말 · [명] A small horse; specifically, any of several small breeds of horse under 14.2 hands at the withers.; A small serving of an alcoholic beverage, especially beer. | [동] To lead (a horse) from another horse.; To use a crib or cheat-sheet in translating.
+   용례: 1879, “Some Queer Interviews: Interview with a Pony of Beer”, Puck, Vol. 5–6, p. 435
+   용례해석: 1879년, “Some Queer Interviews: Interview with a Pony of Beer”, Puck, Vol. 5–6, p. 435
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/pony-au.mp3
+
+33. [Lv.4] rushing (빈도: 1)
+   발음기호: /ˈɹʌʃɪŋ/
+   강세: ['ɹʌʃɪŋ] · ●
+   뜻: 러싱., 서두름 · [동] To hurry; to perform a task with great haste.; To flow or move forward rapidly or noisily. | [명] A rapid surging motion.
+   용례: rush one's dinner;   rush off an email response
+   용례해석: 서둘러 저녁 식사를 하다;   서둘러 이메일에 답장을 보내다
+   오디오: 
+
+34. [Lv.4] splendid (빈도: 1)
+   발음기호: /ˈsplɛndɪd/
+   강세: ['splɛndɪd] · ●
+   뜻: 멋진데, 멋진, 으리으리한…. · [형] Possessing or displaying splendor; shining; very bright.; Showy; magnificent; sumptuous; pompous.
+   용례: a splendid sun
+   용례해석: 눈부신 태양
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/splendid-us.mp3
+
+35. [Lv.4] unexpectedly (빈도: 1)
+   발음기호: /ʌnɪkˈspɛktɪdli/
+   강세: ʌnɪk-['spɛktɪdli] · ○●
+   뜻: 뜻밖에도 · [부] In an unexpected manner.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/unexpectedly-us.mp3
+
+36. [Lv.3] answered (빈도: 1)
+   발음기호: /ænsɜːd/
+   강세: 1/2음절 (●○)
+   뜻: 답변완료, 완료, 라고 답변해 주었습니다. · [동] To make a reply or response to.; To speak in defence against; to reply to in defence.
+   용례: He answered the question.
+   용례해석: 그는 질문에 답했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/answered-us.mp3
+
+37. [Lv.3] bob (빈도: 2)
+   발음기호: /bɒb/
+   강세: 1/1음절 (●)
+   뜻: 밥 · [명] A bobbing motion; a quick up and down movement.; A curtsy. | [동] To move gently and vertically, in either a single motion or repeatedly up and down, at or near the surface of a body of water, or similar medium.; To move (something) as though it were bobbing in water.
+   용례: a bob of the head
+   용례해석: 고개를 끄덕이는 것
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/bob-au.mp3
+
+38. [Lv.3] bringing (빈도: 1)
+   발음기호: /ˈbɹɪŋɪŋ/
+   강세: ['bɹɪŋɪŋ] · ●
+   뜻: 가져오기, 칠 거에요, 연구를 도입하다 · [동] (ditransitive) To transport toward somebody/somewhere.; To supply or contribute. | [명] The act by which something is brought.
+   용례: Waiter, please bring me a single malt whiskey.
+   용례해석: 웨이터, 싱글 몰트 위스키 한 잔 가져다 주세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/bringing-us.mp3
+
+39. [Lv.3] buy (빈도: 1)
+   발음기호: /baɪ/
+   강세: 1/1음절 (●)
+   뜻: 구매, 매수 · [명] Something which is bought; a purchase. | [동] To obtain (something) in exchange for money or goods; To obtain by some sacrifice.
+   용례: At only $30, the second-hand kitchen table was a great buy.
+   용례해석: 단돈 30달러에 구입한 중고 주방 테이블은 정말 좋은 구매였습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/buy-us.mp3
+
+40. [Lv.3] cried (빈도: 2)
+   발음기호: /kɹaɪd/
+   강세: 1/1음절 (●)
+   뜻: 울음, 울었다., 자네타가 아이에게 말을 건넸습니다. · [동] To shed tears; to weep.; To utter loudly; to call out; to declare publicly.
+   용례: That sad movie always makes me cry.
+   용례해석: 그 슬픈 영화는 항상 저를 울게 만들어요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/cried-us.mp3
+
+41. [Lv.3] deeply (빈도: 1)
+   발음기호: /ˈdiːpli/
+   강세: ['diːpli] · ●
+   뜻: 깊이, 건조하고 스트레스를, 깊이 심호흡하세요. · [부] At depth, in a deep way.; To a deep extent.
+   용례: creatures of the deep
+   용례해석: 심해 생물
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/deeply-us.mp3
+
+42. [Lv.3] don (빈도: 1)
+   발음기호: /dɑn/
+   강세: 1/1음절 (●)
+   뜻: 돈 · [명] A university professor, particularly one at Oxford or Cambridge.; An employee of a university residence who lives among the student residents. | [동] (clothing) To put on, to dress in.
+   용례: To don one's clothes.
+   용례해석: 옷을 입다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/don-us.mp3
+
+43. [Lv.3] edward (빈도: 3)
+   발음기호: /ˈɛdwɝd/
+   강세: ['ɛdwɝd] · ●
+   뜻: 에드워드 · [명] A male given name from Old English. | [명] (less common) A surname. See also Edwards.
+   용례: 
+   용례해석: 
+   오디오: 
+
+44. [Lv.3] fifty (빈도: 1)
+   발음기호: /ˈfɪfti/
+   강세: ['fɪfti] · ●
+   뜻: [명] A banknote or coin with a denomination of 50.; A batsman's score of at least 50 runs and less than 100 runs. | [numeral] The cardinal number occurring after forty-nine and before fifty-one.
+   용례: Do you want small bills or are fifties OK?
+   용례해석: 소액 지폐를 원하시나요, 아니면 5만원권도 괜찮으신가요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/fifty-us.mp3
+
+45. [Lv.3] flower (빈도: 1)
+   발음기호: /ˈflaʊ.ɚ/
+   강세: ['flaʊ]-ɚ · ●○
+   뜻: 꽃, 플라워 (동음이의) · [명] A colorful, conspicuous structure associated with angiosperms, frequently scented and attracting various insects, and which may or may not be used for sexual reproduction.; A reproductive structure in angiosperms (flowering plants), often conspicuously colourful and typically including sepals, petals, and either or both stamens and/or a pistil. | [동] To put forth blooms.; To decorate with pictures of flowers.
+   용례: We transplanted the flowers to a larger pot.
+   용례해석: 우리는 꽃을 더 큰 화분으로 옮겨 심었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/flower-1-us.mp3
+
+46. [Lv.3] glad (빈도: 1)
+   발음기호: /ɡlæd/
+   강세: 1/1음절 (●)
+   뜻: 다행, 기쁨, 기뻐….) · [동] To make glad | [형] Pleased, happy, gratified.; Having a bright or cheerful appearance; expressing or exciting joy; producing gladness.
+   용례: I'm glad the rain has finally stopped.
+   용례해석: 드디어 비가 그쳐서 기쁩니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/glad-us.mp3
+
+47. [Lv.3] handed (빈도: 1)
+   발음기호: /ˈhændɪd/
+   강세: ['hændɪd] · ●
+   뜻: 손쓰임, 전달됨, 왼손잡이 · [동] To give, pass, or transmit with the hand, literally or figuratively.; To lead, guide, or assist with the hand; to conduct. | [형] (in combination) Having a certain kind or number of hands.; (in combination) Having a peculiar or characteristic hand or way of treating others.
+   용례: He handed them the letter.   She handed responsibility over to her deputy.
+   용례해석: 그는 그들에게 편지를 건넸습니다.   그녀는 부하 직원에게 책임을 넘겼다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/handed-us.mp3
+
+48. [Lv.3] hanging (빈도: 1)
+   발음기호: /ˈhæŋɪŋ/
+   강세: ['hæŋɪŋ] · ●
+   뜻: 매달다, 교수형, 행잉 · [동] To be or remain suspended.; To float, as if suspended. | [형] Suspended.; (of a piece) Unprotected and exposed to capture.
+   용례: The lights hung from the ceiling.
+   용례해석: 조명이 천장에 매달려 있었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hanging-us.mp3
+
+49. [Lv.3] int (빈도: 1)
+   발음기호: /ˈɪnt/
+   강세: ['ɪnt] · ●
+   뜻: 정수형 · [명] A number that is not a fraction; an element of the infinite and numerable set {..., -3, -2, -1, 0, 1, 2, 3, ...}. | [명] Capacity of mind, especially to understand principles, truths, facts or meanings, acquire knowledge, and apply it to practice; the ability to comprehend and learn.; An entity that has such capacities.
+   용례: Sir Richard Burton explored far into the African interior.
+   용례해석: 리처드 버턴 경은 아프리카 내륙 깊숙한 곳까지 탐험했습니다.
+   오디오: 
+
+50. [Lv.3] lovely (빈도: 1)
+   발음기호: /ˈlʌvli/
+   강세: ['lʌvli] · ●
+   뜻: 사랑스러운 기쁨, 아름다운 · [명] An attractive, lovely person, especially a (professional) beauty.; Term of fond address. | [형] Beautiful; charming; very pleasing in form, looks, tone, or manner.; Very nice, wonderful.
+   용례: a calendar depicting young lovelies in bikinis
+   용례해석: 비키니를 입은 젊고 아름다운 여성들이 등장하는 달력
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/lovely-us.mp3
+
+51. [Lv.3] lunch (빈도: 1)
+   발음기호: /lʌnt͡ʃ/
+   강세: 1/1음절 (●)
+   뜻: 점심 · [명] A light meal usually eaten around midday, notably when not as main meal of the day.; A break in play between the first and second sessions. | [동] To eat lunch.; To treat to lunch.
+   용례: After the funeral there was a lunch for those who didn't go to the cemetery.
+   용례해석: 장례식이 끝난 후, 묘지로 가지 않은 사람들을 위한 오찬이 있었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/lunch-us.mp3
+
+52. [Lv.3] minds (빈도: 1)
+   발음기호: /maɪndz/
+   강세: 1/1음절 (●)
+   뜻: 마음 · [명] The ability for rational thought.; The ability to be aware of things. | [동] (originally and chiefly in negative or interrogative constructions) To dislike, to object to; to be bothered by.; To look after, to take care of, especially for a short period of time.
+   용례: Despite advancing age, his mind was still as sharp as ever.
+   용례해석: 나이가 들어감에도 불구하고, 그의 정신은 여전히 예리했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/minds-us.mp3
+
+53. [Lv.3] never (빈도: 1)
+   발음기호: /ˈnɛ.vɚ/
+   강세: ['nɛ]-vɚ · ●○
+   뜻: 전혀 없음, 안 · [부] At no time; on no occasion; in no circumstance.; Not at any other time; not on any other occasion; not previously.
+   용례: I finally finished, and I never want to do that again.
+   용례해석: 드디어 끝냈어요. 다시는 이런 일을 하고 싶지 않아요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/never-us.mp3
+
+54. [Lv.3] pleased (빈도: 1)
+   발음기호: /pliːzd/
+   강세: 1/1음절 (●)
+   뜻: 뿌듯함, 만족함 · [동] To make happy or satisfy; to give pleasure to.; To desire; to will; to be pleased by. | [형] Happy, content
+   용례: Her presentation pleased the executives.
+   용례해석: 그녀의 프레젠테이션은 경영진의 호평을 받았습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/pleased-us.mp3
+
+55. [Lv.3] pounds (빈도: 1)
+   발음기호: /paʊndz/
+   강세: 1/1음절 (●)
+   뜻: 파운드 · [명] A unit of mass equal to 16 avoirdupois ounces (= 453.592 37 g). Today this value is the most common meaning of "pound" as a unit of weight.; A unit of mass equal to 12 troy ounces (≈ 373.242 g). Today, this is a common unit of weight when measuring precious metals, and is little used elsewhere. | [명] A place for the detention of stray or wandering animals. An animal shelter.; A place for the detention of automobiles that have been illegally parked, abandoned, etc. Short form of impound.
+   용례: the Rhode Island pound; the New Hampshire pound
+   용례해석: 로드아일랜드 파운드, 뉴햄프셔 파운드
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/pounds-us.mp3
+
+56. [Lv.3] remembered (빈도: 1)
+   발음기호: /ɹɪˈmɛmbɚd/
+   강세: ɹɪ-['mɛmbɚd] · ○●
+   뜻: 회상, 기억됨, 생각났다. · [동] To reconstitute or reassemble that which has been dismembered. | [동] To recall from one's memory; to have an image in one's memory.; To memorize; to put something into memory.
+   용례: 1998, David Germano, “Re-Membering the Dismembered Body of Tibet: Contemporary Tibetan Visionary Movements in the People's Republic of China”, in Buddhism in Contemporary Tibet, edited by Melvyn C. Goldstein and Matthew Kapstein, pages 53–94
+   용례해석: 1998년, 데이비드 제르마노(David Germano), "Re-Membering the Dismembered Body of Tibet: Contemporary Tibetan Visionary Movements in the People's Republic of China", 멜빈 C. 골드스타인(Melvyn C. Goldstein) 및 매튜 캡스타인(Matthew Kapstein) 편집, 'Buddhism in Contemporary Tibet', 53~9쪽
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/remembered-us.mp3
+
+57. [Lv.3] ride (빈도: 2)
+   발음기호: /ɹaɪd/
+   강세: 1/1음절 (●)
+   뜻: 베스파 타기, 탑승 · [명] An instance of riding.; A vehicle. | [동] To transport oneself by sitting on and directing a horse, later also a bicycle etc.; To be transported in a vehicle; to travel as a passenger.
+   용례: Can I have a ride on your bike?
+   용례해석: 자전거 좀 태워주실래요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/ride-us.mp3
+
+58. [Lv.3] russell (빈도: 1)
+   발음기호: /rˈʌsʌɫ/
+   강세: r-['ʌsʌɫ] · ○●
+   뜻: 러셀 · [명] An English, Scottish and Irish surname transferred from the nickname from the Norman nickname for someone with red hair. | [명] A male given name transferred from the surname; diminutive form Russ.
+   용례: 
+   용례해석: 
+   오디오: 
+
+59. [Lv.3] shook (빈도: 2)
+   발음기호: /ʃʊk/
+   강세: 1/1음절 (●)
+   뜻: 흔드는, 흔들림, 우리는 악수를 나눴다. · [명] A set of pieces for making a cask or box, usually wood.; The parts of a piece of house furniture, as a bedstead, packed together. | [동] To pack (staves, etc.) in a shook.
+   용례: He shook the can of soda for thirty seconds before delivering it to me, so that, when I popped it open, soda went everywhere.
+   용례해석: 그는 탄산음료 캔을 30초 동안 흔들다가 제게 건넸고, 제가 캔을 따자 탄산음료가 사방으로 튀었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/shook-us.mp3
+
+60. [Lv.3] shouted (빈도: 1)
+   발음기호: /ˈʃaʊtɪd/
+   강세: ['ʃaʊtɪd] · ●
+   뜻: 소리침, 라고 외쳤다., 그는 소리쳤다. · [동] To utter a sudden and loud cry, as in joy, triumph, exultation or anger, or to attract attention, to animate others, etc.; To utter with a shout; to cry; to shout out
+   용례: They shouted his name to get his attention.
+   용례해석: 그들은 그의 관심을 끌기 위해 그의 이름을 불렀다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/shouted-us.mp3
+
+61. [Lv.3] sounds (빈도: 1)
+   발음기호: /saʊndz/
+   강세: 1/1음절 (●)
+   뜻: 사운드 · [명] A sensation perceived by the ear caused by the vibration of air or some other medium.; A vibration capable of causing such sensations. | [동] To produce a sound.; To convey an impression by one's sound.
+   용례: He turned when he heard the sound of footsteps behind him.  Nobody made a sound.
+   용례해석: 그는 뒤에서 발자국 소리가 들리자 뒤를 돌아보았다.  아무도 소리를 내지 않았습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/sounds-us.mp3
+
+62. [Lv.3] tall (빈도: 1)
+   발음기호: /tɔːl/
+   강세: 1/1음절 (●)
+   뜻: 키 큰, 긴 · [명] (possibly nonstandard) Someone or something that is tall. | [형] (of a person) Having a vertical extent greater than the average. For example, somebody with a height of over 6 feet would generally be considered to be tall.; (of a building, etc.) Having its top a long way up; having a great vertical (and often greater than horizontal) extent; high.
+   용례: Being tall is an advantage in basketball.
+   용례해석: 키가 크다는 것은 농구에서 유리한 점입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/tall-uk.mp3
+
+63. [Lv.3] tea (빈도: 1)
+   발음기호: /ti/
+   강세: 1/1음절 (●)
+   뜻: 차 · [명] A drug smoked or ingested for euphoric effect, cannabis.; The hemp plant itself, Cannabis sativa. | [명] Food consumed before going to bed.; Any meal eaten in the evening; dinner eaten in the evening, rather than at noon.
+   용례: After smoking a bowl of that fine marijuana, they ate some brownies.
+   용례해석: 그들은 고급 마리화나를 한 대 피운 후 브라우니를 조금 먹었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/tea-1-us.mp3
+
+64. [Lv.3] tears (빈도: 2)
+   발음기호: /tɪɹz/
+   강세: 1/1음절 (●)
+   뜻: 눈물 · [명] A hole or break caused by tearing.; A rampage. | [동] To rend (a solid material) by holding or restraining in two places and pulling apart, whether intentionally or not; to destroy or separate.; To injure as if by pulling apart.
+   용례: A small tear is easy to mend, if it is on the seam.
+   용례해석: 작은 찢김은 솔기에 있다면 쉽게 수선할 수 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/tears-us.mp3
+
+65. [Lv.3] thin (빈도: 1)
+   발음기호: /ˈθɪn/
+   강세: ['θɪn] · ●
+   뜻: 가늘게, 가는 · [명] A loss or tearing of paper from the back of a stamp, although not sufficient to create a complete hole.; Any food produced or served in thin slices. | [동] To make thin or thinner.; To become thin or thinner.
+   용례: chocolate mint thins
+   용례해석: 초콜릿 민트 씬
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/thin-us.mp3
+
+66. [Lv.3] uncle (빈도: 4)
+   발음기호: /ˈʌŋ.kəl/
+   강세: ['ʌŋ]-kəl · ●○
+   뜻: 삼촌, 아저씨 · [명] The brother or brother-in-law of one’s parent.; The male cousin of one’s parent. | [동] To address somebody by the term uncle.; To act like, or as, an uncle.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/uncle-us.mp3
+
+67. [Lv.2] added (빈도: 2)
+   발음기호: /[ˈæɾ.əd]/
+   강세: [-['æɾ]-əd] · ○●○
+   뜻: 추가, 이(가) 추가한 · [동] To join or unite (e.g. one thing to another, or as several particulars) so as to increase the number, augment the quantity or enlarge the magnitude, or so as to form into one aggregate.; To sum up; to put together mentally.
+   용례: to add numbers
+   용례해석: 숫자를 더하기 위해
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/added-us.mp3
+
+68. [Lv.2] arm (빈도: 1)
+   발음기호: /ɑɹm/
+   강세: 1/1음절 (●)
+   뜻: 팔 · [명] The portion of the upper human appendage, from the shoulder to the wrist and sometimes including the hand.; The extended portion of the upper limb, from the shoulder to the elbow. | [동] To take by the arm; to take up in one's arms.
+   용례: She stood with her right arm extended and her palm forward to indicate “Stop!”
+   용례해석: 그녀는 오른팔을 뻗고 손바닥을 앞으로 내밀어 “멈춰!”라는 뜻을 나타냈습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/arm-us.mp3
+
+69. [Lv.2] arrived (빈도: 1)
+   발음기호: /əˈɹaɪvd/
+   강세: ə-['ɹaɪvd] · ○●
+   뜻: 도착, 방금 도착했습니다. · [동] To reach; to get to a certain place.; To obtain a level of success or fame; to succeed.
+   용례: He arrived home for two days.
+   용례해석: 그는 이틀 동안 집에 머물렀습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/arrived-us.mp3
+
+70. [Lv.2] brown (빈도: 1)
+   발음기호: /bɹaʊn/
+   강세: 1/1음절 (●)
+   뜻: 갈색 · [명] A colour like that of chocolate or coffee.; One of the colour balls used in snooker, with a value of 4 points. | [동] To become brown.; To cook something until it becomes brown.
+   용례: The browns and greens in this painting give it a nice woodsy feel.
+   용례해석: 이 그림의 갈색과 녹색은 숲속 같은 느낌을 줍니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/brown-us.mp3
+
+71. [Lv.2] continued (빈도: 1)
+   발음기호: /kənˈtɪnjuːd/
+   강세: kən-['tɪnjuːd] · ○●
+   뜻: 더보기, 계속되는, - 계속 · [동] To proceed with (doing an activity); to prolong (an activity).; To make last; to prolong. | [명] The word continued when placed in the end of the page to show it is to be continued
+   용례: Do you want me to continue to unload these?
+   용례해석: 이 물건들을 계속 내리시겠어요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/continued-us.mp3
+
+72. [Lv.2] cost (빈도: 1)
+   발음기호: /ˈkɔst/
+   강세: ['kɔst] · ●
+   뜻: 비용 · [동] To incur a charge of; to require payment of a (specified) price.; To cause something to be lost; to cause the expenditure or relinquishment of. | [명] Amount of money, time, etc. that is required or used.; A negative consequence or loss that occurs or is required to occur.
+   용례: It will cost you a lot of money to take a trip around the world.
+   용례해석: 세계 일주 여행을 하려면 많은 돈이 들 것이다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/cost-us.mp3
+
+73. [Lv.2] easy (빈도: 1)
+   발음기호: /ˈizi/
+   강세: ['izi] · ●
+   뜻: 고객 또는 비즈니스 동료의 매력적인 목록을 쉽게 표시하십시오., 간단 · [명] Something that is easy | [형] Comfortable; at ease.; Requiring little skill or effort.
+   용례: Now that I know it's taken care of, I can rest easy at night.
+   용례해석: 이제 문제가 해결되었다는 것을 알았으니 밤에 편히 잘 수 있겠네요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/easy-us.mp3
+
+74. [Lv.2] fast (빈도: 1)
+   발음기호: /fæst/
+   강세: 1/1음절 (●)
+   뜻: 빠름 · [명] A train that calls at only some stations it passes between its origin and destination, typically just the principal stations | [형] Firmly or securely fixed in place; stable.; Firm against attack; fortified by nature or art; impregnable; strong.
+   용례: That rope is dangerously loose. Make it fast!
+   용례해석: 그 밧줄이 위험할 정도로 느슨해요. 단단히 매세요!
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/fast-us.mp3
+
+75. [Lv.2] fields (빈도: 1)
+   발음기호: /fiːldz/
+   강세: 1/1음절 (●)
+   뜻: -항목, 필드 · [명] A land area free of woodland, cities, and towns; open country.; A wide, open space that is usually used to grow crops or to hold farm animals. | [동] To intercept or catch (a ball) and play it.; (and other batting sports) To be the team catching and throwing the ball, as opposed to hitting it.
+   용례: There are several species of wild flowers growing in this field.
+   용례해석: 이 들판에는 여러 종의 야생화가 자랍니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/fields-us.mp3
+
+76. [Lv.2] front (빈도: 1)
+   발음기호: /fɹʌnt/
+   강세: 1/1음절 (●)
+   뜻: 앞 · [명] The foremost side of something or the end that faces the direction it normally moves.; The side of a building with the main entrance. | [동] To face (on, to); to be pointed in a given direction.; To face, be opposite to.
+   용례: Officially it's a dry-cleaning shop, but everyone knows it's a front for the mafia.
+   용례해석: 공식적으로는 드라이클리닝 가게이지만, 모두가 이곳이 마피아의 위장 업소라는 것을 알고 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/front-us.mp3
+
+77. [Lv.2] hair (빈도: 1)
+   발음기호: /hɛ(ə)ɹ/
+   강세: 1/1음절 (●)
+   뜻: 머리카락, 무하마드 라 피크하지 리 · [명] A pigmented filament of keratin which grows from a follicle on the skin of humans and other mammals.; The collection or mass of such growths growing from the skin of humans and animals, and forming a covering for a part of the head or for any part or the whole body. | [동] To remove the hair from.; To grow hair (where there was a bald spot).
+   용례: In the western world, women usually have long hair while men usually have short hair.
+   용례해석: 서양에서는 일반적으로 여성이 긴 머리를 하고 남성은 짧은 머리를 합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hair-us.mp3
+
+78. [Lv.2] houses (빈도: 1)
+   발음기호: /hˈaʊsʌz/
+   강세: h-['aʊsʌz] · ○●
+   뜻: 주택 · [명] A structure built or serving as an abode of human beings.; The people who live in a house; a household. | [동] To keep within a structure or container.; To admit to residence; to harbor/harbour.
+   용례: This is my house and my family's ancestral home.
+   용례해석: 이곳은 제 집이자 제 가족의 대대로 내려온 집입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/houses-us.mp3
+
+79. [Lv.2] looking (빈도: 1)
+   발음기호: /ˈlʊkɪŋ/
+   강세: ['lʊkɪŋ] · ●
+   뜻: 시각, 검색 중, 보기 좋음 · [명] The act of one who looks; a glance.; The manner in which one looks; appearance; countenance.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/looking-us.mp3
+
+80. [Lv.2] moment (빈도: 1)
+   발음기호: /ˈmoʊmənt/
+   강세: ['moʊmənt] · ●
+   뜻: 모먼트, 순간, 지금 · [명] A brief, unspecified amount of time.; The smallest portion of time; an instant.
+   용례: Wait a moment, while I lock the front door.
+   용례해석: 잠시만 기다려 주세요. 현관문을 잠그겠습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/moment-us.mp3
+
+81. [Lv.2] oh (빈도: 4)
+   발음기호: /əʊ/
+   강세: 1/1음절 (●)
+   뜻: 오 엔, 오헌경 쎅스비데오 · [명] An utterance of oh; a spoken expression of surprise, acknowledgement, etc. | [동] To utter the interjection oh; to express surprise, etc.
+   용례: Oh! I didn't see you there.
+   용례해석: 아! 거기 계신 줄 몰랐네요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/oh-uk.mp3
+
+82. [Lv.2] really (빈도: 1)
+   발음기호: /ˈɹi.əli/
+   강세: ['ɹi]-əli · ●○
+   뜻: 정말로, 정말 · [부] In a way or manner that is real, not unreal.; (modal) Actually; in fact; in reality. | [감] Indicating surprise at, or requesting confirmation of, some new information; to express skepticism.; (sarcastic, typically exaggerated question.) Indicating that what was just said was obvious and unnecessary; contrived incredulity
+   용례: "He really is a true friend." / "Really? What makes you so sure?"
+   용례해석: "그는 정말 진정한 친구예요." / "정말요? 왜 그렇게 확신하세요?"
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/really-1-us.mp3
+
+83. [Lv.2] returned (빈도: 1)
+   발음기호: /ɹɪˈtɝnd/
+   강세: ɹɪ-['tɝnd] · ○●
+   뜻: 베테랑 복귀, 반환:___________________ · [동] To come or go back (to a place or person).; To go back in thought, narration, or argument. | [형] Bent back; angled.; That has come back.
+   용례: Although the birds fly north for the summer, they return here in winter.
+   용례해석: 이 새들은 여름에는 북쪽으로 날아가지만, 겨울에는 이곳으로 돌아옵니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/returned-us.mp3
+
+84. [Lv.2] saying (빈도: 1)
+   발음기호: /ˈseɪɪŋ/
+   강세: ['seɪɪŋ] · ●
+   뜻: 격언, 속담, 알라가 말씀하시길 · [동] To pronounce.; To recite. | [동] To try; to assay.
+   용례: Please say your name slowly and clearly.
+   용례해석: 이름을 천천히 또렷하게 말씀해 주세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/saying-us.mp3
+
+85. [Lv.2] seemed (빈도: 1)
+   발음기호: /siːmd/
+   강세: 1/1음절 (●)
+   뜻: 보였다, ‘음…… · [동] To appear; to look outwardly; to be perceived as.; To befit; to beseem.
+   용례: He seems to be ill.   Her eyes seem blue.   It seems like it is going to rain later.   How did she seem to you?
+   용례해석: 그는 아픈 것 같습니다.   그녀의 눈은 파란색인 것 같아요.   나중에 비가 올 것 같아요.   그녀가 어떻게 보였나요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/seemed-us.mp3
+
+86. [Lv.2] share (빈도: 1)
+   발음기호: /ʃɛəɹ/
+   강세: 1/1음절 (●)
+   뜻: 나누어 모시다, 공  유, 주) · [명] A portion of something, especially a portion given or allotted to someone.; A financial instrument that shows that one owns a part of a company that provides the benefit of limited liability. | [동] To give part of what one has to somebody else to use or consume.; To have or use in common.
+   용례: Upload media from the browser or directly to the file share.
+   용례해석: 브라우저에서 또는 파일 공유로 직접 미디어를 업로드합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/share-us.mp3
+
+87. [Lv.2] stop (빈도: 1)
+   발음기호: /stɑp/
+   강세: 1/1음절 (●)
+   뜻: 정지 · [명] A (usually marked) place where buses, trams or trains halt to let passengers get on and off, usually smaller than a station.; An action of stopping; interruption of travel. | [동] To cease moving.; To not continue.
+   용례: They agreed to meet at the bus stop.
+   용례해석: 그들은 버스 정류장에서 만나기로 했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/stop-us.mp3
+
+88. [Lv.2] stopped (빈도: 1)
+   발음기호: /stɑpt/
+   강세: 1/1음절 (●)
+   뜻: 중지됨, 멈춤 · [동] To cease moving.; To not continue. | [형] (of a vehicle) Not moving, but not properly parked or berthed; said also of the occupants of such a vehicle.; (more generally) In the state resulting from having stopped.
+   용례: I stopped at the traffic lights.
+   용례해석: 저는 신호등 앞에서 멈췄습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/stopped-us.mp3
+
+89. [Lv.2] summer (빈도: 1)
+   발음기호: /ˈsʌmɚ/
+   강세: ['sʌmɚ] · ●
+   뜻: 여름 · [명] One of four seasons, traditionally the second, marked by the longest and typically hottest days of the year due to the inclination of the Earth and thermal lag. Typically regarded as being from June 21 to September 22 or 23 in parts of the USA, the months of June, July and August in the United Kingdom and the months of December, January and February in the Southern Hemisphere.; Year; used to give the age of a person, usually a young one. | [동] To spend the summer, as in a particular place on holiday.
+   용례: the heat of summer
+   용례해석: 여름의 무더위
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/summer-us.mp3
+
+90. [Lv.2] wish (빈도: 1)
+   발음기호: /wɪʃ/
+   강세: 1/1음절 (●)
+   뜻: 마헤위시, 소원, 선배가… · [명] A desire, hope, or longing for something or for something to happen.; An expression of such a desire, often connected with ideas of magic and supernatural power. | [동] To desire; to want.; To hope (+ object clause with may or in present subjunctive).
+   용례: My dearest wish is to see them happily married.
+   용례해석: 제 가장 큰 소원은 그들이 행복하게 결혼하는 것을 보는 것입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/wish-us.mp3
+
+91. [Lv.1] again (빈도: 1)
+   발음기호: /əˈɡeɪn/
+   강세: ə-['ɡeɪn] · ○●
+   뜻: 다시 한 번, 10개, 좋겠습니다. · [부] Another time; once more.; Over and above a factor of one. | [전] (obsolete or dialectal) Against.
+   용례: Great, thanks again!
+   용례해석: 좋아요. 다시 한번 감사드립니다!
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/again-uk.mp3
+
+92. [Lv.1] away (빈도: 1)
+   발음기호: /əˈweɪ/
+   강세: ə-['weɪ] · ○●
+   뜻: 떨어져, 원정 · [동] To depart; to go to another place. | [형] Not here, gone, absent, unavailable, traveling; on vacation.; At a specified distance in space, time, or figuratively.
+   용례: At 9 o'clock sharp he awayed to bed.
+   용례해석: 정확히 9시에 그는 잠자리에 들었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/away-1-us.mp3
+
+93. [Lv.1] back (빈도: 1)
+   발음기호: /bæk/
+   강세: 1/1음절 (●)
+   뜻: 뒤로가기, 뒤로 · [명] The rear of the body, especially the part between the neck and the end of the spine and opposite the chest and belly.; That which is farthest away from the front. | [동] To go in the reverse direction.; To support.
+   용례: Could you please scratch my back?
+   용례해석: 제 등을 긁어주시겠어요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/back-us.mp3
+
+94. [Lv.1] began (빈도: 1)
+   발음기호: /bɪˈɡæn/
+   강세: bɪ-['ɡæn] · ○●
+   뜻: 시작, 그가 쥬벨리안을 보며 분위기를 잡으려던 때였다. · [동] To start, to initiate or take the first step into something.; To be in the first stage of some situation
+   용례: I began playing the piano at the age of five.   Now that everyone is here, we should begin the presentation.
+   용례해석: 저는 다섯 살 때 피아노를 치기 시작했습니다.   이제 모두가 참석했으니 프레젠테이션을 시작해야겠습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/began-us.mp3
+
+95. [Lv.1] car (빈도: 3)
+   발음기호: /kɑɹ/
+   강세: 1/1음절 (●)
+   뜻: 자동차 · [명] A wheeled vehicle that moves independently, with at least three wheels, powered mechanically, steered by a driver and mostly for personal transportation.; A wheeled vehicle, drawn by a horse or other animal; a chariot. | [명] A turn.
+   용례: She drove her car to the mall.
+   용례해석: 그녀는 차를 몰고 쇼핑몰에 갔다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/car-us.mp3
+
+96. [Lv.1] case (빈도: 1)
+   발음기호: /keɪs/
+   강세: 1/1음절 (●)
+   뜻: 건, 바랍니다. · [명] An actual event, situation, or fact.; A given condition or state. | [동] To propose hypothetical cases.
+   용례: For a change, in this case, he was telling the truth.
+   용례해석: 이 경우에는 드물게도 그가 진실을 말하고 있었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/case-us.mp3
+
+97. [Lv.1] come (빈도: 1)
+   발음기호: /kʌm/
+   강세: 1/1음절 (●)
+   뜻: 스리랑카, 오다 · [명] Coming, arrival; approach.; Semen | [동] To move from further away to nearer to.; To arrive.
+   용례: She’ll be coming ’round the mountain when she comes [...]
+   용례해석: 그녀가 올 때면 산을 돌아올 거예요 [...]
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/come-1-us.mp3
+
+98. [Lv.1] day (빈도: 2)
+   발음기호: /deɪ/
+   강세: 1/1음절 (●)
+   뜻: 일 · [명] Any period of 24 hours.; A period from midnight to the following midnight. | [동] To spend a day (in a place).
+   용례: I've been here for two days and a bit.
+   용례해석: 저는 이틀 조금 넘게 이곳에 머물렀습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/day-us.mp3
+
+99. [Lv.1] door (빈도: 2)
+   발음기호: /dɔɹ/
+   강세: 1/1음절 (●)
+   뜻: 문, 도어 · [명] A portal of entry into a building, room, or vehicle, consisting of a rigid plane movable on a hinge. Doors are frequently made of wood or metal. May have a handle to help open and close, a latch to hold the door closed and a lock that ensures the door cannot be opened without the key.; Any flap, etc. that opens like a door. | [동] To cause a collision by opening the door of a vehicle in front of an oncoming cyclist or pedestrian.
+   용례: I knocked on the vice president's door
+   용례해석: 저는 부사장의 문을 두드렸습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/door-us.mp3
+
+100. [Lv.1] eyes (빈도: 2)
+   발음기호: /aɪz/
+   강세: 1/1음절 (●)
+   뜻: 눈 · [명] An organ through which animals see (perceive surroundings via light).; The visual sense. | [동] To observe carefully or appraisingly.; To appear; to look.
+   용례: Bright lights really hurt my eyes.
+   용례해석: 밝은 빛은 정말 눈이 아파요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/eyes-us.mp3
+
+101. [Lv.1] friend (빈도: 1)
+   발음기호: /fɹɛnd/
+   강세: 1/1음절 (●)
+   뜻: 친구 · [명] A person other than a family member, spouse or lover whose company one enjoys and towards whom one feels affection.; An associate who provides assistance. | [동] To act as a friend to, to befriend; to be friendly to, to help.; To add (a person) to a list of friends on a social networking site; to officially designate (someone) as a friend.
+   용례: John and I have been friends ever since we were roommates at college.   Trust is important between friends.   I used to find it hard to make friends when I was shy.
+   용례해석: 존과 저는 대학에서 룸메이트였을 때부터 친구였습니다.   친구 사이에는 신뢰가 중요합니다.   저는 수줍음을 많이 타던 시절에는 친구를 사귀는 것이 힘들었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/friend-us.mp3
+
+102. [Lv.1] get (빈도: 2)
+   발음기호: /ɡɛt/
+   강세: 1/1음절 (●)
+   뜻: 가져오기 · [명] Offspring.; Lineage. | [동] (ditransitive) To obtain; to acquire.; To receive.
+   용례: I'm going to get a computer tomorrow from the discount store.
+   용례해석: 내일 할인 매장에서 컴퓨터를 살 거예요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/get-us.mp3
+
+103. [Lv.1] go (빈도: 2)
+   발음기호: /ɡoʊ/
+   강세: 1/1음절 (●)
+   뜻: 이동, 실행, 시작 · [명] The act of going.; A turn at something, or in something (e.g. a game). | [동] To move:; (chiefly of a machine) To work or function (properly); to move or perform (as required).
+   용례: It’s your go.
+   용례해석: 이제 회원님의 차례입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/go-1-us.mp3
+
+104. [Lv.1] head (빈도: 1)
+   발음기호: /hɛd/
+   강세: 1/1음절 (●)
+   뜻: 머리 · [명] The part of the body of an animal or human which contains the brain, mouth and main sense organs.; The topmost, foremost, or leading part. | [동] To be in command of. (See also head up.); To come at the beginning of; to commence.
+   용례: Be careful when you pet that dog on the head; it may bite.
+   용례해석: 그 개 머리를 쓰다듬을 때는 조심하세요. 물 수도 있어요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/head-us.mp3
+
+105. [Lv.1] just (빈도: 2)
+   발음기호: /d͡ʒʌst/
+   강세: 1/1음절 (●)
+   뜻: 오직, 저스트 · [형] Factually right, correct; factual.; Rationally right, correct. | [부] Only, simply, merely.; (sentence adverb) Used to reduce the force of an imperative; simply.
+   용례: It is a just assessment of the facts.
+   용례해석: 이는 사실에 대한 공정한 평가입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/just-us.mp3
+
+106. [Lv.1] know (빈도: 2)
+   발음기호: /noʊ/
+   강세: 1/1음절 (●)
+   뜻: 앎, 찰한다 · [명] Knowledge; the state of knowing. | [동] To perceive the truth or factuality of; to be certain of or that.; To be aware of; to be cognizant of.
+   용례: He knew something terrible was going to happen.
+   용례해석: 그는 끔찍한 일이 일어날 것임을 알고 있었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/know-us.mp3
+
+107. [Lv.1] last (빈도: 1)
+   발음기호: /læst/
+   강세: 1/1음절 (●)
+   뜻: 마지막 · [형] Final, ultimate, coming after all others of its kind.; Most recent, latest, last so far. | [부] Most recently.; (sequence) after everything else; finally
+   용례: “Eyes Wide Shut” was the last film to be directed by Stanley Kubrick.
+   용례해석: '아이즈 와이드 셧'은 스탠리 큐브릭 감독의 마지막 영화였습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/last-us.mp3
+
+108. [Lv.1] least (빈도: 1)
+   발음기호: /list/
+   강세: 1/1음절 (●)
+   뜻: 최소, 적어도 · [명] Something of the smallest possible extent; an indivisible unit. | [부] Used for forming superlatives of adjectives, especially those that do not form the superlative by adding -est.; In the smallest or lowest degree; in a degree below all others.
+   용례: It was the least surprising thing.
+   용례해석: 가장 놀랍지 않은 일이었죠.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/least-1-us.mp3
+
+109. [Lv.1] let (빈도: 2)
+   발음기호: /lɛt/
+   강세: 1/1음절 (●)
+   뜻: 허락하다 · [명] The allowing of possession of a property etc. in exchange for rent. | [동] To allow to, not to prevent (+ infinitive, but usually without to).; To leave.
+   용례: After he knocked for hours, I decided to let him come in.
+   용례해석: 그가 몇 시간 동안 문을 두드린 후, 저는 그를 들여보내기로 했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/let-us.mp3
+
+110. [Lv.1] little (빈도: 1)
+   발음기호: /ˈlɪtl̩/
+   강세: ['lɪtl̩] · ●
+   뜻: 조금, 작아요 · [명] A small amount. | [형] Small in size.; Insignificant, trivial.
+   용례: Can I try a little of that sauce?
+   용례해석: 그 소스를 조금 맛봐도 될까요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/little-us.mp3
+
+111. [Lv.1] long (빈도: 3)
+   발음기호: /ˈlɔːŋ/
+   강세: ['lɔːŋ] · ●
+   뜻: 긴, 길었습니다, 김 · [명] A long vowel.; A long syllable. | [동] To take a long position in.
+   용례: Every uptick made the longs cheer.
+   용례해석: 가격이 오를 때마다 매수 포지션을 취한 투자자들은 환호했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/long-au.mp3
+
+112. [Lv.1] man (빈도: 1)
+   발음기호: /mæn/
+   강세: 1/1음절 (●)
+   뜻: 남자, 남성 · [명] An adult male human.; (collective) All human males collectively: mankind. | [감] Used to place emphasis upon something or someone; sometimes, but not always, when actually addressing a man.
+   용례: The show is especially popular with middle-aged men.
+   용례해석: 이 프로그램은 특히 중년 남성에게 인기가 높습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/man-us.mp3
+
+113. [Lv.1] mind (빈도: 1)
+   발음기호: /maɪnd/
+   강세: 1/1음절 (●)
+   뜻: 마음, 주의하다 · [명] The ability for rational thought.; The ability to be aware of things. | [동] (originally and chiefly in negative or interrogative constructions) To dislike, to object to; to be bothered by.; To look after, to take care of, especially for a short period of time.
+   용례: Despite advancing age, his mind was still as sharp as ever.
+   용례해석: 나이가 들어감에도 불구하고, 그의 정신은 여전히 예리했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/mind-us.mp3
+
+114. [Lv.1] nothing (빈도: 1)
+   발음기호: /ˈnʌθɪŋ/
+   강세: ['nʌθɪŋ] · ●
+   뜻: 영, 진짜는 희귀 한 가짜는 어디에나 · [명] Something trifling, or of no consequence or importance.; A trivial remark (especially in the term sweet nothings). | [부] Not at all; in no way.
+   용례: You're nothing to me now!
+   용례해석: 당신은 이제 내게 아무것도 아니에요!
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/nothing-us.mp3
+
+115. [Lv.1] now (빈도: 1)
+   발음기호: /naʊ/
+   강세: 1/1음절 (●)
+   뜻: 지금, 현재 · [명] The present time.; (often with "the") The state of not paying attention to the future or the past. | [형] Present; current.; Fashionable; popular; up to date; current.
+   용례: Now is the right time.
+   용례해석: 지금이 바로 기도할 때입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/now-us.mp3
+
+116. [Lv.1] one (빈도: 5)
+   발음기호: /wʌn/
+   강세: 1/1음절 (●)
+   뜻: 하나 · [명] The digit or figure 1.; The neutral element with respect to multiplication in a ring. | [동] To cause to become one; to gather into a single whole; to unite.
+   용례: I knew as soon I met him that John was the one for me and we were married within a month.
+   용례해석: 저는 존을 만난 직후 그가 제게 딱 맞는 사람이라는 것을 알았고, 한 달 안에 결혼했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/one-us.mp3
+
+117. [Lv.1] people (빈도: 1)
+   발음기호: /ˈpipl̩/
+   강세: ['pipl̩] · ●
+   뜻: 백성, 명), 사람 · [명] Used as plural of person; a body of human beings considered generally or collectively; a group of two or more persons.; Persons forming or belonging to a particular group, such as a nation, class, ethnic group, country, family, etc. | [동] To stock with people or inhabitants; to fill as with people; to populate.; To become populous or populated.
+   용례: There were so many people at the restaurant last night.
+   용례해석: 어젯밤 레스토랑에 사람이 정말 많았어요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/people-us.mp3
+
+118. [Lv.1] place (빈도: 1)
+   발음기호: /pleɪs/
+   강세: 1/1음절 (●)
+   뜻: 장소, 설치 · [명] (physical) An area; somewhere within an area.; A location or position in space. | [동] To put (an object or person) in a specific location.; To earn a given spot in a competition.
+   용례: I'm in a strange place at the moment.
+   용례해석: 저는 지금 낯선 곳에 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/place-us.mp3
+
+119. [Lv.1] point (빈도: 1)
+   발음기호: /pɔɪnt/
+   강세: 1/1음절 (●)
+   뜻: 점, 일종의 암시를 했습니다. · [명] A discrete division of something.; A sharp extremity. | [동] To extend the index finger in the direction of something in order to show where it is or to draw attention to it.; To draw attention to something or indicate a direction.
+   용례: point de Venise; Brussels point
+   용례해석: 브뤼셀 퐁뜌
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/point-us.mp3
+
+120. [Lv.1] room (빈도: 1)
+   발음기호: /ɹuːm/
+   강세: 1/1음절 (●)
+   뜻: 방, 병실, 설명할 계획입니다. · [명] Opportunity or scope (to do something).; Space for something, or to carry out an activity. | [동] To reside, especially as a boarder or tenant.; To assign to a room; to allocate a room to.
+   용례: Go to your room!
+   용례해석: 방으로 가세요!
+   오디오: 
+
+121. [Lv.1] said (빈도: 2)
+   발음기호: /sɛd/
+   강세: 1/1음절 (●)
+   뜻: 컨버터 · [형] Mentioned earlier; aforesaid. | [동] To pronounce.; To recite.
+   용례: The said party has denied the charges.
+   용례해석: 해당 당사자는 혐의를 부인했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/said.mp3
+
+122. [Lv.1] see (빈도: 2)
+   발음기호: /siː/
+   강세: 1/1음절 (●)
+   뜻: 보다, 보기 · [동] (stative) To perceive or detect with the eyes, or as if by sight.; To form a mental picture of. | [감] Directing the audience to pay attention to the following; Introducing an explanation
+   용례: 1999 saw the release of many great films.
+   용례해석: 1999년에는 많은 훌륭한 영화가 개봉되었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/see-us.mp3
+
+123. [Lv.1] tell (빈도: 1)
+   발음기호: /tɛl/
+   강세: 1/1음절 (●)
+   뜻: 말하다, 텔 · [명] A reflexive, often habitual behavior, especially one occurring in a context that often features attempts at deception by persons under psychological stress (such as a poker game or police interrogation), that reveals information that the person exhibiting the behavior is attempting to withhold.; That which is told; a tale or account. | [동] (archaic outside of idioms) To count, reckon, or enumerate.; To narrate.
+   용례: All told, there were over a dozen.  Can you tell time on a clock?  He had untold wealth.
+   용례해석: 전체적으로 12개가 넘었습니다.  시계로 시간을 알 수 있나요?  그는 엄청난 부를 소유하고 있었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/tell-us.mp3
+
+124. [Lv.1] themselves (빈도: 1)
+   발음기호: /ðəmˈsɛlvz/
+   강세: ðəm-['sɛlvz] · ○●
+   뜻: 자신, 기운 내서 지낼 수 있겠죠 · [대] The reflexive case of they, the third-person plural personal pronoun. The group of people, animals or objects previously mentioned, as the object of a verb or following a preposition (also used for emphasis).; The reflexive case of they, the third-person singular personal pronoun. The single person previously mentioned, as the object of a verb or following a preposition (also used for emphasis).
+   용례: They are going to try climbing Mount Everest themselves.
+   용례해석: 그들은 스스로 에베레스트산에 오르려고 합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/themselves-us.mp3
+
+125. [Lv.1] then (빈도: 1)
+   발음기호: /ðɛn/
+   강세: 1/1음절 (●)
+   뜻: 원, 결제주기, 그럼, 그러면 · [접] Used in comparisons, to introduce the basis of comparison.; (obsolete outside dialectal, usually used with for) Because; for. | [명] That time
+   용례: she's taller than I am;  she found his advice more witty than helpful;  we have less work today than we had yesterday;  We had no choice than to return home
+   용례해석: 그녀는 저보다 키가 큽니다.  그녀는 그의 조언이 도움이 되기보다는 재치 있다고 생각했습니다.  우리는 오늘 어제보다 할 일이 적습니다.  우리는 집으로 돌아가는 것 말고는 선택의 여지가 없었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/then-us.mp3
+
+126. [Lv.1] thing (빈도: 1)
+   발음기호: /θɪŋ/
+   강세: 1/1음절 (●)
+   뜻: 것, 같습니다 · [명] That which is considered to exist as a separate entity, object, quality or concept.; A word, symbol, sign, or other referent that can be used to refer to any entity. | [동] To express as a thing; to reify.
+   용례: Bacon pie? Is that a thing?
+   용례해석: 베이컨 파이요? 그런 게 있나요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/thing-us.mp3
+
+127. [Lv.1] things (빈도: 1)
+   발음기호: /θɪŋz/
+   강세: 1/1음절 (●)
+   뜻: 것 · [명] That which is considered to exist as a separate entity, object, quality or concept.; A word, symbol, sign, or other referent that can be used to refer to any entity. | [동] To express as a thing; to reify.
+   용례: Bacon pie? Is that a thing?
+   용례해석: 베이컨 파이요? 그런 게 있나요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/things-us.mp3
+
+128. [Lv.1] up (빈도: 1)
+   발음기호: /ʌp/
+   강세: 1/1음절 (●)
+   뜻: 상승, 위로, 업을 · [명] The direction opposed to the pull of gravity.; A positive thing. | [동] To increase or raise.; To promote.
+   용례: Up is a good way to go.
+   용례해석: 위로 올리는 것이 좋습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/up-us.mp3
+
+129. [Lv.1] various (빈도: 1)
+   발음기호: /ˈvæɹ.i.əs/
+   강세: ['væɹ]-i-əs · ●○○
+   뜻: 다양하다, 다양한, 다양함 · [형] Having a broad range (of different elements).; That varies or differs from others; variant; different.
+   용례: The reasons are various.
+   용례해석: 그 이유는 다양합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/various-us.mp3
+
+130. [Lv.1] very (빈도: 1)
+   발음기호: /ˈvɛɹi/
+   강세: ['vɛɹi] · ●
+   뜻: 대단히, 정말로, 관련이 · [형] True, real, actual.; The same; identical. | [부] To a great extent or degree.; Conforming to fact, reality or rule; true.
+   용례: He tried his very best.
+   용례해석: 그는 최선을 다했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/very-us.mp3
+
+131. [Lv.1] year (빈도: 2)
+   발음기호: /jɪɹ/
+   강세: 1/1음절 (●)
+   뜻: 년도, 연 · [명] A solar year, the time it takes the Earth to complete one revolution of the Sun (between 365.24 and 365.26 days depending on the point of reference).; (by extension) The time it takes for any astronomical object (such as a planet, dwarf planet, small Solar System body, or comet) in direct orbit around a star (such as the Sun) to make one revolution around the star. | [명] (abstract) This place; this location.; (abstract) This time, the present situation.
+   용례: we moved to this town a year ago;  I quit smoking exactly one year ago
+   용례해석: 우리는 1년 전에 이 마을로 이사했습니다.  저는 정확히 1년 전에 담배를 끊었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/year-1-us.mp3
