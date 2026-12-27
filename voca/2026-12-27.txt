@@ -1,7 +1,7 @@
 # 단어추출기
 # 생성날짜: 2026-12-27
 # 생성일시: 2026-12-27 11:05:45
-# 파일명: 2026-12-27-02.txt
+# 파일명: 2026-12-27.txt
 # 단어수: 58
 # 서버URL: https://ybcho.github.io/englibook/
 # 저장폴더: https://ybcho.github.io/englibook/voca/
