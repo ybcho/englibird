@@ -46,14 +46,13 @@
       padding: 20px 16px 48px;
     }
 
-    /* Header */
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .brand h1 {
       margin: 0;
@@ -109,24 +108,25 @@
       background: #ffe4e6;
     }
 
-    /* Dropzone */
-    .dropzone {
-      border: 2px dashed #cbd5e1;
+    /* Status bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
+      padding: 10px 14px;
       margin-bottom: 16px;
-      transition: all 0.15s ease;
+      font-size: 13px;
+      color: var(--text-muted);
+      box-shadow: var(--shadow);
     }
-    .dropzone.dragover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .dropzone strong { color: var(--text); }
+    .status-bar.ok { border-left: 4px solid var(--emerald); color: var(--text); }
+    .status-bar.err { border-left: 4px solid var(--rose); color: var(--rose); }
+    .status-bar.loading { border-left: 4px solid var(--primary); color: var(--primary); }
 
     /* Stats */
     .stats-grid {
@@ -163,7 +163,7 @@
       overflow: hidden;
     }
 
-    /* Tabs & Toolbar */
+    /* Tabs */
     .tabs {
       display: flex;
       gap: 4px;
@@ -193,6 +193,99 @@
       border-color: var(--border);
     }
 
+    /* Calendar */
+    .calendar-wrap {
+      padding: 18px 16px;
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .cal-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .cal-dow {
+      background: var(--surface-2);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-dow.sun { color: var(--rose); }
+    .cal-dow.sat { color: var(--primary); }
+
+    .cal-cell {
+      min-height: 92px;
+      padding: 8px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cal-cell.other-month {
+      background: #f8fafc;
+      opacity: 0.45;
+    }
+    .cal-cell.today {
+      background: #fefce8;
+    }
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cal-cell.today .cal-day-num {
+      color: var(--amber);
+    }
+    .cal-voca-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .cal-voca-link:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .cal-voca-sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -223,7 +316,6 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* Loaded files strip */
     .files-strip {
       display: flex;
       flex-wrap: wrap;
@@ -246,24 +338,9 @@
       color: var(--text);
       font-weight: 500;
     }
-    .file-chip button {
-      border: none;
-      background: transparent;
-      padding: 0;
-      width: 16px;
-      height: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .file-chip button:hover {
-      color: var(--rose);
-      background: transparent;
-    }
 
     /* Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -382,6 +459,7 @@
 
     @media (max-width: 720px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cal-cell { min-height: 68px; padding: 4px; }
     }
   </style>
 </head>
@@ -390,25 +468,29 @@
     <header>
       <div class="brand">
         <h1>📚 나만의 단어장 뷰어</h1>
-        <p>단어추출기(index.html) 저장 .txt 및 파이프(|) 양식 통합 지원 · 일간/주간/월간 집계</p>
+        <p>GitHub (ybcho/englibook/voca) 자동 연동 · 달력 / 일간 / 주간 / 월간 단어장</p>
       </div>
       <div class="header-actions">
+        <button class="btn-primary" onclick="fetchFromGitHub()">🔄 GitHub 새로고침</button>
         <input id="fileInput" type="file" accept=".txt" multiple hidden />
-        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">📂 .txt 파일 불러오기</button>
+        <button onclick="document.getElementById('fileInput').click()">📂 로컬 .txt 추가</button>
         <button onclick="exportCurrentCsv()">⬇️ CSV 내보내기</button>
-        <button onclick="loadDemoData()">✨ 샘플 데이터</button>
-        <button class="btn-danger" onclick="clearAllData()">🗑️ 전체 비우기</button>
       </div>
     </header>
 
-    <div id="dropzone" class="dropzone">
-      여기로 <strong>단어장 .txt 파일</strong>을 여러 개 드래그 앤 드롭하거나 상단의 <strong>[.txt 파일 불러오기]</strong> 버튼을 누르세요. (브라우저에 자동 저장됩니다)
+    <div id="statusBar" class="status-bar loading">
+      <span id="statusText">GitHub 저장소에서 단어장(.txt) 파일을 불러오는 중...</span>
+      <a href="https://github.com/ybcho/englibook/tree/main/voca" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600; text-decoration:none;">GitHub 폴더 열기 ↗</a>
     </div>
 
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">불러온 파일 수</div>
         <div id="statFiles" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">단어장 있는 날짜</div>
+        <div id="statDates" class="stat-value">0</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">현재 보기 단어 수</div>
@@ -418,66 +500,81 @@
         <div class="stat-label">누적 빈도 합계</div>
         <div id="statFreq" class="stat-value">0</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">고난도 (Lv.4~5)</div>
-        <div id="statHard" class="stat-value">0</div>
-      </div>
     </div>
 
     <div class="panel">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="daily" onclick="switchTab('daily')">일간 단어장</button>
+        <button class="tab-btn active" data-tab="calendar" onclick="switchTab('calendar')">📅 달력</button>
+        <button class="tab-btn" data-tab="daily" onclick="switchTab('daily')">일간 단어장</button>
         <button class="tab-btn" data-tab="weekly" onclick="switchTab('weekly')">주간 (최근 7일)</button>
         <button class="tab-btn" data-tab="monthly" onclick="switchTab('monthly')">월간 단어장</button>
         <button class="tab-btn" data-tab="all" onclick="switchTab('all')">전체 보기</button>
       </div>
 
-      <div class="toolbar">
-        <input id="searchInput" type="text" placeholder="단어, 뜻, 예문 검색..." oninput="render()" />
-        <input id="datePicker" type="date" onchange="render()" />
-        <input id="monthPicker" type="month" style="display:none;" onchange="render()" />
-        <select id="levelFilter" onchange="render()">
-          <option value="all">모든 레벨</option>
-          <option value="1">Lv.1</option>
-          <option value="2">Lv.2</option>
-          <option value="3">Lv.3</option>
-          <option value="4">Lv.4</option>
-          <option value="5">Lv.5</option>
-        </select>
-        <select id="sortSelect" onchange="render()">
-          <option value="freq_desc">빈도 높은 순</option>
-          <option value="alpha_asc">알파벳 순 (A-Z)</option>
-          <option value="level_desc">레벨 높은 순</option>
-          <option value="level_asc">레벨 낮은 순</option>
-        </select>
+      <!-- 달력 화면 -->
+      <div id="calendarView" class="calendar-wrap">
+        <div class="cal-header">
+          <div id="calTitle" class="cal-title">2026년 12월</div>
+          <div class="cal-nav">
+            <button onclick="moveCalendarMonth(-1)">◀ 이전 달</button>
+            <button onclick="goCalendarToday()">오늘</button>
+            <button onclick="moveCalendarMonth(1)">다음 달 ▶</button>
+          </div>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
       </div>
 
-      <div id="filesStrip" class="files-strip"></div>
+      <!-- 리스트 화면 (일간/주간/월간/전체) -->
+      <div id="listView" style="display:none;">
+        <div class="toolbar">
+          <input id="searchInput" type="text" placeholder="단어, 뜻, 예문 검색..." oninput="renderList()" />
+          <input id="datePicker" type="date" onchange="renderList()" />
+          <input id="monthPicker" type="month" style="display:none;" onchange="renderList()" />
+          <select id="levelFilter" onchange="renderList()">
+            <option value="all">모든 레벨</option>
+            <option value="1">Lv.1</option>
+            <option value="2">Lv.2</option>
+            <option value="3">Lv.3</option>
+            <option value="4">Lv.4</option>
+            <option value="5">Lv.5</option>
+          </select>
+          <select id="sortSelect" onchange="renderList()">
+            <option value="freq_desc">빈도 높은 순</option>
+            <option value="alpha_asc">알파벳 순 (A-Z)</option>
+            <option value="level_desc">레벨 높은 순</option>
+            <option value="level_asc">레벨 낮은 순</option>
+          </select>
+        </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 24%;">단어 · 레벨 · 빈도</th>
-              <th style="width: 26%;">발음 · 강세</th>
-              <th style="width: 50%;">뜻 · 용례 및 해석</th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-        <div id="emptyState" class="empty-state" style="display:none;">
-          표시할 단어가 없습니다. 상단에서 <strong>.txt 파일</strong>을 불러오거나 <strong>[샘플 데이터]</strong>를 눌러 확인해 보세요.
+        <div id="filesStrip" class="files-strip"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">단어 · 레벨 · 빈도</th>
+                <th style="width: 26%;">발음 · 강세</th>
+                <th style="width: 50%;">뜻 · 용례 및 해석</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" style="display:none;">
+            선택한 기간에 표시할 단어가 없습니다.
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'voca_viewer_files_v1';
+    const GITHUB_API_URL = 'https://api.github.com/repos/ybcho/englibook/contents/voca';
 
-    let state = {
-      tab: 'daily',
-      files: [] // { id, name, dateStr, raw, entries[] }
+    const state = {
+      tab: 'calendar',
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(), // 0-11
+      files: [] // { id, name, dateStr, source, entries[] }
     };
 
     /* ================= 유틸 ================= */
@@ -499,19 +596,20 @@
 
     function todayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function setStatus(type, msg) {
+      const bar = document.getElementById('statusBar');
+      bar.className = `status-bar ${type}`;
+      document.getElementById('statusText').textContent = msg;
     }
 
     function extractDateFromTextOrName(raw, fileName) {
-      // 1) 본문 헤더 "# 생성날짜: 2026-12-28" 등
       const bodyMatch = raw.match(/생성날짜\s*[:：]\s*(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
       if (bodyMatch) {
         return `${bodyMatch[1]}-${bodyMatch[2].padStart(2, '0')}-${bodyMatch[3].padStart(2, '0')}`;
       }
-      // 2) 파일명 "2026-12-28" 또는 "20261228"
       const nameDash = fileName.match(/(\d{4})[-_.](\d{2})[-_.](\d{2})/);
       if (nameDash) return `${nameDash[1]}-${nameDash[2]}-${nameDash[3]}`;
       const nameCompact = fileName.match(/(20\d{2})(\d{2})(\d{2})/);
@@ -551,7 +649,6 @@
               phonetic: current.phonetic || '',
               stress: current.stress || '',
               meaning: current.meaning || '',
-              pos: current.pos || '',
               example: current.example || '',
               exampleKo: current.exampleKo || '',
               audioUrl: current.audioUrl || '',
@@ -566,7 +663,6 @@
           const line = rawLine.trim();
           if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
 
-          // 예: "1. [Lv.3] resilient (빈도: 2)"
           const headMatch = line.match(/^\d+\.\s*(?:\[Lv\.(\d+)\]\s*)?([A-Za-z][A-Za-z'-]*)(?:\s*\(빈도:\s*(\d+)\))?/i);
           if (headMatch) {
             flush();
@@ -574,38 +670,24 @@
               level: headMatch[1] ? parseInt(headMatch[1], 10) : 3,
               word: headMatch[2],
               count: headMatch[3] ? parseInt(headMatch[3], 10) : 1,
-              phonetic: '',
-              stress: '',
-              meaning: '',
-              pos: '',
-              example: '',
-              exampleKo: '',
-              audioUrl: ''
+              phonetic: '', stress: '', meaning: '', example: '', exampleKo: '', audioUrl: ''
             };
             continue;
           }
 
           if (!current) continue;
-
-          if (line.startsWith('발음기호:')) {
-            current.phonetic = line.slice('발음기호:'.length).trim();
-          } else if (line.startsWith('강세:')) {
-            current.stress = line.slice('강세:'.length).trim();
-          } else if (line.startsWith('뜻:')) {
-            current.meaning = line.slice('뜻:'.length).trim();
-          } else if (line.startsWith('용례해석:')) {
-            current.exampleKo = line.slice('용례해석:'.length).trim();
-          } else if (line.startsWith('용례:')) {
-            current.example = line.slice('용례:'.length).trim();
-          } else if (line.startsWith('오디오:')) {
-            current.audioUrl = line.slice('오디오:'.length).trim();
-          }
+          if (line.startsWith('발음기호:')) current.phonetic = line.slice('발음기호:'.length).trim();
+          else if (line.startsWith('강세:')) current.stress = line.slice('강세:'.length).trim();
+          else if (line.startsWith('뜻:')) current.meaning = line.slice('뜻:'.length).trim();
+          else if (line.startsWith('용례해석:')) current.exampleKo = line.slice('용례해석:'.length).trim();
+          else if (line.startsWith('용례:')) current.example = line.slice('용례:'.length).trim();
+          else if (line.startsWith('오디오:')) current.audioUrl = line.slice('오디오:'.length).trim();
         }
         flush();
         return entries;
       }
 
-      // 기존 파이프(|) 구분 양식 호환 파싱
+      // 기존 파이프(|) 구분 양식 호환
       for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
@@ -615,7 +697,6 @@
           word: parts[0],
           meaning: parts[1] || '',
           phonetic: parts[2] || '',
-          pos: parts[3] || '',
           example: parts[4] || '',
           exampleKo: parts[5] || '',
           stress: '',
@@ -629,48 +710,89 @@
       return entries;
     }
 
-    /* ================= 저장 / 불러오기 ================= */
-    function saveToStorage() {
+    /* ================= GitHub 자동 불러오기 ================= */
+    async function fetchFromGitHub() {
+      setStatus('loading', 'GitHub(ybcho/englibook/voca)에서 .txt 파일 목록을 불러오는 중...');
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.files));
-      } catch (e) {
-        console.warn('localStorage 저장 실패:', e);
-      }
-    }
+        const res = await fetch(GITHUB_API_URL, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`GitHub API 응답 오류 (${res.status})`);
+        const items = await res.json();
+        const txtFiles = Array.isArray(items)
+          ? items.filter(it => it.type === 'file' && it.name.toLowerCase().endsWith('.txt') && it.download_url)
+          : [];
 
-    function loadFromStorage() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          state.files = JSON.parse(saved);
+        if (txtFiles.length === 0) {
+          setStatus('ok', 'GitHub voca 폴더에 .txt 파일이 없습니다.');
+          updateTopStats();
+          renderCalendar();
+          return;
         }
-      } catch (e) {
-        state.files = [];
+
+        const loadedFiles = await Promise.all(
+          txtFiles.map(async (item) => {
+            const fRes = await fetch(item.download_url, { cache: 'no-cache' });
+            const raw = await fRes.text();
+            const dateStr = extractDateFromTextOrName(raw, item.name);
+            const entries = parseVocaTxt(raw, dateStr, item.name);
+            return {
+              id: `gh_${item.sha || item.name}`,
+              name: item.name,
+              dateStr,
+              source: 'github',
+              entries
+            };
+          })
+        );
+
+        // 로컬 추가 파일은 유지하고 GitHub 파일 갱신
+        const localFiles = state.files.filter(f => f.source === 'local');
+        state.files = [...loadedFiles, ...localFiles].sort((a, b) => b.dateStr.localeCompare(a.dateStr));
+
+        // 가장 최신 파일 날짜 기준으로 달력/피커 이동
+        if (state.files.length > 0) {
+          const latest = state.files[0].dateStr;
+          const [y, m] = latest.split('-').map(Number);
+          state.calYear = y;
+          state.calMonth = m - 1;
+          document.getElementById('datePicker').value = latest;
+          document.getElementById('monthPicker').value = latest.slice(0, 7);
+        }
+
+        setStatus('ok', `GitHub에서 ${loadedFiles.length}개의 단어장 파일을 자동으로 불러왔습니다.`);
+        updateTopStats();
+        render();
+      } catch (err) {
+        console.error(err);
+        setStatus('err', `GitHub 자동 불러오기 실패: ${err.message} (상단 [로컬 .txt 추가]로 직접 열 수 있습니다.)`);
+        updateTopStats();
+        render();
       }
     }
 
-    function handleFiles(fileList) {
+    /* ================= 로컬 파일 추가 ================= */
+    function handleLocalFiles(fileList) {
       const arr = Array.from(fileList).filter(f => f.name.toLowerCase().endsWith('.txt'));
       if (!arr.length) return;
-
-      let loaded = 0;
+      let done = 0;
       arr.forEach(file => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const raw = e.target.result || '';
           const dateStr = extractDateFromTextOrName(raw, file.name);
           const entries = parseVocaTxt(raw, dateStr, file.name);
-          const id = `${file.name}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-
-          // 같은 파일명 교체
-          state.files = state.files.filter(f => f.name !== file.name);
-          state.files.push({ id, name: file.name, dateStr, entries });
-
-          loaded++;
-          if (loaded === arr.length) {
+          state.files = state.files.filter(f => !(f.source === 'local' && f.name === file.name));
+          state.files.push({
+            id: `local_${file.name}_${Date.now()}`,
+            name: file.name,
+            dateStr,
+            source: 'local',
+            entries
+          });
+          done++;
+          if (done === arr.length) {
             state.files.sort((a, b) => b.dateStr.localeCompare(a.dateStr));
-            saveToStorage();
-            syncPickersToLatest();
+            setStatus('ok', `로컬 파일 ${arr.length}개를 추가했습니다.`);
+            updateTopStats();
             render();
           }
         };
@@ -678,47 +800,105 @@
       });
     }
 
-    function removeFile(id) {
-      state.files = state.files.filter(f => f.id !== id);
-      saveToStorage();
-      render();
-    }
-
-    function clearAllData() {
-      if (!state.files.length) return;
-      if (!confirm('불러온 모든 단어장 파일을 삭제할까요?')) return;
-      state.files = [];
-      saveToStorage();
-      render();
-    }
-
-    function syncPickersToLatest() {
-      const datePicker = document.getElementById('datePicker');
-      const monthPicker = document.getElementById('monthPicker');
-      if (state.files.length > 0) {
-        const latest = state.files[0].dateStr;
-        datePicker.value = latest;
-        monthPicker.value = latest.slice(0, 7);
-      } else {
-        const t = todayStr();
-        datePicker.value = t;
-        monthPicker.value = t.slice(0, 7);
-      }
-    }
-
-    /* ================= 탭 & 필터/집계 ================= */
+    /* ================= 탭 전환 ================= */
     function switchTab(tab) {
       state.tab = tab;
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
-      document.getElementById('datePicker').style.display =
-        (tab === 'daily' || tab === 'weekly') ? '' : 'none';
-      document.getElementById('monthPicker').style.display =
-        (tab === 'monthly') ? '' : 'none';
+      const isCal = tab === 'calendar';
+      document.getElementById('calendarView').style.display = isCal ? '' : 'none';
+      document.getElementById('listView').style.display = isCal ? 'none' : '';
+      document.getElementById('datePicker').style.display = (tab === 'daily' || tab === 'weekly') ? '' : 'none';
+      document.getElementById('monthPicker').style.display = (tab === 'monthly') ? '' : 'none';
       render();
     }
 
+    function openDailyFromCalendar(dateStr) {
+      document.getElementById('datePicker').value = dateStr;
+      document.getElementById('monthPicker').value = dateStr.slice(0, 7);
+      switchTab('daily');
+    }
+
+    /* ================= 달력 렌더링 ================= */
+    function moveCalendarMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderCalendar();
+    }
+
+    function goCalendarToday() {
+      const now = new Date();
+      state.calYear = now.getFullYear();
+      state.calMonth = now.getMonth();
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const y = state.calYear;
+      const m = state.calMonth;
+      document.getElementById('calTitle').textContent = `${y}년 ${m + 1}월`;
+
+      // 날짜별 파일/단어 수 맵
+      const byDate = new Map();
+      for (const f of state.files) {
+        if (!byDate.has(f.dateStr)) byDate.set(f.dateStr, { files: 0, words: 0 });
+        const info = byDate.get(f.dateStr);
+        info.files += 1;
+        info.words += f.entries.length;
+      }
+
+      const dows = ['일', '월', '화', '수', '목', '금', '토'];
+      let html = dows.map((d, i) =>
+        `<div class="cal-dow ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`
+      ).join('');
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const prevDays = new Date(y, m, 0).getDate();
+      const today = todayStr();
+
+      const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+      for (let i = 0; i < totalCells; i++) {
+        let cellY = y, cellM = m, cellD = 0, other = false;
+        if (i < firstDay) {
+          cellD = prevDays - firstDay + i + 1;
+          cellM = m - 1;
+          if (cellM < 0) { cellM = 11; cellY--; }
+          other = true;
+        } else if (i >= firstDay + daysInMonth) {
+          cellD = i - (firstDay + daysInMonth) + 1;
+          cellM = m + 1;
+          if (cellM > 11) { cellM = 0; cellY++; }
+          other = true;
+        } else {
+          cellD = i - firstDay + 1;
+        }
+
+        const dateStr = `${cellY}-${String(cellM + 1).padStart(2, '0')}-${String(cellD).padStart(2, '0')}`;
+        const info = byDate.get(dateStr);
+        const isToday = dateStr === today;
+
+        const linkHtml = info
+          ? `<button type="button" class="cal-voca-link" onclick="openDailyFromCalendar('${dateStr}')">
+               <span>📘 단어장 보기</span>
+               <span class="cal-voca-sub">${info.words}단어 · ${info.files}파일</span>
+             </button>`
+          : '';
+
+        html += `
+          <div class="cal-cell ${other ? 'other-month' : ''} ${isToday ? 'today' : ''}">
+            <div class="cal-day-num">${cellD}</div>
+            ${linkHtml}
+          </div>
+        `;
+      }
+
+      document.getElementById('calGrid').innerHTML = html;
+    }
+
+    /* ================= 리스트 집계 & 렌더링 ================= */
     function getFilteredAggregatedEntries() {
       const dateVal = document.getElementById('datePicker').value || todayStr();
       const monthVal = document.getElementById('monthPicker').value || todayStr().slice(0, 7);
@@ -726,7 +906,6 @@
       const levelFilter = document.getElementById('levelFilter').value;
       const sortBy = document.getElementById('sortSelect').value;
 
-      // 날짜 필터
       let targetFiles = state.files;
       if (state.tab === 'daily') {
         targetFiles = state.files.filter(f => f.dateStr === dateVal);
@@ -742,37 +921,29 @@
         targetFiles = state.files.filter(f => f.dateStr.startsWith(monthVal));
       }
 
-      // 단어 통합 집계 (소문자 기준)
       const map = new Map();
       for (const file of targetFiles) {
         for (const e of file.entries) {
           const key = e.word.toLowerCase();
           if (!map.has(key)) {
-            map.set(key, {
-              ...e,
-              dates: new Set([e.date])
-            });
+            map.set(key, { ...e, dates: new Set([e.date]) });
           } else {
-            const existing = map.get(key);
-            existing.count += (e.count || 1);
-            existing.dates.add(e.date);
-            if (!existing.phonetic && e.phonetic) existing.phonetic = e.phonetic;
-            if (!existing.stress && e.stress) existing.stress = e.stress;
-            if (!existing.meaning && e.meaning) existing.meaning = e.meaning;
-            if (!existing.example && e.example) existing.example = e.example;
-            if (!existing.exampleKo && e.exampleKo) existing.exampleKo = e.exampleKo;
-            if (!existing.audioUrl && e.audioUrl) existing.audioUrl = e.audioUrl;
-            if ((e.level || 3) > (existing.level || 3)) existing.level = e.level;
+            const ex = map.get(key);
+            ex.count += (e.count || 1);
+            ex.dates.add(e.date);
+            if (!ex.phonetic && e.phonetic) ex.phonetic = e.phonetic;
+            if (!ex.stress && e.stress) ex.stress = e.stress;
+            if (!ex.meaning && e.meaning) ex.meaning = e.meaning;
+            if (!ex.example && e.example) ex.example = e.example;
+            if (!ex.exampleKo && e.exampleKo) ex.exampleKo = e.exampleKo;
+            if (!ex.audioUrl && e.audioUrl) ex.audioUrl = e.audioUrl;
+            if ((e.level || 3) > (ex.level || 3)) ex.level = e.level;
           }
         }
       }
 
-      let list = Array.from(map.values()).map(item => ({
-        ...item,
-        daysCount: item.dates.size
-      }));
+      let list = Array.from(map.values()).map(item => ({ ...item, daysCount: item.dates.size }));
 
-      // 검색 / 레벨 필터
       if (levelFilter !== 'all') {
         list = list.filter(x => String(x.level || 3) === levelFilter);
       }
@@ -785,7 +956,6 @@
         );
       }
 
-      // 정렬
       list.sort((a, b) => {
         if (sortBy === 'freq_desc') return (b.count - a.count) || a.word.localeCompare(b.word);
         if (sortBy === 'alpha_asc') return a.word.localeCompare(b.word);
@@ -794,68 +964,32 @@
         return 0;
       });
 
-      return list;
+      return { list, targetFiles };
     }
 
-    /* ================= 오디오 재생 ================= */
-    function playWordAudio(word, audioUrl) {
-      if (audioUrl && /^https?:\/\//i.test(audioUrl)) {
-        const audio = new Audio(audioUrl);
-        audio.play().catch(() => speakFallback(word));
-        return;
-      }
-      speakFallback(word);
-    }
-
-    function speakFallback(word) {
-      if ('speechSynthesis' in window) {
-        speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(word);
-        utt.lang = 'en-US';
-        utt.rate = 0.9;
-        speechSynthesis.speak(utt);
-      }
-    }
-
-    /* ================= 렌더링 ================= */
-    function render() {
+    function renderList() {
+      const { list, targetFiles } = getFilteredAggregatedEntries();
       const strip = document.getElementById('filesStrip');
-      if (state.files.length === 0) {
-        strip.innerHTML = '<span>불러온 파일이 없습니다.</span>';
-      } else {
-        strip.innerHTML = state.files.map(f => `
-          <span class="file-chip">
-            <span>📄 ${escapeHtml(f.name)} (${escapeHtml(f.dateStr)} · ${f.entries.length}개)</span>
-            <button type="button" onclick="removeFile('${escapeAttr(f.id)}')" title="파일 제거">×</button>
-          </span>
-        `).join('');
-      }
+      strip.innerHTML = targetFiles.length
+        ? targetFiles.map(f => `<span class="file-chip">📄 ${escapeHtml(f.name)} (${escapeHtml(f.dateStr)} · ${f.entries.length}개)</span>`).join('')
+        : '<span>해당 기간의 단어장 파일이 없습니다.</span>';
 
-      const list = getFilteredAggregatedEntries();
-      const tbody = document.getElementById('tbody');
-      const emptyState = document.getElementById('emptyState');
-
-      document.getElementById('statFiles').textContent = state.files.length;
       document.getElementById('statWords').textContent = list.length;
-      document.getElementById('statFreq').textContent = list.reduce((sum, x) => sum + (x.count || 1), 0);
-      document.getElementById('statHard').textContent = list.filter(x => (x.level || 3) >= 4).length;
+      document.getElementById('statFreq').textContent = list.reduce((s, x) => s + (x.count || 1), 0);
 
+      const tbody = document.getElementById('tbody');
+      const empty = document.getElementById('emptyState');
       if (list.length === 0) {
         tbody.innerHTML = '';
-        emptyState.style.display = '';
+        empty.style.display = '';
         return;
       }
 
-      emptyState.style.display = 'none';
+      empty.style.display = 'none';
       tbody.innerHTML = list.map(item => {
         const lvStyle = getLevelBadgeStyle(item.level || 3);
-        const stressHtml = item.stress
-          ? `<span class="stress-badge">강세 ${escapeHtml(item.stress)}</span>`
-          : '';
-        const metaExtra = item.daysCount > 1
-          ? `등장일수 ${item.daysCount}일`
-          : `날짜 ${escapeHtml(item.date || '-')}`;
-
+        const stressHtml = item.stress ? `<span class="stress-badge">강세 ${escapeHtml(item.stress)}</span>` : '';
+        const metaExtra = item.daysCount > 1 ? `등장일수 ${item.daysCount}일` : `날짜 ${escapeHtml(item.date || '-')}`;
         const exampleHtml = item.example
           ? `<div class="example-text">
                <div>${escapeHtml(item.example)}</div>
@@ -890,9 +1024,46 @@
       }).join('');
     }
 
-    /* ================= CSV 내보내기 ================= */
+    function updateTopStats() {
+      const dateSet = new Set(state.files.map(f => f.dateStr));
+      document.getElementById('statFiles').textContent = state.files.length;
+      document.getElementById('statDates').textContent = dateSet.size;
+      const totalWords = state.files.reduce((s, f) => s + f.entries.length, 0);
+      const totalFreq = state.files.reduce((s, f) => s + f.entries.reduce((ss, e) => ss + (e.count || 1), 0), 0);
+      if (state.tab === 'calendar') {
+        document.getElementById('statWords').textContent = totalWords;
+        document.getElementById('statFreq').textContent = totalFreq;
+      }
+    }
+
+    function render() {
+      updateTopStats();
+      if (state.tab === 'calendar') renderCalendar();
+      else renderList();
+    }
+
+    /* ================= 오디오 & CSV ================= */
+    function playWordAudio(word, audioUrl) {
+      if (audioUrl && /^https?:\/\//i.test(audioUrl)) {
+        const audio = new Audio(audioUrl);
+        audio.play().catch(() => speakFallback(word));
+        return;
+      }
+      speakFallback(word);
+    }
+
+    function speakFallback(word) {
+      if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(word);
+        utt.lang = 'en-US';
+        utt.rate = 0.9;
+        speechSynthesis.speak(utt);
+      }
+    }
+
     function exportCurrentCsv() {
-      const list = getFilteredAggregatedEntries();
+      const { list } = getFilteredAggregatedEntries();
       if (!list.length) {
         alert('내보낼 단어가 없습니다.');
         return;
@@ -913,61 +1084,18 @@
       URL.revokeObjectURL(url);
     }
 
-    /* ================= 샘플 데이터 ================= */
-    function loadDemoData() {
-      const t = todayStr();
-      const sample1 = `# 단어추출기
-# 생성날짜: ${t}
-========================================
-1. [Lv.3] resilient (빈도: 2)
-   발음기호: /rɪˈzɪljənt/
-   강세: [ˈzɪl]-jənt · ○●○
-   뜻: 회복력 있는 · [형] able to recover quickly
-   용례: Local businesses proved remarkably resilient.
-   용례해석: 지역 사업체들은 놀라울 정도로 회복력이 있음을 증명했다.
-   오디오:
-2. [Lv.4] ubiquitous (빈도: 1)
-   발음기호: /juːˈbɪkwɪtəs/
-   강세: [ˈbɪk]-wɪ-təs · ○●○○
-   뜻: 어디에나 있는 · [형] present everywhere
-   용례: Smartphones have become ubiquitous in daily life.
-   용례해석: 스마트폰은 일상생활에서 어디에나 존재하게 되었다.
-   오디오:
-`;
-      const entries = parseVocaTxt(sample1, t, `sample_${t}.txt`);
-      state.files = state.files.filter(f => f.name !== `sample_${t}.txt`);
-      state.files.push({ id: `demo_${Date.now()}`, name: `sample_${t}.txt`, dateStr: t, entries });
-      saveToStorage();
-      syncPickersToLatest();
-      render();
-    }
-
     /* ================= 초기화 ================= */
     document.getElementById('fileInput').addEventListener('change', (e) => {
-      handleFiles(e.target.files);
+      handleLocalFiles(e.target.files);
       e.target.value = '';
     });
 
-    const dz = document.getElementById('dropzone');
-    ['dragenter', 'dragover'].forEach(evt => {
-      dz.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dz.classList.add('dragover');
-      });
-    });
-    ['dragleave', 'drop'].forEach(evt => {
-      dz.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dz.classList.remove('dragover');
-      });
-    });
-    dz.addEventListener('drop', (e) => {
-      handleFiles(e.dataTransfer.files);
-    });
+    const t = todayStr();
+    document.getElementById('datePicker').value = t;
+    document.getElementById('monthPicker').value = t.slice(0, 7);
 
-    loadFromStorage();
-    syncPickersToLatest();
-    render();
+    renderCalendar();
+    fetchFromGitHub();
   </script>
 </body>
 </html>
