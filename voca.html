@@ -131,6 +131,16 @@
       background: var(--primary);
       border-color: var(--primary);
     }
+    .btn-danger {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+    .btn-danger:hover {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
 
     /* Status bar */
     .status-bar {
@@ -218,23 +228,15 @@
     }
 
     /* Calendar */
-    .calendar-wrap {
-      padding: 18px 16px;
-    }
+    .calendar-wrap { padding: 18px 16px; }
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
     }
-    .cal-title {
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .cal-nav {
-      display: flex;
-      gap: 6px;
-    }
+    .cal-title { font-size: 18px; font-weight: 800; }
+    .cal-nav { display: flex; gap: 6px; }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -266,21 +268,10 @@
       flex-direction: column;
       gap: 6px;
     }
-    .cal-cell.other-month {
-      background: var(--surface-2);
-      opacity: 0.45;
-    }
-    .cal-cell.today {
-      background: var(--today-bg);
-    }
-    .cal-day-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .cal-cell.today .cal-day-num {
-      color: var(--amber);
-    }
+    .cal-cell.other-month { background: var(--surface-2); opacity: 0.45; }
+    .cal-cell.today { background: var(--today-bg); }
+    .cal-day-num { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .cal-cell.today .cal-day-num { color: var(--amber); }
     .cal-voca-link {
       display: inline-flex;
       flex-direction: column;
@@ -303,11 +294,7 @@
       color: #fff;
       border-color: var(--primary);
     }
-    .cal-voca-sub {
-      font-size: 11px;
-      font-weight: 500;
-      opacity: 0.85;
-    }
+    .cal-voca-sub { font-size: 11px; font-weight: 500; opacity: 0.85; }
 
     /* Toolbar */
     .toolbar {
@@ -331,10 +318,7 @@
       background: var(--surface);
       outline: none;
     }
-    .toolbar input[type="text"] {
-      flex: 1 1 220px;
-      min-width: 180px;
-    }
+    .toolbar input[type="text"] { flex: 1 1 220px; min-width: 180px; }
     .toolbar input:focus, .toolbar select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
@@ -365,11 +349,7 @@
 
     /* Table */
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
     th {
       text-align: left;
       font-size: 12px;
@@ -388,36 +368,12 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--hover-row); }
 
-    .word-main-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .word-text {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .word-meta {
-      margin-top: 4px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .word-main-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .word-text { font-size: 16px; font-weight: 800; color: var(--text); }
+    .badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .word-meta { margin-top: 4px; font-size: 11px; color: var(--text-muted); }
 
-    .pron-cell {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .pron-cell { display: flex; align-items: flex-start; gap: 8px; }
     .play-btn {
       width: 28px;
       height: 28px;
@@ -429,20 +385,9 @@
       border: 1px solid var(--primary-border);
       font-size: 11px;
     }
-    .play-btn:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-    .accent-box {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .ipa-line {
-      font-family: "Lucida Sans Unicode", "Segoe UI", sans-serif;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .play-btn:hover { background: var(--primary); color: #fff; }
+    .accent-box { display: flex; flex-direction: column; gap: 3px; }
+    .ipa-line { font-family: "Lucida Sans Unicode", "Segoe UI", sans-serif; font-size: 13px; color: var(--text-muted); }
     .stress-badge {
       display: inline-flex;
       width: fit-content;
@@ -455,11 +400,7 @@
       border: 1px solid var(--amber-border);
     }
 
-    .meaning-text {
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
+    .meaning-text { font-weight: 600; color: var(--text); margin-bottom: 4px; }
     .example-text {
       font-size: 13px;
       color: var(--text);
@@ -468,18 +409,75 @@
       padding: 6px 10px;
       border-radius: 0 6px 6px 0;
     }
-    .example-trans {
-      color: var(--emerald);
-      font-size: 12px;
-      margin-top: 2px;
-    }
+    .example-trans { color: var(--emerald); font-size: 12px; margin-top: 2px; }
+    .empty-state { text-align: center; padding: 48px 16px; color: var(--text-muted); font-size: 14px; }
 
-    .empty-state {
-      text-align: center;
-      padding: 48px 16px;
-      color: var(--text-muted);
-      font-size: 14px;
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
     }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text); }
+    .field input {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .field .hint { font-size: 11px; color: var(--text-muted); }
+    .modal-msg {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    .modal-msg.err { display: block; background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+    .modal-msg.ok { display: block; background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .divider { height: 1px; background: var(--border); margin: 4px 0; }
 
     @media (max-width: 720px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -499,7 +497,8 @@
         <input id="fileInput" type="file" accept=".txt" multiple hidden />
         <button onclick="document.getElementById('fileInput').click()">📂 로컬 .txt 추가</button>
         <button onclick="exportCurrentCsv()">⬇️ CSV 내보내기</button>
-        <button id="themeToggleBtn" type="button" onclick="toggleTheme()">🌙</button>
+        <button type="button" onclick="openSettingsModal()">⚙️ 설정</button>
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()">🌙 밤</button>
       </div>
     </header>
 
@@ -591,9 +590,79 @@
     </div>
   </div>
 
+  <!-- 설정 모달 -->
+  <div id="settingsModal" class="modal-backdrop" onclick="if(event.target === this) closeSettingsModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">⚙️ 설정</h2>
+        <button type="button" onclick="closeSettingsModal()" style="padding:4px 10px;">✕</button>
+      </div>
+
+      <!-- 1단계: 암호 잠금 해제 화면 -->
+      <div id="lockView" style="display:none;">
+        <div class="modal-body">
+          <div id="lockMsg" class="modal-msg"></div>
+          <div class="field">
+            <label for="unlockPasswordInput">🔒 설정 암호 입력</label>
+            <input id="unlockPasswordInput" type="password" placeholder="암호를 입력하세요" onkeydown="if(event.key==='Enter') verifyUnlockPassword()" />
+            <span class="hint">설정(GitHub Token 등)을 열려면 먼저 설정한 암호를 입력하세요.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="closeSettingsModal()">취소</button>
+          <button type="button" class="btn-primary" onclick="verifyUnlockPassword()">잠금 해제</button>
+        </div>
+      </div>
+
+      <!-- 2단계: 실제 설정 화면 -->
+      <div id="settingsFormView" style="display:none;">
+        <div class="modal-body">
+          <div id="settingsMsg" class="modal-msg"></div>
+
+          <div class="field">
+            <label for="ghTokenInput">GitHub Personal Access Token</label>
+            <input id="ghTokenInput" type="password" placeholder="ghp_... 또는 github_pat_..." />
+            <span class="hint">입력 시 API 한도가 시간당 60회 → 5,000회로 늘어나 403 오류를 방지합니다. (비워두면 비인증으로 호출)</span>
+          </div>
+
+          <div class="field">
+            <label for="ghRepoInput">GitHub 저장소 (owner/repo)</label>
+            <input id="ghRepoInput" type="text" placeholder="ybcho/englibook" />
+          </div>
+
+          <div class="field">
+            <label for="ghPathInput">단어장 폴더 경로</label>
+            <input id="ghPathInput" type="text" placeholder="voca" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label id="pwSectionLabel" for="newPasswordInput">🔐 설정 보호 암호 (신규 설정)</label>
+            <input id="newPasswordInput" type="password" placeholder="새 암호 (4자 이상)" />
+            <input id="confirmPasswordInput" type="password" placeholder="새 암호 확인" />
+            <span class="hint">암호를 설정하면 다음부터 [⚙️ 설정] 버튼을 누를 때 암호를 물어봅니다. (브라우저 로컬 저장)</span>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button id="removePwBtn" type="button" class="btn-danger" style="display:none;" onclick="removePassword()">암호 해제</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" onclick="closeSettingsModal()">닫기</button>
+            <button type="button" class="btn-primary" onclick="saveSettings()">저장 및 다시 불러오기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const VOCA_API_URL = 'https://api.github.com/repos/ybcho/englibook/contents/voca';
+    const DEFAULT_REPO = 'ybcho/englibook';
+    const DEFAULT_PATH = 'voca';
     const THEME_KEY = 'voca_theme_mode';
+    const SETTINGS_KEY = 'voca_settings_v1';
+    const PW_HASH_KEY = 'voca_settings_pw_hash';
+    const CACHE_KEY = 'voca_remote_cache_v1';
+    const CACHE_TTL_MS = 30 * 60 * 1000; // 30분 캐시
 
     const state = {
       tab: 'calendar',
@@ -602,12 +671,136 @@
       files: []
     };
 
+    /* ================= 설정 & 암호 유틸 ================= */
+    function getSettings() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+        return {
+          token: (s.token || '').trim(),
+          repo: (s.repo || DEFAULT_REPO).trim(),
+          path: (s.path || DEFAULT_PATH).trim().replace(/^\/+|\/+$/g, '')
+        };
+      } catch (e) {
+        return { token: '', repo: DEFAULT_REPO, path: DEFAULT_PATH };
+      }
+    }
+
+    function getStoredPasswordHash() {
+      try { return localStorage.getItem(PW_HASH_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    async function sha256(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function showMsg(id, type, text) {
+      const el = document.getElementById(id);
+      if (!text) { el.style.display = 'none'; el.className = 'modal-msg'; el.textContent = ''; return; }
+      el.className = `modal-msg ${type}`;
+      el.textContent = text;
+    }
+
+    function openSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      const hasPw = !!getStoredPasswordHash();
+      modal.classList.add('open');
+      showMsg('lockMsg', '', '');
+      showMsg('settingsMsg', '', '');
+
+      if (hasPw) {
+        document.getElementById('lockView').style.display = '';
+        document.getElementById('settingsFormView').style.display = 'none';
+        const input = document.getElementById('unlockPasswordInput');
+        input.value = '';
+        setTimeout(() => input.focus(), 50);
+      } else {
+        showSettingsForm();
+      }
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+
+    async function verifyUnlockPassword() {
+      const input = document.getElementById('unlockPasswordInput').value;
+      if (!input) {
+        showMsg('lockMsg', 'err', '암호를 입력해주세요.');
+        return;
+      }
+      const hash = await sha256(input);
+      if (hash === getStoredPasswordHash()) {
+        showSettingsForm();
+      } else {
+        showMsg('lockMsg', 'err', '암호가 일치하지 않습니다.');
+      }
+    }
+
+    function showSettingsForm() {
+      const s = getSettings();
+      const hasPw = !!getStoredPasswordHash();
+      document.getElementById('lockView').style.display = 'none';
+      document.getElementById('settingsFormView').style.display = '';
+
+      document.getElementById('ghTokenInput').value = s.token;
+      document.getElementById('ghRepoInput').value = s.repo;
+      document.getElementById('ghPathInput').value = s.path;
+      document.getElementById('newPasswordInput').value = '';
+      document.getElementById('confirmPasswordInput').value = '';
+      document.getElementById('pwSectionLabel').textContent = hasPw
+        ? '🔐 설정 보호 암호 변경 (비워두면 기존 암호 유지)'
+        : '🔐 설정 보호 암호 (신규 설정)';
+      document.getElementById('removePwBtn').style.display = hasPw ? '' : 'none';
+    }
+
+    async function saveSettings() {
+      const token = document.getElementById('ghTokenInput').value.trim();
+      const repo = document.getElementById('ghRepoInput').value.trim() || DEFAULT_REPO;
+      const path = document.getElementById('ghPathInput').value.trim().replace(/^\/+|\/+$/g, '') || DEFAULT_PATH;
+      const newPw = document.getElementById('newPasswordInput').value;
+      const confirmPw = document.getElementById('confirmPasswordInput').value;
+
+      if (newPw || confirmPw) {
+        if (newPw.length < 4) {
+          showMsg('settingsMsg', 'err', '암호는 4자 이상으로 입력해주세요.');
+          return;
+        }
+        if (newPw !== confirmPw) {
+          showMsg('settingsMsg', 'err', '새 암호와 확인 암호가 일치하지 않습니다.');
+          return;
+        }
+        const hash = await sha256(newPw);
+        try { localStorage.setItem(PW_HASH_KEY, hash); } catch (e) {}
+      }
+
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ token, repo, path }));
+        sessionStorage.removeItem(CACHE_KEY);
+      } catch (e) {}
+
+      showMsg('settingsMsg', 'ok', '설정이 저장되었습니다. 단어장을 다시 불러옵니다.');
+      setTimeout(() => {
+        closeSettingsModal();
+        loadRemoteVocaFiles(true);
+      }, 400);
+    }
+
+    function removePassword() {
+      if (!confirm('설정 보호 암호를 해제하시겠습니까?')) return;
+      try { localStorage.removeItem(PW_HASH_KEY); } catch (e) {}
+      showMsg('settingsMsg', 'ok', '암호가 해제되었습니다.');
+      document.getElementById('removePwBtn').style.display = 'none';
+      document.getElementById('pwSectionLabel').textContent = '🔐 설정 보호 암호 (신규 설정)';
+    }
+
     /* ================= 테마 (낮/밤) ================= */
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+      if (btn) btn.textContent = isDark ? '☀️ 낮' : '🌙 밤';
       try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     }
 
@@ -671,6 +864,17 @@
         5: 'background:var(--rose-soft); color:var(--rose); border:1px solid var(--rose-border);'
       };
       return styles[level] || styles[3];
+    }
+
+    function applyLatestDate() {
+      if (state.files.length > 0) {
+        const latest = state.files[0].dateStr;
+        const [y, m] = latest.split('-').map(Number);
+        state.calYear = y;
+        state.calMonth = m - 1;
+        document.getElementById('datePicker').value = latest;
+        document.getElementById('monthPicker').value = latest.slice(0, 7);
+      }
     }
 
     /* ================= 통합 파서 ================= */
@@ -754,12 +958,52 @@
       return entries;
     }
 
-    /* ================= 원격 단어장 자동 불러오기 ================= */
-    async function loadRemoteVocaFiles() {
+    /* ================= 원격 단어장 자동 불러오기 (Token + 캐시 지원) ================= */
+    async function loadRemoteVocaFiles(forceRefresh = false) {
+      const { token, repo, path } = getSettings();
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+          if (
+            cached &&
+            cached.apiUrl === apiUrl &&
+            (Date.now() - cached.savedAt) < CACHE_TTL_MS &&
+            Array.isArray(cached.files)
+          ) {
+            const localFiles = state.files.filter(f => f.source === 'local');
+            state.files = [...cached.files, ...localFiles].sort((a, b) => b.dateStr.localeCompare(a.dateStr));
+            applyLatestDate();
+            setStatus('ok', `${cached.files.length}개의 단어장 파일을 캐시에서 불러왔습니다.`);
+            updateTopStats();
+            render();
+            return;
+          }
+        } catch (e) {}
+      }
+
       setStatus('loading', '단어장(.txt) 파일 목록을 불러오는 중...');
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
       try {
-        const res = await fetch(VOCA_API_URL, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(`응답 오류 (${res.status})`);
+        const res = await fetch(apiUrl, { headers });
+        if (!res.ok) {
+          if (res.status === 403) {
+            const remain = res.headers.get('x-ratelimit-remaining');
+            const reset = res.headers.get('x-ratelimit-reset');
+            const resetTime = reset ? new Date(Number(reset) * 1000).toLocaleTimeString('ko-KR') : '잠시 후';
+            if (remain === '0') {
+              throw new Error(`GitHub API 요청 한도 초과(403). ${resetTime} 이후 다시 시도하거나 [⚙️ 설정]에서 Token을 입력하세요.`);
+            }
+          }
+          if (res.status === 401) {
+            throw new Error('GitHub Token 인증 실패(401). [⚙️ 설정]에서 Token을 확인하세요.');
+          }
+          throw new Error(`응답 오류 (${res.status})`);
+        }
+
         const items = await res.json();
         const txtFiles = Array.isArray(items)
           ? items.filter(it => it.type === 'file' && it.name.toLowerCase().endsWith('.txt') && it.download_url)
@@ -774,7 +1018,7 @@
 
         const loadedFiles = await Promise.all(
           txtFiles.map(async (item) => {
-            const fRes = await fetch(item.download_url, { cache: 'no-cache' });
+            const fRes = await fetch(item.download_url);
             const raw = await fRes.text();
             const dateStr = extractDateFromTextOrName(raw, item.name);
             const entries = parseVocaTxt(raw, dateStr, item.name);
@@ -788,24 +1032,24 @@
           })
         );
 
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+            apiUrl,
+            savedAt: Date.now(),
+            files: loadedFiles
+          }));
+        } catch (e) {}
+
         const localFiles = state.files.filter(f => f.source === 'local');
         state.files = [...loadedFiles, ...localFiles].sort((a, b) => b.dateStr.localeCompare(a.dateStr));
+        applyLatestDate();
 
-        if (state.files.length > 0) {
-          const latest = state.files[0].dateStr;
-          const [y, m] = latest.split('-').map(Number);
-          state.calYear = y;
-          state.calMonth = m - 1;
-          document.getElementById('datePicker').value = latest;
-          document.getElementById('monthPicker').value = latest.slice(0, 7);
-        }
-
-        setStatus('ok', `${loadedFiles.length}개의 단어장 파일을 자동으로 불러왔습니다.`);
+        setStatus('ok', `${loadedFiles.length}개의 단어장 파일을 자동으로 불러왔습니다.${token ? ' (Token 인증됨)' : ''}`);
         updateTopStats();
         render();
       } catch (err) {
         console.error(err);
-        setStatus('err', `단어장 자동 불러오기 실패: ${err.message} (상단 [로컬 .txt 추가]로 직접 열 수 있습니다.)`);
+        setStatus('err', `단어장 자동 불러오기 실패: ${err.message}`);
         updateTopStats();
         render();
       }
