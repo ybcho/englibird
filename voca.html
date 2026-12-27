@@ -206,10 +206,12 @@
       font-weight: 600;
       transition: all 0.15s ease;
       white-space: nowrap;
+      text-decoration: none;
     }
     .btn:hover:not(:disabled) {
       background: var(--surface-hover);
       border-color: var(--border-strong);
+      text-decoration: none;
     }
     .btn:disabled {
       opacity: 0.45;
@@ -632,46 +634,6 @@
     .period-pill .p-main { font-size: 13px; font-weight: 700; }
     .period-pill .p-sub { font-size: 11px; color: var(--text-muted); }
     .period-pill.active .p-sub { color: var(--primary); opacity: 0.85; }
-
-    /* Yearly mini chart */
-    .year-chart {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 8px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-alt);
-    }
-    .year-bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-    .year-bar-wrap {
-      width: 100%;
-      height: 64px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 3px;
-      transition: border-color 0.15s;
-    }
-    .year-bar-col:hover .year-bar-wrap { border-color: var(--primary); }
-    .year-bar {
-      width: 100%;
-      border-radius: 5px;
-      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
-      min-height: 2px;
-      transition: height 0.3s ease;
-    }
-    .year-bar.empty { background: transparent; min-height: 0; }
-    .year-bar-num { font-size: 10.5px; font-weight: 700; color: var(--text-secondary); }
-    .year-bar-lbl { font-size: 11px; color: var(--text-muted); }
 
     /* Vocabulary Table */
     .table-wrap {
@@ -1266,7 +1228,6 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .cal-cell { min-height: 88px; padding: 6px; }
       .cal-preview { display: none; }
-      .year-chart { grid-template-columns: repeat(6, 1fr); }
       .form-row-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
@@ -1298,7 +1259,6 @@
       .banner,
       .toolbar,
       .period-strip,
-      .year-chart,
       .toast-wrap,
       .drop-overlay,
       .no-print,
@@ -1400,39 +1360,12 @@
       body.printing-modal .exam-expl { display: block !important; }
       body.printing-modal .exam-card { break-inside: avoid; page-break-inside: avoid; }
     }
-    .top-nav {
-  display: flex;
-  align-items: center;
-  padding: 12px 16px;
-    }
-
-.extractor-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  background-color: #2563eb;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 8px;
-  transition: background-color 0.2s ease;
-    }
-
-.extractor-btn:hover {
-  background-color: #1d4ed8;
-    }   
   </style>
 </head>
 <body>
-  <nav class="top-nav">
-  <a href="index.html" class="extractor-btn">← 단어추출기</a>
-  </nav>
   <div class="drop-overlay" id="dropOverlay">📂 ./voca 폴더의 .txt 파일을 여기에 놓으세요</div>
 
-  <!-- Hidden file inputs -->
-  <input type="file" id="folderInput" webkitdirectory multiple accept=".txt,.json" hidden>
+  <!-- Hidden file input (drag & drop / fallback) -->
   <input type="file" id="filesInput" multiple accept=".txt,.json" hidden>
 
   <!-- Header -->
@@ -1454,10 +1387,9 @@
         </a>
         <div class="header-actions">
           <button class="btn btn-sm" id="btnReload" title="./voca 폴더 다시 스캔">🔄 새로고침</button>
-          <button class="btn btn-sm" id="btnPickFolder" title="내 PC의 voca 폴더를 직접 선택">📂 로컬 폴더</button>
+          <a href="index.html" class="btn btn-sm btn-soft" title="단어추출기로 이동">← 단어추출기</a>
           <button class="btn btn-sm btn-emerald" id="btnExamWriter" title="기출_날짜.txt 작성 및 다운로드">📝 기출 작성기</button>
           <button class="btn btn-sm btn-primary" id="btnPrintMain" title="현재 화면 PDF 저장 / 인쇄">🖨️ PDF 저장 / 인쇄</button>
-          <button class="btn btn-sm btn-icon" id="btnSettings" title="경로 및 발음 설정">⚙️</button>
           <button class="btn btn-sm btn-icon" id="btnTheme" title="다크모드 전환">🌙</button>
         </div>
       </div>
@@ -1466,7 +1398,6 @@
         <button class="nav-tab" data-view="daily">📖 일간 단어장 <span class="tab-badge" id="badgeDaily">0</span></button>
         <button class="nav-tab" data-view="weekly">📆 주간 단어장 <span class="tab-badge" id="badgeWeekly">0</span></button>
         <button class="nav-tab" data-view="monthly">🗓 월간 단어장 <span class="tab-badge" id="badgeMonthly">0</span></button>
-        <button class="nav-tab" data-view="yearly">📚 년간 단어장 <span class="tab-badge" id="badgeYearly">0</span></button>
         <button class="nav-tab" data-view="duplicates">🔥 빈출·중복 <span class="tab-badge hot" id="badgeDup">0</span></button>
         <button class="nav-tab" data-view="exams">📝 기출 전체 <span class="tab-badge" id="badgeExams">0</span></button>
       </nav>
@@ -1577,84 +1508,6 @@
         <a class="btn btn-sm btn-soft" id="rawExternalLink" href="#" target="_blank" rel="noopener">↗ 서버 원본 URL 열기</a>
         <button class="btn btn-sm btn-primary" onclick="printModal('rawModal', document.getElementById('rawModalTitle').textContent)">🖨️ PDF 저장 / 인쇄</button>
         <button class="btn btn-sm" onclick="closeModal('rawModal')">닫기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Settings -->
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <div>
-          <h2 class="modal-title">⚙️ 경로 및 발음 설정</h2>
-          <div class="modal-sub">기본 서버: https://ybcho.github.io/englibook/ · 하위폴더: /voca</div>
-        </div>
-        <button class="btn btn-sm btn-icon" onclick="closeModal('settingsModal')" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <div class="field">
-            <label for="cfgVocaPath">단어장 폴더 상대/절대 URL</label>
-            <input type="text" class="input" id="cfgVocaPath" placeholder="./voca">
-            <div class="hint">기본값 <code>./voca</code> (같은 서버 배포 시). 외부 미리보기 시 <code>https://ybcho.github.io/englibook/voca</code> 사용 가능.</div>
-          </div>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="cfgGhOwner">GitHub Owner</label>
-              <input type="text" class="input" id="cfgGhOwner" placeholder="ybcho">
-            </div>
-            <div class="field">
-              <label for="cfgGhRepo">GitHub Repo</label>
-              <input type="text" class="input" id="cfgGhRepo" placeholder="englibook">
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="cfgGhBranch">GitHub Branch</label>
-              <input type="text" class="input" id="cfgGhBranch" placeholder="main">
-            </div>
-            <div class="field">
-              <label for="cfgGhFolder">Repo 내 폴더명</label>
-              <input type="text" class="input" id="cfgGhFolder" placeholder="voca">
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="cfgAccent">기본 발음 억양</label>
-              <select class="select" id="cfgAccent">
-                <option value="en-US">🇺🇸 미국식 (US)</option>
-                <option value="en-GB">🇬🇧 영국식 (UK)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cfgRate">재생 속도</label>
-              <select class="select" id="cfgRate">
-                <option value="0.7">0.7x (천천히)</option>
-                <option value="0.85">0.85x (조금 천천히)</option>
-                <option value="1.0">1.0x (보통)</option>
-                <option value="1.2">1.2x (빠르게)</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label>지원하는 파일명 / 본문 형식</label>
-            <div class="hint" style="line-height:1.6;">
-              • 단어장 파일: <code>YYYY-MM-DD.txt</code>, <code>YYYYMMDD.txt</code>, <code>voca_YYYY-MM-DD.txt</code><br>
-              • 기출 파일: <code>기출_YYYY-MM-DD.txt</code>, <code>기출_YYYYMMDD.txt</code><br>
-              • 자동 목록 파일(권장): <code>./voca/index.json</code> (없어도 GitHub API로 자동 탐색)<br>
-              • 단어 줄 구분자: 탭(<code>\t</code>), <code>|</code>, <code>:</code>, <code>-</code>, <code>/</code> 모두 자동 인식
-            </div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:4px;">
-            <button class="btn btn-sm" id="btnClearDictCache">발음 캐시 초기화</button>
-            <button class="btn btn-sm" id="btnClearMemo">암기 체크 초기화</button>
-            <button class="btn btn-sm btn-soft" id="btnLoadDemoFromSettings">데모 데이터 불러오기</button>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-sm" onclick="closeModal('settingsModal')">취소</button>
-        <button class="btn btn-sm btn-primary" id="btnSaveSettings">저장 및 다시 로드</button>
       </div>
     </div>
   </div>
@@ -1792,13 +1645,12 @@
       wordIndex: {},         // normalizedWord -> { key, display, occurrences: [...], dates: [...], count, fileCount }
       allQuestions: [],      // flattened questions
       examByWord: {},        // normalizedWord -> [question, ...]
-      view: 'calendar',      // calendar | daily | weekly | monthly | yearly | duplicates | exams
+      view: 'calendar',      // calendar | daily | weekly | monthly | duplicates | exams
       calYear: new Date().getFullYear(),
       calMonth: new Date().getMonth(), // 0-11
       selectedDate: '',
       selectedWeek: '',
       selectedMonth: '',
-      selectedYear: '',
       search: '',
       onlyDuplicates: false,
       onlyWithExam: false,
@@ -1816,7 +1668,7 @@
       enriching: false
     };
 
-    /* ----------------- Built-in Curated Dictionary (for fast offline phonetics + demo) ----------------- */
+    /* ----------------- Built-in Curated Dictionary ----------------- */
     const BUILTIN_PHONETICS = {
       abandon: { ipa: '/əˈbændən/', syl: 'a·BAN·don' },
       resilient: { ipa: '/rɪˈzɪljənt/', syl: 're·SIL·ient' },
@@ -1848,7 +1700,7 @@
       incentive: { ipa: '/ɪnˈsentɪv/', syl: 'in·CEN·tive' }
     };
 
-    /* ----------------- Demo Dataset (shown only when ./voca has no discoverable files) ----------------- */
+    /* ----------------- Demo Dataset ----------------- */
     const DEMO_VOCA_FILES = {
       '2026-12-26.txt': [
         'abandon | 버리다, 포기하다 | /əˈbændən/ | v. | The crew had to abandon the sinking vessel.',
@@ -2011,7 +1863,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
     function getISOWeekInfo(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d));
-      const dayNum = dt.getUTCDay() || 7; // Mon=1..Sun=7
+      const dayNum = dt.getUTCDay() || 7;
       dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
       const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
       const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
@@ -2024,7 +1876,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
     }
 
     function getMonthKey(dateStr) { return dateStr.slice(0, 7); }
-    function getYearKey(dateStr) { return dateStr.slice(0, 4); }
     function formatMonthLabel(mk) {
       const [y, m] = mk.split('-');
       return `${y}년 ${Number(m)}월`;
@@ -2054,7 +1905,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       return fileName ? `${site}/${folder}/${encodeURIComponent(fileName)}` : `${site}/${folder}/`;
     }
 
-    /* ----------------- TXT Parsers ----------------- */
+    /* ----------------- TXT Parsers (Fixed) ----------------- */
     function parseVocaTxt(rawText, dateKey, fileName) {
       const text = rawText.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
       const lines = text.split('\n');
@@ -2064,24 +1915,31 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       lines.forEach((origLine, idx) => {
         const line = origLine.trim();
         if (!line || line.startsWith('#') || line.startsWith('//') || /^[-=]{3,}$/.test(line)) return;
-        // Skip obvious header lines
-        if (idx === 0 && /^(word|영단어|단어)\s*[\t|,]/i.test(line)) return;
+        // 헤더 라인 스킵
+        if (idx === 0 && /^(word|영단어|단어)\s*[\t|,;:/]/i.test(line)) return;
 
-        let cleaned = line.replace(/^\d+[\.\)\]]\s+/, '').trim();
+        let cleaned = line.replace(/^\d+[\.\)\]]\s*/, '').trim();
         let word = '', meaning = '', ipa = '', pos = '', example = '', stress = '';
 
-        // 1) Extract IPA /.../ or [...] if embedded
+        // 1) IPA 발음기호 /.../ 선추출
         const ipaSlash = cleaned.match(/\/([^\/\n]{2,40})\//);
         if (ipaSlash && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒː]/.test(ipaSlash[1])) {
           ipa = `/${ipaSlash[1].trim()}/`;
+          cleaned = cleaned.replace(ipaSlash[0], ' | ').trim();
         }
 
-        // 2) Split by common structured delimiters
+        // 2) 다양한 구분자 지원
         let parts = [];
         if (cleaned.includes('\t')) {
           parts = cleaned.split('\t').map(s => s.trim()).filter(Boolean);
         } else if (cleaned.includes('|')) {
           parts = cleaned.split('|').map(s => s.trim()).filter(Boolean);
+        } else if (/\s+\/\s+/.test(cleaned)) {
+          parts = cleaned.split(/\s+\/\s+/).map(s => s.trim()).filter(Boolean);
+        } else if (/\s*=\s*/.test(cleaned)) {
+          parts = cleaned.split(/\s*=\s*/).map(s => s.trim()).filter(Boolean);
+        } else if (cleaned.includes(';')) {
+          parts = cleaned.split(';').map(s => s.trim()).filter(Boolean);
         } else if (/\s+[-–—:]\s+/.test(cleaned)) {
           parts = cleaned.split(/\s+[-–—:]\s+/).map(s => s.trim()).filter(Boolean);
         } else if (cleaned.includes(':')) {
@@ -2098,32 +1956,44 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         }
 
         if (parts.length > 0) {
-          // Separate word & inline phonetic like "abandon [əˈbændən]"
-          let first = parts[0];
-          const brk = first.match(/^([a-zA-Z'\-\s]+?)\s*[\[\(]([^\]\)]+)[\]\)]$/);
+          let first = parts[0].trim();
+
+          // word 뒤의 [발음기호] 또는 (뜻) 분리
+          const brk = first.match(/^([a-zA-Z'\-\s]+?)\s*[\[\(]([^\]\)]+)[\]\)]\s*(.*)$/);
           if (brk) {
             word = brk[1].trim();
-            if (!ipa && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒ]/.test(brk[2])) {
-              ipa = `/${brk[2].trim()}/`;
-            } else if (!meaning && /[가-힣]/.test(brk[2])) {
-              meaning = brk[2].trim();
+            const inside = brk[2].trim();
+            const after = brk[3].trim();
+            if (!ipa && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒː]/.test(inside)) {
+              ipa = `/${inside}/`;
+            } else if (!pos && posRegex.test(inside)) {
+              pos = inside;
+            } else if (!meaning && /[가-힣]/.test(inside)) {
+              meaning = inside;
             }
+            if (after) parts.splice(1, 0, after);
           } else {
             word = first.replace(/\/[^\/]+\//g, '').trim();
           }
 
-          // Classify remaining parts smartly
+          // word 끝에 붙은 품사(예: "abandon v.") 분리
+          const trailPos = word.match(/^([a-zA-Z'\-\s]+?)\s+((?:n|v|vt|vi|adj|adv|prep|conj|pron|interj|phr|idiom)\.?)$/i);
+          if (trailPos) {
+            word = trailPos[1].trim();
+            if (!pos) pos = trailPos[2].trim();
+          }
+
+          // 나머지 필드 자동 분류
           const rest = parts.slice(1);
           rest.forEach(p => {
             if (!p) return;
-            if (/^\/[^\/]+\/$/.test(p) || (/^\[[^\]]+\]$/.test(p) && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒ]/.test(p))) {
+            if (/^\/[^\/]+\/$/.test(p) || (/^\[[^\]]+\]$/.test(p) && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒː]/.test(p))) {
               if (!ipa) ipa = p.startsWith('[') ? `/${p.slice(1, -1)}/` : p;
             } else if (posRegex.test(p)) {
               if (!pos) pos = p;
             } else if (/^[a-zA-Z]+(?:·[a-zA-Z]+)+$/.test(p)) {
               stress = p;
             } else if (/[가-힣]/.test(p) && !meaning) {
-              // Handle "adj. 회복력 있는" inline pos
               const mp = p.match(/^([a-zA-Z]+\.)\s+(.+)$/);
               if (mp && posRegex.test(mp[1])) { pos = pos || mp[1]; meaning = mp[2]; }
               else meaning = p;
@@ -2140,7 +2010,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         const key = normalizeWord(word);
         if (!key || key.length < 1 || !/[a-z]/.test(key)) return;
 
-        // If still no meaning, keep blank cleanly
         entries.push({
           id: `${dateKey}__${idx + 1}__${key}`,
           date: dateKey,
@@ -2164,7 +2033,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       const text = rawText.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
       if (!text) return [];
 
-      // Support JSON format inside .txt just in case
       if (text.startsWith('[') || text.startsWith('{')) {
         try {
           const parsed = JSON.parse(text);
@@ -2184,13 +2052,11 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         } catch {}
       }
 
-      // Standard [WORD] / [SOURCE] / [QUESTION] / [CHOICES] / [ANSWER] / [EXPLANATION] block parser
       const blocks = text.split(/\n\s*---+\s*\n/).map(b => b.trim()).filter(Boolean);
       const questions = [];
 
       blocks.forEach((block, bi) => {
         if (!/\[(?:WORD|QUESTION|단어|문제)\]/i.test(block)) {
-          // Try TSV fallback: word \t source \t question \t answer \t explanation
           block.split('\n').forEach((ln, li) => {
             const parts = ln.split('\t').map(s => s.trim());
             if (parts.length >= 3 && /[a-zA-Z]/.test(parts[0])) {
@@ -2287,47 +2153,36 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         rec.fileCount = rec.dates.length;
       });
 
-      // Collect exam questions
       Object.keys(state.examFiles).sort().forEach(dk => {
         state.examFiles[dk].questions.forEach(q => state.allQuestions.push(q));
       });
 
-      // Map questions to every known vocab word (tag match + safe whole-word stem match)
       const vocabKeys = Object.keys(state.wordIndex);
       state.allQuestions.forEach(q => {
         const matchedKeys = new Set();
-        q.words.forEach(w => {
-          if (w) matchedKeys.add(w);
-        });
+        q.words.forEach(w => { if (w) matchedKeys.add(w); });
         const haystack = `${q.question} ${q.choices.join(' ')}`.toLowerCase();
         vocabKeys.forEach(vk => {
           if (vk.length < 3) return;
           if (matchedKeys.has(vk)) return;
-          // Exact word or simple English inflections
           const pattern = vk.length >= 4
             ? new RegExp(`\\b${escapeRegExp(vk.replace(/e$/, ''))}(?:e|ed|es|s|ing|ly|ment|tion)?\\b`, 'i')
             : new RegExp(`\\b${escapeRegExp(vk)}\\b`, 'i');
-          if (pattern.test(haystack)) {
-            matchedKeys.add(vk);
-          }
+          if (pattern.test(haystack)) matchedKeys.add(vk);
         });
         q._matchedWords = Array.from(matchedKeys);
         matchedKeys.forEach(mk => {
           if (!state.examByWord[mk]) state.examByWord[mk] = [];
-          if (!state.examByWord[mk].some(x => x.id === q.id)) {
-            state.examByWord[mk].push(q);
-          }
+          if (!state.examByWord[mk].some(x => x.id === q.id)) state.examByWord[mk].push(q);
         });
       });
 
-      // Set sensible default selections if empty or missing
       if (sortedDates.length > 0) {
         const latest = sortedDates[sortedDates.length - 1];
         if (!state.selectedDate || !state.vocaFiles[state.selectedDate]) state.selectedDate = latest;
         const wk = getISOWeekInfo(latest).key;
         if (!state.selectedWeek) state.selectedWeek = wk;
         if (!state.selectedMonth) state.selectedMonth = getMonthKey(latest);
-        if (!state.selectedYear) state.selectedYear = getYearKey(latest);
         const [ly, lm] = latest.split('-').map(Number);
         state.calYear = ly;
         state.calMonth = lm - 1;
@@ -2338,13 +2193,11 @@ The government introduced emergency subsidies to mitigate the impact of rising f
 
     function updateHeaderBadges() {
       const dates = Object.keys(state.vocaFiles);
-      const uniqueWords = Object.keys(state.wordIndex);
       const dupWords = Object.values(state.wordIndex).filter(w => w.count > 1);
       document.getElementById('badgeDates').textContent = dates.length;
       document.getElementById('badgeDaily').textContent = state.vocaFiles[state.selectedDate]?.entries.length || 0;
       document.getElementById('badgeWeekly').textContent = new Set(dates.map(d => getISOWeekInfo(d).key)).size;
       document.getElementById('badgeMonthly').textContent = new Set(dates.map(d => getMonthKey(d))).size;
-      document.getElementById('badgeYearly').textContent = new Set(dates.map(d => getYearKey(d))).size;
       document.getElementById('badgeDup').textContent = dupWords.length;
       document.getElementById('badgeExams').textContent = state.allQuestions.length;
     }
@@ -2382,7 +2235,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         } catch {}
       }
 
-      // Tier 2: GitHub Contents API (public repo ybcho/englibook/contents/voca)
+      // Tier 2: GitHub Contents API
       if (loadedCount === 0 && state.config.ghOwner && state.config.ghRepo) {
         try {
           const folder = (state.config.ghFolder || 'voca').replace(/^\/+|\/+$/g, '');
@@ -2396,7 +2249,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
               if (txtItems.length > 0) {
                 loadedCount = await fetchTxtFiles(txtItems.map(it => ({
                   name: it.name,
-                  // Prefer relative ./voca when same-origin, else download_url from GitHub API
                   url: location.hostname.includes('github.io') ? resolveVocaUrl(it.name) : (it.download_url || resolveVocaUrl(it.name)),
                   fallbackUrl: it.download_url
                 })));
@@ -2410,7 +2262,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         } catch {}
       }
 
-      // Tier 3: Smart date probing for current month ± 15 days
+      // Tier 3: Smart date probing
       if (loadedCount === 0 && location.protocol.startsWith('http')) {
         setStatus('loading', '날짜별 파일 탐색 중...');
         const candidates = [];
@@ -2445,7 +2297,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         return;
       }
 
-      // Tier 4: Fallback cleanly to clearly-labeled Demo Preview data
       loadDemoData(true);
     }
 
@@ -2454,9 +2305,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       await Promise.all(items.map(async item => {
         try {
           let res = await fetch(`${item.url}${item.url.includes('?') ? '&' : '?'}t=${Date.now()}`);
-          if (!res.ok && item.fallbackUrl) {
-            res = await fetch(item.fallbackUrl);
-          }
+          if (!res.ok && item.fallbackUrl) res = await fetch(item.fallbackUrl);
           if (!res.ok) return;
           const raw = await res.text();
           ingestFile(item.name, raw, item.url);
@@ -2478,7 +2327,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       } else {
         const entries = parseVocaTxt(raw, dateKey, nfcName);
         if (state.vocaFiles[dateKey]) {
-          // Append if multiple txt files share the exact same date
           state.vocaFiles[dateKey].entries.push(...entries);
           state.vocaFiles[dateKey].raw += `\n\n--- ${nfcName} ---\n` + raw;
         } else {
@@ -2517,7 +2365,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
           done++;
           if (done === files.length) {
             state.sourceMode = 'local';
-            state.sourceNote = `로컬 폴더에서 ${files.length}개 .txt 파일을 불러왔습니다.`;
+            state.sourceNote = `드래그 앤 드롭으로 ${files.length}개 .txt 파일을 불러왔습니다.`;
             rebuildIndexes();
             setStatus('ok', `로컬 ${Object.keys(state.vocaFiles).length}일치 · 기출 ${state.allQuestions.length}문항`);
             renderAll();
@@ -2551,11 +2399,9 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       const hasPrimary = cleanIpa.includes('ˈ');
       if (!hasPrimary) return '';
 
-      // Split English word into rough visual vowel-based syllables
       const vowelGroups = word.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?![aeiouy]))?/gi);
       if (!vowelGroups || vowelGroups.length <= 1) return word.toUpperCase();
 
-      // Determine stressed syllable index by counting IPA vowel nuclei before ˈ
       const beforeStress = cleanIpa.split('ˈ')[0];
       const ipaVowelsBefore = (beforeStress.match(/[iɪeɛæɑɒɔoʊuʌəɜ]+/g) || []).length;
       const stressIdx = Math.min(Math.max(0, ipaVowelsBefore), vowelGroups.length - 1);
@@ -2642,9 +2488,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
     }
 
     function loadVoices() {
-      if ('speechSynthesis' in window) {
-        state.speechVoices = window.speechSynthesis.getVoices();
-      }
+      if ('speechSynthesis' in window) state.speechVoices = window.speechSynthesis.getVoices();
     }
     if ('speechSynthesis' in window) {
       loadVoices();
@@ -2652,7 +2496,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
     }
 
     async function playWord(word, wordKey, btnEl) {
-      // Stop existing playback
       if (state.currentAudio) {
         state.currentAudio.pause();
         state.currentAudio = null;
@@ -2666,7 +2509,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         ? (cached?.ukAudio || cached?.audio)
         : (cached?.usAudio || cached?.audio);
 
-      // Silently fetch IPA + native audio if not cached yet
       if (!cached?.fetched) {
         fetchDictEntry(wordKey).then(rec => {
           if (rec?.ipa) renderCurrentViewKeepScroll();
@@ -2685,9 +2527,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
           });
           if (btnEl) btnEl.classList.remove('playing');
           return;
-        } catch {
-          // Fallback to speechSynthesis
-        }
+        } catch {}
       }
 
       await new Promise(resolve => {
@@ -2744,7 +2584,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       if (opts.date) state.selectedDate = opts.date;
       if (opts.week) state.selectedWeek = opts.week;
       if (opts.month) state.selectedMonth = opts.month;
-      if (opts.year) state.selectedYear = opts.year;
       if (opts.highlightWord !== undefined) state.highlightWord = opts.highlightWord;
       if (opts.examFilterDate !== undefined) state.examFilterDate = opts.examFilterDate;
 
@@ -2752,12 +2591,10 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         btn.classList.toggle('active', btn.dataset.view === view);
       });
 
-      // Update URL hash for bookmarking
       let hash = `#${view}`;
       if (view === 'daily' && state.selectedDate) hash += `=${state.selectedDate}`;
       if (view === 'weekly' && state.selectedWeek) hash += `=${state.selectedWeek}`;
       if (view === 'monthly' && state.selectedMonth) hash += `=${state.selectedMonth}`;
-      if (view === 'yearly' && state.selectedYear) hash += `=${state.selectedYear}`;
       history.replaceState(null, '', hash);
 
       updateHeaderBadges();
@@ -2798,15 +2635,9 @@ The government introduced emergency subsidies to mitigate the impact of rising f
           <div class="banner">
             <div>
               <strong>💡 미리보기 데모 모드</strong> — ${escapeHTML(state.sourceNote)}
-              실제 단어장을 연결하려면 <code>./voca/</code> 폴더에 <code>YYYY-MM-DD.txt</code> 및 <code>index.json</code>을 올리거나 오른쪽에서 로컬 폴더를 선택하세요.
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-sm" onclick="document.getElementById('folderInput').click()">📂 내 voca 폴더 선택</button>
-              <button class="btn btn-sm" onclick="openSettings()">⚙️ 경로 설정</button>
+              실제 단어장을 연결하려면 <code>./voca/</code> 폴더에 <code>YYYY-MM-DD.txt</code> 및 <code>index.json</code>을 올리거나 화면에 <code>.txt</code> 파일을 드래그해서 놓으세요.
             </div>
           </div>`;
-      } else if (state.sourceMode === 'local' || state.sourceMode === 'github' || state.sourceMode === 'index' || state.sourceMode === 'probe') {
-        area.innerHTML = '';
       } else {
         area.innerHTML = '';
       }
@@ -2842,7 +2673,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         case 'daily': root.innerHTML = renderPeriodVocaView('daily'); break;
         case 'weekly': root.innerHTML = renderPeriodVocaView('weekly'); break;
         case 'monthly': root.innerHTML = renderPeriodVocaView('monthly'); break;
-        case 'yearly': root.innerHTML = renderPeriodVocaView('yearly'); break;
         case 'duplicates': root.innerHTML = renderPeriodVocaView('duplicates'); break;
         case 'exams': root.innerHTML = renderExamsView(); break;
       }
@@ -2858,12 +2688,9 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
       const today = todayStr();
 
-      // Count exams per date
       const examsByDate = {};
       Object.values(state.examFiles).forEach(ef => {
-        if (ef.date) {
-          examsByDate[ef.date] = (examsByDate[ef.date] || 0) + ef.questions.length;
-        }
+        if (ef.date) examsByDate[ef.date] = (examsByDate[ef.date] || 0) + ef.questions.length;
       });
 
       const cells = [];
@@ -2920,8 +2747,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       const monthKey = `${y}-${pad2(m + 1)}`;
       const monthDates = Object.keys(state.vocaFiles).filter(d => d.startsWith(monthKey));
       const monthWords = monthDates.reduce((s, d) => s + state.vocaFiles[d].entries.length, 0);
-
-      // Available months quick jump
       const availMonths = Array.from(new Set(Object.keys(state.vocaFiles).map(getMonthKey))).sort().reverse();
 
       return `
@@ -2977,7 +2802,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       renderView();
     }
 
-    /* ----------------- Daily / Weekly / Monthly / Yearly / Duplicates Views ----------------- */
+    /* ----------------- Daily / Weekly / Monthly / Duplicates Views ----------------- */
     function getPeriodMeta(mode) {
       const dates = Object.keys(state.vocaFiles).sort().reverse();
       if (mode === 'daily') {
@@ -3031,27 +2856,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
           rawEntries
         };
       }
-      if (mode === 'yearly') {
-        const map = {};
-        dates.forEach(d => {
-          const yk = getYearKey(d);
-          if (!map[yk]) map[yk] = { key: yk, label: `${yk}년`, dates: [], count: 0 };
-          map[yk].dates.push(d);
-          map[yk].count += state.vocaFiles[d].entries.length;
-        });
-        const list = Object.values(map).sort((a, b) => b.key.localeCompare(a.key));
-        const cur = state.selectedYear && map[state.selectedYear] ? state.selectedYear : (list[0]?.key || '');
-        const rawEntries = cur ? map[cur].dates.sort().flatMap(d => state.vocaFiles[d].entries) : [];
-        return {
-          title: cur ? `📚 년간 단어장 — ${map[cur].label}` : '📚 년간 단어장',
-          subtitle: cur ? `학습일 ${map[cur].dates.length}일 · 전체 ${rawEntries.length}개 항목` : '',
-          periodItems: list.map(x => ({ key: x.key, main: x.label, sub: `${x.dates.length}일 · ${x.count}개` })),
-          activeKey: cur,
-          rawEntries,
-          yearKey: cur
-        };
-      }
-      // duplicates mode
       const rawEntries = state.allEntries.filter(e => (state.wordIndex[e.key]?.count || 0) > 1);
       return {
         title: '🔥 빈출·중복 단어 모아보기',
@@ -3066,7 +2870,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       const meta = getPeriodMeta(mode);
       let entries = [...meta.rawEntries];
 
-      // In comprehensive views (or duplicates), optionally deduplicate into unique words
       if (mode === 'duplicates' || (mode !== 'daily' && state.dedupeMode)) {
         const seen = new Set();
         entries = entries.filter(e => {
@@ -3076,7 +2879,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         });
       }
 
-      // Filters
       const q = state.search.trim().toLowerCase();
       if (q) {
         entries = entries.filter(e =>
@@ -3086,17 +2888,10 @@ The government introduced emergency subsidies to mitigate the impact of rising f
           e.date.includes(q)
         );
       }
-      if (state.onlyDuplicates) {
-        entries = entries.filter(e => (state.wordIndex[e.key]?.count || 0) > 1);
-      }
-      if (state.onlyWithExam) {
-        entries = entries.filter(e => (state.examByWord[e.key]?.length || 0) > 0);
-      }
-      if (state.onlyUnmemorized) {
-        entries = entries.filter(e => !state.memo[e.key]);
-      }
+      if (state.onlyDuplicates) entries = entries.filter(e => (state.wordIndex[e.key]?.count || 0) > 1);
+      if (state.onlyWithExam) entries = entries.filter(e => (state.examByWord[e.key]?.length || 0) > 0);
+      if (state.onlyUnmemorized) entries = entries.filter(e => !state.memo[e.key]);
 
-      // Sorting
       const effectiveSort = (mode === 'duplicates' && state.sortBy === 'default') ? 'freq' : state.sortBy;
       if (effectiveSort === 'freq') {
         entries.sort((a, b) => (state.wordIndex[b.key]?.count || 0) - (state.wordIndex[a.key]?.count || 0) || a.word.localeCompare(b.word));
@@ -3106,32 +2901,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         entries.sort((a, b) => b.date.localeCompare(a.date) || a.lineNo - b.lineNo);
       }
 
-      // Yearly bar chart HTML
-      let yearChartHtml = '';
-      if (mode === 'yearly' && meta.yearKey) {
-        const counts = Array(12).fill(0);
-        Object.keys(state.vocaFiles).forEach(d => {
-          if (d.startsWith(meta.yearKey + '-')) {
-            const mo = Number(d.slice(5, 7)) - 1;
-            counts[mo] += state.vocaFiles[d].entries.length;
-          }
-        });
-        const max = Math.max(1, ...counts);
-        yearChartHtml = `
-          <div class="year-chart no-print">
-            ${counts.map((c, idx) => `
-              <div class="year-bar-col" onclick="switchView('monthly', {month:'${meta.yearKey}-${pad2(idx + 1)}'})" title="${meta.yearKey}년 ${idx + 1}월 (${c}개) 보기">
-                <div class="year-bar-num">${c || ''}</div>
-                <div class="year-bar-wrap">
-                  <div class="year-bar ${c ? '' : 'empty'}" style="height:${c ? Math.max(8, Math.round(c / max * 100)) : 0}%"></div>
-                </div>
-                <div class="year-bar-lbl">${idx + 1}월</div>
-              </div>
-            `).join('')}
-          </div>`;
-      }
-
-      // Period strip HTML
       const periodStripHtml = meta.periodItems.length > 0 ? `
         <div class="period-strip no-print">
           ${meta.periodItems.map(p => `
@@ -3142,10 +2911,8 @@ The government introduced emergency subsidies to mitigate the impact of rising f
           `).join('')}
         </div>` : '';
 
-      // Store visible entries safely for "play all" & "enrich"
       window.__visibleEntries = entries;
 
-      // Table body
       const rowsHtml = entries.length > 0 ? entries.map((e, idx) => {
         const rec = state.wordIndex[e.key] || { count: 1, fileCount: 1, dates: [e.date], occurrences: [e] };
         const isDup = rec.count > 1;
@@ -3156,7 +2923,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         const hasExam = exams.length > 0;
         const checked = !!state.memo[e.key];
 
-        // Duplicate date quick chips
         const dupChips = isDup ? `
           <div class="dup-dates-row">
             ${rec.dates.slice(0, 5).map(d => `
@@ -3167,14 +2933,12 @@ The government introduced emergency subsidies to mitigate the impact of rising f
             ${rec.dates.length > 5 ? `<button class="date-chip" onclick="openDupModal('${escapeHTML(e.key)}')">+${rec.dates.length - 5}개 더보기</button>` : ''}
           </div>` : '';
 
-        // Highlight target word in example sentence
         let exHtml = escapeHTML(e.example);
         if (exHtml) {
           const rx = new RegExp(`\\b(${escapeRegExp(e.key.replace(/e$/, ''))}[a-z]*)\\b`, 'gi');
           exHtml = exHtml.replace(rx, '<mark>$1</mark>');
         }
 
-        // Combined meaning preview if deduped & multiple unique meanings exist
         let meaningText = e.meaning;
         if (mode !== 'daily' && state.dedupeMode) {
           const meanings = Array.from(new Set(rec.occurrences.map(o => o.meaning).filter(Boolean)));
@@ -3245,7 +3009,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
           </div>
 
           ${periodStripHtml}
-          ${yearChartHtml}
 
           <div class="toolbar no-print">
             <div class="toolbar-group">
@@ -3354,7 +3117,7 @@ The government introduced emergency subsidies to mitigate the impact of rising f
               <div class="empty-state">
                 <div class="empty-icon">📝</div>
                 <h3>등록된 기출 문제가 없습니다</h3>
-                <p>동봉된 <code>crawl_gichul.py</code> 스크립트나 상단 <strong>[기출 작성기]</strong>를 사용해 <code>./voca/기출_YYYY-MM-DD.txt</code> 파일을 저장하면 자동으로 단어와 연동됩니다.</p>
+                <p>상단 <strong>[기출 작성기]</strong>를 사용해 <code>./voca/기출_YYYY-MM-DD.txt</code> 파일을 저장하면 자동으로 단어와 연동됩니다.</p>
                 <button class="btn btn-sm btn-emerald" onclick="openExamWriter()">기출 작성기 열기</button>
               </div>
             `}
@@ -3440,7 +3203,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       if (mode === 'daily') { state.selectedDate = key; updateHeaderBadges(); }
       if (mode === 'weekly') state.selectedWeek = key;
       if (mode === 'monthly') state.selectedMonth = key;
-      if (mode === 'yearly') state.selectedYear = key;
       renderView();
     }
     let searchTimer = null;
@@ -3555,24 +3317,12 @@ The government introduced emergency subsidies to mitigate the impact of rising f
       openModal('rawModal');
     }
 
-    function openSettings() {
-      document.getElementById('cfgVocaPath').value = state.config.vocaPath || './voca';
-      document.getElementById('cfgGhOwner').value = state.config.ghOwner || 'ybcho';
-      document.getElementById('cfgGhRepo').value = state.config.ghRepo || 'englibook';
-      document.getElementById('cfgGhBranch').value = state.config.ghBranch || 'main';
-      document.getElementById('cfgGhFolder').value = state.config.ghFolder || 'voca';
-      document.getElementById('cfgAccent').value = state.config.accent || 'en-US';
-      document.getElementById('cfgRate').value = String(state.config.rate || 0.9);
-      openModal('settingsModal');
-    }
-
     function openPrintModal() {
       const titles = {
         calendar: `달력 (${state.calYear}년 ${state.calMonth + 1}월)`,
         daily: `일간 단어장 (${state.selectedDate})`,
         weekly: `주간 단어장 (${state.selectedWeek})`,
         monthly: `월간 단어장 (${state.selectedMonth})`,
-        yearly: `년간 단어장 (${state.selectedYear})`,
         duplicates: '빈출·중복 단어장',
         exams: '기출 문제 모아보기'
       };
@@ -3590,7 +3340,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         daily: `일간_${state.selectedDate}`,
         weekly: `주간_${state.selectedWeek}`,
         monthly: `월간_${state.selectedMonth}`,
-        yearly: `년간_${state.selectedYear}`,
         duplicates: '빈출중복단어장',
         exams: '기출문제모음'
       };
@@ -3673,11 +3422,9 @@ The government introduced emergency subsidies to mitigate the impact of rising f
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Theme
       const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       applyTheme(savedTheme);
 
-      // Tabs
       document.getElementById('navTabs').addEventListener('click', e => {
         const btn = e.target.closest('.nav-tab');
         if (btn) switchView(btn.dataset.view);
@@ -3687,22 +3434,16 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         switchView('calendar');
       });
 
-      // Header buttons
       document.getElementById('btnReload').addEventListener('click', loadAllData);
-      document.getElementById('btnPickFolder').addEventListener('click', () => document.getElementById('folderInput').click());
       document.getElementById('btnExamWriter').addEventListener('click', openExamWriter);
       document.getElementById('btnPrintMain').addEventListener('click', openPrintModal);
-      document.getElementById('btnSettings').addEventListener('click', openSettings);
       document.getElementById('btnTheme').addEventListener('click', () => {
         const cur = document.documentElement.getAttribute('data-theme');
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
-      // Folder/files inputs
-      document.getElementById('folderInput').addEventListener('change', e => handleLocalFileList(e.target.files));
       document.getElementById('filesInput').addEventListener('change', e => handleLocalFileList(e.target.files));
 
-      // Drag and drop .txt support
       const overlay = document.getElementById('dropOverlay');
       window.addEventListener('dragover', e => { e.preventDefault(); overlay.classList.add('show'); });
       overlay.addEventListener('dragleave', () => overlay.classList.remove('show'));
@@ -3712,49 +3453,14 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         handleLocalFileList(e.dataTransfer.files);
       });
 
-      // Settings modal
-      document.getElementById('btnSaveSettings').addEventListener('click', () => {
-        state.config.vocaPath = document.getElementById('cfgVocaPath').value.trim() || './voca';
-        state.config.ghOwner = document.getElementById('cfgGhOwner').value.trim();
-        state.config.ghRepo = document.getElementById('cfgGhRepo').value.trim();
-        state.config.ghBranch = document.getElementById('cfgGhBranch').value.trim() || 'main';
-        state.config.ghFolder = document.getElementById('cfgGhFolder').value.trim() || 'voca';
-        state.config.accent = document.getElementById('cfgAccent').value;
-        state.config.rate = Number(document.getElementById('cfgRate').value) || 0.9;
-        saveJSON(STORAGE_KEYS.config, state.config);
-        closeModal('settingsModal');
-        toast('설정을 저장했습니다. 다시 불러옵니다...');
-        loadAllData();
-      });
-      document.getElementById('btnClearDictCache').addEventListener('click', () => {
-        state.dictCache = {};
-        localStorage.removeItem(STORAGE_KEYS.dict);
-        toast('발음 캐시를 초기화했습니다.');
-        renderView();
-      });
-      document.getElementById('btnClearMemo').addEventListener('click', () => {
-        state.memo = {};
-        localStorage.removeItem(STORAGE_KEYS.memo);
-        toast('암기 체크 기록을 초기화했습니다.');
-        renderView();
-      });
-      document.getElementById('btnLoadDemoFromSettings').addEventListener('click', () => {
-        closeModal('settingsModal');
-        loadDemoData(false);
-        toast('데모 데이터를 불러왔습니다.');
-      });
-
-      // Print modal
       document.getElementById('btnExecutePrint').addEventListener('click', executeMainPrint);
 
-      // Exam modal toggle all explanations
       document.getElementById('btnToggleAllExpl').addEventListener('click', () => {
         const list = document.querySelectorAll('#examModalBody .exam-expl');
         const anyClosed = Array.from(list).some(el => !el.classList.contains('open'));
         list.forEach(el => el.classList.toggle('open', anyClosed));
       });
 
-      // Exam writer controls
       document.getElementById('gwDate').addEventListener('change', e => {
         document.getElementById('gwFileName').textContent = `기출_${e.target.value || todayStr()}.txt`;
       });
@@ -3783,7 +3489,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         toast(`💾 ${fileName} 다운로드를 시작했습니다!`);
       });
 
-      // Backdrop & ESC close
       document.querySelectorAll('.modal-backdrop').forEach(bd => {
         bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
       });
@@ -3793,16 +3498,14 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         }
       });
 
-      // Restore hash route if present
       const hash = location.hash.replace(/^#/, '');
       if (hash) {
         const [v, param] = hash.split('=');
-        if (['calendar', 'daily', 'weekly', 'monthly', 'yearly', 'duplicates', 'exams'].includes(v)) {
+        if (['calendar', 'daily', 'weekly', 'monthly', 'duplicates', 'exams'].includes(v)) {
           state.view = v;
           if (v === 'daily' && param) state.selectedDate = param;
           if (v === 'weekly' && param) state.selectedWeek = param;
           if (v === 'monthly' && param) state.selectedMonth = param;
-          if (v === 'yearly' && param) state.selectedYear = param;
         }
       }
 
@@ -3810,7 +3513,6 @@ The government introduced emergency subsidies to mitigate the impact of rising f
         btn.classList.toggle('active', btn.dataset.view === state.view);
       });
 
-      // Boot data load
       loadAllData();
     });
   </script>
