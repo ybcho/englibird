@@ -499,7 +499,7 @@
         <input id="fileInput" type="file" accept=".txt" multiple hidden />
         <button onclick="document.getElementById('fileInput').click()">📂 로컬 .txt 추가</button>
         <button onclick="exportCurrentCsv()">⬇️ CSV 내보내기</button>
-        <button id="themeToggleBtn" type="button" onclick="toggleTheme()">🌙 밤</button>
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()">🌙</button>
       </div>
     </header>
 
@@ -607,7 +607,7 @@
       const isDark = theme === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = isDark ? '☀️ 낮' : '🌙 밤';
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
       try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     }
 
