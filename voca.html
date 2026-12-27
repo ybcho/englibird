@@ -1,29 +1,20 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EngliBook Voca — 영단어 종합 단어장</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap">
+  <title>나만의 단어장 뷰어 (voca.html)</title>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f4f6fb;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --surface-hover: #f1f5f9;
+      --surface-2: #f8fafc;
       --border: #e2e8f0;
-      --border-strong: #cbd5e1;
       --text: #0f172a;
-      --text-secondary: #475569;
       --text-muted: #64748b;
       --primary: #2563eb;
-      --primary-dark: #1d4ed8;
       --primary-soft: #eff6ff;
       --primary-border: #bfdbfe;
-      --indigo: #4f46e5;
-      --indigo-soft: #eef2ff;
       --emerald: #059669;
       --emerald-soft: #ecfdf5;
       --emerald-border: #a7f3d0;
@@ -36,1966 +27,787 @@
       --rose: #e11d48;
       --rose-soft: #fff1f2;
       --rose-border: #fecdd3;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --font-sans: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      --font-ipa: 'Noto Sans', 'Lucida Sans Unicode', 'Arial Unicode MS', sans-serif;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #162033;
-      --surface-hover: #1e293b;
-      --border: #243044;
-      --border-strong: #334155;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-dark: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.14);
-      --primary-border: rgba(59, 130, 246, 0.35);
-      --indigo: #818cf8;
-      --indigo-soft: rgba(129, 140, 248, 0.14);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --emerald-border: rgba(16, 185, 129, 0.35);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.35);
-      --orange: #fb923c;
-      --orange-soft: rgba(251, 146, 60, 0.15);
-      --orange-border: rgba(251, 146, 60, 0.38);
-      --rose: #fb7185;
-      --rose-soft: rgba(244, 63, 94, 0.14);
-      --rose-border: rgba(244, 63, 94, 0.38);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.42);
-      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
     body {
-      font-family: var(--font-sans);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
     }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-    button { cursor: pointer; }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 1360px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 20px 16px 48px;
     }
 
     /* Header */
-    .app-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: var(--shadow-sm);
-    }
-    .header-top {
+    header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 12px 0;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: inherit;
+      margin-bottom: 18px;
     }
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-size: 18px;
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.2;
     }
-    .brand-sub {
-      font-size: 12px;
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
       color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-      flex-wrap: wrap;
     }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-secondary);
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-    .status-pill.demo .status-dot { background: var(--amber); }
-    .status-pill.error .status-dot { background: var(--rose); }
-    .status-pill.loading .status-dot { background: var(--primary); animation: pulse 1s infinite; }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
     .header-actions {
       display: flex;
-      align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* Buttons */
-    .btn {
+    button, .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
       transition: all 0.15s ease;
-      white-space: nowrap;
-      text-decoration: none;
     }
-    .btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      text-decoration: none;
-    }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    button:hover, .btn:hover {
+      background: var(--surface-2);
+      border-color: #cbd5e1;
     }
     .btn-primary {
       background: var(--primary);
-      border-color: var(--primary);
       color: #fff;
+      border-color: var(--primary);
     }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
+    .btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
     }
-    .btn-soft {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
-      color: var(--primary);
+    .btn-danger {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
     }
-    .btn-soft:hover:not(:disabled) {
-      filter: brightness(0.96);
-    }
-    .btn-emerald {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-    .btn-amber {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber);
-    }
-    .btn-sm {
-      padding: 4px 9px;
-      font-size: 12px;
-      border-radius: 7px;
-    }
-    .btn-icon {
-      padding: 7px;
-      width: 34px;
-      height: 34px;
+    .btn-danger:hover {
+      background: #ffe4e6;
     }
 
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      padding-bottom: 0;
-      scrollbar-width: none;
-    }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .nav-tab {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border: none;
-      background: transparent;
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
       color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      border-bottom: 2.5px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .nav-tab:hover { color: var(--text); }
-    .nav-tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-    .tab-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--surface-hover);
-      color: var(--text-secondary);
-    }
-    .nav-tab.active .tab-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .tab-badge.hot {
-      background: var(--orange-soft);
-      color: var(--orange);
-    }
-
-    /* Main Content */
-    main {
-      padding: 20px 0 60px;
-    }
-
-    /* Banners */
-    .banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      margin-bottom: 18px;
       font-size: 13px;
-      flex-wrap: wrap;
-      border: 1px solid var(--amber-border);
-      background: var(--amber-soft);
-      color: var(--text);
+      margin-bottom: 16px;
+      transition: all 0.15s ease;
     }
-    .banner.info {
-      border-color: var(--primary-border);
+    .dropzone.dragover {
+      border-color: var(--primary);
       background: var(--primary-soft);
+      color: var(--primary);
     }
-    .banner strong { font-weight: 700; }
+    .dropzone strong { color: var(--text); }
 
-    /* KPI Stats */
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
     }
     .stat-label {
       font-size: 12px;
-      font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      font-weight: 600;
     }
     .stat-value {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .stat-sub {
-      font-size: 12px;
-      color: var(--text-muted);
       margin-top: 4px;
-    }
-    .stat-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .stat-icon.blue { background: var(--primary-soft); color: var(--primary); }
-    .stat-icon.orange { background: var(--orange-soft); color: var(--orange); }
-    .stat-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
-    .stat-icon.indigo { background: var(--indigo-soft); color: var(--indigo); }
-
-    /* Cards & Controls */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-    .card-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .card-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .card-subtitle {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Calendar */
-    .cal-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .cal-month-title {
-      font-size: 20px;
-      font-weight: 800;
       letter-spacing: -0.02em;
-      min-width: 140px;
-      text-align: center;
-    }
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-    }
-    .cal-weekday {
-      text-align: center;
-      padding: 10px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .cal-weekday.sun { color: var(--rose); }
-    .cal-weekday.sat { color: var(--primary); }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
-    .cal-cell {
-      min-height: 112px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 8px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      transition: background 0.15s;
-    }
-    .cal-cell:nth-child(7n) { border-right: none; }
-    .cal-cell.other-month {
-      background: var(--surface-alt);
-      opacity: 0.55;
-    }
-    .cal-cell.has-voca {
-      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 58%);
-    }
-    .cal-cell.today .cal-day-num {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-    }
-    .cal-day-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-    .cal-day-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .cal-cell.sun .cal-day-num { color: var(--rose); }
-    .cal-cell.sat .cal-day-num { color: var(--primary); }
-    .cal-cell.today .cal-day-num { color: #fff; }
-    .cal-dup-dot {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 999px;
-      background: var(--orange-soft);
-      color: var(--orange);
-      border: 1px solid var(--orange-border);
-    }
-    .cal-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      width: 100%;
-      text-align: left;
-      padding: 5px 7px;
-      border-radius: 7px;
-      border: 1px solid var(--primary-border);
-      background: var(--surface);
-      color: var(--primary);
-      font-size: 11.5px;
-      font-weight: 700;
-      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
-    }
-    .cal-link:hover {
-      background: var(--primary);
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-    .cal-link.exam {
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-    .cal-link.exam:hover {
-      background: var(--emerald);
-      color: #fff;
-    }
-    .cal-preview {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.3;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      margin-top: auto;
     }
 
-    /* Filter Toolbar */
-    .toolbar {
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-alt);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .toolbar-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .input, .select {
-      padding: 7px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
+    /* Panel */
+    .panel {
       background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .input:focus, .select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-wrap input {
-      padding-left: 32px;
-      min-width: 220px;
-    }
-    .search-icon {
-      position: absolute;
-      left: 10px;
-      font-size: 13px;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-    .chip-toggle {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.15s;
-    }
-    .chip-toggle:hover { background: var(--surface-hover); }
-    .chip-toggle.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .chip-toggle.active.hot {
-      background: var(--orange);
-      border-color: var(--orange);
-    }
-    .chip-toggle.active.exam {
-      background: var(--emerald);
-      border-color: var(--emerald);
-    }
-
-    /* Period selector strip */
-    .period-strip {
-      display: flex;
-      gap: 8px;
-      padding: 12px 20px;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .period-pill {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 7px 12px;
-      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-secondary);
-      white-space: nowrap;
-      transition: all 0.15s;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
-    .period-pill:hover { border-color: var(--primary-border); }
-    .period-pill.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .period-pill .p-main { font-size: 13px; font-weight: 700; }
-    .period-pill .p-sub { font-size: 11px; color: var(--text-muted); }
-    .period-pill.active .p-sub { color: var(--primary); opacity: 0.85; }
 
-    /* Vocabulary Table */
+    /* Tabs & Toolbar */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 10px 14px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 10px 10px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.6);
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toolbar input[type="text"],
+    .toolbar input[type="date"],
+    .toolbar input[type="month"],
+    .toolbar select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+    .toolbar input[type="text"] {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+    .toolbar input:focus, .toolbar select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Loaded files strip */
+    .files-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .file-chip button {
+      border: none;
+      background: transparent;
+      padding: 0;
+      width: 16px;
+      height: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .file-chip button:hover {
+      color: var(--rose);
+      background: transparent;
+    }
+
+    /* Table */
     .table-wrap {
       overflow-x: auto;
     }
-    table.voca-table {
+    table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 920px;
+      min-width: 720px;
     }
-    table.voca-table thead th {
+    th {
       text-align: left;
-      padding: 12px 14px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      background: var(--surface-alt);
+      background: var(--surface-2);
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      user-select: none;
     }
-    table.voca-table tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
-    }
-    table.voca-table tbody tr:last-child { border-bottom: none; }
-    table.voca-table tbody tr:hover { background: var(--surface-hover); }
-    table.voca-table tbody tr.memorized {
-      opacity: 0.62;
-    }
-    table.voca-table tbody tr.flash-highlight {
-      animation: rowFlash 2.2s ease;
-    }
-    @keyframes rowFlash {
-      0%, 25% { background: rgba(251, 191, 36, 0.38); }
-      100% { background: transparent; }
-    }
-    table.voca-table td {
+    td {
       padding: 13px 14px;
-      vertical-align: middle;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
       font-size: 14px;
     }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafcff; }
 
-    .word-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
     .word-main-row {
       display: flex;
-      align-items: center;
-      gap: 7px;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
     .word-text {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.015em;
     }
-    .pos-tag {
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 6px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--indigo);
-      background: var(--indigo-soft);
-      padding: 1px 6px;
-      border-radius: 5px;
+    }
+    .word-meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
-    /* Duplicate Badge */
-    .dup-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      border: 1px solid var(--amber-border);
-      background: var(--amber-soft);
-      color: var(--amber);
-      transition: transform 0.12s, box-shadow 0.12s;
-    }
-    .dup-badge.freq-mid {
-      border-color: var(--orange-border);
-      background: var(--orange-soft);
-      color: var(--orange);
-    }
-    .dup-badge.freq-high {
-      border-color: var(--rose-border);
-      background: var(--rose-soft);
-      color: var(--rose);
-    }
-    .dup-badge:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-    .dup-dates-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 3px;
-    }
-    .date-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 5px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-secondary);
-      transition: all 0.12s;
-    }
-    .date-chip:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .date-chip.current {
-      border-color: var(--primary-border);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    /* Audio & Accent Column */
     .pron-cell {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      flex-wrap: nowrap;
     }
     .play-btn {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
       border-radius: 50%;
-      border: 1px solid var(--primary-border);
+      flex-shrink: 0;
       background: var(--primary-soft);
       color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      flex-shrink: 0;
-      transition: all 0.15s;
+      border: 1px solid var(--primary-border);
+      font-size: 11px;
     }
     .play-btn:hover {
       background: var(--primary);
       color: #fff;
-      transform: scale(1.06);
-    }
-    .play-btn.playing {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
-      animation: pulse 0.8s infinite;
     }
     .accent-box {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 138px;
+      gap: 3px;
     }
     .ipa-line {
-      font-family: var(--font-ipa);
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      letter-spacing: 0.01em;
+      font-family: "Lucida Sans Unicode", "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #334155;
     }
-    .ipa-stress-primary {
-      color: var(--rose);
-      font-weight: 800;
-      background: var(--rose-soft);
-      border-radius: 3px;
-      padding: 0 2px;
-      margin: 0 1px;
-    }
-    .ipa-stress-secondary {
-      color: var(--indigo);
-      font-weight: 700;
-      margin: 0 1px;
-    }
-    .syllable-line {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-    .syl-stressed {
-      font-weight: 800;
-      color: var(--rose);
-      background: var(--rose-soft);
-      border-bottom: 2px solid var(--rose);
-      padding: 0 4px;
-      border-radius: 4px 4px 0 0;
-      position: relative;
-    }
-    .syl-stressed::before {
-      content: 'ˈ';
+    .stress-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 1px 6px;
+      border-radius: 4px;
       font-size: 11px;
-      margin-right: 1px;
-      font-weight: 900;
-    }
-    .syl-dot {
-      color: var(--border-strong);
       font-weight: 700;
-      padding: 0 1px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
     }
-    .pron-missing-btn {
-      font-size: 11px;
-      color: var(--primary);
-      background: none;
-      border: 1px dashed var(--primary-border);
-      border-radius: 6px;
-      padding: 2px 6px;
-    }
-    .pron-missing-btn:hover { background: var(--primary-soft); }
 
-    /* Meaning & Example */
     .meaning-text {
       font-weight: 600;
       color: var(--text);
+      margin-bottom: 4px;
     }
     .example-text {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-    .example-text mark {
-      background: rgba(251, 191, 36, 0.28);
-      color: inherit;
-      padding: 0 2px;
-      border-radius: 3px;
-      font-weight: 600;
-    }
-
-    /* Exam Button */
-    .exam-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border: 1px solid var(--emerald-border);
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-    .exam-btn:hover:not(:disabled) {
-      background: var(--emerald);
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-    .exam-btn:disabled {
-      border-color: var(--border);
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-    .exam-cnt {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: rgba(5, 150, 105, 0.16);
-    }
-    .exam-btn:hover:not(:disabled) .exam-cnt {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
-    /* Test mode masking */
-    body.mask-meaning .meaning-text,
-    body.mask-meaning .example-trans {
-      filter: blur(5px);
-      user-select: none;
-      cursor: pointer;
-      transition: filter 0.15s;
-    }
-    body.mask-meaning .meaning-text:hover,
-    body.mask-meaning .revealed .meaning-text {
-      filter: none;
-    }
-    body.mask-word .word-text {
-      filter: blur(6px);
-      user-select: none;
-      cursor: pointer;
-    }
-    body.mask-word .word-text:hover,
-    body.mask-word .revealed .word-text {
-      filter: none;
-    }
-
-    /* Checkbox */
-    .check-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      color: transparent;
       font-size: 13px;
-      font-weight: 900;
-      transition: all 0.15s;
+      color: #334155;
+      background: var(--surface-2);
+      border-left: 3px solid var(--primary-border);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
     }
-    .check-btn.checked {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #fff;
-    }
-
-    /* Empty state */
-    .empty-state {
-      padding: 52px 24px;
-      text-align: center;
-      color: var(--text-muted);
-    }
-    .empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }
-    .empty-state h3 { margin: 0 0 6px; color: var(--text); font-size: 16px; }
-    .empty-state p { margin: 0 auto 16px; max-width: 480px; font-size: 13.5px; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(3px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      width: 100%;
-      max-width: 780px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: modalIn 0.16s ease-out;
-    }
-    .modal.modal-sm { max-width: 540px; }
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .modal-title { font-size: 18px; font-weight: 800; margin: 0; }
-    .modal-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
-    .modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      flex: 1;
-    }
-    .modal-footer {
-      padding: 12px 20px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-alt);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Exam Question Cards */
-    .exam-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      background: var(--surface-alt);
-      margin-bottom: 14px;
-    }
-    .exam-card:last-child { margin-bottom: 0; }
-    .exam-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .exam-source-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .example-trans {
+      color: var(--emerald);
       font-size: 12px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--indigo-soft);
-      color: var(--indigo);
-      border: 1px solid rgba(79, 70, 229, 0.25);
+      margin-top: 2px;
     }
-    .exam-q-stem {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--text);
-      margin-bottom: 12px;
-      white-space: pre-wrap;
-    }
-    .exam-q-stem mark {
-      background: rgba(251, 191, 36, 0.35);
-      color: inherit;
-      font-weight: 700;
-      padding: 0 3px;
-      border-radius: 3px;
-    }
-    .exam-choices {
-      display: grid;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .choice-btn {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      width: 100%;
-      text-align: left;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 13.5px;
-      transition: all 0.14s;
-    }
-    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .choice-btn.correct {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-weight: 700;
-    }
-    .choice-btn.wrong {
-      border-color: var(--rose);
-      background: var(--rose-soft);
-      color: var(--rose);
-    }
-    .choice-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1px solid currentColor;
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .exam-expl {
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--surface);
-      border-left: 3px solid var(--emerald);
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-      display: none;
-    }
-    .exam-expl.open { display: block; }
 
-    /* Raw txt viewer */
-    .raw-code {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.6;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .raw-line { display: flex; gap: 10px; padding: 1px 4px; border-radius: 4px; }
-    .raw-line.hl { background: rgba(251, 191, 36, 0.3); font-weight: 700; }
-    .raw-ln { color: var(--text-muted); min-width: 28px; text-align: right; user-select: none; }
-
-    /* Form fields */
-    .form-grid {
-      display: grid;
-      gap: 14px;
-    }
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .field label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--text-secondary);
-    }
-    .field .input, .field .select, .field textarea {
-      width: 100%;
-    }
-    .field .hint {
-      font-size: 11.5px;
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
       color: var(--text-muted);
-      margin-top: 4px;
+      font-size: 14px;
     }
 
-    /* Duplicate popover list inside modal */
-    .dup-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: var(--surface-alt);
-      flex-wrap: wrap;
-    }
-
-    /* Toast */
-    .toast-wrap {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .toast {
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      max-width: 360px;
-      animation: toastIn 0.2s ease;
-    }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Drag overlay */
-    .drop-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(37, 99, 235, 0.14);
-      border: 4px dashed var(--primary);
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-      backdrop-filter: blur(2px);
-    }
-    .drop-overlay.show { display: flex; }
-
-    /* Print header (hidden on screen) */
-    .print-header { display: none; }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .cal-cell { min-height: 88px; padding: 6px; }
-      .cal-preview { display: none; }
-      .form-row-2 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .container { padding: 0 12px; }
-      .stats-grid { gap: 8px; }
-      .stat-card { padding: 12px; }
-      .stat-value { font-size: 21px; }
-      .cal-cell { min-height: 70px; padding: 4px; }
-      .cal-link { font-size: 10px; padding: 3px 4px; }
-      .cal-link span.lbl-full { display: none; }
-    }
-
-    /* Print / Save as PDF Styles */
-    @page {
-      size: A4 portrait;
-      margin: 12mm;
-    }
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      html, body {
-        background: #fff !important;
-        color: #111 !important;
-        font-size: 11px !important;
-      }
-      .app-header,
-      .banner,
-      .toolbar,
-      .period-strip,
-      .toast-wrap,
-      .drop-overlay,
-      .no-print,
-      .play-btn,
-      .pron-missing-btn,
-      .exam-btn,
-      .btn {
-        display: none !important;
-      }
-      .container { max-width: none !important; padding: 0 !important; }
-      main { padding: 0 !important; }
-      .print-header {
-        display: block !important;
-        border-bottom: 2px solid #0f172a;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
-      }
-      .print-header h1 { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
-      .print-header .p-meta { font-size: 10.5px; color: #475569; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-      .card {
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        overflow: visible !important;
-      }
-      .card-header { display: none !important; }
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr) !important;
-        margin-bottom: 10px !important;
-        gap: 6px !important;
-      }
-      .stat-card {
-        padding: 8px 10px !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-      }
-      .stat-value { font-size: 16px !important; }
-      .stat-icon { display: none !important; }
-      table.voca-table {
-        min-width: 0 !important;
-        width: 100% !important;
-        font-size: 10.5px !important;
-      }
-      table.voca-table thead { display: table-header-group; }
-      table.voca-table th, table.voca-table td {
-        padding: 6px 8px !important;
-        border-bottom: 1px solid #cbd5e1 !important;
-        color: #111 !important;
-      }
-      table.voca-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
-      .col-exam, .col-check { display: none !important; }
-      .word-text { font-size: 13px !important; color: #000 !important; }
-      .dup-badge {
-        border: 1px solid #d97706 !important;
-        background: #fffbeb !important;
-        color: #b45309 !important;
-        font-size: 9px !important;
-      }
-      .date-chip { font-size: 9px !important; border-color: #94a3b8 !important; }
-      .syl-stressed { background: #ffe4e6 !important; color: #be123c !important; }
-      .ipa-stress-primary { background: #ffe4e6 !important; color: #be123c !important; }
-      .cal-cell { min-height: 85px !important; break-inside: avoid; }
-      .cal-link { background: #eff6ff !important; color: #1d4ed8 !important; border: 1px solid #93c5fd !important; }
-
-      /* Test-mode printing options */
-      body.print-hide-meaning .meaning-text,
-      body.print-hide-meaning .example-text {
-        color: transparent !important;
-        border-bottom: 1px dashed #94a3b8;
-        min-height: 16px;
-        filter: none !important;
-      }
-      body.print-hide-word .word-text {
-        color: transparent !important;
-        border-bottom: 1px dashed #94a3b8;
-        min-width: 80px;
-        display: inline-block;
-        filter: none !important;
-      }
-
-      /* Printing modal exclusively */
-      body.printing-modal > *:not(.modal-backdrop.print-target) {
-        display: none !important;
-      }
-      body.printing-modal .modal-backdrop.print-target {
-        position: static !important;
-        background: none !important;
-        padding: 0 !important;
-        display: block !important;
-        backdrop-filter: none !important;
-      }
-      body.printing-modal .modal {
-        max-width: none !important;
-        max-height: none !important;
-        border: none !important;
-        box-shadow: none !important;
-      }
-      body.printing-modal .modal-footer { display: none !important; }
-      body.printing-modal .exam-expl { display: block !important; }
-      body.printing-modal .exam-card { break-inside: avoid; page-break-inside: avoid; }
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <div class="drop-overlay" id="dropOverlay">📂 ./voca 폴더의 .txt 파일을 여기에 놓으세요</div>
-
-  <!-- Hidden file input (drag & drop / fallback) -->
-  <input type="file" id="filesInput" multiple accept=".txt,.json" hidden>
-
-  <!-- Header -->
-  <header class="app-header">
-    <div class="container">
-      <div class="header-top">
-        <a href="#calendar" class="brand" id="brandHome">
-          <div class="brand-icon">V</div>
-          <div>
-            <div class="brand-title">EngliBook Voca</div>
-            <div class="brand-sub">
-              <span id="baseUrlLabel">./voca</span>
-              <span class="status-pill loading" id="statusPill">
-                <span class="status-dot"></span>
-                <span id="statusText">불러오는 중...</span>
-              </span>
-            </div>
-          </div>
-        </a>
-        <div class="header-actions">
-          <button class="btn btn-sm" id="btnReload" title="./voca 폴더 다시 스캔">🔄 새로고침</button>
-          <a href="index.html" class="btn btn-sm btn-soft" title="단어추출기로 이동">← 단어추출기</a>
-          <button class="btn btn-sm btn-emerald" id="btnExamWriter" title="기출_날짜.txt 작성 및 다운로드">📝 기출 작성기</button>
-          <button class="btn btn-sm btn-primary" id="btnPrintMain" title="현재 화면 PDF 저장 / 인쇄">🖨️ PDF 저장 / 인쇄</button>
-          <button class="btn btn-sm btn-icon" id="btnTheme" title="다크모드 전환">🌙</button>
-        </div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>📚 나만의 단어장 뷰어</h1>
+        <p>단어추출기(index.html) 저장 .txt 및 파이프(|) 양식 통합 지원 · 일간/주간/월간 집계</p>
       </div>
-      <nav class="nav-tabs" id="navTabs" role="tablist">
-        <button class="nav-tab active" data-view="calendar">📅 달력 <span class="tab-badge" id="badgeDates">0</span></button>
-        <button class="nav-tab" data-view="daily">📖 일간 단어장 <span class="tab-badge" id="badgeDaily">0</span></button>
-        <button class="nav-tab" data-view="weekly">📆 주간 단어장 <span class="tab-badge" id="badgeWeekly">0</span></button>
-        <button class="nav-tab" data-view="monthly">🗓 월간 단어장 <span class="tab-badge" id="badgeMonthly">0</span></button>
-        <button class="nav-tab" data-view="duplicates">🔥 빈출·중복 <span class="tab-badge hot" id="badgeDup">0</span></button>
-        <button class="nav-tab" data-view="exams">📝 기출 전체 <span class="tab-badge" id="badgeExams">0</span></button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Printable Header -->
-    <div class="print-header" id="printHeader">
-      <h1 id="printTitle">EngliBook Voca — 영단어장</h1>
-      <div class="p-meta">
-        <span id="printSubtitle"></span>
-        <span id="printTimestamp"></span>
+      <div class="header-actions">
+        <input id="fileInput" type="file" accept=".txt" multiple hidden />
+        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">📂 .txt 파일 불러오기</button>
+        <button onclick="exportCurrentCsv()">⬇️ CSV 내보내기</button>
+        <button onclick="loadDemoData()">✨ 샘플 데이터</button>
+        <button class="btn-danger" onclick="clearAllData()">🗑️ 전체 비우기</button>
       </div>
+    </header>
+
+    <div id="dropzone" class="dropzone">
+      여기로 <strong>단어장 .txt 파일</strong>을 여러 개 드래그 앤 드롭하거나 상단의 <strong>[.txt 파일 불러오기]</strong> 버튼을 누르세요. (브라우저에 자동 저장됩니다)
     </div>
 
-    <!-- Status Banner -->
-    <div id="bannerArea"></div>
-
-    <!-- Summary KPI Cards -->
-    <section class="stats-grid" id="statsGrid">
+    <div class="stats-grid">
       <div class="stat-card">
-        <div>
-          <div class="stat-label" id="stat1Label">총 학습일 (.txt)</div>
-          <div class="stat-value" id="stat1Value">0</div>
-          <div class="stat-sub" id="stat1Sub">voca 폴더 기준</div>
-        </div>
-        <div class="stat-icon blue">📅</div>
+        <div class="stat-label">불러온 파일 수</div>
+        <div id="statFiles" class="stat-value">0</div>
       </div>
       <div class="stat-card">
-        <div>
-          <div class="stat-label" id="stat2Label">총 등록 단어</div>
-          <div class="stat-value" id="stat2Value">0</div>
-          <div class="stat-sub" id="stat2Sub">중복 제외 고유 0개</div>
-        </div>
-        <div class="stat-icon indigo">📘</div>
+        <div class="stat-label">현재 보기 단어 수</div>
+        <div id="statWords" class="stat-value">0</div>
       </div>
       <div class="stat-card">
-        <div>
-          <div class="stat-label" id="stat3Label">중복·빈출 단어</div>
-          <div class="stat-value" id="stat3Value">0</div>
-          <div class="stat-sub" id="stat3Sub">2회 이상 반복 출현</div>
-        </div>
-        <div class="stat-icon orange">🔥</div>
+        <div class="stat-label">누적 빈도 합계</div>
+        <div id="statFreq" class="stat-value">0</div>
       </div>
       <div class="stat-card">
-        <div>
-          <div class="stat-label" id="stat4Label">연동된 기출 문제</div>
-          <div class="stat-value" id="stat4Value">0</div>
-          <div class="stat-sub" id="stat4Sub">기출_날짜.txt 0개</div>
-        </div>
-        <div class="stat-icon emerald">📝</div>
+        <div class="stat-label">고난도 (Lv.4~5)</div>
+        <div id="statHard" class="stat-value">0</div>
       </div>
-    </section>
+    </div>
 
-    <!-- View Container -->
-    <section id="viewRoot"></section>
-  </main>
-
-  <!-- Modal: Exam Questions Popup -->
-  <div class="modal-backdrop" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <h2 class="modal-title" id="examModalTitle">기출 문제</h2>
-          <div class="modal-sub" id="examModalSub"></div>
-        </div>
-        <button class="btn btn-sm btn-icon no-print" onclick="closeModal('examModal')" aria-label="닫기">✕</button>
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="daily" onclick="switchTab('daily')">일간 단어장</button>
+        <button class="tab-btn" data-tab="weekly" onclick="switchTab('weekly')">주간 (최근 7일)</button>
+        <button class="tab-btn" data-tab="monthly" onclick="switchTab('monthly')">월간 단어장</button>
+        <button class="tab-btn" data-tab="all" onclick="switchTab('all')">전체 보기</button>
       </div>
-      <div class="modal-body" id="examModalBody"></div>
-      <div class="modal-footer no-print">
-        <button class="btn btn-sm" id="btnToggleAllExpl">정답·해설 모두 펼치기</button>
-        <button class="btn btn-sm btn-primary" onclick="printModal('examModal', document.getElementById('examModalTitle').textContent)">🖨️ 기출 팝업 PDF 저장 / 인쇄</button>
-        <button class="btn btn-sm" onclick="closeModal('examModal')">닫기</button>
+
+      <div class="toolbar">
+        <input id="searchInput" type="text" placeholder="단어, 뜻, 예문 검색..." oninput="render()" />
+        <input id="datePicker" type="date" onchange="render()" />
+        <input id="monthPicker" type="month" style="display:none;" onchange="render()" />
+        <select id="levelFilter" onchange="render()">
+          <option value="all">모든 레벨</option>
+          <option value="1">Lv.1</option>
+          <option value="2">Lv.2</option>
+          <option value="3">Lv.3</option>
+          <option value="4">Lv.4</option>
+          <option value="5">Lv.5</option>
+        </select>
+        <select id="sortSelect" onchange="render()">
+          <option value="freq_desc">빈도 높은 순</option>
+          <option value="alpha_asc">알파벳 순 (A-Z)</option>
+          <option value="level_desc">레벨 높은 순</option>
+          <option value="level_asc">레벨 낮은 순</option>
+        </select>
+      </div>
+
+      <div id="filesStrip" class="files-strip"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">단어 · 레벨 · 빈도</th>
+              <th style="width: 26%;">발음 · 강세</th>
+              <th style="width: 50%;">뜻 · 용례 및 해석</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state" style="display:none;">
+          표시할 단어가 없습니다. 상단에서 <strong>.txt 파일</strong>을 불러오거나 <strong>[샘플 데이터]</strong>를 눌러 확인해 보세요.
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- Modal: Duplicate Dates & Navigation -->
-  <div class="modal-backdrop" id="dupModal" role="dialog" aria-modal="true">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <div>
-          <h2 class="modal-title" id="dupModalTitle">중복 출현 날짜</h2>
-          <div class="modal-sub" id="dupModalSub"></div>
-        </div>
-        <button class="btn btn-sm btn-icon no-print" onclick="closeModal('dupModal')" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body" id="dupModalBody"></div>
-      <div class="modal-footer no-print">
-        <button class="btn btn-sm" onclick="closeModal('dupModal')">닫기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Raw TXT File Viewer -->
-  <div class="modal-backdrop" id="rawModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <h2 class="modal-title" id="rawModalTitle">원본 파일 보기</h2>
-          <div class="modal-sub" id="rawModalSub"></div>
-        </div>
-        <button class="btn btn-sm btn-icon no-print" onclick="closeModal('rawModal')" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body" id="rawModalBody"></div>
-      <div class="modal-footer no-print">
-        <a class="btn btn-sm btn-soft" id="rawExternalLink" href="#" target="_blank" rel="noopener">↗ 서버 원본 URL 열기</a>
-        <button class="btn btn-sm btn-primary" onclick="printModal('rawModal', document.getElementById('rawModalTitle').textContent)">🖨️ PDF 저장 / 인쇄</button>
-        <button class="btn btn-sm" onclick="closeModal('rawModal')">닫기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Print Options -->
-  <div class="modal-backdrop" id="printModal" role="dialog" aria-modal="true">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <div>
-          <h2 class="modal-title">🖨️ PDF 저장 / 인쇄 설정</h2>
-          <div class="modal-sub" id="printModalSub">현재 화면을 A4 PDF 인쇄 양식으로 변환합니다.</div>
-        </div>
-        <button class="btn btn-sm btn-icon" onclick="closeModal('printModal')" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <div class="field">
-            <label for="printMode">인쇄 양식</label>
-            <select class="select" id="printMode">
-              <option value="full">전체 학습지 (단어 + 발음/액센트 + 뜻 + 중복날짜)</option>
-              <option value="hide-meaning">뜻 시험지 (뜻·예문 가리고 빈칸 인쇄)</option>
-              <option value="hide-word">철자 시험지 (영단어 가리고 빈칸 인쇄)</option>
-            </select>
-          </div>
-          <div class="hint" style="background:var(--primary-soft); border:1px solid var(--primary-border); padding:10px 12px; border-radius:8px; line-height:1.6;">
-            💡 <strong>PDF 저장 방법:</strong> 아래 인쇄 실행 버튼을 누른 뒤, 브라우저 인쇄 창의 <strong>대상(프린터)</strong>에서 <strong>"PDF로 저장"</strong>을 선택하세요. (배경 그래픽 옵션을 켜면 강세·중복 아이콘 색상도 선명하게 저장됩니다.)
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-sm" onclick="closeModal('printModal')">취소</button>
-        <button class="btn btn-sm btn-primary" id="btnExecutePrint">PDF 저장 / 인쇄 실행</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Exam File Writer (기출_날짜.txt Generator) -->
-  <div class="modal-backdrop" id="writerModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <h2 class="modal-title">📝 기출_날짜.txt 작성·다운로드</h2>
-          <div class="modal-sub">작성한 기출 문제를 <code>./voca/기출_YYYY-MM-DD.txt</code> 파일로 다운로드하여 GitHub에 업로드하거나 현재 화면에 즉시 반영할 수 있습니다.</div>
-        </div>
-        <button class="btn btn-sm btn-icon" onclick="closeModal('writerModal')" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <div class="form-row-2">
-            <div class="field">
-              <label for="gwDate">저장 날짜 (파일명: 기출_날짜.txt)</label>
-              <input type="date" class="input" id="gwDate">
-            </div>
-            <div class="field">
-              <label for="gwWord">대상 단어 (쉼표로 복수 입력 가능)</label>
-              <input type="text" class="input" id="gwWord" placeholder="예: abandon" list="vocaWordsDatalist">
-              <datalist id="vocaWordsDatalist"></datalist>
-            </div>
-          </div>
-          <div class="field">
-            <label for="gwSource">출처 / 시험명</label>
-            <input type="text" class="input" id="gwSource" placeholder="예: 2025학년도 대학수학능력시험 영어 21번">
-          </div>
-          <div class="field">
-            <label for="gwQuestion">문제 지문</label>
-            <textarea class="input" id="gwQuestion" rows="3" placeholder="예: Despite severe financial difficulties, the company refused to _____ its long-term research project."></textarea>
-          </div>
-          <div class="field">
-            <label for="gwChoices">선택지 (한 줄에 하나씩)</label>
-            <textarea class="input" id="gwChoices" rows="4" placeholder="1. abandon&#10;2. promote&#10;3. expand&#10;4. simplify&#10;5. celebrate"></textarea>
-          </div>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="gwAnswer">정답 번호</label>
-              <input type="text" class="input" id="gwAnswer" placeholder="예: 1">
-            </div>
-            <div class="field">
-              <label for="gwExpl">간단 해설</label>
-              <input type="text" class="input" id="gwExpl" placeholder="예: 재정난에도 장기 연구를 '포기(abandon)'하길 거부했다는 문맥.">
-            </div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-soft" id="btnGwAppend">+ 미리보기 텍스트에 추가</button>
-            <button class="btn btn-sm" id="btnGwApplyNow">현재 화면에 즉시 반영</button>
-          </div>
-          <div class="field">
-            <label for="gwOutput">생성될 파일 내용 (<span id="gwFileName">기출_2026-12-26.txt</span>)</label>
-            <textarea class="input" id="gwOutput" rows="8" style="font-family:monospace; font-size:12px;"></textarea>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-sm" onclick="closeModal('writerModal')">닫기</button>
-        <button class="btn btn-sm btn-emerald" id="btnGwDownload">💾 기출_날짜.txt 다운로드</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toasts -->
-  <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
-    /* ============================================================
-       EngliBook Voca — Standalone Client Application
-       Base server: https://ybcho.github.io/englibook/  (/voca)
-       ============================================================ */
+    const STORAGE_KEY = 'voca_viewer_files_v1';
 
-    const DEFAULT_CONFIG = {
-      vocaPath: './voca',
-      ghOwner: 'ybcho',
-      ghRepo: 'englibook',
-      ghBranch: 'main',
-      ghFolder: 'voca',
-      accent: 'en-US',
-      rate: 0.9,
-      siteBase: 'https://ybcho.github.io/englibook'
+    let state = {
+      tab: 'daily',
+      files: [] // { id, name, dateStr, raw, entries[] }
     };
 
-    const STORAGE_KEYS = {
-      config: 'englibook_voca_config_v1',
-      memo: 'englibook_voca_memo_v1',
-      dict: 'englibook_voca_dict_v1',
-      theme: 'englibook_voca_theme_v1'
-    };
+    /* ================= 유틸 ================= */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
-    const state = {
-      config: loadJSON(STORAGE_KEYS.config, DEFAULT_CONFIG),
-      memo: loadJSON(STORAGE_KEYS.memo, {}),
-      dictCache: loadJSON(STORAGE_KEYS.dict, {}),
-      sourceMode: 'loading', // 'index' | 'github' | 'probe' | 'local' | 'demo' | 'empty'
-      sourceNote: '',
-      vocaFiles: {},         // { '2026-12-26': { fileName, url, raw, entries: [...] } }
-      examFiles: {},         // { '2026-12-26': { fileName, url, raw, questions: [...] } }
-      allEntries: [],        // flattened entries
-      wordIndex: {},         // normalizedWord -> { key, display, occurrences: [...], dates: [...], count, fileCount }
-      allQuestions: [],      // flattened questions
-      examByWord: {},        // normalizedWord -> [question, ...]
-      view: 'calendar',      // calendar | daily | weekly | monthly | duplicates | exams
-      calYear: new Date().getFullYear(),
-      calMonth: new Date().getMonth(), // 0-11
-      selectedDate: '',
-      selectedWeek: '',
-      selectedMonth: '',
-      search: '',
-      onlyDuplicates: false,
-      onlyWithExam: false,
-      onlyUnmemorized: false,
-      dedupeMode: true,      // true = unique aggregated words in period views
-      sortBy: 'freq',        // freq | alpha | date | default
-      testMask: 'none',      // none | meaning | word
-      examSearch: '',
-      examFilterDate: '',
-      highlightWord: '',
-      isPlayingAll: false,
-      stopPlayAll: false,
-      currentAudio: null,
-      speechVoices: [],
-      enriching: false
-    };
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
 
-    /* ----------------- Built-in Curated Dictionary ----------------- */
-    const BUILTIN_PHONETICS = {
-      abandon: { ipa: '/əˈbændən/', syl: 'a·BAN·don' },
-      resilient: { ipa: '/rɪˈzɪljənt/', syl: 're·SIL·ient' },
-      comprehensive: { ipa: '/ˌkɑːmprɪˈhensɪv/', syl: 'com·pre·HEN·sive' },
-      inevitable: { ipa: '/ɪnˈevɪtəbl/', syl: 'in·EV·i·ta·ble' },
-      mitigate: { ipa: '/ˈmɪtɪɡeɪt/', syl: 'MIT·i·gate' },
-      sustainable: { ipa: '/səˈsteɪnəbl/', syl: 'sus·TAIN·a·ble' },
-      ambiguity: { ipa: '/ˌæmbɪˈɡjuːəti/', syl: 'am·bi·GU·i·ty' },
-      allocate: { ipa: '/ˈæləkeɪt/', syl: 'AL·lo·cate' },
-      arbitrary: { ipa: '/ˈɑːrbɪtreri/', syl: 'AR·bi·trar·y' },
-      coherent: { ipa: '/koʊˈhɪrənt/', syl: 'co·HER·ent' },
-      deteriorate: { ipa: '/dɪˈtɪriəreɪt/', syl: 'de·TE·ri·o·rate' },
-      empirical: { ipa: '/ɪmˈpɪrɪkl/', syl: 'em·PIR·i·cal' },
-      fluctuate: { ipa: '/ˈflʌktʃueɪt/', syl: 'FLUC·tu·ate' },
-      hierarchy: { ipa: '/ˈhaɪərɑːrki/', syl: 'HI·er·ar·chy' },
-      implement: { ipa: '/ˈɪmplɪment/', syl: 'IM·ple·ment' },
-      legislation: { ipa: '/ˌledʒɪsˈleɪʃn/', syl: 'leg·is·LA·tion' },
-      negligible: { ipa: '/ˈneɡlɪdʒəbl/', syl: 'NEG·li·gi·ble' },
-      paradox: { ipa: '/ˈpærədɑːks/', syl: 'PAR·a·dox' },
-      pragmatic: { ipa: '/præɡˈmætɪk/', syl: 'prag·MAT·ic' },
-      scrutinize: { ipa: '/ˈskruːtənaɪz/', syl: 'SCRU·ti·nize' },
-      tangible: { ipa: '/ˈtændʒəbl/', syl: 'TAN·gi·ble' },
-      vulnerable: { ipa: '/ˈvʌlnərəbl/', syl: 'VUL·ner·a·ble' },
-      alleviate: { ipa: '/əˈliːvieɪt/', syl: 'al·LE·vi·ate' },
-      consensus: { ipa: '/kənˈsensəs/', syl: 'con·SEN·sus' },
-      dilemma: { ipa: '/dɪˈlemə/', syl: 'di·LEM·ma' },
-      endorse: { ipa: '/ɪnˈdɔːrs/', syl: 'en·DORSE' },
-      feasible: { ipa: '/ˈfiːzəbl/', syl: 'FEA·si·ble' },
-      incentive: { ipa: '/ɪnˈsentɪv/', syl: 'in·CEN·tive' }
-    };
+    function todayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
 
-    /* ----------------- Demo Dataset ----------------- */
-    const DEMO_VOCA_FILES = {
-      '2026-12-26.txt': [
-        'abandon | 버리다, 포기하다 | /əˈbændən/ | v. | The crew had to abandon the sinking vessel.',
-        'resilient | 회복력 있는, 탄력 있는 | /rɪˈzɪljənt/ | adj. | Local businesses proved remarkably resilient after the storm.',
-        'mitigate | 완화하다, 경감시키다 | /ˈmɪtɪɡeɪt/ | v. | Planting trees can mitigate urban heat islands.',
-        'comprehensive | 포괄적인, 종합적인 | /ˌkɑːmprɪˈhensɪv/ | adj. | The committee released a comprehensive report on climate policy.',
-        'scrutinize | 면밀히 조사하다 | /ˈskruːtənaɪz/ | v. | Auditors carefully scrutinize every financial statement.',
-        'pragmatic | 실용적인 | /præɡˈmætɪk/',
-        'vulnerable | 취약한 | /ˈvʌlnərəbl/ | adj. | Coastal towns remain vulnerable to rising sea levels.'
-      ].join('\n'),
-      '2026-12-21.txt': [
-        'resilient | 회복력 있는 | /rɪˈzɪljənt/ | adj. | Resilient ecosystems recover faster from drought.',
-        'inevitable | 불가피한, 피할 수 없는 | /ɪnˈevɪtəbl/ | adj. | Automation makes certain job shifts inevitable.',
-        'sustainable | 지속 가능한 | /səˈsteɪnəbl/ | adj. | Cities are investing in sustainable public transit.',
-        'allocate | 할당하다, 배분하다 | /ˈæləkeɪt/ | v. | The budget allocates more funds to rural schools.',
-        'empirical | 경험적인, 실증적인 | /ɪmˈpɪrɪkl/ | adj. | Their hypothesis lacks solid empirical evidence.',
-        'deteriorate | 악화되다 | /dɪˈtɪriəreɪt/ | v. | Air quality tends to deteriorate during winter.',
-        'fluctuate | 변동하다, 오르내리다 | /ˈflʌktʃueɪt/ | v. | Oil prices fluctuate sharply with global demand.'
-      ].join('\n'),
-      '2026-12-10.txt': [
-        'abandon | 포기하다, 단념하다 | /əˈbændən/ | v. | Never abandon a promising idea too early.',
-        'comprehensive | 종합적인, 광범위한 | /ˌkɑːmprɪˈhensɪv/ | adj. | We need a comprehensive review of safety rules.',
-        'ambiguity | 모호함, 애매성 | /ˌæmbɪˈɡjuːəti/ | n. | Clear wording prevents legal ambiguity.',
-        'coherent | 일관성 있는, 조리 있는 | /koʊˈhɪrənt/ | adj. | She presented a coherent argument during the debate.',
-        'arbitrary | 임의적인, 독단적인 | /ˈɑːrbɪtreri/ | adj. | Rules should never feel arbitrary to employees.',
-        'tangible | 유형의, 실질적인 | /ˈtændʒəbl/ | adj. | Voters demanded tangible improvements in healthcare.'
-      ].join('\n'),
-      '2026-11-28.txt': [
-        'sustainable | 지속 가능한 | /səˈsteɪnəbl/ | adj. | Sustainable farming protects topsoil fertility.',
-        'mitigate | 완화하다, 줄이다 | /ˈmɪtɪɡeɪt/ | v. | Early warnings mitigate the damage of typhoons.',
-        'inevitable | 피할 수 없는 | /ɪnˈevɪtəbl/ | adj. | Change is an inevitable part of organizational growth.',
-        'legislation | 법률, 입법 | /ˌledʒɪsˈleɪʃn/ | n. | New legislation regulates single-use plastics.',
-        'consensus | 합의, 의견 일치 | /kənˈsensəs/ | n. | Board members reached a rare consensus.',
-        'feasible | 실행 가능한 | /ˈfiːzəbl/ | adj. | Engineers confirmed the tunnel plan is feasible.'
-      ].join('\n'),
-      '2026-11-12.txt': [
-        'abandon | 버리다, 떠나다 | /əˈbændən/ | v. | Residents were ordered to abandon coastal homes.',
-        'resilient | 탄력 있는, 강인한 | /rɪˈzɪljənt/ | adj. | Resilient learners treat mistakes as feedback.',
-        'incentive | 유인책, 장려책 | /ɪnˈsentɪv/ | n. | Tax breaks provide an incentive for green energy.',
-        'paradox | 역설, 모순 | /ˈpærədɑːks/ | n. | The abundance of choice creates a paradox.',
-        'alleviate | 덜어주다, 완화하다 | /əˈliːvieɪt/ | v. | New express buses alleviated commuter congestion.',
-        'dilemma | 딜레마, 진퇴양난 | /dɪˈlemə/ | n. | Policymakers face a tough fiscal dilemma.'
-      ].join('\n')
-    };
-
-    const DEMO_EXAM_FILES = {
-      '기출_2026-12-26.txt': `[WORD] abandon
-[SOURCE] [예시 기출 형식] 대학수학능력시험 유형 어휘 문제
-[DATE] 2026-12-26
-[QUESTION] Despite severe financial difficulties, the research team refused to _____ its long-term vaccine project.
-[CHOICES]
-1. abandon
-2. expand
-3. endorse
-4. celebrate
-5. clarify
-[ANSWER] 1
-[EXPLANATION] 심각한 재정적 어려움에도 불구하고(Despite) 장기 백신 프로젝트를 '포기하기(abandon)'를 거부했다는 문맥이 가장 적절합니다.
----
-[WORD] mitigate
-[SOURCE] [예시 기출 형식] 공무원 영어 빈출 어휘 유형
-[DATE] 2026-12-26
-[QUESTION] 다음 밑줄 친 단어와 의미가 가장 가까운 것은?
-The government introduced emergency subsidies to mitigate the impact of rising fuel costs on small farms.
-[CHOICES]
-1. exaggerate
-2. alleviate
-3. accelerate
-4. complicate
-[ANSWER] 2
-[EXPLANATION] mitigate는 '완화하다, 경감시키다'라는 뜻으로 alleviate(덜어주다, 완화하다)와 유의어입니다.
----
-[WORD] resilient
-[SOURCE] [예시 기출 형식] 모의평가 독해 빈칸 추론 유형
-[DATE] 2026-12-26
-[QUESTION] Cities with diverse transportation networks tend to be far more _____ when facing extreme weather disruptions.
-[CHOICES]
-1. fragile
-2. arbitrary
-3. resilient
-4. obsolete
-5. negligent
-[ANSWER] 3
-[EXPLANATION] 다양한 교통망을 가진 도시는 극심한 기상 차질을 겪을 때 훨씬 더 '회복력이 있는(resilient)' 경향이 있다는 의미가 자연스럽습니다.`,
-      '기출_2026-12-21.txt': `[WORD] sustainable
-[SOURCE] [예시 기출 형식] TOEIC Part 5 어휘 유형
-[DATE] 2026-12-21
-[QUESTION] The board approved a ten-year blueprint designed to ensure _____ growth without depleting local water resources.
-[CHOICES]
-1. sustainable
-2. temporary
-3. hesitant
-4. redundant
-[ANSWER] 1
-[EXPLANATION] 지역 수자원을 고갈시키지 않으면서 '지속 가능한(sustainable)' 성장을 보장하려는 10년 청사진이라는 문맥입니다.
----
-[WORD] allocate
-[SOURCE] [예시 기출 형식] 공무원 영어 빈칸 어휘 유형
-[DATE] 2026-12-21
-[QUESTION] The municipal council voted to _____ an additional 2 billion won toward renovating public libraries.
-[CHOICES]
-1. conceal
-2. allocate
-3. detain
-4. overlook
-[ANSWER] 2
-[EXPLANATION] 공공 도서관 보수를 위해 20억 원을 추가로 '배분·할당하다(allocate)'가 문맥상 가장 알맞습니다.`
-    };
-
-    /* ----------------- Utilities ----------------- */
-    function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? Object.assign({}, fallback, JSON.parse(raw)) : JSON.parse(JSON.stringify(fallback));
-      } catch {
-        return JSON.parse(JSON.stringify(fallback));
+    function extractDateFromTextOrName(raw, fileName) {
+      // 1) 본문 헤더 "# 생성날짜: 2026-12-28" 등
+      const bodyMatch = raw.match(/생성날짜\s*[:：]\s*(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+      if (bodyMatch) {
+        return `${bodyMatch[1]}-${bodyMatch[2].padStart(2, '0')}-${bodyMatch[3].padStart(2, '0')}`;
       }
-    }
-    function saveJSON(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-    }
-    function escapeHTML(str) {
-      return String(str ?? '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-    function escapeRegExp(s) {
-      return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }
-    function normalizeWord(w) {
-      return String(w || '')
-        .toLowerCase()
-        .replace(/^\d+[\.\)]\s*/, '')
-        .replace(/^[^a-z]+|[^a-z'\-]+$/g, '')
-        .trim();
-    }
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function formatDateObj(d) {
-      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    }
-    function todayStr() { return formatDateObj(new Date()); }
-
-    function extractDateFromFilename(name) {
-      const nfc = name.normalize('NFC');
-      let m = nfc.match(/(20\d{2})[-_.\s]?(\d{2})[-_.\s]?(\d{2})/);
-      if (m) {
-        const y = +m[1], mo = +m[2], d = +m[3];
-        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-          return `${y}-${pad2(mo)}-${pad2(d)}`;
-        }
-      }
-      return null;
+      // 2) 파일명 "2026-12-28" 또는 "20261228"
+      const nameDash = fileName.match(/(\d{4})[-_.](\d{2})[-_.](\d{2})/);
+      if (nameDash) return `${nameDash[1]}-${nameDash[2]}-${nameDash[3]}`;
+      const nameCompact = fileName.match(/(20\d{2})(\d{2})(\d{2})/);
+      if (nameCompact) return `${nameCompact[1]}-${nameCompact[2]}-${nameCompact[3]}`;
+      return todayStr();
     }
 
-    function isExamFilename(name) {
-      const nfc = name.normalize('NFC');
-      return /(^|\/)(기출|exam|gichul)[_\-\s]/i.test(nfc) || nfc.includes('기출_');
+    function getLevelBadgeStyle(level) {
+      const styles = {
+        1: 'background:var(--emerald-soft); color:var(--emerald); border:1px solid var(--emerald-border);',
+        2: 'background:var(--primary-soft); color:var(--primary); border:1px solid var(--primary-border);',
+        3: 'background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border);',
+        4: 'background:var(--orange-soft); color:var(--orange); border:1px solid var(--orange-border);',
+        5: 'background:var(--rose-soft); color:var(--rose); border:1px solid var(--rose-border);'
+      };
+      return styles[level] || styles[3];
     }
 
-    function getISOWeekInfo(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d));
-      const dayNum = dt.getUTCDay() || 7;
-      dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
-      const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
-      const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
-      const mon = new Date(Date.UTC(y, m - 1, d - (dayNum - 1)));
-      const sun = new Date(Date.UTC(mon.getUTCFullYear(), mon.getUTCMonth(), mon.getUTCDate() + 6));
-      const key = `${dt.getUTCFullYear()}-W${pad2(weekNo)}`;
-      const label = `${dt.getUTCFullYear()}년 ${weekNo}주차`;
-      const range = `${mon.getUTCMonth() + 1}/${mon.getUTCDate()} ~ ${sun.getUTCMonth() + 1}/${sun.getUTCDate()}`;
-      return { key, label, range, year: dt.getUTCFullYear(), weekNo };
-    }
-
-    function getMonthKey(dateStr) { return dateStr.slice(0, 7); }
-    function formatMonthLabel(mk) {
-      const [y, m] = mk.split('-');
-      return `${y}년 ${Number(m)}월`;
-    }
-
-    function toast(msg, duration = 2800) {
-      const wrap = document.getElementById('toastWrap');
-      const el = document.createElement('div');
-      el.className = 'toast';
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s';
-        setTimeout(() => el.remove(), 260);
-      }, duration);
-    }
-
-    /* ----------------- URL Builders ----------------- */
-    function resolveVocaUrl(fileName) {
-      const base = (state.config.vocaPath || './voca').replace(/\/+$/, '');
-      return `${base}/${encodeURIComponent(fileName)}`;
-    }
-    function resolveServerDisplayUrl(fileName) {
-      const site = (state.config.siteBase || 'https://ybcho.github.io/englibook').replace(/\/+$/, '');
-      const folder = (state.config.ghFolder || 'voca').replace(/^\/+|\/+$/g, '');
-      return fileName ? `${site}/${folder}/${encodeURIComponent(fileName)}` : `${site}/${folder}/`;
-    }
-
-    /* ----------------- TXT Parsers (Fixed) ----------------- */
-    function parseVocaTxt(rawText, dateKey, fileName) /**
- * index.html(단어추출기) 저장 .txt 양식 & 기존 파이프(|) 양식 통합 파서
- */
+    /* ================= 통합 파서 ================= */
     function parseVocaTxt(raw, dateStr = '', fileName = '') {
       if (!raw || typeof raw !== 'string') return [];
       const lines = raw.replace(/\r\n/g, '\n').split('\n');
       const entries = [];
 
-  // 1) index.html 멀티라인 양식 감지
       const isExtractorFormat =
         raw.includes('# 단어추출기') ||
         /^\s*\d+\.\s+\[Lv\.\d+\]\s+/m.test(raw);
 
       if (isExtractorFormat) {
-      let current = null;
-      const flush = () => {
-      if (current && current.word) {
+        let current = null;
+        const flush = () => {
+          if (current && current.word) {
+            entries.push({
+              word: current.word,
+              level: current.level || 3,
+              count: current.count || 1,
+              phonetic: current.phonetic || '',
+              stress: current.stress || '',
+              meaning: current.meaning || '',
+              pos: current.pos || '',
+              example: current.example || '',
+              exampleKo: current.exampleKo || '',
+              audioUrl: current.audioUrl || '',
+              date: dateStr,
+              fileName
+            });
+          }
+          current = null;
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
+
+          // 예: "1. [Lv.3] resilient (빈도: 2)"
+          const headMatch = line.match(/^\d+\.\s*(?:\[Lv\.(\d+)\]\s*)?([A-Za-z][A-Za-z'-]*)(?:\s*\(빈도:\s*(\d+)\))?/i);
+          if (headMatch) {
+            flush();
+            current = {
+              level: headMatch[1] ? parseInt(headMatch[1], 10) : 3,
+              word: headMatch[2],
+              count: headMatch[3] ? parseInt(headMatch[3], 10) : 1,
+              phonetic: '',
+              stress: '',
+              meaning: '',
+              pos: '',
+              example: '',
+              exampleKo: '',
+              audioUrl: ''
+            };
+            continue;
+          }
+
+          if (!current) continue;
+
+          if (line.startsWith('발음기호:')) {
+            current.phonetic = line.slice('발음기호:'.length).trim();
+          } else if (line.startsWith('강세:')) {
+            current.stress = line.slice('강세:'.length).trim();
+          } else if (line.startsWith('뜻:')) {
+            current.meaning = line.slice('뜻:'.length).trim();
+          } else if (line.startsWith('용례해석:')) {
+            current.exampleKo = line.slice('용례해석:'.length).trim();
+          } else if (line.startsWith('용례:')) {
+            current.example = line.slice('용례:'.length).trim();
+          } else if (line.startsWith('오디오:')) {
+            current.audioUrl = line.slice('오디오:'.length).trim();
+          }
+        }
+        flush();
+        return entries;
+      }
+
+      // 기존 파이프(|) 구분 양식 호환 파싱
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
+        const parts = line.split('|').map(s => s.trim());
+        if (!parts[0]) continue;
         entries.push({
-          word: current.word,
-          level: current.level || 3,
-          count: current.count || 1,
-          phonetic: current.phonetic || '',
-          stress: current.stress || '',
-          meaning: current.meaning || '',
-          pos: current.pos || '',
-          example: current.example || '',
-          exampleKo: current.exampleKo || '',
-          audioUrl: current.audioUrl || '',
+          word: parts[0],
+          meaning: parts[1] || '',
+          phonetic: parts[2] || '',
+          pos: parts[3] || '',
+          example: parts[4] || '',
+          exampleKo: parts[5] || '',
+          stress: '',
+          level: 3,
+          count: 1,
+          audioUrl: '',
           date: dateStr,
           fileName
         });
       }
-      current = null;
-    };
-    function getLevelBadgeStyle(level) {
-  const styles = {
-    1: 'background:var(--emerald-soft); color:var(--emerald); border:1px solid var(--emerald-border);',
-    2: 'background:var(--primary-soft); color:var(--primary); border:1px solid var(--primary-border);',
-    3: 'background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border);',
-    4: 'background:var(--orange-soft); color:var(--orange); border:1px solid var(--orange-border);',
-    5: 'background:var(--rose-soft); color:var(--rose); border:1px solid var(--rose-border);'
-  };
-  return styles[level] || styles[3];
-}
+      return entries;
+    }
 
-function renderVocaRowHtml(item) {
-  const lvStyle = getLevelBadgeStyle(item.level || 3);
-  const stressHtml = item.stress
-    ? `<span style="display:inline-flex; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:700; background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border);">강세 ${escapeHtml(item.stress)}</span>`
-    : '';
+    /* ================= 저장 / 불러오기 ================= */
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.files));
+      } catch (e) {
+        console.warn('localStorage 저장 실패:', e);
+      }
+    }
 
-  const exampleHtml = item.example
-    ? `<div class="example-text">
-         <div>${escapeHtml(item.example)}</div>
-         ${item.exampleKo ? `<div class="example-trans" style="color:var(--emerald); font-size:12px; margin-top:2px;">${escapeHtml(item.exampleKo)}</div>` : ''}
-       </div>`
-    : '<span style="color:var(--text-muted); font-size:12px;">용례 없음</span>';
+    function loadFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state.files = JSON.parse(saved);
+        }
+      } catch (e) {
+        state.files = [];
+      }
+    }
 
-  return `
-    <tr>
-      <td>
-        <div class="word-cell">
-          <div class="word-main-row">
-            <span class="word-text">${escapeHtml(item.word)}</span>
-            <span style="font-size:11px; font-weight:800; padding:1px 6px; border-radius:6px; ${lvStyle}">Lv.${item.level || 3}</span>
-            <span style="font-size:11px; color:var(--text-muted);">빈도 ${item.count || 1}</span>
-          </div>
-        </div>
-      </td>
-      <td>
-        <div class="pron-cell">
-          <button type="button" class="play-btn" onclick="playWordAudio('${escapeAttr(item.word)}', '${escapeAttr(item.audioUrl || '')}')" title="발음 듣기">▶</button>
-          <div class="accent-box">
-            <span class="ipa-line">${escapeHtml(item.phonetic || '-')}</span>
-            ${stressHtml}
-          </div>
-        </div>
-      </td>
-      <td>
-        <div class="meaning-text">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>
-        ${exampleHtml}
-      </td>
-    </tr>
-  `;
-}
+    function handleFiles(fileList) {
+      const arr = Array.from(fileList).filter(f => f.name.toLowerCase().endsWith('.txt'));
+      if (!arr.length) return;
 
-function playWordAudio(word, audioUrl) {
-  if (audioUrl && /^https?:\/\//i.test(audioUrl)) {
-    const audio = new Audio(audioUrl);
-    audio.play().catch(() => {
+      let loaded = 0;
+      arr.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const raw = e.target.result || '';
+          const dateStr = extractDateFromTextOrName(raw, file.name);
+          const entries = parseVocaTxt(raw, dateStr, file.name);
+          const id = `${file.name}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+          // 같은 파일명 교체
+          state.files = state.files.filter(f => f.name !== file.name);
+          state.files.push({ id, name: file.name, dateStr, entries });
+
+          loaded++;
+          if (loaded === arr.length) {
+            state.files.sort((a, b) => b.dateStr.localeCompare(a.dateStr));
+            saveToStorage();
+            syncPickersToLatest();
+            render();
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+    }
+
+    function removeFile(id) {
+      state.files = state.files.filter(f => f.id !== id);
+      saveToStorage();
+      render();
+    }
+
+    function clearAllData() {
+      if (!state.files.length) return;
+      if (!confirm('불러온 모든 단어장 파일을 삭제할까요?')) return;
+      state.files = [];
+      saveToStorage();
+      render();
+    }
+
+    function syncPickersToLatest() {
+      const datePicker = document.getElementById('datePicker');
+      const monthPicker = document.getElementById('monthPicker');
+      if (state.files.length > 0) {
+        const latest = state.files[0].dateStr;
+        datePicker.value = latest;
+        monthPicker.value = latest.slice(0, 7);
+      } else {
+        const t = todayStr();
+        datePicker.value = t;
+        monthPicker.value = t.slice(0, 7);
+      }
+    }
+
+    /* ================= 탭 & 필터/집계 ================= */
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.getElementById('datePicker').style.display =
+        (tab === 'daily' || tab === 'weekly') ? '' : 'none';
+      document.getElementById('monthPicker').style.display =
+        (tab === 'monthly') ? '' : 'none';
+      render();
+    }
+
+    function getFilteredAggregatedEntries() {
+      const dateVal = document.getElementById('datePicker').value || todayStr();
+      const monthVal = document.getElementById('monthPicker').value || todayStr().slice(0, 7);
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const levelFilter = document.getElementById('levelFilter').value;
+      const sortBy = document.getElementById('sortSelect').value;
+
+      // 날짜 필터
+      let targetFiles = state.files;
+      if (state.tab === 'daily') {
+        targetFiles = state.files.filter(f => f.dateStr === dateVal);
+      } else if (state.tab === 'weekly') {
+        const end = new Date(dateVal + 'T23:59:59');
+        const start = new Date(dateVal + 'T00:00:00');
+        start.setDate(start.getDate() - 6);
+        targetFiles = state.files.filter(f => {
+          const d = new Date(f.dateStr + 'T12:00:00');
+          return d >= start && d <= end;
+        });
+      } else if (state.tab === 'monthly') {
+        targetFiles = state.files.filter(f => f.dateStr.startsWith(monthVal));
+      }
+
+      // 단어 통합 집계 (소문자 기준)
+      const map = new Map();
+      for (const file of targetFiles) {
+        for (const e of file.entries) {
+          const key = e.word.toLowerCase();
+          if (!map.has(key)) {
+            map.set(key, {
+              ...e,
+              dates: new Set([e.date])
+            });
+          } else {
+            const existing = map.get(key);
+            existing.count += (e.count || 1);
+            existing.dates.add(e.date);
+            if (!existing.phonetic && e.phonetic) existing.phonetic = e.phonetic;
+            if (!existing.stress && e.stress) existing.stress = e.stress;
+            if (!existing.meaning && e.meaning) existing.meaning = e.meaning;
+            if (!existing.example && e.example) existing.example = e.example;
+            if (!existing.exampleKo && e.exampleKo) existing.exampleKo = e.exampleKo;
+            if (!existing.audioUrl && e.audioUrl) existing.audioUrl = e.audioUrl;
+            if ((e.level || 3) > (existing.level || 3)) existing.level = e.level;
+          }
+        }
+      }
+
+      let list = Array.from(map.values()).map(item => ({
+        ...item,
+        daysCount: item.dates.size
+      }));
+
+      // 검색 / 레벨 필터
+      if (levelFilter !== 'all') {
+        list = list.filter(x => String(x.level || 3) === levelFilter);
+      }
+      if (query) {
+        list = list.filter(x =>
+          x.word.toLowerCase().includes(query) ||
+          (x.meaning && x.meaning.toLowerCase().includes(query)) ||
+          (x.example && x.example.toLowerCase().includes(query)) ||
+          (x.exampleKo && x.exampleKo.toLowerCase().includes(query))
+        );
+      }
+
+      // 정렬
+      list.sort((a, b) => {
+        if (sortBy === 'freq_desc') return (b.count - a.count) || a.word.localeCompare(b.word);
+        if (sortBy === 'alpha_asc') return a.word.localeCompare(b.word);
+        if (sortBy === 'level_desc') return ((b.level || 3) - (a.level || 3)) || (b.count - a.count);
+        if (sortBy === 'level_asc') return ((a.level || 3) - (b.level || 3)) || (b.count - a.count);
+        return 0;
+      });
+
+      return list;
+    }
+
+    /* ================= 오디오 재생 ================= */
+    function playWordAudio(word, audioUrl) {
+      if (audioUrl && /^https?:\/\//i.test(audioUrl)) {
+        const audio = new Audio(audioUrl);
+        audio.play().catch(() => speakFallback(word));
+        return;
+      }
+      speakFallback(word);
+    }
+
+    function speakFallback(word) {
       if ('speechSynthesis' in window) {
         speechSynthesis.cancel();
         const utt = new SpeechSynthesisUtterance(word);
@@ -2003,1571 +815,159 @@ function playWordAudio(word, audioUrl) {
         utt.rate = 0.9;
         speechSynthesis.speak(utt);
       }
-    });
-    return;
-  }
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance(word);
-    utt.lang = 'en-US';
-    utt.rate = 0.9;
-    speechSynthesis.speak(utt);
-  }
-}
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
-      if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
-
-      // 예: "1. [Lv.3] resilient (빈도: 2)"
-      const headMatch = line.match(/^\d+\.\s*(?:\[Lv\.(\d+)\]\s*)?([A-Za-z][A-Za-z'-]*)(?:\s*\(빈도:\s*(\d+)\))?/i);
-      if (headMatch) {
-        flush();
-        current = {
-          level: headMatch[1] ? parseInt(headMatch[1], 10) : 3,
-          word: headMatch[2],
-          count: headMatch[3] ? parseInt(headMatch[3], 10) : 1,
-          phonetic: '',
-          stress: '',
-          meaning: '',
-          pos: '',
-          example: '',
-          exampleKo: '',
-          audioUrl: ''
-        };
-        continue;
-      }
-
-      if (!current) continue;
-
-      // 하위 필드 파싱
-      if (line.startsWith('발음기호:')) {
-        current.phonetic = line.slice('발음기호:'.length).trim();
-      } else if (line.startsWith('강세:')) {
-        current.stress = line.slice('강세:'.length).trim();
-      } else if (line.startsWith('뜻:')) {
-        current.meaning = line.slice('뜻:'.length).trim();
-      } else if (line.startsWith('용례해석:')) {
-        current.exampleKo = line.slice('용례해석:'.length).trim();
-      } else if (line.startsWith('용례:')) {
-        current.example = line.slice('용례:'.length).trim();
-      } else if (line.startsWith('오디오:')) {
-        current.audioUrl = line.slice('오디오:'.length).trim();
-      }
-    }
-    flush();
-    return entries;
-  }
-
-  // 2) 기존 파이프(|) 구분 양식 호환 파싱
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
-    const parts = line.split('|').map(s => s.trim());
-    if (!parts[0]) continue;
-    entries.push({
-      word: parts[0],
-      meaning: parts[1] || '',
-      phonetic: parts[2] || '',
-      pos: parts[3] || '',
-      example: parts[4] || '',
-      exampleKo: parts[5] || '',
-      stress: '',
-      level: 3,
-      count: 1,
-      audioUrl: '',
-      date: dateStr,
-      fileName
-    });
-  }
-  return entries;
-}
-
-    function parseExamTxt(rawText, dateKey, fileName) {
-      const text = rawText.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
-      if (!text) return [];
-
-      if (text.startsWith('[') || text.startsWith('{')) {
-        try {
-          const parsed = JSON.parse(text);
-          const arr = Array.isArray(parsed) ? parsed : (parsed.questions || [parsed]);
-          return arr.map((q, i) => ({
-            id: `${fileName}__${i}`,
-            fileName,
-            date: q.date || dateKey || '',
-            words: (Array.isArray(q.words) ? q.words : String(q.word || q.words || '').split(/[,;]+/))
-              .map(normalizeWord).filter(Boolean),
-            source: q.source || fileName,
-            question: String(q.question || q.stem || '').trim(),
-            choices: Array.isArray(q.choices) ? q.choices.map(String) : [],
-            answer: String(q.answer ?? '').trim(),
-            explanation: String(q.explanation || q.desc || '').trim()
-          })).filter(q => q.question);
-        } catch {}
-      }
-
-      const blocks = text.split(/\n\s*---+\s*\n/).map(b => b.trim()).filter(Boolean);
-      const questions = [];
-
-      blocks.forEach((block, bi) => {
-        if (!/\[(?:WORD|QUESTION|단어|문제)\]/i.test(block)) {
-          block.split('\n').forEach((ln, li) => {
-            const parts = ln.split('\t').map(s => s.trim());
-            if (parts.length >= 3 && /[a-zA-Z]/.test(parts[0])) {
-              questions.push({
-                id: `${fileName}__${bi}_${li}`,
-                fileName,
-                date: dateKey || '',
-                words: parts[0].split(/[,;]+/).map(normalizeWord).filter(Boolean),
-                source: parts[1] || fileName,
-                question: parts[2],
-                choices: [],
-                answer: parts[3] || '',
-                explanation: parts[4] || ''
-              });
-            }
-          });
-          return;
-        }
-
-        const sections = {};
-        let currentTag = '';
-        block.split('\n').forEach(line => {
-          const m = line.match(/^\[([A-Za-z가-힣_]+)\]\s*(.*)$/);
-          if (m) {
-            currentTag = m[1].toUpperCase();
-            if (currentTag === '단어') currentTag = 'WORD';
-            if (currentTag === '출처') currentTag = 'SOURCE';
-            if (currentTag === '날짜') currentTag = 'DATE';
-            if (currentTag === '문제' || currentTag === '지문') currentTag = 'QUESTION';
-            if (currentTag === '선택지' || currentTag === '보기') currentTag = 'CHOICES';
-            if (currentTag === '정답') currentTag = 'ANSWER';
-            if (currentTag === '해설') currentTag = 'EXPLANATION';
-            sections[currentTag] = sections[currentTag] ? sections[currentTag] + '\n' + m[2] : m[2];
-          } else if (currentTag) {
-            sections[currentTag] = (sections[currentTag] ? sections[currentTag] + '\n' : '') + line;
-          }
-        });
-
-        const qText = (sections.QUESTION || '').trim();
-        if (!qText) return;
-        const choices = (sections.CHOICES || '')
-          .split('\n')
-          .map(s => s.trim())
-          .filter(Boolean);
-
-        questions.push({
-          id: `${fileName}__${bi}`,
-          fileName,
-          date: (sections.DATE || dateKey || '').trim(),
-          words: (sections.WORD || '').split(/[,;|]+/).map(normalizeWord).filter(Boolean),
-          source: (sections.SOURCE || fileName).trim(),
-          question: qText,
-          choices,
-          answer: (sections.ANSWER || '').trim(),
-          explanation: (sections.EXPLANATION || '').trim()
-        });
-      });
-
-      return questions;
     }
 
-    /* ----------------- Index Builder ----------------- */
-    function rebuildIndexes() {
-      state.allEntries = [];
-      state.wordIndex = {};
-      state.allQuestions = [];
-      state.examByWord = {};
-
-      const sortedDates = Object.keys(state.vocaFiles).sort();
-      sortedDates.forEach(dateKey => {
-        const f = state.vocaFiles[dateKey];
-        f.entries.forEach(entry => {
-          state.allEntries.push(entry);
-          if (!state.wordIndex[entry.key]) {
-            state.wordIndex[entry.key] = {
-              key: entry.key,
-              display: entry.word,
-              occurrences: [],
-              datesSet: new Set(),
-              dates: [],
-              count: 0,
-              fileCount: 0
-            };
-          }
-          const rec = state.wordIndex[entry.key];
-          rec.occurrences.push(entry);
-          rec.datesSet.add(entry.date);
-          rec.count++;
-        });
-      });
-
-      Object.values(state.wordIndex).forEach(rec => {
-        rec.dates = Array.from(rec.datesSet).sort();
-        rec.fileCount = rec.dates.length;
-      });
-
-      Object.keys(state.examFiles).sort().forEach(dk => {
-        state.examFiles[dk].questions.forEach(q => state.allQuestions.push(q));
-      });
-
-      const vocabKeys = Object.keys(state.wordIndex);
-      state.allQuestions.forEach(q => {
-        const matchedKeys = new Set();
-        q.words.forEach(w => { if (w) matchedKeys.add(w); });
-        const haystack = `${q.question} ${q.choices.join(' ')}`.toLowerCase();
-        vocabKeys.forEach(vk => {
-          if (vk.length < 3) return;
-          if (matchedKeys.has(vk)) return;
-          const pattern = vk.length >= 4
-            ? new RegExp(`\\b${escapeRegExp(vk.replace(/e$/, ''))}(?:e|ed|es|s|ing|ly|ment|tion)?\\b`, 'i')
-            : new RegExp(`\\b${escapeRegExp(vk)}\\b`, 'i');
-          if (pattern.test(haystack)) matchedKeys.add(vk);
-        });
-        q._matchedWords = Array.from(matchedKeys);
-        matchedKeys.forEach(mk => {
-          if (!state.examByWord[mk]) state.examByWord[mk] = [];
-          if (!state.examByWord[mk].some(x => x.id === q.id)) state.examByWord[mk].push(q);
-        });
-      });
-
-      if (sortedDates.length > 0) {
-        const latest = sortedDates[sortedDates.length - 1];
-        if (!state.selectedDate || !state.vocaFiles[state.selectedDate]) state.selectedDate = latest;
-        const wk = getISOWeekInfo(latest).key;
-        if (!state.selectedWeek) state.selectedWeek = wk;
-        if (!state.selectedMonth) state.selectedMonth = getMonthKey(latest);
-        const [ly, lm] = latest.split('-').map(Number);
-        state.calYear = ly;
-        state.calMonth = lm - 1;
-      }
-
-      updateHeaderBadges();
-    }
-
-    function updateHeaderBadges() {
-      const dates = Object.keys(state.vocaFiles);
-      const dupWords = Object.values(state.wordIndex).filter(w => w.count > 1);
-      document.getElementById('badgeDates').textContent = dates.length;
-      document.getElementById('badgeDaily').textContent = state.vocaFiles[state.selectedDate]?.entries.length || 0;
-      document.getElementById('badgeWeekly').textContent = new Set(dates.map(d => getISOWeekInfo(d).key)).size;
-      document.getElementById('badgeMonthly').textContent = new Set(dates.map(d => getMonthKey(d))).size;
-      document.getElementById('badgeDup').textContent = dupWords.length;
-      document.getElementById('badgeExams').textContent = state.allQuestions.length;
-    }
-
-    /* ----------------- 4-Tier File Discovery ----------------- */
-    async function loadAllData() {
-      setStatus('loading', 'voca 폴더 탐색 중...');
-      state.vocaFiles = {};
-      state.examFiles = {};
-      document.getElementById('baseUrlLabel').textContent = state.config.vocaPath || './voca';
-
-      let loadedCount = 0;
-
-      // Tier 1: ./voca/index.json (or files.json)
-      for (const manifestName of ['index.json', 'files.json']) {
-        try {
-          const res = await fetch(`${resolveVocaUrl(manifestName)}?t=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const json = await res.json();
-            const fileList = Array.isArray(json) ? json : (json.files || json.voca || []);
-            const extraExams = Array.isArray(json.exams) ? json.exams : [];
-            const combined = Array.from(new Set([...fileList, ...extraExams].filter(f => typeof f === 'string' && /\.txt$/i.test(f))));
-            if (combined.length > 0) {
-              loadedCount = await fetchTxtFiles(combined.map(name => ({
-                name: name.replace(/^(\.\/)?voca\//i, ''),
-                url: resolveVocaUrl(name.replace(/^(\.\/)?voca\//i, ''))
-              })));
-              if (loadedCount > 0) {
-                state.sourceMode = 'index';
-                state.sourceNote = `./voca/${manifestName} 매니페스트에서 ${loadedCount}개 파일을 불러왔습니다.`;
-                break;
-              }
-            }
-          }
-        } catch {}
-      }
-
-      // Tier 2: GitHub Contents API
-      if (loadedCount === 0 && state.config.ghOwner && state.config.ghRepo) {
-        try {
-          const folder = (state.config.ghFolder || 'voca').replace(/^\/+|\/+$/g, '');
-          const branch = state.config.ghBranch || 'main';
-          const apiUrl = `https://api.github.com/repos/${encodeURIComponent(state.config.ghOwner)}/${encodeURIComponent(state.config.ghRepo)}/contents/${folder}?ref=${encodeURIComponent(branch)}`;
-          const res = await fetch(apiUrl);
-          if (res.ok) {
-            const items = await res.json();
-            if (Array.isArray(items)) {
-              const txtItems = items.filter(it => it.type === 'file' && /\.txt$/i.test(it.name));
-              if (txtItems.length > 0) {
-                loadedCount = await fetchTxtFiles(txtItems.map(it => ({
-                  name: it.name,
-                  url: location.hostname.includes('github.io') ? resolveVocaUrl(it.name) : (it.download_url || resolveVocaUrl(it.name)),
-                  fallbackUrl: it.download_url
-                })));
-                if (loadedCount > 0) {
-                  state.sourceMode = 'github';
-                  state.sourceNote = `GitHub API (${state.config.ghOwner}/${state.config.ghRepo}/${folder})에서 ${loadedCount}개 파일을 불러왔습니다.`;
-                }
-              }
-            }
-          }
-        } catch {}
-      }
-
-      // Tier 3: Smart date probing
-      if (loadedCount === 0 && location.protocol.startsWith('http')) {
-        setStatus('loading', '날짜별 파일 탐색 중...');
-        const candidates = [];
-        const baseDt = new Date(state.calYear, state.calMonth, 15);
-        for (let offset = -31; offset <= 31; offset++) {
-          const dt = new Date(baseDt.getTime() + offset * 86400000);
-          const iso = formatDateObj(dt);
-          const compact = iso.replace(/-/g, '');
-          candidates.push(`${iso}.txt`, `${compact}.txt`, `기출_${iso}.txt`);
-        }
-        const uniqueCandidates = Array.from(new Set(candidates));
-        const found = [];
-        await Promise.all(uniqueCandidates.map(async name => {
-          try {
-            const r = await fetch(resolveVocaUrl(name), { method: 'HEAD' });
-            if (r.ok) found.push({ name, url: resolveVocaUrl(name) });
-          } catch {}
-        }));
-        if (found.length > 0) {
-          loadedCount = await fetchTxtFiles(found);
-          if (loadedCount > 0) {
-            state.sourceMode = 'probe';
-            state.sourceNote = `날짜 파일 자동 탐색으로 ${loadedCount}개 파일을 불러왔습니다.`;
-          }
-        }
-      }
-
-      if (loadedCount > 0) {
-        setStatus('ok', `${Object.keys(state.vocaFiles).length}개 단어장 · 기출 ${state.allQuestions.length}문항`);
-        rebuildIndexes();
-        renderAll();
-        return;
-      }
-
-      loadDemoData(true);
-    }
-
-    async function fetchTxtFiles(items) {
-      let okCount = 0;
-      await Promise.all(items.map(async item => {
-        try {
-          let res = await fetch(`${item.url}${item.url.includes('?') ? '&' : '?'}t=${Date.now()}`);
-          if (!res.ok && item.fallbackUrl) res = await fetch(item.fallbackUrl);
-          if (!res.ok) return;
-          const raw = await res.text();
-          ingestFile(item.name, raw, item.url);
-          okCount++;
-        } catch {}
-      }));
-      return okCount;
-    }
-
-    function ingestFile(fileName, raw, url) {
-      const nfcName = fileName.normalize('NFC');
-      const dateKey = extractDateFromFilename(nfcName) || nfcName.replace(/\.txt$/i, '');
-
-      if (isExamFilename(nfcName)) {
-        const questions = parseExamTxt(raw, extractDateFromFilename(nfcName) || '', nfcName);
-        if (questions.length > 0 || !state.examFiles[nfcName]) {
-          state.examFiles[nfcName] = { fileName: nfcName, date: extractDateFromFilename(nfcName) || '', url: url || '', raw, questions };
-        }
+    /* ================= 렌더링 ================= */
+    function render() {
+      const strip = document.getElementById('filesStrip');
+      if (state.files.length === 0) {
+        strip.innerHTML = '<span>불러온 파일이 없습니다.</span>';
       } else {
-        const entries = parseVocaTxt(raw, dateKey, nfcName);
-        if (state.vocaFiles[dateKey]) {
-          state.vocaFiles[dateKey].entries.push(...entries);
-          state.vocaFiles[dateKey].raw += `\n\n--- ${nfcName} ---\n` + raw;
-        } else {
-          state.vocaFiles[dateKey] = { fileName: nfcName, date: dateKey, url: url || '', raw, entries };
-        }
+        strip.innerHTML = state.files.map(f => `
+          <span class="file-chip">
+            <span>📄 ${escapeHtml(f.name)} (${escapeHtml(f.dateStr)} · ${f.entries.length}개)</span>
+            <button type="button" onclick="removeFile('${escapeAttr(f.id)}')" title="파일 제거">×</button>
+          </span>
+        `).join('');
       }
-    }
 
-    function loadDemoData(isAutoFallback = false) {
-      state.vocaFiles = {};
-      state.examFiles = {};
-      Object.entries(DEMO_VOCA_FILES).forEach(([name, raw]) => ingestFile(name, raw, resolveServerDisplayUrl(name)));
-      Object.entries(DEMO_EXAM_FILES).forEach(([name, raw]) => ingestFile(name, raw, resolveServerDisplayUrl(name)));
-      state.sourceMode = 'demo';
-      state.sourceNote = isAutoFallback
-        ? './voca 폴더에서 실제 .txt 파일을 찾지 못해 미리보기용 데모 데이터를 표시 중입니다.'
-        : '미리보기용 데모 데이터를 불러왔습니다.';
-      rebuildIndexes();
-      setStatus('demo', `데모 미리보기 (${Object.keys(state.vocaFiles).length}일치)`);
-      renderAll();
-    }
+      const list = getFilteredAggregatedEntries();
+      const tbody = document.getElementById('tbody');
+      const emptyState = document.getElementById('emptyState');
 
-    function handleLocalFileList(fileList) {
-      const files = Array.from(fileList).filter(f => /\.txt$/i.test(f.name));
-      if (!files.length) {
-        toast('.txt 파일이 선택되지 않았습니다.');
+      document.getElementById('statFiles').textContent = state.files.length;
+      document.getElementById('statWords').textContent = list.length;
+      document.getElementById('statFreq').textContent = list.reduce((sum, x) => sum + (x.count || 1), 0);
+      document.getElementById('statHard').textContent = list.filter(x => (x.level || 3) >= 4).length;
+
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = '';
         return;
       }
-      state.vocaFiles = {};
-      state.examFiles = {};
-      let done = 0;
-      files.forEach(f => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          ingestFile(f.name, String(reader.result || ''), '');
-          done++;
-          if (done === files.length) {
-            state.sourceMode = 'local';
-            state.sourceNote = `드래그 앤 드롭으로 ${files.length}개 .txt 파일을 불러왔습니다.`;
-            rebuildIndexes();
-            setStatus('ok', `로컬 ${Object.keys(state.vocaFiles).length}일치 · 기출 ${state.allQuestions.length}문항`);
-            renderAll();
-            toast(`✅ ${files.length}개 파일을 불러왔습니다!`);
-          }
-        };
-        reader.readAsText(f, 'utf-8');
-      });
-    }
 
-    function setStatus(kind, text) {
-      const pill = document.getElementById('statusPill');
-      pill.className = 'status-pill ' + (kind === 'ok' ? '' : kind);
-      document.getElementById('statusText').textContent = text;
-    }
+      emptyState.style.display = 'none';
+      tbody.innerHTML = list.map(item => {
+        const lvStyle = getLevelBadgeStyle(item.level || 3);
+        const stressHtml = item.stress
+          ? `<span class="stress-badge">강세 ${escapeHtml(item.stress)}</span>`
+          : '';
+        const metaExtra = item.daysCount > 1
+          ? `등장일수 ${item.daysCount}일`
+          : `날짜 ${escapeHtml(item.date || '-')}`;
 
-    /* ----------------- Phonetics, Accent Stress & Audio ----------------- */
-    function getPhoneticInfo(entry) {
-      const cached = state.dictCache[entry.key];
-      const builtin = BUILTIN_PHONETICS[entry.key];
-      const ipa = entry.ipa || cached?.ipa || builtin?.ipa || '';
-      const audio = cached?.audio || '';
-      const syl = entry.stress || builtin?.syl || buildSyllableStress(entry.word, ipa);
-      return { ipa, audio, syl, source: entry.ipa ? 'txt' : (cached?.ipa ? 'api' : (builtin ? 'builtin' : 'auto')) };
-    }
-
-    function buildSyllableStress(word, ipa) {
-      if (!word || word.includes(' ')) return '';
-      if (!ipa) return '';
-      const cleanIpa = ipa.replace(/[\/\[\]]/g, '');
-      const hasPrimary = cleanIpa.includes('ˈ');
-      if (!hasPrimary) return '';
-
-      const vowelGroups = word.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?![aeiouy]))?/gi);
-      if (!vowelGroups || vowelGroups.length <= 1) return word.toUpperCase();
-
-      const beforeStress = cleanIpa.split('ˈ')[0];
-      const ipaVowelsBefore = (beforeStress.match(/[iɪeɛæɑɒɔoʊuʌəɜ]+/g) || []).length;
-      const stressIdx = Math.min(Math.max(0, ipaVowelsBefore), vowelGroups.length - 1);
-
-      return vowelGroups.map((g, i) => i === stressIdx ? g.toUpperCase() : g.toLowerCase()).join('·');
-    }
-
-    function formatIPAHTML(ipa) {
-      if (!ipa) return '';
-      let safe = escapeHTML(ipa);
-      safe = safe.replace(/ˈ([^\s.ˌ\/]{1,4})/g, '<span class="ipa-stress-primary">ˈ$1</span>');
-      safe = safe.replace(/ˌ([^\s.ˈ\/]{1,3})/g, '<span class="ipa-stress-secondary">ˌ$1</span>');
-      return safe;
-    }
-
-    function formatSyllableHTML(syl) {
-      if (!syl) return '';
-      return syl.split('·').map((part, idx, arr) => {
-        const isStressed = part === part.toUpperCase() && /[A-Z]/.test(part);
-        const span = isStressed
-          ? `<span class="syl-stressed" title="강세(액센트) 음절">${escapeHTML(part)}</span>`
-          : `<span>${escapeHTML(part)}</span>`;
-        return span + (idx < arr.length - 1 ? '<span class="syl-dot">·</span>' : '');
-      }).join('');
-    }
-
-    async function fetchDictEntry(wordKey) {
-      if (state.dictCache[wordKey]?.fetched) return state.dictCache[wordKey];
-      try {
-        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(wordKey)}`);
-        if (!res.ok) {
-          state.dictCache[wordKey] = { fetched: true, ipa: '', audio: '', ukAudio: '', usAudio: '' };
-          saveJSON(STORAGE_KEYS.dict, state.dictCache);
-          return state.dictCache[wordKey];
-        }
-        const data = await res.json();
-        const item = Array.isArray(data) ? data[0] : null;
-        if (!item) return null;
-
-        let ipa = item.phonetic || '';
-        let usAudio = '', ukAudio = '', anyAudio = '';
-        (item.phonetics || []).forEach(p => {
-          if (!ipa && p.text) ipa = p.text;
-          if (p.audio) {
-            const url = p.audio.startsWith('//') ? 'https:' + p.audio : p.audio;
-            if (!anyAudio) anyAudio = url;
-            if (/-us\.mp3/i.test(url)) usAudio = url;
-            if (/-uk\.mp3/i.test(url) || /-gb\.mp3/i.test(url)) ukAudio = url;
-          }
-        });
-        const rec = {
-          fetched: true,
-          ipa,
-          audio: state.config.accent === 'en-GB' ? (ukAudio || anyAudio) : (usAudio || anyAudio),
-          usAudio,
-          ukAudio
-        };
-        state.dictCache[wordKey] = rec;
-        saveJSON(STORAGE_KEYS.dict, state.dictCache);
-        return rec;
-      } catch {
-        return null;
-      }
-    }
-
-    async function enrichVisiblePhonetics(entries) {
-      if (state.enriching) return;
-      const missing = Array.from(new Set(entries.map(e => e.key))).filter(k => !state.dictCache[k]?.fetched);
-      if (!missing.length) {
-        toast('현재 화면의 모든 단어 발음 정보가 이미 로드되었습니다.');
-        return;
-      }
-      state.enriching = true;
-      toast(`🌐 ${missing.length}개 단어의 발음·액센트 정보를 조회합니다...`);
-      let ok = 0;
-      for (const k of missing.slice(0, 40)) {
-        const res = await fetchDictEntry(k);
-        if (res?.ipa) ok++;
-        await new Promise(r => setTimeout(r, 120));
-      }
-      state.enriching = false;
-      renderAll();
-      toast(`✅ 발음·액센트 ${ok}개 업데이트 완료!`);
-    }
-
-    function loadVoices() {
-      if ('speechSynthesis' in window) state.speechVoices = window.speechSynthesis.getVoices();
-    }
-    if ('speechSynthesis' in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    async function playWord(word, wordKey, btnEl) {
-      if (state.currentAudio) {
-        state.currentAudio.pause();
-        state.currentAudio = null;
-      }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.querySelectorAll('.play-btn.playing').forEach(b => b.classList.remove('playing'));
-      if (btnEl) btnEl.classList.add('playing');
-
-      const cached = state.dictCache[wordKey];
-      const audioUrl = state.config.accent === 'en-GB'
-        ? (cached?.ukAudio || cached?.audio)
-        : (cached?.usAudio || cached?.audio);
-
-      if (!cached?.fetched) {
-        fetchDictEntry(wordKey).then(rec => {
-          if (rec?.ipa) renderCurrentViewKeepScroll();
-        });
-      }
-
-      if (audioUrl) {
-        try {
-          const audio = new Audio(audioUrl);
-          audio.playbackRate = Number(state.config.rate) || 1.0;
-          state.currentAudio = audio;
-          await new Promise((resolve, reject) => {
-            audio.onended = resolve;
-            audio.onerror = reject;
-            audio.play().catch(reject);
-          });
-          if (btnEl) btnEl.classList.remove('playing');
-          return;
-        } catch {}
-      }
-
-      await new Promise(resolve => {
-        if (!('speechSynthesis' in window)) {
-          toast('이 브라우저는 음성 합성을 지원하지 않습니다.');
-          resolve();
-          return;
-        }
-        const utter = new SpeechSynthesisUtterance(word);
-        utter.lang = state.config.accent || 'en-US';
-        utter.rate = Number(state.config.rate) || 0.9;
-        const preferred = state.speechVoices.find(v => v.lang.toLowerCase() === utter.lang.toLowerCase() && /google|samantha|daniel|natural/i.test(v.name))
-          || state.speechVoices.find(v => v.lang.toLowerCase().startsWith(utter.lang.slice(0, 5).toLowerCase()))
-          || state.speechVoices.find(v => v.lang.toLowerCase().startsWith('en'));
-        if (preferred) utter.voice = preferred;
-        utter.onend = resolve;
-        utter.onerror = resolve;
-        window.speechSynthesis.speak(utter);
-      });
-      if (btnEl) btnEl.classList.remove('playing');
-    }
-
-    async function playAllWords(entries) {
-      if (state.isPlayingAll) {
-        state.stopPlayAll = true;
-        state.isPlayingAll = false;
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        if (state.currentAudio) state.currentAudio.pause();
-        renderCurrentViewKeepScroll();
-        return;
-      }
-      state.isPlayingAll = true;
-      state.stopPlayAll = false;
-      renderCurrentViewKeepScroll();
-      for (const e of entries) {
-        if (state.stopPlayAll) break;
-        const btn = document.querySelector(`.play-btn[data-key="${CSS.escape(e.key)}"]`);
-        await playWord(e.word, e.key, btn);
-        await new Promise(r => setTimeout(r, 450));
-      }
-      state.isPlayingAll = false;
-      renderCurrentViewKeepScroll();
-    }
-
-    function renderCurrentViewKeepScroll() {
-      const y = window.scrollY;
-      renderView();
-      window.scrollTo(0, y);
-    }
-
-    /* ----------------- View Switching & Routing ----------------- */
-    function switchView(view, opts = {}) {
-      state.view = view;
-      if (opts.date) state.selectedDate = opts.date;
-      if (opts.week) state.selectedWeek = opts.week;
-      if (opts.month) state.selectedMonth = opts.month;
-      if (opts.highlightWord !== undefined) state.highlightWord = opts.highlightWord;
-      if (opts.examFilterDate !== undefined) state.examFilterDate = opts.examFilterDate;
-
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === view);
-      });
-
-      let hash = `#${view}`;
-      if (view === 'daily' && state.selectedDate) hash += `=${state.selectedDate}`;
-      if (view === 'weekly' && state.selectedWeek) hash += `=${state.selectedWeek}`;
-      if (view === 'monthly' && state.selectedMonth) hash += `=${state.selectedMonth}`;
-      history.replaceState(null, '', hash);
-
-      updateHeaderBadges();
-      renderAll();
-
-      if (state.highlightWord) {
-        setTimeout(() => {
-          const row = document.querySelector(`tr[data-word-key="${CSS.escape(state.highlightWord)}"]`);
-          if (row) {
-            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            row.classList.add('flash-highlight');
-            setTimeout(() => row.classList.remove('flash-highlight'), 2400);
-          }
-          state.highlightWord = '';
-        }, 60);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    /* ----------------- Rendering Master ----------------- */
-    function renderAll() {
-      renderBanner();
-      renderStats();
-      renderView();
-      applyBodyTestMask();
-    }
-
-    function applyBodyTestMask() {
-      document.body.classList.toggle('mask-meaning', state.testMask === 'meaning');
-      document.body.classList.toggle('mask-word', state.testMask === 'word');
-    }
-
-    function renderBanner() {
-      const area = document.getElementById('bannerArea');
-      if (state.sourceMode === 'demo') {
-        area.innerHTML = `
-          <div class="banner">
-            <div>
-              <strong>💡 미리보기 데모 모드</strong> — ${escapeHTML(state.sourceNote)}
-              실제 단어장을 연결하려면 <code>./voca/</code> 폴더에 <code>YYYY-MM-DD.txt</code> 및 <code>index.json</code>을 올리거나 화면에 <code>.txt</code> 파일을 드래그해서 놓으세요.
-            </div>
-          </div>`;
-      } else {
-        area.innerHTML = '';
-      }
-    }
-
-    function renderStats() {
-      const dates = Object.keys(state.vocaFiles);
-      const uniqueWords = Object.keys(state.wordIndex).length;
-      const dupCount = Object.values(state.wordIndex).filter(w => w.count > 1).length;
-      const examFileCount = Object.keys(state.examFiles).length;
-
-      document.getElementById('stat1Label').textContent = '총 학습일 (.txt)';
-      document.getElementById('stat1Value').textContent = dates.length;
-      document.getElementById('stat1Sub').textContent = dates.length ? `${dates[0]} ~ ${dates[dates.length - 1]}` : '등록된 파일 없음';
-
-      document.getElementById('stat2Label').textContent = '총 단어 수';
-      document.getElementById('stat2Value').textContent = state.allEntries.length;
-      document.getElementById('stat2Sub').textContent = `고유 단어 ${uniqueWords}개`;
-
-      document.getElementById('stat3Label').textContent = '중복·빈출 단어';
-      document.getElementById('stat3Value').textContent = dupCount;
-      document.getElementById('stat3Sub').textContent = '2회 이상 출현 (날짜 연동)';
-
-      document.getElementById('stat4Label').textContent = '연동된 기출 문제';
-      document.getElementById('stat4Value').textContent = state.allQuestions.length;
-      document.getElementById('stat4Sub').textContent = `기출 파일 ${examFileCount}개`;
-    }
-
-    function renderView() {
-      const root = document.getElementById('viewRoot');
-      switch (state.view) {
-        case 'calendar': root.innerHTML = renderCalendarView(); break;
-        case 'daily': root.innerHTML = renderPeriodVocaView('daily'); break;
-        case 'weekly': root.innerHTML = renderPeriodVocaView('weekly'); break;
-        case 'monthly': root.innerHTML = renderPeriodVocaView('monthly'); break;
-        case 'duplicates': root.innerHTML = renderPeriodVocaView('duplicates'); break;
-        case 'exams': root.innerHTML = renderExamsView(); break;
-      }
-    }
-
-    /* ----------------- Calendar View ----------------- */
-    function renderCalendarView() {
-      const y = state.calYear, m = state.calMonth;
-      const firstDay = new Date(y, m, 1);
-      const startOffset = firstDay.getDay();
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const daysInPrev = new Date(y, m, 0).getDate();
-      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
-      const today = todayStr();
-
-      const examsByDate = {};
-      Object.values(state.examFiles).forEach(ef => {
-        if (ef.date) examsByDate[ef.date] = (examsByDate[ef.date] || 0) + ef.questions.length;
-      });
-
-      const cells = [];
-      for (let i = 0; i < totalCells; i++) {
-        let cellYear = y, cellMonth = m, dayNum, isOther = false;
-        if (i < startOffset) {
-          dayNum = daysInPrev - startOffset + 1 + i;
-          cellMonth = m - 1;
-          isOther = true;
-        } else if (i >= startOffset + daysInMonth) {
-          dayNum = i - (startOffset + daysInMonth) + 1;
-          cellMonth = m + 1;
-          isOther = true;
-        } else {
-          dayNum = i - startOffset + 1;
-        }
-        const dt = new Date(cellYear, cellMonth, dayNum);
-        const dateStr = formatDateObj(dt);
-        const dow = dt.getDay();
-        const vocaFile = state.vocaFiles[dateStr];
-        const examCnt = examsByDate[dateStr] || 0;
-        const dupInDay = vocaFile ? vocaFile.entries.filter(e => (state.wordIndex[e.key]?.count || 0) > 1).length : 0;
-
-        const cls = ['cal-cell'];
-        if (isOther) cls.push('other-month');
-        if (dow === 0) cls.push('sun');
-        if (dow === 6) cls.push('sat');
-        if (dateStr === today) cls.push('today');
-        if (vocaFile) cls.push('has-voca');
-
-        const previewWords = vocaFile ? vocaFile.entries.slice(0, 4).map(e => e.word).join(', ') : '';
-
-        cells.push(`
-          <div class="${cls.join(' ')}">
-            <div class="cal-day-head">
-              <span class="cal-day-num">${dt.getDate()}</span>
-              ${dupInDay ? `<span class="cal-dup-dot" title="이 날짜에 포함된 중복(빈출) 단어 ${dupInDay}개">🔥${dupInDay}</span>` : ''}
-            </div>
-            ${vocaFile ? `
-              <button class="cal-link" onclick="switchView('daily', {date:'${dateStr}'})" title="${escapeHTML(vocaFile.fileName)} 단어장 열기">
-                <span>📘 <span class="lbl-full">단어장</span></span>
-                <span>${vocaFile.entries.length}개</span>
-              </button>` : ''}
-            ${examCnt ? `
-              <button class="cal-link exam" onclick="switchView('exams', {examFilterDate:'${dateStr}'})" title="기출_${dateStr}.txt 문제 보기">
-                <span>📝 <span class="lbl-full">기출</span></span>
-                <span>${examCnt}</span>
-              </button>` : ''}
-            ${previewWords ? `<div class="cal-preview">${escapeHTML(previewWords)}${vocaFile.entries.length > 4 ? '…' : ''}</div>` : ''}
-          </div>
-        `);
-      }
-
-      const monthKey = `${y}-${pad2(m + 1)}`;
-      const monthDates = Object.keys(state.vocaFiles).filter(d => d.startsWith(monthKey));
-      const monthWords = monthDates.reduce((s, d) => s + state.vocaFiles[d].entries.length, 0);
-      const availMonths = Array.from(new Set(Object.keys(state.vocaFiles).map(getMonthKey))).sort().reverse();
-
-      return `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">📅 단어장 달력 — ${y}년 ${m + 1}월</div>
-              <div class="card-subtitle">이달 학습일 ${monthDates.length}일 · 단어 ${monthWords}개 · 날짜별 단어장 링크를 클릭하면 상세 화면으로 이동합니다.</div>
-            </div>
-            <div class="cal-controls no-print">
-              <button class="btn btn-sm" onclick="moveCalMonth(-1)">◀ 이전달</button>
-              <button class="btn btn-sm" onclick="goCalToday()">오늘</button>
-              <button class="btn btn-sm" onclick="moveCalMonth(1)">다음달 ▶</button>
-              ${availMonths.length ? `
-                <select class="select" onchange="jumpCalMonth(this.value)" title="단어장이 있는 월로 이동">
-                  <option value="">월 바로가기</option>
-                  ${availMonths.map(mk => `<option value="${mk}" ${mk === monthKey ? 'selected' : ''}>${formatMonthLabel(mk)}</option>`).join('')}
-                </select>` : ''}
-              <button class="btn btn-sm btn-soft" onclick="switchView('monthly', {month:'${monthKey}'})">이달 종합 단어장 →</button>
-            </div>
-          </div>
-          <div class="cal-weekdays">
-            <div class="cal-weekday sun">일</div>
-            <div class="cal-weekday">월</div>
-            <div class="cal-weekday">화</div>
-            <div class="cal-weekday">수</div>
-            <div class="cal-weekday">목</div>
-            <div class="cal-weekday">금</div>
-            <div class="cal-weekday sat">토</div>
-          </div>
-          <div class="cal-grid">${cells.join('')}</div>
-        </div>
-      `;
-    }
-
-    function moveCalMonth(delta) {
-      const dt = new Date(state.calYear, state.calMonth + delta, 1);
-      state.calYear = dt.getFullYear();
-      state.calMonth = dt.getMonth();
-      renderView();
-    }
-    function goCalToday() {
-      const dt = new Date();
-      state.calYear = dt.getFullYear();
-      state.calMonth = dt.getMonth();
-      renderView();
-    }
-    function jumpCalMonth(mk) {
-      if (!mk) return;
-      const [y, m] = mk.split('-').map(Number);
-      state.calYear = y;
-      state.calMonth = m - 1;
-      renderView();
-    }
-
-    /* ----------------- Daily / Weekly / Monthly / Duplicates Views ----------------- */
-    function getPeriodMeta(mode) {
-      const dates = Object.keys(state.vocaFiles).sort().reverse();
-      if (mode === 'daily') {
-        const cur = state.selectedDate || dates[0] || '';
-        const items = dates.map(d => ({ key: d, main: d, sub: `${state.vocaFiles[d].entries.length}개` }));
-        const rawEntries = cur && state.vocaFiles[cur] ? state.vocaFiles[cur].entries : [];
-        return {
-          title: cur ? `📖 일간 단어장 — ${cur}` : '📖 일간 단어장',
-          subtitle: cur && state.vocaFiles[cur] ? `파일: ${state.vocaFiles[cur].fileName}` : '선택된 날짜가 없습니다.',
-          periodItems: items,
-          activeKey: cur,
-          rawEntries,
-          currentFile: state.vocaFiles[cur] || null
-        };
-      }
-      if (mode === 'weekly') {
-        const map = {};
-        dates.forEach(d => {
-          const wi = getISOWeekInfo(d);
-          if (!map[wi.key]) map[wi.key] = { ...wi, dates: [], count: 0 };
-          map[wi.key].dates.push(d);
-          map[wi.key].count += state.vocaFiles[d].entries.length;
-        });
-        const list = Object.values(map).sort((a, b) => b.key.localeCompare(a.key));
-        const cur = state.selectedWeek && map[state.selectedWeek] ? state.selectedWeek : (list[0]?.key || '');
-        const rawEntries = cur ? map[cur].dates.sort().flatMap(d => state.vocaFiles[d].entries) : [];
-        return {
-          title: cur ? `📆 주간 단어장 — ${map[cur].label} (${map[cur].range})` : '📆 주간 단어장',
-          subtitle: cur ? `포함 날짜 ${map[cur].dates.length}일: ${map[cur].dates.sort().join(', ')}` : '',
-          periodItems: list.map(w => ({ key: w.key, main: w.label, sub: `${w.range} · ${w.count}개` })),
-          activeKey: cur,
-          rawEntries
-        };
-      }
-      if (mode === 'monthly') {
-        const map = {};
-        dates.forEach(d => {
-          const mk = getMonthKey(d);
-          if (!map[mk]) map[mk] = { key: mk, label: formatMonthLabel(mk), dates: [], count: 0 };
-          map[mk].dates.push(d);
-          map[mk].count += state.vocaFiles[d].entries.length;
-        });
-        const list = Object.values(map).sort((a, b) => b.key.localeCompare(a.key));
-        const cur = state.selectedMonth && map[state.selectedMonth] ? state.selectedMonth : (list[0]?.key || '');
-        const rawEntries = cur ? map[cur].dates.sort().flatMap(d => state.vocaFiles[d].entries) : [];
-        return {
-          title: cur ? `🗓 월간 단어장 — ${map[cur].label}` : '🗓 월간 단어장',
-          subtitle: cur ? `학습일 ${map[cur].dates.length}일 · 전체 ${rawEntries.length}개 항목` : '',
-          periodItems: list.map(x => ({ key: x.key, main: x.label, sub: `${x.dates.length}일 · ${x.count}개` })),
-          activeKey: cur,
-          rawEntries
-        };
-      }
-      const rawEntries = state.allEntries.filter(e => (state.wordIndex[e.key]?.count || 0) > 1);
-      return {
-        title: '🔥 빈출·중복 단어 모아보기',
-        subtitle: '전체 .txt 단어장에서 2회 이상 중복 출현한 단어를 빈도순으로 정렬합니다. 날짜 칩을 눌러 원본 txt 화면으로 이동하세요.',
-        periodItems: [],
-        activeKey: '',
-        rawEntries
-      };
-    }
-
-    function renderPeriodVocaView(mode) {
-      const meta = getPeriodMeta(mode);
-      let entries = [...meta.rawEntries];
-
-      if (mode === 'duplicates' || (mode !== 'daily' && state.dedupeMode)) {
-        const seen = new Set();
-        entries = entries.filter(e => {
-          if (seen.has(e.key)) return false;
-          seen.add(e.key);
-          return true;
-        });
-      }
-
-      const q = state.search.trim().toLowerCase();
-      if (q) {
-        entries = entries.filter(e =>
-          e.word.toLowerCase().includes(q) ||
-          e.meaning.toLowerCase().includes(q) ||
-          e.example.toLowerCase().includes(q) ||
-          e.date.includes(q)
-        );
-      }
-      if (state.onlyDuplicates) entries = entries.filter(e => (state.wordIndex[e.key]?.count || 0) > 1);
-      if (state.onlyWithExam) entries = entries.filter(e => (state.examByWord[e.key]?.length || 0) > 0);
-      if (state.onlyUnmemorized) entries = entries.filter(e => !state.memo[e.key]);
-
-      const effectiveSort = (mode === 'duplicates' && state.sortBy === 'default') ? 'freq' : state.sortBy;
-      if (effectiveSort === 'freq') {
-        entries.sort((a, b) => (state.wordIndex[b.key]?.count || 0) - (state.wordIndex[a.key]?.count || 0) || a.word.localeCompare(b.word));
-      } else if (effectiveSort === 'alpha') {
-        entries.sort((a, b) => a.word.localeCompare(b.word));
-      } else if (effectiveSort === 'date') {
-        entries.sort((a, b) => b.date.localeCompare(a.date) || a.lineNo - b.lineNo);
-      }
-
-      const periodStripHtml = meta.periodItems.length > 0 ? `
-        <div class="period-strip no-print">
-          ${meta.periodItems.map(p => `
-            <button class="period-pill ${p.key === meta.activeKey ? 'active' : ''}" onclick="selectPeriod('${mode}', '${p.key}')">
-              <span class="p-main">${escapeHTML(p.main)}</span>
-              <span class="p-sub">${escapeHTML(p.sub)}</span>
-            </button>
-          `).join('')}
-        </div>` : '';
-
-      window.__visibleEntries = entries;
-
-      const rowsHtml = entries.length > 0 ? entries.map((e, idx) => {
-        const rec = state.wordIndex[e.key] || { count: 1, fileCount: 1, dates: [e.date], occurrences: [e] };
-        const isDup = rec.count > 1;
-        const dupClass = rec.count >= 4 ? 'freq-high' : (rec.count >= 3 ? 'freq-mid' : '');
-        const dupLabel = rec.fileCount > 1 ? `🔥 중복 ${rec.fileCount}일 (${rec.count}회)` : `🔥 파일내 ${rec.count}회`;
-        const phon = getPhoneticInfo(e);
-        const exams = state.examByWord[e.key] || [];
-        const hasExam = exams.length > 0;
-        const checked = !!state.memo[e.key];
-
-        const dupChips = isDup ? `
-          <div class="dup-dates-row">
-            ${rec.dates.slice(0, 5).map(d => `
-              <button class="date-chip ${mode === 'daily' && d === e.date ? 'current' : ''}" onclick="switchView('daily', {date:'${d}', highlightWord:'${escapeHTML(e.key)}'})" title="${d} 단어장으로 이동">
-                📄 ${d}
-              </button>
-            `).join('')}
-            ${rec.dates.length > 5 ? `<button class="date-chip" onclick="openDupModal('${escapeHTML(e.key)}')">+${rec.dates.length - 5}개 더보기</button>` : ''}
-          </div>` : '';
-
-        let exHtml = escapeHTML(e.example);
-        if (exHtml) {
-          const rx = new RegExp(`\\b(${escapeRegExp(e.key.replace(/e$/, ''))}[a-z]*)\\b`, 'gi');
-          exHtml = exHtml.replace(rx, '<mark>$1</mark>');
-        }
-
-        let meaningText = e.meaning;
-        if (mode !== 'daily' && state.dedupeMode) {
-          const meanings = Array.from(new Set(rec.occurrences.map(o => o.meaning).filter(Boolean)));
-          if (meanings.length > 1) meaningText = meanings[0];
-        }
+        const exampleHtml = item.example
+          ? `<div class="example-text">
+               <div>${escapeHtml(item.example)}</div>
+               ${item.exampleKo ? `<div class="example-trans">${escapeHtml(item.exampleKo)}</div>` : ''}
+             </div>`
+          : '<span style="color:var(--text-muted); font-size:12px;">용례 없음</span>';
 
         return `
-          <tr data-word-key="${escapeHTML(e.key)}" class="${checked ? 'memorized' : ''}" onclick="if(event.target.closest('.reveal-target')) event.currentTarget.classList.toggle('revealed')">
-            <td style="width:44px; text-align:center; color:var(--text-muted); font-size:12px;">${idx + 1}</td>
-            <td style="min-width:210px;">
-              <div class="word-cell">
-                <div class="word-main-row">
-                  <span class="word-text reveal-target">${escapeHTML(e.word)}</span>
-                  ${e.pos ? `<span class="pos-tag">${escapeHTML(e.pos)}</span>` : ''}
-                  ${isDup ? `
-                    <button class="dup-badge ${dupClass}" onclick="openDupModal('${escapeHTML(e.key)}')" title="중복 출현 단어 — 클릭하여 날짜별 txt로 이동">
-                      ${dupLabel}
-                    </button>` : ''}
-                </div>
-                ${dupChips}
+          <tr>
+            <td>
+              <div class="word-main-row">
+                <span class="word-text">${escapeHtml(item.word)}</span>
+                <span class="badge" style="${lvStyle}">Lv.${item.level || 3}</span>
               </div>
+              <div class="word-meta">빈도 <strong>${item.count || 1}</strong> · ${metaExtra}</div>
             </td>
-            <td style="min-width:200px;">
+            <td>
               <div class="pron-cell">
-                <button class="play-btn" data-key="${escapeHTML(e.key)}" onclick="playWord('${escapeHTML(e.word.replace(/'/g, "\\'"))}', '${escapeHTML(e.key)}', this)" title="발음 듣기 (${state.config.accent})">
-                  ▶
-                </button>
+                <button type="button" class="play-btn" onclick="playWordAudio('${escapeAttr(item.word)}', '${escapeAttr(item.audioUrl || '')}')" title="발음 듣기">▶</button>
                 <div class="accent-box">
-                  ${phon.ipa ? `<div class="ipa-line" title="국제음성기호 (ˈ 주강세, ˌ 부강세)">${formatIPAHTML(phon.ipa)}</div>` : `<button class="pron-missing-btn no-print" onclick="fetchOnePron('${escapeHTML(e.key)}')">발음·액센트 조회</button>`}
-                  ${phon.syl ? `<div class="syllable-line" title="강세(액센트) 음절 표시">${formatSyllableHTML(phon.syl)}</div>` : ''}
+                  <span class="ipa-line">${escapeHtml(item.phonetic || '-')}</span>
+                  ${stressHtml}
                 </div>
               </div>
             </td>
-            <td style="min-width:250px;">
-              <div class="meaning-text reveal-target">${escapeHTML(meaningText || '—')}</div>
-              ${exHtml ? `<div class="example-text">${exHtml}</div>` : ''}
-            </td>
-            <td style="width:118px; white-space:nowrap;">
-              <button class="date-chip" onclick="openRawModal('${escapeHTML(e.fileName)}', '${escapeHTML(e.key)}')" title="${escapeHTML(e.fileName)} 원본 파일 보기">
-                ${escapeHTML(e.date)}
-              </button>
-            </td>
-            <td class="col-exam" style="width:116px; text-align:center;">
-              <button class="exam-btn" ${hasExam ? '' : 'disabled'} onclick="openExamModal('${escapeHTML(e.key)}')" title="${hasExam ? `기출 문제 ${exams.length}개 보기` : '등록된 기출 문제가 없습니다 (기출_날짜.txt 확인)'}">
-                ${hasExam ? `📝 기출 <span class="exam-cnt">${exams.length}</span>` : '기출 없음'}
-              </button>
-            </td>
-            <td class="col-check" style="width:52px; text-align:center;">
-              <button class="check-btn ${checked ? 'checked' : ''}" onclick="toggleMemo('${escapeHTML(e.key)}')" title="암기 완료 체크">✓</button>
+            <td>
+              <div class="meaning-text">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>
+              ${exampleHtml}
             </td>
           </tr>
         `;
-      }).join('') : '';
-
-      return `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">${escapeHTML(meta.title)}</div>
-              <div class="card-subtitle">${escapeHTML(meta.subtitle)} · 표시 중 ${entries.length}개</div>
-            </div>
-            <div class="toolbar-group no-print">
-              ${meta.currentFile ? `<button class="btn btn-sm" onclick="openRawModal('${escapeHTML(meta.currentFile.fileName)}')">📄 원본 .txt 보기</button>` : ''}
-              <button class="btn btn-sm btn-soft" onclick="enrichVisiblePhonetics(window.__visibleEntries)">🔤 발음·액센트 자동채우기</button>
-              <button class="btn btn-sm" onclick="playAllWords(window.__visibleEntries)">${state.isPlayingAll ? '⏹ 재생 중지' : '🔊 전체 듣기'}</button>
-              <button class="btn btn-sm btn-primary" onclick="openPrintModal()">🖨️ PDF 저장 / 인쇄</button>
-            </div>
-          </div>
-
-          ${periodStripHtml}
-
-          <div class="toolbar no-print">
-            <div class="toolbar-group">
-              <div class="search-wrap">
-                <span class="search-icon">🔍</span>
-                <input type="text" class="input" id="searchInput" placeholder="단어, 뜻, 예문, 날짜 검색..." value="${escapeHTML(state.search)}" oninput="onSearchInput(this.value)">
-              </div>
-              <button class="chip-toggle hot ${state.onlyDuplicates ? 'active' : ''}" onclick="toggleFlag('onlyDuplicates')">🔥 중복·빈출만</button>
-              <button class="chip-toggle exam ${state.onlyWithExam ? 'active' : ''}" onclick="toggleFlag('onlyWithExam')">📝 기출 있음만</button>
-              <button class="chip-toggle ${state.onlyUnmemorized ? 'active' : ''}" onclick="toggleFlag('onlyUnmemorized')">미암기만</button>
-              ${mode !== 'daily' && mode !== 'duplicates' ? `
-                <button class="chip-toggle ${state.dedupeMode ? 'active' : ''}" onclick="toggleFlag('dedupeMode')" title="중복 단어를 하나로 묶어 빈도 아이콘으로 표시">중복 통합 보기</button>
-              ` : ''}
-            </div>
-            <div class="toolbar-group">
-              <select class="select" onchange="setSort(this.value)" title="정렬 기준">
-                <option value="default" ${state.sortBy === 'default' ? 'selected' : ''}>기본 순서</option>
-                <option value="freq" ${state.sortBy === 'freq' ? 'selected' : ''}>빈도 높은 순</option>
-                <option value="alpha" ${state.sortBy === 'alpha' ? 'selected' : ''}>알파벳 순</option>
-                <option value="date" ${state.sortBy === 'date' ? 'selected' : ''}>최신 날짜 순</option>
-              </select>
-              <select class="select" onchange="setTestMask(this.value)" title="암기 가림 모드">
-                <option value="none" ${state.testMask === 'none' ? 'selected' : ''}>전체 보기</option>
-                <option value="meaning" ${state.testMask === 'meaning' ? 'selected' : ''}>뜻 가리기 (마우스 올려 확인)</option>
-                <option value="word" ${state.testMask === 'word' ? 'selected' : ''}>단어 가리기 (마우스 올려 확인)</option>
-              </select>
-              <select class="select" onchange="setAccent(this.value)" title="발음 억양 선택">
-                <option value="en-US" ${state.config.accent === 'en-US' ? 'selected' : ''}>🇺🇸 US</option>
-                <option value="en-GB" ${state.config.accent === 'en-GB' ? 'selected' : ''}>🇬🇧 UK</option>
-              </select>
-            </div>
-          </div>
-
-          ${entries.length ? `
-            <div class="table-wrap">
-              <table class="voca-table">
-                <thead>
-                  <tr>
-                    <th style="text-align:center;">#</th>
-                    <th>단어 / 중복·빈출 표시</th>
-                    <th>발음 재생 / 액센트(강세)</th>
-                    <th>뜻 / 예문</th>
-                    <th>날짜 (원본)</th>
-                    <th class="col-exam" style="text-align:center;">기출 문제</th>
-                    <th class="col-check" style="text-align:center;">암기</th>
-                  </tr>
-                </thead>
-                <tbody>${rowsHtml}</tbody>
-              </table>
-            </div>
-          ` : `
-            <div class="empty-state">
-              <div class="empty-icon">📭</div>
-              <h3>조건에 맞는 단어가 없습니다</h3>
-              <p>검색어나 필터를 초기화하거나, <code>./voca</code> 폴더에 날짜별 <code>.txt</code> 파일을 추가해 보세요.</p>
-              <button class="btn btn-sm" onclick="resetFilters()">필터 초기화</button>
-            </div>
-          `}
-        </div>
-      `;
+      }).join('');
     }
 
-    /* ----------------- Exams Overview View ----------------- */
-    function renderExamsView() {
-      const dates = Array.from(new Set(Object.values(state.examFiles).map(f => f.date).filter(Boolean))).sort().reverse();
-      let list = [...state.allQuestions];
-      if (state.examFilterDate) {
-        list = list.filter(q => q.date === state.examFilterDate || q.fileName.includes(state.examFilterDate));
-      }
-      const q = state.examSearch.trim().toLowerCase();
-      if (q) {
-        list = list.filter(item =>
-          item.question.toLowerCase().includes(q) ||
-          item.source.toLowerCase().includes(q) ||
-          item.words.join(' ').includes(q) ||
-          item.explanation.toLowerCase().includes(q)
-        );
-      }
-
-      return `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">📝 기출 문제 모아보기 (기출_날짜.txt)</div>
-              <div class="card-subtitle">기출 파일 ${Object.keys(state.examFiles).length}개 · 문항 ${list.length}개</div>
-            </div>
-            <div class="toolbar-group no-print">
-              <button class="btn btn-sm btn-emerald" onclick="openExamWriter()">+ 새 기출_날짜.txt 작성</button>
-              <button class="btn btn-sm btn-primary" onclick="openPrintModal()">🖨️ PDF 저장 / 인쇄</button>
-            </div>
-          </div>
-          <div class="toolbar no-print">
-            <div class="toolbar-group">
-              <div class="search-wrap">
-                <span class="search-icon">🔍</span>
-                <input type="text" class="input" placeholder="단어, 시험명, 지문 검색..." value="${escapeHTML(state.examSearch)}" oninput="state.examSearch=this.value; renderView();">
-              </div>
-              <select class="select" onchange="state.examFilterDate=this.value; renderView();">
-                <option value="">전체 날짜</option>
-                ${dates.map(d => `<option value="${d}" ${state.examFilterDate === d ? 'selected' : ''}>기출_${d}.txt</option>`).join('')}
-              </select>
-            </div>
-          </div>
-          <div style="padding:20px;">
-            ${list.length ? list.map((item, i) => renderExamCardHTML(item, '', i)).join('') : `
-              <div class="empty-state">
-                <div class="empty-icon">📝</div>
-                <h3>등록된 기출 문제가 없습니다</h3>
-                <p>상단 <strong>[기출 작성기]</strong>를 사용해 <code>./voca/기출_YYYY-MM-DD.txt</code> 파일을 저장하면 자동으로 단어와 연동됩니다.</p>
-                <button class="btn btn-sm btn-emerald" onclick="openExamWriter()">기출 작성기 열기</button>
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderExamCardHTML(item, highlightKey, idx) {
-      let stem = escapeHTML(item.question);
-      const targets = highlightKey ? [highlightKey] : (item.words || []);
-      targets.forEach(tk => {
-        if (!tk || tk.length < 3) return;
-        const rx = new RegExp(`\\b(${escapeRegExp(tk.replace(/e$/, ''))}[a-z]*)\\b`, 'gi');
-        stem = stem.replace(rx, '<mark>$1</mark>');
-      });
-
-      const choicesHtml = item.choices.length ? `
-        <div class="exam-choices">
-          ${item.choices.map((ch, ci) => {
-            const cleanNum = String(ci + 1);
-            const stripped = ch.replace(/^[\d①②③④⑤]+[\.\)\s]*/, '');
-            return `
-              <button class="choice-btn" onclick="checkChoice(this, '${cleanNum}', '${escapeHTML(item.answer)}', '${escapeHTML(item.id)}_${idx}')">
-                <span class="choice-num">${cleanNum}</span>
-                <span>${escapeHTML(stripped)}</span>
-              </button>`;
-          }).join('')}
-        </div>` : '';
-
-      const wordChips = (item.words || []).map(w => `
-        <span class="pos-tag" style="cursor:pointer;" onclick="closeModal('examModal'); switchView('duplicates'); state.search='${escapeHTML(w)}'; renderView();">${escapeHTML(w)}</span>
-      `).join(' ');
-
-      return `
-        <div class="exam-card">
-          <div class="exam-meta">
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span class="exam-source-tag">${escapeHTML(item.source)}</span>
-              ${wordChips}
-            </div>
-            <button class="date-chip no-print" onclick="openRawModal('${escapeHTML(item.fileName)}', '${escapeHTML(highlightKey || item.words[0] || '')}')">
-              📄 ${escapeHTML(item.fileName)}
-            </button>
-          </div>
-          <div class="exam-q-stem">${stem}</div>
-          ${choicesHtml}
-          <div style="display:flex; align-items:center; gap:8px;" class="no-print">
-            <button class="btn btn-sm" onclick="toggleExpl('${escapeHTML(item.id)}_${idx}')">💡 정답 및 해설 보기</button>
-          </div>
-          <div class="exam-expl" id="expl_${escapeHTML(item.id)}_${idx}">
-            ${item.answer ? `<div><strong>정답:</strong> ${escapeHTML(item.answer)}번</div>` : ''}
-            ${item.explanation ? `<div style="margin-top:4px;">${escapeHTML(item.explanation)}</div>` : '<div>등록된 해설이 없습니다.</div>'}
-          </div>
-        </div>
-      `;
-    }
-
-    function checkChoice(btn, picked, answer, explId) {
-      const parent = btn.parentElement;
-      parent.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('correct', 'wrong'));
-      const ansNorm = String(answer).replace(/[^\d]/g, '');
-      if (ansNorm && picked === ansNorm) {
-        btn.classList.add('correct');
-        toast('✅ 정답입니다!');
-      } else if (ansNorm) {
-        btn.classList.add('wrong');
-        const rightBtn = parent.querySelectorAll('.choice-btn')[Number(ansNorm) - 1];
-        if (rightBtn) rightBtn.classList.add('correct');
-        toast(`오답입니다. 정답은 ${ansNorm}번입니다.`);
-      }
-      const el = document.getElementById(`expl_${explId}`);
-      if (el) el.classList.add('open');
-    }
-
-    function toggleExpl(id) {
-      const el = document.getElementById(`expl_${id}`);
-      if (el) el.classList.toggle('open');
-    }
-
-    /* ----------------- Controls Handlers ----------------- */
-    function selectPeriod(mode, key) {
-      if (mode === 'daily') { state.selectedDate = key; updateHeaderBadges(); }
-      if (mode === 'weekly') state.selectedWeek = key;
-      if (mode === 'monthly') state.selectedMonth = key;
-      renderView();
-    }
-    let searchTimer = null;
-    function onSearchInput(val) {
-      state.search = val;
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        const cursor = document.getElementById('searchInput')?.selectionStart;
-        renderView();
-        const input = document.getElementById('searchInput');
-        if (input) {
-          input.focus();
-          if (typeof cursor === 'number') input.setSelectionRange(cursor, cursor);
-        }
-      }, 120);
-    }
-    function toggleFlag(flag) {
-      state[flag] = !state[flag];
-      renderView();
-    }
-    function setSort(val) { state.sortBy = val; renderView(); }
-    function setTestMask(val) { state.testMask = val; applyBodyTestMask(); }
-    function setAccent(val) {
-      state.config.accent = val;
-      saveJSON(STORAGE_KEYS.config, state.config);
-      toast(`발음 억양을 ${val === 'en-GB' ? '🇬🇧 영국식(UK)' : '🇺🇸 미국식(US)'}으로 변경했습니다.`);
-    }
-    function resetFilters() {
-      state.search = '';
-      state.onlyDuplicates = false;
-      state.onlyWithExam = false;
-      state.onlyUnmemorized = false;
-      renderView();
-    }
-    function toggleMemo(wordKey) {
-      state.memo[wordKey] = !state.memo[wordKey];
-      saveJSON(STORAGE_KEYS.memo, state.memo);
-      renderCurrentViewKeepScroll();
-    }
-    async function fetchOnePron(wordKey) {
-      toast(`"${wordKey}" 발음·액센트를 조회합니다...`);
-      const rec = await fetchDictEntry(wordKey);
-      if (rec?.ipa) {
-        renderCurrentViewKeepScroll();
-        toast(`✅ ${wordKey}: ${rec.ipa}`);
-      } else {
-        toast('사전 API에서 발음 기호를 찾지 못했습니다.');
-      }
-    }
-
-    /* ----------------- Modals ----------------- */
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    function openExamModal(wordKey) {
-      const questions = state.examByWord[wordKey] || [];
-      const rec = state.wordIndex[wordKey];
-      if (!questions.length) {
-        toast('이 단어와 연결된 기출 문제가 없습니다.');
+    /* ================= CSV 내보내기 ================= */
+    function exportCurrentCsv() {
+      const list = getFilteredAggregatedEntries();
+      if (!list.length) {
+        alert('내보낼 단어가 없습니다.');
         return;
       }
-      const display = rec ? rec.display : wordKey;
-      const sampleMeaning = rec?.occurrences[0]?.meaning || '';
-      const phon = rec ? getPhoneticInfo(rec.occurrences[0]) : { ipa: '' };
+      const header = ['단어', '레벨', '빈도', '발음기호', '강세', '뜻', '용례', '용례해석'];
+      const rows = list.map(x => [
+        x.word, x.level || 3, x.count || 1, x.phonetic || '', x.stress || '',
+        x.meaning || '', x.example || '', x.exampleKo || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
 
-      document.getElementById('examModalTitle').textContent = `📝 "${display}" 관련 기출 문제 (${questions.length}문항)`;
-      document.getElementById('examModalSub').textContent = `${phon.ipa ? phon.ipa + ' · ' : ''}${sampleMeaning}`;
-      document.getElementById('examModalBody').innerHTML = questions.map((q, i) => renderExamCardHTML(q, wordKey, i)).join('');
-      openModal('examModal');
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `voca_${state.tab}_${todayStr()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    function openDupModal(wordKey) {
-      const rec = state.wordIndex[wordKey];
-      if (!rec) return;
-      document.getElementById('dupModalTitle').textContent = `🔥 "${rec.display}" 중복 출현 기록`;
-      document.getElementById('dupModalSub').textContent = `총 ${rec.count}회 출현 · 서로 다른 날짜 ${rec.fileCount}일 — 날짜를 클릭하면 해당 단어장으로 바로 이동합니다.`;
-      document.getElementById('dupModalBody').innerHTML = rec.occurrences.map(o => `
-        <div class="dup-item">
-          <div>
-            <div style="font-weight:700;">📅 ${escapeHTML(o.date)} <span style="color:var(--text-muted); font-weight:500; font-size:12px;">(${escapeHTML(o.fileName)} · ${o.lineNo}번째 줄)</span></div>
-            <div style="font-size:13px; color:var(--text-secondary); margin-top:2px;">${escapeHTML(o.meaning || o.rawLine)}</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-sm btn-soft" onclick="closeModal('dupModal'); switchView('daily', {date:'${escapeHTML(o.date)}', highlightWord:'${escapeHTML(wordKey)}'})">단어장으로 이동</button>
-            <button class="btn btn-sm" onclick="closeModal('dupModal'); openRawModal('${escapeHTML(o.fileName)}', '${escapeHTML(wordKey)}')">원본 txt</button>
-          </div>
-        </div>
-      `).join('');
-      openModal('dupModal');
+    /* ================= 샘플 데이터 ================= */
+    function loadDemoData() {
+      const t = todayStr();
+      const sample1 = `# 단어추출기
+# 생성날짜: ${t}
+========================================
+1. [Lv.3] resilient (빈도: 2)
+   발음기호: /rɪˈzɪljənt/
+   강세: [ˈzɪl]-jənt · ○●○
+   뜻: 회복력 있는 · [형] able to recover quickly
+   용례: Local businesses proved remarkably resilient.
+   용례해석: 지역 사업체들은 놀라울 정도로 회복력이 있음을 증명했다.
+   오디오:
+2. [Lv.4] ubiquitous (빈도: 1)
+   발음기호: /juːˈbɪkwɪtəs/
+   강세: [ˈbɪk]-wɪ-təs · ○●○○
+   뜻: 어디에나 있는 · [형] present everywhere
+   용례: Smartphones have become ubiquitous in daily life.
+   용례해석: 스마트폰은 일상생활에서 어디에나 존재하게 되었다.
+   오디오:
+`;
+      const entries = parseVocaTxt(sample1, t, `sample_${t}.txt`);
+      state.files = state.files.filter(f => f.name !== `sample_${t}.txt`);
+      state.files.push({ id: `demo_${Date.now()}`, name: `sample_${t}.txt`, dateStr: t, entries });
+      saveToStorage();
+      syncPickersToLatest();
+      render();
     }
 
-    function openRawModal(fileName, highlightKey = '') {
-      let fileObj = Object.values(state.vocaFiles).find(f => f.fileName === fileName)
-        || Object.values(state.examFiles).find(f => f.fileName === fileName);
-      if (!fileObj) {
-        toast('파일 원본 내용을 찾을 수 없습니다.');
-        return;
-      }
-      document.getElementById('rawModalTitle').textContent = `📄 ${fileObj.fileName}`;
-      document.getElementById('rawModalSub').textContent = resolveServerDisplayUrl(fileObj.fileName);
-      document.getElementById('rawExternalLink').href = fileObj.url || resolveServerDisplayUrl(fileObj.fileName);
-
-      const lines = (fileObj.raw || '').split('\n');
-      const hl = (highlightKey || '').toLowerCase();
-      document.getElementById('rawModalBody').innerHTML = `
-        <div class="raw-code">
-          ${lines.map((ln, idx) => {
-            const matched = hl && ln.toLowerCase().includes(hl);
-            return `<div class="raw-line ${matched ? 'hl' : ''}"><span class="raw-ln">${idx + 1}</span><span>${escapeHTML(ln)}</span></div>`;
-          }).join('')}
-        </div>`;
-      openModal('rawModal');
-    }
-
-    function openPrintModal() {
-      const titles = {
-        calendar: `달력 (${state.calYear}년 ${state.calMonth + 1}월)`,
-        daily: `일간 단어장 (${state.selectedDate})`,
-        weekly: `주간 단어장 (${state.selectedWeek})`,
-        monthly: `월간 단어장 (${state.selectedMonth})`,
-        duplicates: '빈출·중복 단어장',
-        exams: '기출 문제 모아보기'
-      };
-      document.getElementById('printModalSub').textContent = `인쇄 대상: ${titles[state.view] || state.view}`;
-      openModal('printModal');
-    }
-
-    function executeMainPrint() {
-      const mode = document.getElementById('printMode').value;
-      closeModal('printModal');
-      const prevTitle = document.title;
-
-      const labelMap = {
-        calendar: `달력_${state.calYear}-${pad2(state.calMonth + 1)}`,
-        daily: `일간_${state.selectedDate}`,
-        weekly: `주간_${state.selectedWeek}`,
-        monthly: `월간_${state.selectedMonth}`,
-        duplicates: '빈출중복단어장',
-        exams: '기출문제모음'
-      };
-      const label = labelMap[state.view] || state.view;
-      document.title = `EngliBook_Voca_${label}`;
-      document.getElementById('printTitle').textContent = `EngliBook Voca — ${label.replace(/_/g, ' ')}`;
-      document.getElementById('printSubtitle').textContent = `출처: ${resolveServerDisplayUrl('')} · 양식: ${mode === 'full' ? '전체 학습지' : (mode === 'hide-meaning' ? '뜻 시험지' : '철자 시험지')}`;
-      document.getElementById('printTimestamp').textContent = `인쇄일: ${new Date().toLocaleString('ko-KR')}`;
-
-      document.body.classList.remove('print-hide-meaning', 'print-hide-word');
-      if (mode === 'hide-meaning') document.body.classList.add('print-hide-meaning');
-      if (mode === 'hide-word') document.body.classList.add('print-hide-word');
-
-      const cleanup = () => {
-        document.title = prevTitle;
-        document.body.classList.remove('print-hide-meaning', 'print-hide-word');
-        window.removeEventListener('afterprint', cleanup);
-      };
-      window.addEventListener('afterprint', cleanup);
-      setTimeout(() => window.print(), 120);
-    }
-
-    function printModal(modalId, titleText) {
-      const modal = document.getElementById(modalId);
-      const prevTitle = document.title;
-      document.title = `EngliBook_${titleText.replace(/[^\w가-힣\-]+/g, '_')}`;
-      document.body.classList.add('printing-modal');
-      modal.classList.add('print-target');
-
-      const cleanup = () => {
-        document.title = prevTitle;
-        document.body.classList.remove('printing-modal');
-        modal.classList.remove('print-target');
-        window.removeEventListener('afterprint', cleanup);
-      };
-      window.addEventListener('afterprint', cleanup);
-      setTimeout(() => window.print(), 120);
-    }
-
-    /* ----------------- Exam File Writer ----------------- */
-    function openExamWriter() {
-      const dt = state.selectedDate || todayStr();
-      document.getElementById('gwDate').value = dt;
-      document.getElementById('gwFileName').textContent = `기출_${dt}.txt`;
-      const dl = document.getElementById('vocaWordsDatalist');
-      dl.innerHTML = Object.values(state.wordIndex).map(w => `<option value="${escapeHTML(w.display)}"></option>`).join('');
-      openModal('writerModal');
-    }
-
-    function appendExamWriterBlock() {
-      const word = document.getElementById('gwWord').value.trim();
-      const source = document.getElementById('gwSource').value.trim() || '직접 입력 기출문제';
-      const date = document.getElementById('gwDate').value || todayStr();
-      const question = document.getElementById('gwQuestion').value.trim();
-      const choices = document.getElementById('gwChoices').value.trim();
-      const answer = document.getElementById('gwAnswer').value.trim();
-      const expl = document.getElementById('gwExpl').value.trim();
-      if (!word || !question) {
-        toast('대상 단어와 문제 지문을 입력해 주세요.');
-        return;
-      }
-      const block = `[WORD] ${word}
-[SOURCE] ${source}
-[DATE] ${date}
-[QUESTION] ${question}${choices ? `\n[CHOICES]\n${choices}` : ''}${answer ? `\n[ANSWER] ${answer}` : ''}${expl ? `\n[EXPLANATION] ${expl}` : ''}`;
-      const out = document.getElementById('gwOutput');
-      out.value = out.value.trim() ? `${out.value.trim()}\n---\n${block}` : block;
-      document.getElementById('gwQuestion').value = '';
-      document.getElementById('gwChoices').value = '';
-      document.getElementById('gwAnswer').value = '';
-      document.getElementById('gwExpl').value = '';
-      toast('미리보기 텍스트에 문항을 추가했습니다.');
-    }
-
-    /* ----------------- Theme & Event Wiring ----------------- */
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('btnTheme').textContent = t === 'dark' ? '☀️' : '🌙';
-      localStorage.setItem(STORAGE_KEYS.theme, t);
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      applyTheme(savedTheme);
-
-      document.getElementById('navTabs').addEventListener('click', e => {
-        const btn = e.target.closest('.nav-tab');
-        if (btn) switchView(btn.dataset.view);
-      });
-      document.getElementById('brandHome').addEventListener('click', e => {
-        e.preventDefault();
-        switchView('calendar');
-      });
-
-      document.getElementById('btnReload').addEventListener('click', loadAllData);
-      document.getElementById('btnExamWriter').addEventListener('click', openExamWriter);
-      document.getElementById('btnPrintMain').addEventListener('click', openPrintModal);
-      document.getElementById('btnTheme').addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
-      });
-
-      document.getElementById('filesInput').addEventListener('change', e => handleLocalFileList(e.target.files));
-
-      const overlay = document.getElementById('dropOverlay');
-      window.addEventListener('dragover', e => { e.preventDefault(); overlay.classList.add('show'); });
-      overlay.addEventListener('dragleave', () => overlay.classList.remove('show'));
-      overlay.addEventListener('drop', e => {
-        e.preventDefault();
-        overlay.classList.remove('show');
-        handleLocalFileList(e.dataTransfer.files);
-      });
-
-      document.getElementById('btnExecutePrint').addEventListener('click', executeMainPrint);
-
-      document.getElementById('btnToggleAllExpl').addEventListener('click', () => {
-        const list = document.querySelectorAll('#examModalBody .exam-expl');
-        const anyClosed = Array.from(list).some(el => !el.classList.contains('open'));
-        list.forEach(el => el.classList.toggle('open', anyClosed));
-      });
-
-      document.getElementById('gwDate').addEventListener('change', e => {
-        document.getElementById('gwFileName').textContent = `기출_${e.target.value || todayStr()}.txt`;
-      });
-      document.getElementById('btnGwAppend').addEventListener('click', appendExamWriterBlock);
-      document.getElementById('btnGwApplyNow').addEventListener('click', () => {
-        const txt = document.getElementById('gwOutput').value.trim();
-        if (!txt) { toast('반영할 기출 텍스트가 없습니다.'); return; }
-        const dt = document.getElementById('gwDate').value || todayStr();
-        ingestFile(`기출_${dt}.txt`, txt, '');
-        rebuildIndexes();
-        renderAll();
-        closeModal('writerModal');
-        toast(`✅ 기출_${dt}.txt 내용이 현재 화면에 반영되었습니다!`);
-      });
-      document.getElementById('btnGwDownload').addEventListener('click', () => {
-        const txt = document.getElementById('gwOutput').value.trim();
-        if (!txt) { toast('다운로드할 내용을 먼저 추가해 주세요.'); return; }
-        const dt = document.getElementById('gwDate').value || todayStr();
-        const fileName = `기출_${dt}.txt`;
-        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = fileName;
-        a.click();
-        URL.revokeObjectURL(a.href);
-        toast(`💾 ${fileName} 다운로드를 시작했습니다!`);
-      });
-
-      document.querySelectorAll('.modal-backdrop').forEach(bd => {
-        bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
-      });
-      window.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          document.querySelectorAll('.modal-backdrop.open').forEach(bd => bd.classList.remove('open'));
-        }
-      });
-
-      const hash = location.hash.replace(/^#/, '');
-      if (hash) {
-        const [v, param] = hash.split('=');
-        if (['calendar', 'daily', 'weekly', 'monthly', 'duplicates', 'exams'].includes(v)) {
-          state.view = v;
-          if (v === 'daily' && param) state.selectedDate = param;
-          if (v === 'weekly' && param) state.selectedWeek = param;
-          if (v === 'monthly' && param) state.selectedMonth = param;
-        }
-      }
-
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === state.view);
-      });
-
-      loadAllData();
+    /* ================= 초기화 ================= */
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+      e.target.value = '';
     });
+
+    const dz = document.getElementById('dropzone');
+    ['dragenter', 'dragover'].forEach(evt => {
+      dz.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dz.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dz.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+      });
+    });
+    dz.addEventListener('drop', (e) => {
+      handleFiles(e.dataTransfer.files);
+    });
+
+    loadFromStorage();
+    syncPickersToLatest();
+    render();
   </script>
 </body>
 </html>
