@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -1909,19 +1909,19 @@ The government introduced emergency subsidies to mitigate the impact of rising f
     function parseVocaTxt(rawText, dateKey, fileName) /**
  * index.html(단어추출기) 저장 .txt 양식 & 기존 파이프(|) 양식 통합 파서
  */
-function parseVocaTxt(raw, dateStr = '', fileName = '') {
-  if (!raw || typeof raw !== 'string') return [];
-  const lines = raw.replace(/\r\n/g, '\n').split('\n');
-  const entries = [];
+    function parseVocaTxt(raw, dateStr = '', fileName = '') {
+      if (!raw || typeof raw !== 'string') return [];
+      const lines = raw.replace(/\r\n/g, '\n').split('\n');
+      const entries = [];
 
   // 1) index.html 멀티라인 양식 감지
-  const isExtractorFormat =
-    raw.includes('# 단어추출기') ||
-    /^\s*\d+\.\s+\[Lv\.\d+\]\s+/m.test(raw);
+      const isExtractorFormat =
+        raw.includes('# 단어추출기') ||
+        /^\s*\d+\.\s+\[Lv\.\d+\]\s+/m.test(raw);
 
-  if (isExtractorFormat) {
-    let current = null;
-    const flush = () => {
+      if (isExtractorFormat) {
+      let current = null;
+      const flush = () => {
       if (current && current.word) {
         entries.push({
           word: current.word,
@@ -1940,7 +1940,80 @@ function parseVocaTxt(raw, dateStr = '', fileName = '') {
       }
       current = null;
     };
+    function getLevelBadgeStyle(level) {
+  const styles = {
+    1: 'background:var(--emerald-soft); color:var(--emerald); border:1px solid var(--emerald-border);',
+    2: 'background:var(--primary-soft); color:var(--primary); border:1px solid var(--primary-border);',
+    3: 'background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border);',
+    4: 'background:var(--orange-soft); color:var(--orange); border:1px solid var(--orange-border);',
+    5: 'background:var(--rose-soft); color:var(--rose); border:1px solid var(--rose-border);'
+  };
+  return styles[level] || styles[3];
+}
 
+function renderVocaRowHtml(item) {
+  const lvStyle = getLevelBadgeStyle(item.level || 3);
+  const stressHtml = item.stress
+    ? `<span style="display:inline-flex; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:700; background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border);">강세 ${escapeHtml(item.stress)}</span>`
+    : '';
+
+  const exampleHtml = item.example
+    ? `<div class="example-text">
+         <div>${escapeHtml(item.example)}</div>
+         ${item.exampleKo ? `<div class="example-trans" style="color:var(--emerald); font-size:12px; margin-top:2px;">${escapeHtml(item.exampleKo)}</div>` : ''}
+       </div>`
+    : '<span style="color:var(--text-muted); font-size:12px;">용례 없음</span>';
+
+  return `
+    <tr>
+      <td>
+        <div class="word-cell">
+          <div class="word-main-row">
+            <span class="word-text">${escapeHtml(item.word)}</span>
+            <span style="font-size:11px; font-weight:800; padding:1px 6px; border-radius:6px; ${lvStyle}">Lv.${item.level || 3}</span>
+            <span style="font-size:11px; color:var(--text-muted);">빈도 ${item.count || 1}</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="pron-cell">
+          <button type="button" class="play-btn" onclick="playWordAudio('${escapeAttr(item.word)}', '${escapeAttr(item.audioUrl || '')}')" title="발음 듣기">▶</button>
+          <div class="accent-box">
+            <span class="ipa-line">${escapeHtml(item.phonetic || '-')}</span>
+            ${stressHtml}
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="meaning-text">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>
+        ${exampleHtml}
+      </td>
+    </tr>
+  `;
+}
+
+function playWordAudio(word, audioUrl) {
+  if (audioUrl && /^https?:\/\//i.test(audioUrl)) {
+    const audio = new Audio(audioUrl);
+    audio.play().catch(() => {
+      if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(word);
+        utt.lang = 'en-US';
+        utt.rate = 0.9;
+        speechSynthesis.speak(utt);
+      }
+    });
+    return;
+  }
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(word);
+    utt.lang = 'en-US';
+    utt.rate = 0.9;
+    speechSynthesis.speak(utt);
+  }
+}
     for (const rawLine of lines) {
       const line = rawLine.trim();
       if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
