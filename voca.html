@@ -1906,128 +1906,108 @@ The government introduced emergency subsidies to mitigate the impact of rising f
     }
 
     /* ----------------- TXT Parsers (Fixed) ----------------- */
-    function parseVocaTxt(rawText, dateKey, fileName) {
-      const text = rawText.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-      const lines = text.split('\n');
-      const entries = [];
-      const posRegex = /^(n|v|vt|vi|adj|adv|prep|conj|pron|interj|phr|idiom|명|동|형|부|전|접|숙어)\.?$/i;
+    function parseVocaTxt(rawText, dateKey, fileName) /**
+ * index.html(단어추출기) 저장 .txt 양식 & 기존 파이프(|) 양식 통합 파서
+ */
+function parseVocaTxt(raw, dateStr = '', fileName = '') {
+  if (!raw || typeof raw !== 'string') return [];
+  const lines = raw.replace(/\r\n/g, '\n').split('\n');
+  const entries = [];
 
-      lines.forEach((origLine, idx) => {
-        const line = origLine.trim();
-        if (!line || line.startsWith('#') || line.startsWith('//') || /^[-=]{3,}$/.test(line)) return;
-        // 헤더 라인 스킵
-        if (idx === 0 && /^(word|영단어|단어)\s*[\t|,;:/]/i.test(line)) return;
+  // 1) index.html 멀티라인 양식 감지
+  const isExtractorFormat =
+    raw.includes('# 단어추출기') ||
+    /^\s*\d+\.\s+\[Lv\.\d+\]\s+/m.test(raw);
 
-        let cleaned = line.replace(/^\d+[\.\)\]]\s*/, '').trim();
-        let word = '', meaning = '', ipa = '', pos = '', example = '', stress = '';
-
-        // 1) IPA 발음기호 /.../ 선추출
-        const ipaSlash = cleaned.match(/\/([^\/\n]{2,40})\//);
-        if (ipaSlash && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒː]/.test(ipaSlash[1])) {
-          ipa = `/${ipaSlash[1].trim()}/`;
-          cleaned = cleaned.replace(ipaSlash[0], ' | ').trim();
-        }
-
-        // 2) 다양한 구분자 지원
-        let parts = [];
-        if (cleaned.includes('\t')) {
-          parts = cleaned.split('\t').map(s => s.trim()).filter(Boolean);
-        } else if (cleaned.includes('|')) {
-          parts = cleaned.split('|').map(s => s.trim()).filter(Boolean);
-        } else if (/\s+\/\s+/.test(cleaned)) {
-          parts = cleaned.split(/\s+\/\s+/).map(s => s.trim()).filter(Boolean);
-        } else if (/\s*=\s*/.test(cleaned)) {
-          parts = cleaned.split(/\s*=\s*/).map(s => s.trim()).filter(Boolean);
-        } else if (cleaned.includes(';')) {
-          parts = cleaned.split(';').map(s => s.trim()).filter(Boolean);
-        } else if (/\s+[-–—:]\s+/.test(cleaned)) {
-          parts = cleaned.split(/\s+[-–—:]\s+/).map(s => s.trim()).filter(Boolean);
-        } else if (cleaned.includes(':')) {
-          const ci = cleaned.indexOf(':');
-          parts = [cleaned.slice(0, ci).trim(), cleaned.slice(ci + 1).trim()];
-        } else if (cleaned.includes(',') && /[가-힣]/.test(cleaned)) {
-          const ci = cleaned.indexOf(',');
-          parts = [cleaned.slice(0, ci).trim(), cleaned.slice(ci + 1).trim()];
-        } else if (/[가-힣]/.test(cleaned)) {
-          const koIdx = cleaned.search(/[가-힣]/);
-          parts = [cleaned.slice(0, koIdx).trim(), cleaned.slice(koIdx).trim()];
-        } else {
-          parts = [cleaned];
-        }
-
-        if (parts.length > 0) {
-          let first = parts[0].trim();
-
-          // word 뒤의 [발음기호] 또는 (뜻) 분리
-          const brk = first.match(/^([a-zA-Z'\-\s]+?)\s*[\[\(]([^\]\)]+)[\]\)]\s*(.*)$/);
-          if (brk) {
-            word = brk[1].trim();
-            const inside = brk[2].trim();
-            const after = brk[3].trim();
-            if (!ipa && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒː]/.test(inside)) {
-              ipa = `/${inside}/`;
-            } else if (!pos && posRegex.test(inside)) {
-              pos = inside;
-            } else if (!meaning && /[가-힣]/.test(inside)) {
-              meaning = inside;
-            }
-            if (after) parts.splice(1, 0, after);
-          } else {
-            word = first.replace(/\/[^\/]+\//g, '').trim();
-          }
-
-          // word 끝에 붙은 품사(예: "abandon v.") 분리
-          const trailPos = word.match(/^([a-zA-Z'\-\s]+?)\s+((?:n|v|vt|vi|adj|adv|prep|conj|pron|interj|phr|idiom)\.?)$/i);
-          if (trailPos) {
-            word = trailPos[1].trim();
-            if (!pos) pos = trailPos[2].trim();
-          }
-
-          // 나머지 필드 자동 분류
-          const rest = parts.slice(1);
-          rest.forEach(p => {
-            if (!p) return;
-            if (/^\/[^\/]+\/$/.test(p) || (/^\[[^\]]+\]$/.test(p) && /[ˈˌəæɪʊɔɑɛɜʌθðŋʃʒː]/.test(p))) {
-              if (!ipa) ipa = p.startsWith('[') ? `/${p.slice(1, -1)}/` : p;
-            } else if (posRegex.test(p)) {
-              if (!pos) pos = p;
-            } else if (/^[a-zA-Z]+(?:·[a-zA-Z]+)+$/.test(p)) {
-              stress = p;
-            } else if (/[가-힣]/.test(p) && !meaning) {
-              const mp = p.match(/^([a-zA-Z]+\.)\s+(.+)$/);
-              if (mp && posRegex.test(mp[1])) { pos = pos || mp[1]; meaning = mp[2]; }
-              else meaning = p;
-            } else if (/[a-zA-Z]/.test(p) && p.split(/\s+/).length >= 3 && !example) {
-              example = p;
-            } else if (!meaning) {
-              meaning = p;
-            } else if (!example) {
-              example = p;
-            }
-          });
-        }
-
-        const key = normalizeWord(word);
-        if (!key || key.length < 1 || !/[a-z]/.test(key)) return;
-
+  if (isExtractorFormat) {
+    let current = null;
+    const flush = () => {
+      if (current && current.word) {
         entries.push({
-          id: `${dateKey}__${idx + 1}__${key}`,
-          date: dateKey,
-          fileName,
-          lineNo: idx + 1,
-          rawLine: origLine,
-          word: word.replace(/\s{2,}/g, ' ').trim(),
-          key,
-          meaning: meaning.trim(),
-          ipa: ipa.trim(),
-          stress: stress.trim(),
-          pos: pos.trim(),
-          example: example.trim()
+          word: current.word,
+          level: current.level || 3,
+          count: current.count || 1,
+          phonetic: current.phonetic || '',
+          stress: current.stress || '',
+          meaning: current.meaning || '',
+          pos: current.pos || '',
+          example: current.example || '',
+          exampleKo: current.exampleKo || '',
+          audioUrl: current.audioUrl || '',
+          date: dateStr,
+          fileName
         });
-      });
+      }
+      current = null;
+    };
 
-      return entries;
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
+
+      // 예: "1. [Lv.3] resilient (빈도: 2)"
+      const headMatch = line.match(/^\d+\.\s*(?:\[Lv\.(\d+)\]\s*)?([A-Za-z][A-Za-z'-]*)(?:\s*\(빈도:\s*(\d+)\))?/i);
+      if (headMatch) {
+        flush();
+        current = {
+          level: headMatch[1] ? parseInt(headMatch[1], 10) : 3,
+          word: headMatch[2],
+          count: headMatch[3] ? parseInt(headMatch[3], 10) : 1,
+          phonetic: '',
+          stress: '',
+          meaning: '',
+          pos: '',
+          example: '',
+          exampleKo: '',
+          audioUrl: ''
+        };
+        continue;
+      }
+
+      if (!current) continue;
+
+      // 하위 필드 파싱
+      if (line.startsWith('발음기호:')) {
+        current.phonetic = line.slice('발음기호:'.length).trim();
+      } else if (line.startsWith('강세:')) {
+        current.stress = line.slice('강세:'.length).trim();
+      } else if (line.startsWith('뜻:')) {
+        current.meaning = line.slice('뜻:'.length).trim();
+      } else if (line.startsWith('용례해석:')) {
+        current.exampleKo = line.slice('용례해석:'.length).trim();
+      } else if (line.startsWith('용례:')) {
+        current.example = line.slice('용례:'.length).trim();
+      } else if (line.startsWith('오디오:')) {
+        current.audioUrl = line.slice('오디오:'.length).trim();
+      }
     }
+    flush();
+    return entries;
+  }
+
+  // 2) 기존 파이프(|) 구분 양식 호환 파싱
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#') || /^=+$/.test(line)) continue;
+    const parts = line.split('|').map(s => s.trim());
+    if (!parts[0]) continue;
+    entries.push({
+      word: parts[0],
+      meaning: parts[1] || '',
+      phonetic: parts[2] || '',
+      pos: parts[3] || '',
+      example: parts[4] || '',
+      exampleKo: parts[5] || '',
+      stress: '',
+      level: 3,
+      count: 1,
+      audioUrl: '',
+      date: dateStr,
+      fileName
+    });
+  }
+  return entries;
+}
 
     function parseExamTxt(rawText, dateKey, fileName) {
       const text = rawText.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
