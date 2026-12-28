@@ -1,0 +1,24 @@
+# 단어추출기
+# 생성날짜: 2026-12-28
+# 생성일시: 2026-12-28 10:22:49
+# 파일명: 2026-12-28-06.txt
+# 단어수: 2
+# 서버URL: https://ybcho.github.io/englibook/
+# 저장폴더: https://ybcho.github.io/englibook/voca/
+============================================================
+
+1. [Lv.3] tom (빈도: 1)
+   발음기호: /tɑm/
+   강세: 1/1음절 (●)
+   뜻: 톰 · [명] A flat gong (without knob) that is struck with a felt-covered hammer. | [명] The male of the domesticated cat.; The male of the turkey.
+   용례: Toms 90p a pound
+   용례해석: 토마토 1파운드에 90펜스
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/tom-us.mp3
+
+2. [Lv.2] sufficient (빈도: 1)
+   발음기호: /səˈfɪʃənt/
+   강세: sə-['fɪʃənt] · ○●
+   뜻: 충분함, 확인하십시오., 필요충분조건 · [형] Equal to the end proposed; adequate to what is needed; enough; Possessing adequate talents or accomplishments; of competent power or ability; qualified; fit.
+   용례: There is not sufficient access to the internet in many small rural villages.
+   용례해석: 많은 소규모 시골 마을에서는 인터넷을 충분히 이용할 수 없습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/sufficient-us.mp3
