@@ -141,6 +141,12 @@
       color: #fff;
       border-color: var(--rose);
     }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
 
     /* Status bar */
     .status-bar {
@@ -349,7 +355,7 @@
 
     /* Table */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
     th {
       text-align: left;
       font-size: 12px;
@@ -410,6 +416,12 @@
       border-radius: 0 6px 6px 0;
     }
     .example-trans { color: var(--emerald); font-size: 12px; margin-top: 2px; }
+    .action-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+    }
     .empty-state { text-align: center; padding: 48px 16px; color: var(--text-muted); font-size: 14px; }
 
     /* Modal */
@@ -427,12 +439,15 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
       overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
     }
     .modal-header {
       display: flex;
@@ -443,7 +458,13 @@
       background: var(--surface-2);
     }
     .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; }
-    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
     .modal-footer {
       display: flex;
       justify-content: flex-end;
@@ -452,19 +473,26 @@
       border-top: 1px solid var(--border);
       background: var(--surface-2);
     }
-    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 12px; font-weight: 700; color: var(--text); }
-    .field input {
-      height: 38px;
-      padding: 0 12px;
+    .field input, .field select, .field textarea {
+      padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-size: 13px;
+      font-family: inherit;
       outline: none;
     }
-    .field input:focus {
+    .field input, .field select { height: 38px; padding: 0 12px; }
+    .field textarea { resize: vertical; min-height: 58px; line-height: 1.4; }
+    .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
@@ -482,6 +510,7 @@
     @media (max-width: 720px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cal-cell { min-height: 68px; padding: 4px; }
+      .field-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -575,9 +604,10 @@
           <table>
             <thead>
               <tr>
-                <th style="width: 24%;">단어 · 레벨 · 빈도</th>
-                <th style="width: 26%;">발음 · 강세</th>
-                <th style="width: 50%;">뜻 · 용례 및 해석</th>
+                <th style="width: 21%;">단어 · 레벨 · 빈도</th>
+                <th style="width: 23%;">발음 · 강세</th>
+                <th style="width: 45%;">뜻 · 용례 및 해석</th>
+                <th style="width: 11%; text-align:center;">관리</th>
               </tr>
             </thead>
             <tbody id="tbody"></tbody>
@@ -586,6 +616,78 @@
             선택한 기간에 표시할 단어가 없습니다.
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 단어 수정 모달 -->
+  <div id="editWordModal" class="modal-backdrop" onclick="if(event.target === this) closeEditModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <h2 id="editModalTitle">✏️ 단어 수정</h2>
+        <button type="button" onclick="closeEditModal()" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="editMsg" class="modal-msg"></div>
+        <input id="editOrigKey" type="hidden" />
+
+        <div class="field-row">
+          <div class="field">
+            <label for="editWordInput">단어</label>
+            <input id="editWordInput" type="text" placeholder="예: resilient" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="editLevelInput">레벨</label>
+              <select id="editLevelInput">
+                <option value="1">Lv.1</option>
+                <option value="2">Lv.2</option>
+                <option value="3">Lv.3</option>
+                <option value="4">Lv.4</option>
+                <option value="5">Lv.5</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="editCountInput">빈도</label>
+              <input id="editCountInput" type="number" min="1" value="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="editPhoneticInput">발음기호</label>
+            <input id="editPhoneticInput" type="text" placeholder="/rɪˈzɪljənt/" />
+          </div>
+          <div class="field">
+            <label for="editStressInput">강세</label>
+            <input id="editStressInput" type="text" placeholder="예: [ˈzɪl]-jənt · ○●○" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editMeaningInput">뜻</label>
+          <textarea id="editMeaningInput" placeholder="단어의 뜻을 입력하세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="editExampleInput">용례</label>
+          <textarea id="editExampleInput" placeholder="영어 예문을 입력하세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="editExampleKoInput">용례 해석</label>
+          <textarea id="editExampleKoInput" placeholder="예문 해석을 입력하세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="editAudioUrlInput">오디오 URL (선택)</label>
+          <input id="editAudioUrlInput" type="text" placeholder="https://..." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="closeEditModal()">취소</button>
+        <button type="button" class="btn-primary" onclick="saveWordEdit()">저장</button>
       </div>
     </div>
   </div>
@@ -875,6 +977,19 @@
         document.getElementById('datePicker').value = latest;
         document.getElementById('monthPicker').value = latest.slice(0, 7);
       }
+    }
+
+    function syncRemoteCache() {
+      try {
+        const { repo, path } = getSettings();
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+        const remoteFiles = state.files.filter(f => f.source === 'remote');
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+          apiUrl,
+          savedAt: Date.now(),
+          files: remoteFiles
+        }));
+      } catch (e) {}
     }
 
     /* ================= 통합 파서 ================= */
@@ -1184,27 +1299,32 @@
     }
 
     /* ================= 리스트 집계 & 렌더링 ================= */
-    function getFilteredAggregatedEntries() {
+    function getTargetFilesForCurrentTab() {
       const dateVal = document.getElementById('datePicker').value || todayStr();
       const monthVal = document.getElementById('monthPicker').value || todayStr().slice(0, 7);
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const levelFilter = document.getElementById('levelFilter').value;
-      const sortBy = document.getElementById('sortSelect').value;
 
-      let targetFiles = state.files;
       if (state.tab === 'daily') {
-        targetFiles = state.files.filter(f => f.dateStr === dateVal);
+        return state.files.filter(f => f.dateStr === dateVal);
       } else if (state.tab === 'weekly') {
         const end = new Date(dateVal + 'T23:59:59');
         const start = new Date(dateVal + 'T00:00:00');
         start.setDate(start.getDate() - 6);
-        targetFiles = state.files.filter(f => {
+        return state.files.filter(f => {
           const d = new Date(f.dateStr + 'T12:00:00');
           return d >= start && d <= end;
         });
       } else if (state.tab === 'monthly') {
-        targetFiles = state.files.filter(f => f.dateStr.startsWith(monthVal));
+        return state.files.filter(f => f.dateStr.startsWith(monthVal));
       }
+      return state.files;
+    }
+
+    function getFilteredAggregatedEntries() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const levelFilter = document.getElementById('levelFilter').value;
+      const sortBy = document.getElementById('sortSelect').value;
+
+      const targetFiles = getTargetFilesForCurrentTab();
 
       const map = new Map();
       for (const file of targetFiles) {
@@ -1281,6 +1401,7 @@
                ${item.exampleKo ? `<div class="example-trans">${escapeHtml(item.exampleKo)}</div>` : ''}
              </div>`
           : '<span style="color:var(--text-muted); font-size:12px;">용례 없음</span>';
+        const wordKey = escapeAttr(item.word.toLowerCase());
 
         return `
           <tr>
@@ -1304,9 +1425,114 @@
               <div class="meaning-text">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>
               ${exampleHtml}
             </td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-sm" onclick="openEditModal('${wordKey}')" title="단어 수정">✏️ 수정</button>
+                <button type="button" class="btn-sm btn-danger" onclick="deleteWord('${wordKey}')" title="단어 삭제">🗑️ 삭제</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join('');
+    }
+
+    /* ================= 단어 수정 / 삭제 ================= */
+    function openEditModal(wordKey) {
+      const { list } = getFilteredAggregatedEntries();
+      const item = list.find(x => x.word.toLowerCase() === wordKey);
+      if (!item) return;
+
+      showMsg('editMsg', '', '');
+      document.getElementById('editOrigKey').value = wordKey;
+      document.getElementById('editWordInput').value = item.word || '';
+      document.getElementById('editLevelInput').value = String(item.level || 3);
+      document.getElementById('editCountInput').value = String(item.count || 1);
+      document.getElementById('editPhoneticInput').value = item.phonetic || '';
+      document.getElementById('editStressInput').value = item.stress || '';
+      document.getElementById('editMeaningInput').value = item.meaning || '';
+      document.getElementById('editExampleInput').value = item.example || '';
+      document.getElementById('editExampleKoInput').value = item.exampleKo || '';
+      document.getElementById('editAudioUrlInput').value = item.audioUrl || '';
+
+      document.getElementById('editWordModal').classList.add('open');
+      setTimeout(() => document.getElementById('editWordInput').focus(), 50);
+    }
+
+    function closeEditModal() {
+      document.getElementById('editWordModal').classList.remove('open');
+    }
+
+    function saveWordEdit() {
+      const origKey = document.getElementById('editOrigKey').value;
+      const newWord = document.getElementById('editWordInput').value.trim();
+      const newLevel = Math.min(5, Math.max(1, parseInt(document.getElementById('editLevelInput').value, 10) || 3));
+      const newCount = Math.max(1, parseInt(document.getElementById('editCountInput').value, 10) || 1);
+      const newPhonetic = document.getElementById('editPhoneticInput').value.trim();
+      const newStress = document.getElementById('editStressInput').value.trim();
+      const newMeaning = document.getElementById('editMeaningInput').value.trim();
+      const newExample = document.getElementById('editExampleInput').value.trim();
+      const newExampleKo = document.getElementById('editExampleKoInput').value.trim();
+      const newAudioUrl = document.getElementById('editAudioUrlInput').value.trim();
+
+      if (!newWord) {
+        showMsg('editMsg', 'err', '단어를 입력해주세요.');
+        return;
+      }
+
+      const targetFiles = getTargetFilesForCurrentTab();
+      let updatedCount = 0;
+
+      for (const file of targetFiles) {
+        for (const entry of file.entries) {
+          if (entry.word.toLowerCase() === origKey) {
+            entry.word = newWord;
+            entry.level = newLevel;
+            if (updatedCount === 0) {
+              entry.count = newCount;
+            }
+            entry.phonetic = newPhonetic;
+            entry.stress = newStress;
+            entry.meaning = newMeaning;
+            entry.example = newExample;
+            entry.exampleKo = newExampleKo;
+            entry.audioUrl = newAudioUrl;
+            updatedCount++;
+          }
+        }
+      }
+
+      if (updatedCount > 0) {
+        syncRemoteCache();
+        closeEditModal();
+        setStatus('ok', `'${newWord}' 단어 정보를 수정했습니다.`);
+        render();
+      } else {
+        showMsg('editMsg', 'err', '수정할 단어를 찾지 못했습니다.');
+      }
+    }
+
+    function deleteWord(wordKey) {
+      const targetFiles = getTargetFilesForCurrentTab();
+      let displayWord = wordKey;
+      for (const file of targetFiles) {
+        const found = file.entries.find(e => e.word.toLowerCase() === wordKey);
+        if (found) { displayWord = found.word; break; }
+      }
+
+      if (!confirm(`'${displayWord}' 단어를 삭제하시겠습니까?`)) return;
+
+      let removed = 0;
+      for (const file of targetFiles) {
+        const before = file.entries.length;
+        file.entries = file.entries.filter(e => e.word.toLowerCase() !== wordKey);
+        removed += (before - file.entries.length);
+      }
+
+      if (removed > 0) {
+        syncRemoteCache();
+        setStatus('ok', `'${displayWord}' 단어를 삭제했습니다.`);
+        render();
+      }
     }
 
     function updateTopStats() {
