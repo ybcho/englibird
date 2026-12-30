@@ -1,0 +1,8 @@
+name = "englibook-auth-worker"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "englibook-users-db"
+database_id = "여기에_D1_생성_후_발급된_ID_입력"
