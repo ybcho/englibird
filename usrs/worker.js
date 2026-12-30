@@ -62,7 +62,7 @@ export default {
           }),
         });
         const tokenData = await tokenRes.json();
-        if (!tokenData.access_token) return json({ error: '카카오 토큰 발급 실패' }, 401);
+        if (!tokenData.access_token) return json({ error: '카카오 토큰 발급 실패', detail: tokenData }, 401);
 
         const meRes = await fetch('https://kapi.kakao.com/v2/user/me', {
           headers: { Authorization: `Bearer ${tokenData.access_token}` },
