@@ -70,7 +70,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">단어추출기</h1>
-          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·뜻·용례 → voca 자동 저장</p>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 영영·영한사전 연동 → voca 자동 저장</p>
         </div>
       </div>
 
@@ -86,8 +86,8 @@
           <span>단어장 보기</span>
         </a>
         <button id="openSettingsBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap" title="GitHub 저장 설정">
-  <span>설정</span>
-</button>
+          <span>설정</span>
+        </button>
         <span id="statusPill" class="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[10px] font-mono text-slate-300">대기</span>
       </div>
     </div>
@@ -263,7 +263,7 @@
 
           <div class="flex flex-wrap items-center gap-1.5">
             <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600/25 hover:bg-fuchsia-600/40 text-fuchsia-200 border border-fuchsia-500/40 text-[11px] sm:text-xs font-semibold transition">
-              사전 재조회
+              사전 재조회 (영영·영한)
             </button>
             <button id="copyWordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">복사</button>
           </div>
@@ -272,7 +272,7 @@
         <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-fuchsia-500/30 rounded-xl px-3 py-2">
           <div class="flex items-center gap-2 text-[11px] text-fuchsia-300">
             <div class="w-3.5 h-3.5 border-2 border-fuchsia-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
-            <span id="dictProgressText" class="truncate">단어·발음기호·뜻·용례 사전 연동 및 철자 검수 중...</span>
+            <span id="dictProgressText" class="truncate">영영·영한사전 연동 및 철자 검수 중...</span>
             <span id="dictProgressCount" class="ml-auto font-mono text-slate-300 shrink-0">0/0</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -332,7 +332,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 border-t border-slate-800">
           <form id="addWordForm" class="flex items-center gap-2">
-            <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (단어·발음기호·뜻·용례 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
+            <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (영영·영한사전 동시 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
             <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition">검색·추가</button>
           </form>
           <div class="flex items-center gap-2">
@@ -351,7 +351,7 @@
                 <th class="py-2.5 px-3 whitespace-nowrap">발음기호 · 강세</th>
                 <th class="py-2.5 px-2.5 text-center whitespace-nowrap">난이도</th>
                 <th class="py-2.5 px-2.5 text-center whitespace-nowrap">빈도</th>
-                <th class="py-2.5 px-3.5 whitespace-nowrap min-w-[220px]">뜻 (한글 · 영영)</th>
+                <th class="py-2.5 px-3.5 whitespace-nowrap min-w-[240px]">뜻 (한글 · 영영)</th>
                 <th class="py-2.5 px-3.5 whitespace-nowrap min-w-[280px]">용례 (예문 · 해석)</th>
                 <th class="py-2.5 px-2.5 text-center whitespace-nowrap">관리</th>
               </tr>
@@ -360,7 +360,7 @@
               <tr>
                 <td colspan="7" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
                   이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하거나<br />
-                  위 검색창에 영어 단어를 입력하면 <strong class="text-cyan-300">단어 · 발음기호 · 뜻 · 용례</strong>가 자동 연동되고<br />
+                  위 검색창에 영어 단어를 입력하면 <strong class="text-cyan-300">영영사전 + 영한사전</strong>이 동시 연동되고<br />
                   <strong class="text-emerald-300">https://ybcho.github.io/englibook/voca</strong> 폴더에 자동 저장됩니다.
                 </td>
               </tr>
@@ -433,69 +433,70 @@
   </div>
 
   <!-- ybcho GitHub 설정 잠금 암호 확인 모달 -->
-<div id="settingsAuthModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm p-5 flex flex-col gap-3 shadow-2xl">
-    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-      <h3 class="text-sm font-bold text-white">설정 접근 인증 (ybcho)</h3>
-      <button id="closeSettingsAuthBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
-    </div>
-    <p id="settingsAuthDesc" class="text-xs text-slate-400 leading-relaxed">
-      설정 화면을 열려면 <strong class="text-cyan-300">ybcho GitHub 로그인 암호</strong>(또는 설정 잠금 암호)를 입력해 주세요.
-    </p>
-    <form id="settingsAuthForm" class="flex flex-col gap-2.5 text-xs">
-      <input id="settingsAuthPassword" type="password" autocomplete="current-password" placeholder="암호 입력" required class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
-      <p id="settingsAuthError" class="hidden text-[11px] text-rose-400"></p>
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="cancelSettingsAuthBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">취소</button>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">확인</button>
+  <div id="settingsAuthModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-sm font-bold text-white">설정 접근 인증 (ybcho)</h3>
+        <button id="closeSettingsAuthBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
       </div>
-    </form>
-  </div>
-</div>
-
-<!-- GitHub voca 자동 저장 설정 모달 -->
-<div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md p-5 flex flex-col gap-3 shadow-2xl">
-    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-      <h3 class="text-sm font-bold text-white">GitHub voca 자동 저장 설정</h3>
-      <button id="closeSettingsBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
-    </div>
-    <form id="settingsForm" class="flex flex-col gap-2.5 text-xs">
-      <div class="grid grid-cols-2 gap-2">
-        <label class="flex flex-col gap-1">
-          <span class="text-slate-400">Owner (아이디)</span>
-          <input id="cfgOwnerInput" type="text" placeholder="ybcho" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-500" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-slate-400">Branch</span>
-          <input id="cfgBranchInput" type="text" placeholder="main" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-500" />
-        </label>
-      </div>
-      <label class="flex flex-col gap-1">
-        <span class="text-slate-400">Repository (저장소 이름)</span>
-        <input id="cfgRepoInput" type="text" placeholder="englibook" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-500" />
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="text-slate-400">GitHub Token (gh_token / Contents Read &amp; Write)</span>
-        <input id="cfgTokenInput" type="password" autocomplete="off" placeholder="github_pat_... 또는 ghp_..." class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-mono focus:outline-none focus:border-cyan-500" />
-      </label>
-      <label class="flex flex-col gap-1 pt-1 border-t border-slate-800">
-        <span class="text-slate-400">설정 접근 암호 변경 (비워두면 기존 유지)</span>
-        <input id="cfgNewPassInput" type="password" autocomplete="new-password" placeholder="새 암호 입력 (ybcho용)" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
-      </label>
-      <p class="text-[11px] text-slate-400 leading-snug">
-        ※ 입력값은 이 브라우저의 <code class="text-cyan-300">localStorage</code>에만 저장되며, 공개 저장소 코드에 직접 커밋되지 않습니다.
+      <p id="settingsAuthDesc" class="text-xs text-slate-400 leading-relaxed">
+        설정 화면을 열려면 <strong class="text-cyan-300">ybcho GitHub 로그인 암호</strong>(또는 설정 잠금 암호)를 입력해 주세요.
       </p>
-      <div class="flex items-center justify-between gap-2 pt-2">
-        <button type="button" id="clearTokenBtn" class="px-3 py-2 rounded-lg bg-rose-900/40 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 font-medium">토큰 삭제</button>
-        <div class="flex gap-2">
-          <button type="button" id="cancelSettingsBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">취소</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">저장</button>
+      <form id="settingsAuthForm" class="flex flex-col gap-2.5 text-xs">
+        <input id="settingsAuthPassword" type="password" autocomplete="current-password" placeholder="암호 입력" required class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+        <p id="settingsAuthError" class="hidden text-[11px] text-rose-400"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="cancelSettingsAuthBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">확인</button>
         </div>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
-</div>
+
+  <!-- GitHub voca 자동 저장 설정 모달 -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-sm font-bold text-white">GitHub voca 자동 저장 설정</h3>
+        <button id="closeSettingsBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
+      </div>
+      <form id="settingsForm" class="flex flex-col gap-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex flex-col gap-1">
+            <span class="text-slate-400">Owner (아이디)</span>
+            <input id="cfgOwnerInput" type="text" placeholder="ybcho" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-500" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-slate-400">Branch</span>
+            <input id="cfgBranchInput" type="text" placeholder="main" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-500" />
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="text-slate-400">Repository (저장소 이름)</span>
+          <input id="cfgRepoInput" type="text" placeholder="englibook" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-500" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-slate-400">GitHub Token (gh_token / Contents Read &amp; Write)</span>
+          <input id="cfgTokenInput" type="password" autocomplete="off" placeholder="github_pat_... 또는 ghp_..." class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-mono focus:outline-none focus:border-cyan-500" />
+        </label>
+        <label class="flex flex-col gap-1 pt-1 border-t border-slate-800">
+          <span class="text-slate-400">설정 접근 암호 변경 (비워두면 기존 유지)</span>
+          <input id="cfgNewPassInput" type="password" autocomplete="new-password" placeholder="새 암호 입력 (ybcho용)" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+        </label>
+        <p class="text-[11px] text-slate-400 leading-snug">
+          ※ 입력값은 이 브라우저의 <code class="text-cyan-300">localStorage</code>에만 저장되며, 공개 저장소 코드에 직접 커밋되지 않습니다.
+        </p>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="clearTokenBtn" class="px-3 py-2 rounded-lg bg-rose-900/40 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 font-medium">토큰 삭제</button>
+          <div class="flex gap-2">
+            <button type="button" id="cancelSettingsBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">취소</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">저장</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 토스트 알림 -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 max-w-[90vw] px-4 py-2.5 rounded-xl bg-slate-800/95 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60] text-center"></div>
 
@@ -506,156 +507,152 @@
     const DB_VERSION = 1;
     const LS_NAMES_KEY = 'englibook_voca_saved_names';
 
-    // GitHub Pages 원격 저장 설정 (ybcho/englibook/voca)
-    // ※ 정적 호스팅(GitHub Pages)은 서버 디스크 직접 쓰기가 불가능하므로 GitHub Contents API로 커밋합니다.
-    // ※ token은 아래 상수에 직접 넣거나 브라우저 콘솔에서 localStorage.setItem('englibook_gh_token', 'ghp_...')로 지정할 수 있습니다.
-   const LS_GH_OWNER_KEY = 'englibook_gh_owner';
-const LS_GH_REPO_KEY = 'englibook_gh_repo';
-const LS_GH_BRANCH_KEY = 'englibook_gh_branch';
-const LS_GH_TOKEN_KEY = 'englibook_gh_token';
-const LS_SETTINGS_HASH_KEY = 'englibook_settings_pw_hash';
+    const LS_GH_OWNER_KEY = 'englibook_gh_owner';
+    const LS_GH_REPO_KEY = 'englibook_gh_repo';
+    const LS_GH_BRANCH_KEY = 'englibook_gh_branch';
+    const LS_GH_TOKEN_KEY = 'englibook_gh_token';
+    const LS_SETTINGS_HASH_KEY = 'englibook_settings_pw_hash';
 
-const GH_CONFIG = {
-  owner: localStorage.getItem(LS_GH_OWNER_KEY) || 'ybcho',
-  repo: localStorage.getItem(LS_GH_REPO_KEY) || 'englibook',
-  branch: localStorage.getItem(LS_GH_BRANCH_KEY) || 'main',
-  token: localStorage.getItem(LS_GH_TOKEN_KEY) || ''
-};
+    const GH_CONFIG = {
+      owner: localStorage.getItem(LS_GH_OWNER_KEY) || 'ybcho',
+      repo: localStorage.getItem(LS_GH_REPO_KEY) || 'englibook',
+      branch: localStorage.getItem(LS_GH_BRANCH_KEY) || 'main',
+      token: localStorage.getItem(LS_GH_TOKEN_KEY) || ''
+    };
 
-function getGitHubToken() {
-  if (GH_CONFIG.token && GH_CONFIG.token.trim()) return GH_CONFIG.token.trim();
-  try {
-    return (localStorage.getItem(LS_GH_TOKEN_KEY) || '').trim();
-  } catch { return ''; }
-}
+    function getGitHubToken() {
+      if (GH_CONFIG.token && GH_CONFIG.token.trim()) return GH_CONFIG.token.trim();
+      try {
+        return (localStorage.getItem(LS_GH_TOKEN_KEY) || '').trim();
+      } catch { return ''; }
+    }
 
-async function sha256Hex(str) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-}
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
-// 설정 모달 요소
-const openSettingsBtn = document.getElementById('openSettingsBtn');
-const settingsAuthModal = document.getElementById('settingsAuthModal');
-const closeSettingsAuthBtn = document.getElementById('closeSettingsAuthBtn');
-const cancelSettingsAuthBtn = document.getElementById('cancelSettingsAuthBtn');
-const settingsAuthForm = document.getElementById('settingsAuthForm');
-const settingsAuthDesc = document.getElementById('settingsAuthDesc');
-const settingsAuthPassword = document.getElementById('settingsAuthPassword');
-const settingsAuthError = document.getElementById('settingsAuthError');
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const settingsAuthModal = document.getElementById('settingsAuthModal');
+    const closeSettingsAuthBtn = document.getElementById('closeSettingsAuthBtn');
+    const cancelSettingsAuthBtn = document.getElementById('cancelSettingsAuthBtn');
+    const settingsAuthForm = document.getElementById('settingsAuthForm');
+    const settingsAuthDesc = document.getElementById('settingsAuthDesc');
+    const settingsAuthPassword = document.getElementById('settingsAuthPassword');
+    const settingsAuthError = document.getElementById('settingsAuthError');
 
-const settingsModal = document.getElementById('settingsModal');
-const closeSettingsBtn = document.getElementById('closeSettingsBtn');
-const cancelSettingsBtn = document.getElementById('cancelSettingsBtn');
-const settingsForm = document.getElementById('settingsForm');
-const cfgOwnerInput = document.getElementById('cfgOwnerInput');
-const cfgRepoInput = document.getElementById('cfgRepoInput');
-const cfgBranchInput = document.getElementById('cfgBranchInput');
-const cfgTokenInput = document.getElementById('cfgTokenInput');
-const cfgNewPassInput = document.getElementById('cfgNewPassInput');
-const clearTokenBtn = document.getElementById('clearTokenBtn');
+    const settingsModal = document.getElementById('settingsModal');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const cancelSettingsBtn = document.getElementById('cancelSettingsBtn');
+    const settingsForm = document.getElementById('settingsForm');
+    const cfgOwnerInput = document.getElementById('cfgOwnerInput');
+    const cfgRepoInput = document.getElementById('cfgRepoInput');
+    const cfgBranchInput = document.getElementById('cfgBranchInput');
+    const cfgTokenInput = document.getElementById('cfgTokenInput');
+    const cfgNewPassInput = document.getElementById('cfgNewPassInput');
+    const clearTokenBtn = document.getElementById('clearTokenBtn');
 
-function openSettingsEditor() {
-  cfgOwnerInput.value = GH_CONFIG.owner || 'ybcho';
-  cfgRepoInput.value = GH_CONFIG.repo || 'englibook';
-  cfgBranchInput.value = GH_CONFIG.branch || 'main';
-  cfgTokenInput.value = getGitHubToken();
-  cfgNewPassInput.value = '';
-  settingsModal.classList.remove('hidden');
-}
+    function openSettingsEditor() {
+      cfgOwnerInput.value = GH_CONFIG.owner || 'ybcho';
+      cfgRepoInput.value = GH_CONFIG.repo || 'englibook';
+      cfgBranchInput.value = GH_CONFIG.branch || 'main';
+      cfgTokenInput.value = getGitHubToken();
+      cfgNewPassInput.value = '';
+      settingsModal.classList.remove('hidden');
+    }
 
-function closeSettingsAuth() {
-  settingsAuthPassword.value = '';
-  settingsAuthError.classList.add('hidden');
-  settingsAuthModal.classList.add('hidden');
-}
+    function closeSettingsAuth() {
+      settingsAuthPassword.value = '';
+      settingsAuthError.classList.add('hidden');
+      settingsAuthModal.classList.add('hidden');
+    }
 
-function closeSettings() {
-  settingsModal.classList.add('hidden');
-}
+    function closeSettings() {
+      settingsModal.classList.add('hidden');
+    }
 
-openSettingsBtn?.addEventListener('click', () => {
-  const savedHash = localStorage.getItem(LS_SETTINGS_HASH_KEY);
-  settingsAuthPassword.value = '';
-  settingsAuthError.classList.add('hidden');
-  settingsAuthDesc.innerHTML = savedHash
-    ? '설정 화면을 열려면 <strong class="text-cyan-300">ybcho GitHub 로그인 암호</strong>를 입력해 주세요.'
-    : '최초 설정입니다. 사용할 <strong class="text-cyan-300">ybcho 설정 잠금 암호</strong>를 입력해 주세요.';
-  settingsAuthModal.classList.remove('hidden');
-  setTimeout(() => settingsAuthPassword.focus(), 50);
-});
+    openSettingsBtn?.addEventListener('click', () => {
+      const savedHash = localStorage.getItem(LS_SETTINGS_HASH_KEY);
+      settingsAuthPassword.value = '';
+      settingsAuthError.classList.add('hidden');
+      settingsAuthDesc.innerHTML = savedHash
+        ? '설정 화면을 열려면 <strong class="text-cyan-300">ybcho GitHub 로그인 암호</strong>를 입력해 주세요.'
+        : '최초 설정입니다. 사용할 <strong class="text-cyan-300">ybcho 설정 잠금 암호</strong>를 입력해 주세요.';
+      settingsAuthModal.classList.remove('hidden');
+      setTimeout(() => settingsAuthPassword.focus(), 50);
+    });
 
-closeSettingsAuthBtn?.addEventListener('click', closeSettingsAuth);
-cancelSettingsAuthBtn?.addEventListener('click', closeSettingsAuth);
+    closeSettingsAuthBtn?.addEventListener('click', closeSettingsAuth);
+    cancelSettingsAuthBtn?.addEventListener('click', closeSettingsAuth);
 
-settingsAuthForm?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const pw = settingsAuthPassword.value;
-  if (!pw) return;
-  const inputHash = await sha256Hex(`ybcho:${pw}`);
-  const savedHash = localStorage.getItem(LS_SETTINGS_HASH_KEY);
+    settingsAuthForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = settingsAuthPassword.value;
+      if (!pw) return;
+      const inputHash = await sha256Hex(`ybcho:${pw}`);
+      const savedHash = localStorage.getItem(LS_SETTINGS_HASH_KEY);
 
-  if (!savedHash) {
-    localStorage.setItem(LS_SETTINGS_HASH_KEY, inputHash);
-    closeSettingsAuth();
-    openSettingsEditor();
-    showToast('설정 잠금 암호가 등록되었습니다.');
-    return;
-  }
+      if (!savedHash) {
+        localStorage.setItem(LS_SETTINGS_HASH_KEY, inputHash);
+        closeSettingsAuth();
+        openSettingsEditor();
+        showToast('설정 잠금 암호가 등록되었습니다.');
+        return;
+      }
 
-  if (inputHash === savedHash) {
-    closeSettingsAuth();
-    openSettingsEditor();
-  } else {
-    settingsAuthError.textContent = '암호가 일치하지 않습니다.';
-    settingsAuthError.classList.remove('hidden');
-    settingsAuthPassword.select();
-  }
-});
+      if (inputHash === savedHash) {
+        closeSettingsAuth();
+        openSettingsEditor();
+      } else {
+        settingsAuthError.textContent = '암호가 일치하지 않습니다.';
+        settingsAuthError.classList.remove('hidden');
+        settingsAuthPassword.select();
+      }
+    });
 
-closeSettingsBtn?.addEventListener('click', closeSettings);
-cancelSettingsBtn?.addEventListener('click', closeSettings);
+    closeSettingsBtn?.addEventListener('click', closeSettings);
+    cancelSettingsBtn?.addEventListener('click', closeSettings);
 
-settingsForm?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const owner = cfgOwnerInput.value.trim() || 'ybcho';
-  const repo = cfgRepoInput.value.trim() || 'englibook';
-  const branch = cfgBranchInput.value.trim() || 'main';
-  const token = cfgTokenInput.value.trim();
+    settingsForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const owner = cfgOwnerInput.value.trim() || 'ybcho';
+      const repo = cfgRepoInput.value.trim() || 'englibook';
+      const branch = cfgBranchInput.value.trim() || 'main';
+      const token = cfgTokenInput.value.trim();
 
-  GH_CONFIG.owner = owner;
-  GH_CONFIG.repo = repo;
-  GH_CONFIG.branch = branch;
-  GH_CONFIG.token = token;
+      GH_CONFIG.owner = owner;
+      GH_CONFIG.repo = repo;
+      GH_CONFIG.branch = branch;
+      GH_CONFIG.token = token;
 
-  localStorage.setItem(LS_GH_OWNER_KEY, owner);
-  localStorage.setItem(LS_GH_REPO_KEY, repo);
-  localStorage.setItem(LS_GH_BRANCH_KEY, branch);
-  localStorage.setItem(LS_GH_TOKEN_KEY, token);
+      localStorage.setItem(LS_GH_OWNER_KEY, owner);
+      localStorage.setItem(LS_GH_REPO_KEY, repo);
+      localStorage.setItem(LS_GH_BRANCH_KEY, branch);
+      localStorage.setItem(LS_GH_TOKEN_KEY, token);
 
-  const newPw = cfgNewPassInput.value;
-  if (newPw) {
-    const newHash = await sha256Hex(`ybcho:${newPw}`);
-    localStorage.setItem(LS_SETTINGS_HASH_KEY, newHash);
-  }
+      const newPw = cfgNewPassInput.value;
+      if (newPw) {
+        const newHash = await sha256Hex(`ybcho:${newPw}`);
+        localStorage.setItem(LS_SETTINGS_HASH_KEY, newHash);
+      }
 
-  closeSettings();
-  if (token) {
-    setAutoSaveBadge('bg-emerald-400', 'voca 자동 저장 준비됨');
-    showToast('GitHub 설정 및 토큰이 브라우저에 저장되었습니다.');
-  } else {
-    setAutoSaveBadge('bg-amber-400', '토큰 필요 (voca.html 연동됨)');
-    showToast('설정이 저장되었습니다. (토큰 미입력)');
-  }
-});
+      closeSettings();
+      if (token) {
+        setAutoSaveBadge('bg-emerald-400', 'voca 자동 저장 준비됨');
+        showToast('GitHub 설정 및 토큰이 브라우저에 저장되었습니다.');
+      } else {
+        setAutoSaveBadge('bg-amber-400', '토큰 필요 (voca.html 연동됨)');
+        showToast('설정이 저장되었습니다. (토큰 미입력)');
+      }
+    });
 
-clearTokenBtn?.addEventListener('click', () => {
-  GH_CONFIG.token = '';
-  localStorage.removeItem(LS_GH_TOKEN_KEY);
-  cfgTokenInput.value = '';
-  setAutoSaveBadge('bg-amber-400', '토큰 필요 (voca.html 연동됨)');
-  showToast('저장된 GitHub 토큰을 삭제했습니다.');
-});
+    clearTokenBtn?.addEventListener('click', () => {
+      GH_CONFIG.token = '';
+      localStorage.removeItem(LS_GH_TOKEN_KEY);
+      cfgTokenInput.value = '';
+      setAutoSaveBadge('bg-amber-400', '토큰 필요 (voca.html 연동됨)');
+      showToast('저장된 GitHub 토큰을 삭제했습니다.');
+    });
 
     const FUNCTION_WORDS = new Set([
       'a','an','the',
@@ -866,13 +863,6 @@ clearTokenBtn?.addEventListener('click', () => {
       if (!u) return '';
       if (u.startsWith('//')) u = 'https:' + u;
       return /^https?:\/\//i.test(u) ? u : '';
-    }
-
-    function getGitHubToken() {
-      if (GH_CONFIG.token && GH_CONFIG.token.trim()) return GH_CONFIG.token.trim();
-      try {
-        return (localStorage.getItem('englibook_gh_token') || '').trim();
-      } catch { return ''; }
     }
 
     /* IndexedDB (voca.html 연동용) */
@@ -2144,7 +2134,7 @@ clearTokenBtn?.addEventListener('click', () => {
 
         extractEnglishWords(rawText, { useOcrConfidence: true });
         switchTab('vocab');
-        showToast('추출 완료! 발음기호·뜻·용례 연동 후 voca 폴더에 자동 저장됩니다.');
+        showToast('추출 완료! 영영·영한사전 연동 후 voca 폴더에 자동 저장됩니다.');
         runAutoDictionaryLookup({ autoSave: true });
       } catch (err) {
         console.error(err);
@@ -2266,7 +2256,7 @@ clearTokenBtn?.addEventListener('click', () => {
       renderTable();
     }
 
-    /* 사전 자동 연동 */
+    /* 영영 + 영한 사전 자동 연동 */
     function decodeHtmlEntities(str) {
       const txt = document.createElement('textarea');
       txt.innerHTML = str;
@@ -2372,11 +2362,54 @@ clearTokenBtn?.addEventListener('click', () => {
       return { ok: true, exactMatch: true, freq: Number.isFinite(freq) ? freq : null, ipa, arpabet, defs };
     }
 
-    async function fetchKoreanGloss(text, isSentence = false) {
+    /* 영한사전 조회 1: Google Translate gtx (단어 뜻·품사별 유의어 + 문장 해석) */
+    async function fetchGoogleEngKor(text, isSentence = false) {
       const clean = (text || '').trim();
       if (!clean) return '';
-      const cacheKey = `${isSentence ? 'S:' : 'W:'}${clean.toLowerCase()}`;
-      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+      const dtParam = isSentence ? 'dt=t' : 'dt=t&dt=bd';
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&${dtParam}&q=${encodeURIComponent(clean.slice(0, 300))}`;
+      try {
+        const res = await fetchWithTimeout(url, 6000);
+        if (!res.ok) return '';
+        const data = await res.json();
+        const isCleanKor = (s) => s && /[가-힣]/.test(s) && s.toLowerCase() !== clean.toLowerCase();
+
+        if (isSentence) {
+          const translated = Array.isArray(data?.[0])
+            ? data[0].map(seg => seg?.[0] || '').join('').trim()
+            : '';
+          return isCleanKor(translated) ? translated : '';
+        }
+
+        const results = [];
+        // 1) 품사별 영한사전 뜻 (dt=bd)
+        if (Array.isArray(data?.[1])) {
+          for (const posBlock of data[1].slice(0, 2)) {
+            const posKo = POS_KO[posBlock?.[0]] || posBlock?.[0] || '';
+            const terms = Array.isArray(posBlock?.[1])
+              ? posBlock[1].filter(t => isCleanKor(t)).slice(0, 3)
+              : [];
+            if (terms.length > 0) {
+              results.push(`${posKo ? `[${posKo}] ` : ''}${terms.join(', ')}`);
+            }
+          }
+        }
+        if (results.length > 0) return results.join(' / ');
+
+        // 2) 단일 대표 번역 (dt=t)
+        const mainTrans = Array.isArray(data?.[0])
+          ? data[0].map(seg => seg?.[0] || '').join('').trim()
+          : '';
+        return isCleanKor(mainTrans) ? mainTrans : '';
+      } catch {
+        return '';
+      }
+    }
+
+    /* 영한사전 조회 2: MyMemory (보조 폴백) */
+    async function fetchMyMemoryKor(text, isSentence = false) {
+      const clean = (text || '').trim();
+      if (!clean) return '';
       try {
         const res = await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0, 240))}&langpair=en|ko`, 6500);
         if (!res.ok) return '';
@@ -2384,9 +2417,7 @@ clearTokenBtn?.addEventListener('click', () => {
         const rawMain = decodeHtmlEntities((data?.responseData?.translatedText || '').trim());
         const isCleanKor = (s) => s && !/MYMEMORY WARNING/i.test(s) && /[가-힣]/.test(s) && s.toLowerCase() !== clean.toLowerCase();
         if (isSentence) {
-          const out = isCleanKor(rawMain) ? rawMain : '';
-          translationCache.set(cacheKey, out);
-          return out;
+          return isCleanKor(rawMain) ? rawMain : '';
         }
         const glosses = [];
         if (isCleanKor(rawMain) && rawMain.length <= 45) glosses.push(rawMain);
@@ -2398,10 +2429,23 @@ clearTokenBtn?.addEventListener('click', () => {
             if (glosses.length >= 3) break;
           }
         }
-        const out = glosses.join(', ');
-        translationCache.set(cacheKey, out);
-        return out;
+        return glosses.join(', ');
       } catch { return ''; }
+    }
+
+    /* 영한사전 통합 호출 */
+    async function fetchKoreanGloss(text, isSentence = false) {
+      const clean = (text || '').trim();
+      if (!clean) return '';
+      const cacheKey = `${isSentence ? 'S:' : 'W:'}${clean.toLowerCase()}`;
+      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+
+      let out = await fetchGoogleEngKor(clean, isSentence);
+      if (!out) {
+        out = await fetchMyMemoryKor(clean, isSentence);
+      }
+      translationCache.set(cacheKey, out);
+      return out;
     }
 
     async function lookupWordFull(word) {
@@ -2451,6 +2495,7 @@ clearTokenBtn?.addEventListener('click', () => {
         }
       }
 
+      // 영영사전 + 영한사전 동시 조회
       const [korMeaning, exampleKo] = valid
         ? await Promise.all([
             fetchKoreanGloss(lower, false),
@@ -2491,7 +2536,7 @@ clearTokenBtn?.addEventListener('click', () => {
       els.dictProgressWrap.classList.remove('hidden');
       els.dictProgressBar.style.width = '0%';
       els.dictProgressCount.textContent = `0/${targets.length}`;
-      setStatus('사전 조회 중');
+      setStatus('영영·영한 조회 중');
 
       const removeTypos = els.removeTyposChk.checked;
       let done = 0, removedHere = 0, cursor = 0;
@@ -2500,7 +2545,7 @@ clearTokenBtn?.addEventListener('click', () => {
         while (cursor < targets.length) {
           if (runId !== lookupRunId) return;
           const item = targets[cursor++];
-          els.dictProgressText.textContent = `'${item.word}' 발음기호·뜻·용례 연동 중...`;
+          els.dictProgressText.textContent = `'${item.word}' 영영·영한사전 조회 중...`;
           const info = await lookupWordFull(item.word);
           if (runId !== lookupRunId) return;
 
@@ -2542,7 +2587,7 @@ clearTokenBtn?.addEventListener('click', () => {
       if (autoSave && vocabList.length > 0) {
         await autoSaveToVoca();
       } else {
-        showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '단어·발음기호·뜻·용례 연동 완료!');
+        showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '영영·영한사전 연동 완료!');
       }
     }
 
@@ -2657,7 +2702,7 @@ clearTokenBtn?.addEventListener('click', () => {
         } else if (item.status === 'failed') {
           meaningHtml = `<span class="text-amber-300/80 text-xs">${escapeHtml(item.meaning || '조회 실패')}</span>`;
         } else {
-          meaningHtml = `<div class="text-slate-100 select-text max-w-[340px] whitespace-normal leading-snug">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>`;
+          meaningHtml = `<div class="text-slate-100 select-text max-w-[360px] whitespace-normal leading-snug">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>`;
         }
 
         const phoneticHtml = isLoading
@@ -2926,7 +2971,6 @@ clearTokenBtn?.addEventListener('click', () => {
       const content = buildVocabTxtContent(list, filename, dateStr, createdAt);
       recordSavedNameFallback(filename);
 
-      // 1) 브라우저 IndexedDB 저장 (voca.html 즉시 열람용)
       await idbPut('files', {
         name: filename,
         content,
@@ -2937,7 +2981,6 @@ clearTokenBtn?.addEventListener('click', () => {
         source: 'remote'
       });
 
-      // 2) https://ybcho.github.io/englibook/voca/ 원격 커밋 (GitHub Contents API)
       const token = getGitHubToken();
       if (!token) {
         setAutoSaveBadge('bg-amber-400', '토큰 필요 (voca.html 연동됨)');
@@ -2971,6 +3014,5 @@ clearTokenBtn?.addEventListener('click', () => {
       } catch { showToast('클립보드 복사에 실패했습니다.'); }
     });
   </script>
-  
 </body>
 </html>
