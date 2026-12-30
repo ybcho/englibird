@@ -330,12 +330,13 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
+    /* Files strip (개별 파일 선택 가능) */
     .files-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
       font-size: 12px;
@@ -348,9 +349,28 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 11px;
       color: var(--text);
+      font-size: 12px;
       font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .file-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .file-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .file-chip.active:hover {
+      background: var(--primary);
+      color: #fff;
+      filter: brightness(0.95);
     }
 
     /* Table */
@@ -580,8 +600,8 @@
       <div id="listView" style="display:none;">
         <div class="toolbar">
           <input id="searchInput" type="text" placeholder="단어, 뜻, 예문 검색..." oninput="renderList()" />
-          <input id="datePicker" type="date" onchange="renderList()" />
-          <input id="monthPicker" type="month" style="display:none;" onchange="renderList()" />
+          <input id="datePicker" type="date" onchange="state.selectedFileId = null; renderList()" />
+          <input id="monthPicker" type="month" style="display:none;" onchange="state.selectedFileId = null; renderList()" />
           <select id="levelFilter" onchange="renderList()">
             <option value="all">모든 레벨</option>
             <option value="1">Lv.1</option>
@@ -770,6 +790,7 @@
       tab: 'calendar',
       calYear: new Date().getFullYear(),
       calMonth: new Date().getMonth(),
+      selectedFileId: null, // null이면 해당 기간 전체 파일 표시
       files: []
     };
 
@@ -1204,6 +1225,7 @@
     /* ================= 탭 전환 ================= */
     function switchTab(tab) {
       state.tab = tab;
+      state.selectedFileId = null; // 탭 전환 시 기간 전체 보기로 초기화
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
@@ -1219,6 +1241,16 @@
       document.getElementById('datePicker').value = dateStr;
       document.getElementById('monthPicker').value = dateStr.slice(0, 7);
       switchTab('daily');
+    }
+
+    function selectFileChip(fileId) {
+      if (fileId === null) {
+        state.selectedFileId = null;
+      } else {
+        // 같은 칩을 다시 클릭하면 전체 보기로 토글
+        state.selectedFileId = (state.selectedFileId === fileId) ? null : fileId;
+      }
+      renderList();
     }
 
     /* ================= 달력 렌더링 ================= */
@@ -1319,15 +1351,25 @@
       return state.files;
     }
 
+    function getActiveFiles() {
+      const periodFiles = getTargetFilesForCurrentTab();
+      if (state.selectedFileId) {
+        const found = periodFiles.filter(f => f.id === state.selectedFileId);
+        if (found.length > 0) return { periodFiles, activeFiles: found };
+        state.selectedFileId = null;
+      }
+      return { periodFiles, activeFiles: periodFiles };
+    }
+
     function getFilteredAggregatedEntries() {
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
       const levelFilter = document.getElementById('levelFilter').value;
       const sortBy = document.getElementById('sortSelect').value;
 
-      const targetFiles = getTargetFilesForCurrentTab();
+      const { periodFiles, activeFiles } = getActiveFiles();
 
       const map = new Map();
-      for (const file of targetFiles) {
+      for (const file of activeFiles) {
         for (const e of file.entries) {
           const key = e.word.toLowerCase();
           if (!map.has(key)) {
@@ -1369,15 +1411,26 @@
         return 0;
       });
 
-      return { list, targetFiles };
+      return { list, periodFiles, activeFiles };
     }
 
     function renderList() {
-      const { list, targetFiles } = getFilteredAggregatedEntries();
+      const { list, periodFiles } = getFilteredAggregatedEntries();
       const strip = document.getElementById('filesStrip');
-      strip.innerHTML = targetFiles.length
-        ? targetFiles.map(f => `<span class="file-chip">📄 ${escapeHtml(f.name)} (${escapeHtml(f.dateStr)} · ${f.entries.length}개)</span>`).join('')
-        : '<span>해당 기간의 단어장 파일이 없습니다.</span>';
+
+      if (periodFiles.length === 0) {
+        strip.innerHTML = '<span>해당 기간의 단어장 파일이 없습니다.</span>';
+      } else {
+        const allActive = !state.selectedFileId;
+        const allChip = periodFiles.length > 1
+          ? `<button type="button" class="file-chip ${allActive ? 'active' : ''}" onclick="selectFileChip(null)">📚 전체 파일 (${periodFiles.length})</button>`
+          : '';
+        const fileChips = periodFiles.map(f => {
+          const isSelected = state.selectedFileId === f.id;
+          return `<button type="button" class="file-chip ${isSelected ? 'active' : ''}" onclick="selectFileChip('${escapeAttr(f.id)}')" title="클릭하면 이 파일의 단어만 표시 (다시 클릭 시 전체 보기)">📄 ${escapeHtml(f.name)} (${escapeHtml(f.dateStr)} · ${f.entries.length}개)</button>`;
+        }).join('');
+        strip.innerHTML = allChip + fileChips;
+      }
 
       document.getElementById('statWords').textContent = list.length;
       document.getElementById('statFreq').textContent = list.reduce((s, x) => s + (x.count || 1), 0);
@@ -1479,10 +1532,10 @@
         return;
       }
 
-      const targetFiles = getTargetFilesForCurrentTab();
+      const { activeFiles } = getActiveFiles();
       let updatedCount = 0;
 
-      for (const file of targetFiles) {
+      for (const file of activeFiles) {
         for (const entry of file.entries) {
           if (entry.word.toLowerCase() === origKey) {
             entry.word = newWord;
@@ -1512,9 +1565,9 @@
     }
 
     function deleteWord(wordKey) {
-      const targetFiles = getTargetFilesForCurrentTab();
+      const { activeFiles } = getActiveFiles();
       let displayWord = wordKey;
-      for (const file of targetFiles) {
+      for (const file of activeFiles) {
         const found = file.entries.find(e => e.word.toLowerCase() === wordKey);
         if (found) { displayWord = found.word; break; }
       }
@@ -1522,7 +1575,7 @@
       if (!confirm(`'${displayWord}' 단어를 삭제하시겠습니까?`)) return;
 
       let removed = 0;
-      for (const file of targetFiles) {
+      for (const file of activeFiles) {
         const before = file.entries.length;
         file.entries = file.entries.filter(e => e.word.toLowerCase() !== wordKey);
         removed += (before - file.entries.length);
@@ -1574,7 +1627,7 @@
     }
 
     function exportCurrentCsv() {
-      const { list } = getFilteredAggregatedEntries();
+      const { list, activeFiles } = getFilteredAggregatedEntries();
       if (!list.length) {
         alert('내보낼 단어가 없습니다.');
         return;
@@ -1590,7 +1643,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `voca_${state.tab}_${todayStr()}.csv`;
+      const fileLabel = (state.selectedFileId && activeFiles.length === 1)
+        ? activeFiles[0].name.replace(/\.txt$/i, '')
+        : `${state.tab}_${todayStr()}`;
+      a.download = `voca_${fileLabel}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
