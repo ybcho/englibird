@@ -5,4 +5,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "englibook-users-db"
-database_id = "여기에_D1_생성_후_발급된_ID_입력"
+database_id = "4333b2bc-fc2d-45d3-9f18-15b0ae8e0511"
