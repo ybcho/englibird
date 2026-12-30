@@ -1,0 +1,400 @@
+# 단어추출기
+# 생성날짜: 2026-12-30
+# 생성일시: 2026-12-30 09:38:20
+# 파일명: 2026-12-30-01.txt
+# 단어수: 49
+# 서버URL: https://ybcho.github.io/englibook/
+# 저장폴더: https://ybcho.github.io/englibook/voca/
+============================================================
+
+1. [Lv.5] avatar (빈도: 6)
+   발음기호: /ˈæv.ə.tɑɹ/
+   강세: ['æv]-ə-tɑɹ · ●○○
+   뜻: [명사] 화신, 구현 · [명] The incarnation of a deity, particularly Vishnu.; The physical embodiment of an idea or concept; a personification.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/avatar-us.mp3
+
+2. [Lv.5] navigate (빈도: 1)
+   발음기호: /nˈævʌgeɪt/
+   강세: n-['ævʌgeɪt] · ○●
+   뜻: [동사] 조종하다, 운전하다, 통과시키다 · [동] (transitive) To plan, control and record the position and course of a vehicle, ship, aircraft, etc., on a journey; to follow a planned course. | [동] (intransitive) To travel over water in a ship; to sail.
+   용례: 
+   용례해석: 
+   오디오: 
+
+3. [Lv.4] bodily (빈도: 4)
+   발음기호: /ˈbɑdɪli/
+   강세: ['bɑdɪli] · ●
+   뜻: [형용사] 신체상의, 육체상의, 구체의 · [형] Of, relating to, or concerning the body.; Having a body or material form; physical; corporeal. | [부] In bodily form; physically, corporally.; Pertaining to the whole body or mass; wholly.
+   용례: His bodily deficiencies were a heavy burden to him.
+   용례해석: 그의 신체적 결함은 그에게 큰 부담이었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/bodily-us.mp3
+
+4. [Lv.4] encompass (빈도: 1)
+   발음기호: /ɛnkˈʌmpʌs/
+   강세: ɛnk-['ʌmpʌs] · ○●
+   뜻: [동사] 에워 싸다, 둘러싸다, 포함하다 · [동] (transitive) To include within its scope; to circumscribe or go round so as to surround; to enclose; to contain. | [동] (transitive) To include completely; to describe fully or comprehensively.
+   용례: 
+   용례해석: 
+   오디오: 
+
+5. [Lv.4] encompassing (빈도: 1)
+   발음기호: /ɛnkˈʌmpʌsɪŋ/
+   강세: ɛnk-['ʌmpʌsɪŋ] · ○●
+   뜻: [동사] 에워 싸다, 둘러싸다, 포함하다 · [형] broad in scope or content
+   용례: 
+   용례해석: 
+   오디오: 
+
+6. [Lv.4] explored (빈도: 1)
+   발음기호: /ɪkspɫˈɔrd/
+   강세: ɪkspɫ-['ɔrd] · ○●
+   뜻: [동사] 탐험하다, 답사하다, 검진하다 · [동] To seek for something or after someone.; To examine or investigate something systematically.
+   용례: The committee has been exploring alternative solutions to the problem at hand.
+   용례해석: 위원회는 당면한 문제에 대한 대안적인 해결책을 모색해 왔습니다.
+   오디오: 
+
+7. [Lv.4] perceiving (빈도: 2)
+   발음기호: /pɝsˈivɪŋ/
+   강세: pɝs-['ivɪŋ] · ○●
+   뜻: [동사] 지각하다, 이해하다 · [명] The act by which something is perceived.
+   용례: 
+   용례해석: 
+   오디오: 
+
+8. [Lv.4] perceptual (빈도: 2)
+   발음기호: /pɝsˈɛptʃʌwʌɫ/
+   강세: pɝs-['ɛptʃʌwʌɫ] · ○●
+   뜻: 지각적인 · [형] Relating to perception.
+   용례: 
+   용례해석: 
+   오디오: 
+
+9. [Lv.3] enables (빈도: 1)
+   발음기호: /ɛnˈeɪbʌɫz/
+   강세: ɛn-['eɪbʌɫz] · ○●
+   뜻: [동사] ...할 수 있게 하다, ...을 허락하다, ...을 허용하다 · [동] To make somebody able (to do, or to be, something); to give sufficient ability or power to do or to be; to give strength or ability to. | [동] To yield the opportunity or provide the possibility for something; to provide with means, opportunities, and the like.
+   용례: 
+   용례해석: 
+   오디오: 
+
+10. [Lv.3] extend (빈도: 1)
+   발음기호: /ɪkstˈɛnd/
+   강세: ɪkst-['ɛnd] · ○●
+   뜻: [동사] 넓히다, 하다, 뻗다 · [동] (transitive) To cause to increase in extent. | [동] (transitive) To cause to last for a longer period of time.
+   용례: 
+   용례해석: 
+   오디오: 
+
+11. [Lv.3] feedback (빈도: 1)
+   발음기호: /fˈidbæk/
+   강세: f-['idbæk] · ○●
+   뜻: [명사] 피드백, 궤환, 반응 · [명] Critical assessment of a process or activity or of their results. | [동] (transitive) To provide informational feedback to.
+   용례: 
+   용례해석: 
+   오디오: 
+
+12. [Lv.3] loop (빈도: 1)
+   발음기호: /ɫˈup/
+   강세: ɫ-['up] · ○●
+   뜻: [명사] 고리, 폐회로, 환상선 / [동사] 고리로 만들다, 고리를 만들다 · [명] A length of thread, line or rope that is doubled over to make an opening. | [명] The opening so formed.
+   용례: 
+   용례해석: 
+   오디오: 
+
+13. [Lv.3] perceived (빈도: 1)
+   발음기호: /pɚˈsivd/
+   강세: pɚ-['sivd] · ○●
+   뜻: [동사] 지각하다, 이해하다 · [동] To become aware of, through the physical senses or by thinking; to see; to understand. | [형] Generally recognized to be true.; As seen or understood by an individual.
+   용례: The perceived wisdom is that people do not go in large numbers to black-and-white movies anymore
+   용례해석: 사람들이 더 이상 흑백 영화를 보러 많이 가지 않는다는 것이 지혜로운 인식입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/perceived-us.mp3
+
+14. [Lv.3] perception (빈도: 2)
+   발음기호: /pɚˈsɛpʃ(ə)n/
+   강세: pɚ-['sɛpʃ(ə)n] · ○●
+   뜻: [명사] 지각, 지각력, 지각작용 · [명] The organisation, identification and interpretation of sensory information.; Conscious understanding of something.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/perception-us.mp3
+
+15. [Lv.3] player (빈도: 2)
+   발음기호: /ˈpleɪə(ɹ)/
+   강세: ['pleɪə(ɹ)] · ●
+   뜻: [명사] 플레이어, 선수, 연주자 · [명] One that plays; One who is playful; one without serious aims; an idler; a trifler.
+   용례: He thought he could become a player, at least at the state level.
+   용례해석: 그는 적어도 국가 차원에서는 선수가 될 수 있다고 생각했습니다.
+   오디오: 
+
+16. [Lv.3] players (빈도: 1)
+   발음기호: /ˈpleɪəz/
+   강세: ['pleɪəz] · ●
+   뜻: [명사] 플레이어, 선수, 연주자 · [명] One that plays; One who is playful; one without serious aims; an idler; a trifler.
+   용례: He thought he could become a player, at least at the state level.
+   용례해석: 그는 적어도 국가 차원에서는 선수가 될 수 있다고 생각했습니다.
+   오디오: 
+
+17. [Lv.3] video (빈도: 1)
+   발음기호: /ˈvɪ.diˌoʊ/
+   강세: ['vɪ]-di-(oʊ) · ●○◐
+   뜻: [명사] 비디오, 텔레비전 / [형용사] 텔레비전의, 비디오의 · [명] Television, television show, movie.; A short film clip, with or without audio (as in a music video, or one of the plethora of user-generated short movies on sites such as YouTube). | [동] To record using a video camera, to videotape; To record a television program
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/video-us.mp3
+
+18. [Lv.3] virtual (빈도: 1)
+   발음기호: /ˈvɵːtʃuəl/
+   강세: ['vɵːtʃuəl] · ●
+   뜻: [형용사] 사실상의, 허상의 · [명] A virtual member function of a class. | [형] In effect or essence, if not in fact or reality; imitated, simulated.; Having the power of acting or of invisible efficacy without the agency of the material or measurable part; potential.
+   용례: In fact a defeat on the battlefield, Tet was a virtual victory for the North, owing to its effect on public opinion.
+   용례해석: 실제로 전장에서의 패배인 Tet은 여론에 미치는 영향으로 인해 북한의 사실상의 승리였습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/virtual-uk.mp3
+
+19. [Lv.2] actions (빈도: 2)
+   발음기호: /ˈæk.ʃənz/
+   강세: ['æk]-ʃənz · ●○
+   뜻: [명사] 행위, 행실, 거등 · [명] Something done so as to accomplish a purpose.; A way of motion or functioning. | [동] To act on a request etc, in order to put it into effect.; To initiate a legal action against someone.
+   용례: Knead bread with a rocking action.
+   용례해석: 흔들리는 동작으로 빵을 반죽하세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/actions-us.mp3
+
+20. [Lv.2] difference (빈도: 1)
+   발음기호: /ˈdɪfəɹən(t)s/
+   강세: ['dɪfəɹən(t)s] · ●
+   뜻: [명사] 차, 다름, 차액 · [명] The quality of being different.; A characteristic of something that makes it different from something else. | [동] To distinguish or differentiate.
+   용례: You need to learn to be more tolerant of difference.
+   용례해석: 차이에 대해 좀 더 관용하는 법을 배워야 합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/difference-us.mp3
+
+21. [Lv.2] entire (빈도: 1)
+   발음기호: /ɪntˈaɪɝ/
+   강세: ɪnt-['aɪɝ] · ○●
+   뜻: [형용사] 완전한, 전체의, 흠이 없는 / [명사] 순수한 것, 거세하지 않은 말, 흑맥주의 일종 · [형] (sometimes postpositive) Whole; complete. | [형] Morally whole; pure; sheer.
+   용례: 
+   용례해석: 
+   오디오: 
+
+22. [Lv.2] extended (빈도: 1)
+   발음기호: /ɪkstˈɛndʌd/
+   강세: ɪkst-['ɛndʌd] · ○●
+   뜻: [형용사] 펼친, 광범위에 걸친 · [형] Stretched out or pulled out; expanded. | [형] Longer in length or extension; elongated.
+   용례: 
+   용례해석: 
+   오디오: 
+
+23. [Lv.2] external (빈도: 3)
+   발음기호: /əksˈtɝnəl/
+   강세: əks-['tɝnəl] · ○●
+   뜻: [명사] 외부 / [형용사] 외부의, 외계의, 외국의 · [명] (chiefly in the plural) The exterior; outward features or appearances.; In the C programming language, a variable that is defined in the source code but whose value comes from some external source. | [형] Outside of something; on the exterior.; Not intrinsic nor essential; accidental; accompanying; superficial.
+   용례: This building has some external pipework.
+   용례해석: 이 건물에는 외부 배관이 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/external-us.mp3
+
+24. [Lv.2] instead (빈도: 1)
+   발음기호: /ɪnstˈɛd/
+   강세: ɪnst-['ɛd] · ○●
+   뜻: [부사] 그 대신으로서 · [부] In the place of something (usually mentioned earlier); as a substitute or alternative.
+   용례: 
+   용례해석: 
+   오디오: 
+
+25. [Lv.2] interaction (빈도: 2)
+   발음기호: /ɪntɝˈækʃʌn/
+   강세: ɪntɝ-['ækʃʌn] · ○●
+   뜻: [명사] 상호 작용 · [명] A conversation or exchange between people. | [명] The situation or occurrence in which two or more objects or events act upon one another to produce a new effect; the effect resulting from such a situation or occurrence.
+   용례: 
+   용례해석: 
+   오디오: 
+
+26. [Lv.2] internal (빈도: 1)
+   발음기호: /ɪnˈtɝnəl/
+   강세: ɪn-['tɝnəl] · ○●
+   뜻: [명사] 본질 / [형용사] 내부의, 내면적인, 내국의 · [형] Inside of something; Within the body
+   용례: We saw the internal compartments.
+   용례해석: 우리는 내부 구획을 보았습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/internal-us.mp3
+
+27. [Lv.2] potential (빈도: 1)
+   발음기호: /po(ʊ)ˈtɛnʃəl/
+   강세: po(ʊ)-['tɛnʃəl] · ○●
+   뜻: [명사] 가능성, 가능, 가능법 / [형용사] 가능한, 잠재하는, 위치의 · [명] Currently unrealized ability (with the most common adposition being to); The gravitational potential: the radial (irrotational, static) component of a gravitational field, also known as the Newtonian potential or the gravitoelectric field. | [형] Existing in possibility, not in actuality.; Being potent; endowed with energy adequate to a result
+   용례: Even from a young age it was clear that she had the potential to become a great musician.
+   용례해석: 그녀는 어릴 때부터 훌륭한 음악가가 될 가능성이 분명했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/potential-us.mp3
+
+28. [Lv.2] primarily (빈도: 1)
+   발음기호: /praɪmˈɛrʌɫi/
+   강세: praɪm-['ɛrʌɫi] · ○●
+   뜻: [부사] 첫째로 · [부] (focus) Of a primary or central nature, first and foremost.
+   용례: 
+   용례해석: 
+   오디오: 
+
+29. [Lv.2] reality (빈도: 4)
+   발음기호: /ɹiˈæləti/
+   강세: ɹi-['æləti] · ○●
+   뜻: [명사] 현실, 실재, 사실 · [명] The state of being actual or real.; A real entity, event or other fact.
+   용례: The reality of the crash scene on TV dawned upon him only when he saw the victim was no actor but his friend.
+   용례해석: TV 속 사고 현장의 현실은 피해자가 배우가 아닌 친구인 것을 보고서야 깨달았다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/reality-us.mp3
+
+30. [Lv.2] removed (빈도: 1)
+   발음기호: /rimˈuvd/
+   강세: rim-['uvd] · ○●
+   뜻: [형용사] 거리가 떨어진, ...촌의 · [형] Separated in time, space, or degree. | [형] Of a different generation, older or younger
+   용례: 
+   용례해석: 
+   오디오: 
+
+31. [Lv.2] requires (빈도: 1)
+   발음기호: /ɹɪˈkwaɪɹz/
+   강세: ɹɪ-['kwaɪɹz] · ○●
+   뜻: [동사] 요구하다, 권리로서 권력에 의해 요구하다, 필요로 하다 · [동] To ask (someone) for something; to request.; To demand, to insist upon (having); to call for authoritatively.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/requires-us.mp3
+
+32. [Lv.2] separate (빈도: 1)
+   발음기호: /ˈsɛpəɹət/
+   강세: ['sɛpəɹət] · ●
+   뜻: [형용사] 갈라진, 띠로따로의 / [명사] 세퍼레이츠, 발췌 인쇄물 · [명] (usually in the plural) Anything that is sold by itself, especially an article of clothing. | [동] To divide (a thing) into separate parts.; To disunite from a group or mass; to disconnect.
+   용례: Separate the articles from the headings.
+   용례해석: 기사를 제목과 분리하세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/separate.mp3
+
+33. [Lv.2] space (빈도: 4)
+   발음기호: /speɪs/
+   강세: 1/1음절 (●)
+   뜻: [명사] 공간, 우주, 장소 / [형용사] 우주의 · [명] (heading) Of time.; (heading) Unlimited or generalized extent, physical or otherwise. | [동] To roam, walk, wander.; To set some distance apart.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/space-us.mp3
+
+34. [Lv.2] step (빈도: 1)
+   발음기호: /stˈɛp/
+   강세: st-['ɛp] · ○●
+   뜻: [명사] 단계, 걸음, 한걸음 / [동사] 밟다, 서두르다, 걸음걸이를 하다 · [명] An advance or movement made from one foot to the other; a pace. | [명] A rest, or one of a set of rests, for the foot in ascending or descending, as a stair, or a rung of a ladder.
+   용례: 
+   용례해석: 
+   오디오: 
+
+35. [Lv.1] action (빈도: 3)
+   발음기호: /ˈæk.ʃən/
+   강세: ['æk]-ʃən · ●○
+   뜻: [명사] 동작, 행동, 작용 · [명] Something done so as to accomplish a purpose.; A way of motion or functioning. | [동] To act on a request etc, in order to put it into effect.; To initiate a legal action against someone.
+   용례: Knead bread with a rocking action.
+   용례해석: 흔들리는 동작으로 빵을 반죽하세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/action-us.mp3
+
+36. [Lv.1] available (빈도: 1)
+   발음기호: /ʌvˈeɪɫʌbʌɫ/
+   강세: ʌv-['eɪɫʌbʌɫ] · ○●
+   뜻: [형용사] 유효한, 이용할 수 있는, 당선 가능한 · [형] Readily obtainable. | [형] Such as one may avail oneself of; capable of being used for the accomplishment of a purpose.
+   용례: 
+   용례해석: 
+   오디오: 
+
+37. [Lv.1] body (빈도: 1)
+   발음기호: /bˈɑdi/
+   강세: b-['ɑdi] · ○●
+   뜻: [명사] 몸, 신체, 몸통 · [명] Physical frame. | [명] (countable) The physical structure of a human or animal seen as one single organism.
+   용례: 
+   용례해석: 
+   오디오: 
+
+38. [Lv.1] field (빈도: 1)
+   발음기호: /fˈiɫd/
+   강세: f-['iɫd] · ○●
+   뜻: [명사] 분야, 야, 밭 / [형용사] 들의, 현장의, 야전의 · [명] A land area free of woodland, cities, and towns; an area of open country. | [명] (usually in the plural) The open country near or belonging to a town or city.
+   용례: 
+   용례해석: 
+   오디오: 
+
+39. [Lv.1] game (빈도: 7)
+   발음기호: /ɡeɪm/
+   강세: 1/1음절 (●)
+   뜻: [명사] 경기, 놀이, 농담 / [형용사] 투계 같은, 상처 입은, 사냥의 · [명] A playful or competitive activity.; A video game. | [동] To gamble.; To play card games, board games, or video games.
+   용례: He's in the securities game somehow.
+   용례해석: 그는 어떻게 든 증권 게임에 참여하고 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/game-us.mp3
+
+40. [Lv.1] itself (빈도: 1)
+   발음기호: /ɪtˈsɛlf/
+   강세: ɪt-['sɛlf] · ○●
+   뜻: [대명사] 그 자체 · [대] (reflexive pronoun) it; A thing as the object of a verb or preposition that also appears as the subject; It; used to intensify the subject, especially to emphasize that it is the only participant in the predicate
+   용례: The door closed by itself
+   용례해석: 문이 저절로 닫혔어요
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/itself-us.mp3
+
+41. [Lv.1] model (빈도: 1)
+   발음기호: /ˈmɑdl̩/
+   강세: ['mɑdl̩] · ●
+   뜻: [명사] 모델, 모형, 모범 / [동사] 만들다, 형에 따라 만들다, 입고 남에게 보이다 · [명] A person who serves as a subject for artwork or fashion, usually in the medium of photography but also for painting or drawing.; A person, usually an attractive female, hired to show items or goods to the public, such as items given away as prizes on a TV game show. | [동] To display for others to see, especially in regard to wearing clothing while performing the role of a fashion model; To use as an object in the creation of a forecast or model
+   용례: The beautiful model had her face on the cover of almost every fashion magazine imaginable.
+   용례해석: 아름다운 모델은 상상할 수 있는 거의 모든 패션 잡지의 표지에 그녀의 얼굴을 실었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/model-us.mp3
+
+42. [Lv.1] now (빈도: 1)
+   발음기호: /nˈaʊ/
+   강세: n-['aʊ] · ○●
+   뜻: [부사] 지금, 그런데, 곧 / [명사] 현재, 목하 · [부] At the present time. | [형] Present; current.
+   용례: 
+   용례해석: 
+   오디오: 
+
+43. [Lv.1] one (빈도: 1)
+   발음기호: /wˈʌn/
+   강세: w-['ʌn] · ○●
+   뜻: [명사] 하나, 사람, 한 개 / 하나, 한, 일 · [명] The digit or figure 1. | [명] (by ellipsis) Used to briefly refer to a noun phrase understood by context
+   용례: 
+   용례해석: 
+   오디오: 
+
+44. [Lv.1] only (빈도: 2)
+   발음기호: /ˈoʊn.li/
+   강세: ['oʊn]-li · ●○
+   뜻: [부사] 만, 단지, 오직 / [형용사] 유일한, 비길 데 없는, ...뿐의 · [명] An only child. | [형] Alone in a category.; Singularly superior; the best.
+   용례: He is the only doctor for miles.
+   용례해석: 그는 몇 마일 동안 유일한 의사입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/only-us.mp3
+
+45. [Lv.1] own (빈도: 2)
+   발음기호: /ˈoʊn/
+   강세: ['oʊn] · ●
+   뜻: [형용사] 개인적인, 자기 스스로 하는, 자기 자신의 / [동사] 소유하다, 소지하다, ...의 작자임을 인정하다 · [형] Belonging to; possessed; proper to. Often marks a possessive determiner as reflexive, referring back to the subject of the clause or sentence.; Not shared | [동] To have rightful possession of (property, goods or capital); to have legal title to.; To have recognized political sovereignty over a place, territory, as distinct from the ordinary connotation of property ownership.
+   용례: When we move into the new house, the kids will each have their own bedroom.
+   용례해석: 우리가 새 집으로 이사하면 아이들은 각자 자신의 침실을 갖게 될 것입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/own-us.mp3
+
+46. [Lv.1] real (빈도: 1)
+   발음기호: /ɹiːl/
+   강세: 1/1음절 (●)
+   뜻: [명사] 레알, 현실 / [형용사] 참다운, 실재하는, 진심의 · [명] A commodity; see realty.; (grammar) One of the three genders that the common gender can be separated into in the Scandinavian languages. | [형] True, genuine, not merely nominal or apparent.; Genuine, not artificial, counterfeit, or fake.
+   용례: This is real leather.
+   용례해석: 이것은 진짜 가죽입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/real-1-us.mp3
+
+47. [Lv.1] system (빈도: 1)
+   발음기호: /sˈɪstʌm/
+   강세: s-['ɪstʌm] · ○●
+   뜻: [명사] 체계, 방식, 계통 · [명] A group or set of related things that operate together as a complex whole. | [명] (computing) A set of hardware and software operating in a computer.
+   용례: 
+   용례해석: 
+   오디오: 
+
+48. [Lv.1] way (빈도: 1)
+   발음기호: /weɪ/
+   강세: 1/1음절 (●)
+   뜻: [명사] 방법, 길, 방향 / [부사] 훨씬 · [명] (heading) To do with a place or places.; A method or manner of doing something; a mannerism. | [동] To travel.
+   용례: You're going about it the wrong way.  He's known for his quirky ways.  I don't like the way she looks at me.
+   용례해석: 당신은 잘못된 방향으로 가고 있습니다.  그는 기발한 방식으로 유명합니다.  나는 그녀가 나를 보는 방식이 마음에 들지 않습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/way-us.mp3
+
+49. [Lv.1] world (빈도: 8)
+   발음기호: /wɝld/
+   강세: 1/1음절 (●)
+   뜻: [명사] 세계, 세상, 천지 / [형용사] 세계의, 전세계의 · [명] (with "the") Human collective existence; existence in general.; The Universe. | [동] To consider or cause to be considered from a global perspective; to consider as a global whole, rather than making or focussing on national or other distinctions; compare globalise.; To make real; to make worldly.
+   용례: There will always be lovers, till the world’s end.
+   용례해석: 세상이 끝날 때까지 연인은 항상 있을 것입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/world-us.mp3
