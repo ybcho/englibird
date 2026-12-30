@@ -5,55 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>단어추출기 · 카카오 로그인 & OCR 스캐너</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tesseract.js v5 (브라우저 내 영문 OCR) -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       background-color: #0b1120;
       color: #f1f5f9;
       font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
       min-height: 100dvh;
     }
-    #editorCanvas {
-      touch-action: none;
-      max-width: 100%;
-      height: auto;
-      display: block;
+    .drop-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.08) !important;
     }
-    /* 커스텀 스크롤바 */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    /* 슬라이더 스타일 */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 999px;
-      background: #1e293b;
-      outline: none;
+    .cam-guide {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
     }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #38bdf8;
-      border: 2px solid #f8fafc;
-      cursor: pointer;
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-color: #334155 #0f172a;
+      scrollbar-width: thin;
+    }
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #0f172a; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
 
-  <!-- 상단 헤더 (모바일/태블릿/데스크톱 공통) -->
+  <!-- 상단 고정 헤더 -->
   <header class="sticky top-0 z-40 bg-[#0f172a]/95 border-b border-slate-800/80 backdrop-blur-md">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -62,85 +70,108 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-white truncate tracking-tight">단어추출기</h1>
-          <p class="hidden sm:block text-[11px] text-slate-400 truncate">카카오 인증 · 4점/곡면 OCR · Worker 프록시 저장</p>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·뜻·용례 → voca 자동 저장</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="voca.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition">
+        <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
+          <option value="eng+kor" selected>영+한</option>
+          <option value="eng">영어만</option>
+        </select>
+        <a href="voca.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition whitespace-nowrap">
           단어장 보기
         </a>
-        <button id="adminBtn" type="button" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold shadow-md shadow-pink-600/20 transition">
+        <button id="adminBtn" type="button" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold transition whitespace-nowrap">
           회원 승인
         </button>
-        <button id="kakaoLoginBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-bold transition">
+        <button id="kakaoLoginBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-bold transition whitespace-nowrap">
           카카오 로그인
         </button>
-        <button id="logoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition">
+        <button id="logoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition whitespace-nowrap">
           로그아웃
         </button>
+        <span id="statusPill" class="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[10px] font-mono text-slate-300">대기</span>
       </div>
     </div>
+
+    <!-- 모바일/태블릿 전용 3탭 바 -->
+    <nav aria-label="화면 전환 탭" class="lg:hidden max-w-[1440px] mx-auto px-3 sm:px-5 pb-2">
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+        <button id="tabBtnImage" type="button" data-tab="image" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition">
+          <span class="truncate">이미지·보정</span>
+        </button>
+        <button id="tabBtnText" type="button" data-tab="text" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
+          <span class="truncate">추출 텍스트</span>
+          <span id="tabBadgeText" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-cyan-300">0</span>
+        </button>
+        <button id="tabBtnVocab" type="button" data-tab="vocab" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
+          <span class="truncate">단어추출기</span>
+          <span id="tabBadgeVocab" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-300">0</span>
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <!-- 전체 앱 프레임: 데스크톱에서는 좌측 사이드바 + 우측 메인 -->
+  <!-- 전체 앱 프레임 -->
   <div class="flex-1 max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row">
 
-    <!-- 데스크톱 전용 좌측 사이드바 -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-60 xl:w-64 shrink-0 border-r border-slate-800/80 bg-[#0d1424] p-4 gap-5">
-      <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-700 flex items-center justify-center text-sm font-bold text-cyan-300">
-          EN
+    <!-- 데스크톱 전용 좌측 사이드바 (로그인 정보 + 탭 네비게이션) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 xl:w-64 shrink-0 border-r border-slate-800/80 bg-[#0d1424] p-4 gap-4">
+      <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-700 flex items-center justify-center text-sm font-bold text-cyan-300">
+            EN
+          </div>
+          <div class="min-w-0">
+            <div id="sideUserName" class="text-xs font-bold text-white truncate">비로그인 상태</div>
+            <div id="sideUserRole" class="text-[11px] text-slate-400 truncate">카카오 로그인 필요</div>
+          </div>
         </div>
-        <div class="min-w-0">
-          <div id="sideUserName" class="text-xs font-bold text-white truncate">비로그인 상태</div>
-          <div id="sideUserRole" class="text-[11px] text-slate-400 truncate">카카오 로그인 필요</div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+          <span id="sideStatusDot" class="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="sideStatusText">비로그인</span>
+          </span>
         </div>
       </div>
 
-      <nav class="flex flex-col gap-1 text-xs font-medium">
-        <a href="#ocrSection" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-800/80 text-white border border-slate-700/70">
-          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-          OCR 스캐너
-        </a>
-        <a href="#workspaceSection" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          단어장 저장 (voca/)
-        </a>
-        <a href="#authBanner" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          인증 및 승인 상태
-        </a>
-        <a href="voca.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
-          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-          저장된 단어장 열기
-        </a>
+      <nav class="flex flex-col gap-1.5 text-xs font-semibold">
+        <button id="sideTabImage" type="button" data-tab="image" class="side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 text-white shadow transition">
+          <span>1. 이미지·보정</span>
+        </button>
+        <button id="sideTabText" type="button" data-tab="text" class="side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition">
+          <span>2. 추출 텍스트</span>
+          <span id="sideBadgeText" class="hidden px-1.5 py-0.5 rounded-full bg-slate-800 text-[10px] font-mono text-cyan-300">0</span>
+        </button>
+        <button id="sideTabVocab" type="button" data-tab="vocab" class="side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition">
+          <span>3. 단어추출기</span>
+          <span id="sideBadgeVocab" class="hidden px-1.5 py-0.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-300">0</span>
+        </button>
       </nav>
 
       <div class="mt-auto p-3 rounded-xl bg-slate-900/70 border border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
-        <div class="font-semibold text-slate-200 mb-1">보안 안내</div>
-        GitHub Token 및 API 키는 Cloudflare Worker에서만 안전하게 처리됩니다.
+        <div class="font-semibold text-slate-200 mb-1">보안 저장 안내</div>
+        승인된 계정은 Cloudflare Worker 프록시를 통해 <code class="text-cyan-300">voca/</code> 폴더에 자동 저장됩니다.
       </div>
     </aside>
 
-    <!-- 메인 콘텐츠 영역 -->
-    <main class="flex-1 min-w-0 p-3 sm:p-5 flex flex-col gap-4">
+    <!-- 우측 메인 콘텐츠 -->
+    <main class="flex-1 min-w-0 px-3 sm:px-5 py-3 sm:py-4 safe-bottom flex flex-col gap-3">
 
-      <!-- 인증 / 승인 상태 배너 -->
-      <section id="authBanner" class="bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 모바일/태블릿 전용 인증 상태 배너 (PC 화면에서는 좌측 사이드바에 표시되므로 숨김) -->
+      <section id="authBanner" class="lg:hidden bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="authDot" class="w-2.5 h-2.5 shrink-0 rounded-full bg-slate-500"></span>
           <div class="min-w-0">
             <div id="authTitle" class="text-xs sm:text-sm font-bold text-white truncate">로그인이 필요합니다</div>
-            <div id="authDesc" class="text-[11px] text-slate-400 truncate">카카오 계정으로 로그인 후 가입 승인을 받으면 voca 폴더에 저장됩니다.</div>
+            <div id="authDesc" class="text-[11px] text-slate-400 truncate">카카오 로그인 후 승인을 받으면 voca 폴더에 자동 저장됩니다.</div>
           </div>
         </div>
-        <span id="authStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">
-          비로그인
-        </span>
+        <span id="authStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">비로그인</span>
       </section>
 
-      <!-- 가입 승인 신청 폼 (신규/대기 사용자에게만 노출) -->
+      <!-- 가입 승인 신청 폼 (신규/대기 사용자에게만 표시) -->
       <section id="applySection" class="hidden bg-slate-900 border border-cyan-500/40 rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
         <div>
           <h2 class="text-sm font-bold text-cyan-300">가입 승인 신청 (개인정보는 암호화된 D1 DB에만 저장됩니다)</h2>
@@ -165,164 +196,323 @@
         </form>
       </section>
 
-      <!-- 핵심 워크스페이스: 데스크톱 2컬럼 (좌: OCR 스캐너 / 우: voca 저장), 모바일/태블릿은 상하 스택 -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+      <!-- 탭 1: 이미지 확보 · 확대/축소 · 사점/곡면 자동 보정 -->
+      <section id="tabPanelImage" class="tab-panel flex flex-col gap-3 flex-1">
+        <div class="grid grid-cols-3 gap-2">
+          <button id="openCameraBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/20 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="truncate">카메라 촬영</span>
+          </button>
 
-        <!-- 1. OCR 스캐너 패널 -->
-        <section id="ocrSection" class="xl:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-white">1. OCR 스캐너 (4점 투시 · 곡면 보정)</h2>
-              <p class="text-[11px] text-slate-400">책·문서 사진을 불러와 꼭짓점을 맞추고 영문 단어를 추출하세요.</p>
+          <button id="openNativeCamBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-100 border border-slate-700 text-xs sm:text-sm font-semibold transition">
+            <svg class="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span class="truncate">기본 카메라</span>
+          </button>
+
+          <button id="openFileBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-cyan-600/20 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span class="truncate">사진 선택</span>
+          </button>
+
+          <input id="fileInput" type="file" accept="image/*" class="hidden" />
+          <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2">
+          <div class="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+            <button id="viewEditBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition">영역 조정</button>
+            <button id="viewResultBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition">보정 결과</button>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button id="zoomOutBtn" type="button" disabled aria-label="축소" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white border border-slate-700 font-bold text-sm transition">−</button>
+            <button id="zoomLabelBtn" type="button" disabled title="100% 맞춤" class="min-w-[48px] px-1.5 h-7 sm:h-8 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-cyan-300 disabled:opacity-40 transition">100%</button>
+            <button id="zoomInBtn" type="button" disabled aria-label="확대" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white border border-slate-700 font-bold text-sm transition">+</button>
+            <button id="zoomFitBtn" type="button" disabled class="px-2 h-7 sm:h-8 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 text-[11px] font-medium transition">맞춤</button>
+          </div>
+        </div>
+
+        <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950 overflow-hidden h-[46dvh] min-h-[280px] sm:h-[50dvh] sm:min-h-[340px] flex items-center justify-center transition">
+          <div id="uploadPrompt" class="text-center py-8 px-4 cursor-pointer select-none z-10">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-cyan-400">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
             </div>
-            <button id="resetPointsBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
-              4점 초기화
+            <p class="text-sm sm:text-base font-semibold text-white mb-1">위 버튼으로 촬영하거나 이미지를 드래그해 올려주세요</p>
+            <p class="text-xs text-slate-400">PC: 드래그 앤 드롭 · Ctrl+V 붙여넣기 지원</p>
+          </div>
+
+          <canvas id="editorCanvas" class="hidden absolute inset-0 w-full h-full touch-none select-none cursor-grab active:cursor-grabbing"></canvas>
+
+          <span id="detectedModeBadge" class="hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/40 text-[11px] font-bold text-cyan-200 backdrop-blur pointer-events-none z-10 shadow"></span>
+          <span id="imgInfoBadge" class="hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-900/85 border border-slate-700 text-[10px] font-mono text-slate-300 backdrop-blur pointer-events-none z-10"></span>
+
+          <div id="ocrOverlay" class="hidden absolute inset-0 rounded-2xl bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 z-20 p-4">
+            <div class="w-9 h-9 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+            <p id="ocrStatusText" class="text-sm font-semibold text-cyan-200 text-center">OCR 엔진 준비 중...</p>
+            <div class="w-60 max-w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="ocrProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
+            <span id="ocrProgressPct" class="text-xs font-mono text-slate-300">0%</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="modeIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+              <h2 class="text-xs sm:text-sm font-bold text-white">사점 · 곡면 자동 보정</h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+                <input id="showGuideChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+                <span>수평선</span>
+              </label>
+              <button id="resetGeoBtn" type="button" disabled class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 border border-slate-700 text-[11px] font-medium transition">초기화</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="modeAutoBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white border border-fuchsia-400/50 disabled:opacity-40 transition">
+              자동 재인식
+            </button>
+            <button id="modeQuadBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">
+              사점 (4점)
+            </button>
+            <button id="modeCurveBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">
+              곡면 (8점)
             </button>
           </div>
 
-          <!-- 카메라 / 이미지 업로드 버튼 (모바일 터치 최적화 2분할) -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="openCameraBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-semibold transition">
-              <span>카메라 촬영</span>
+          <p id="geoHintText" class="text-[11px] text-slate-400 leading-snug">
+            이미지를 넣으면 평면·사다리꼴은 <strong class="text-cyan-300">사점 인식</strong>, 휘어진 책·곡면은 <strong class="text-fuchsia-300">곡면 인식</strong>으로 자동 전환됩니다.
+          </p>
+
+          <button id="runOcrBtn" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-[0.99] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-bold text-sm shadow-lg transition">
+            보정된 이미지로 글자 추출 (OCR 실행 · voca 자동 저장)
+          </button>
+        </div>
+      </section>
+
+      <!-- 탭 2: 추출된 텍스트 화면 (메모장처럼 자유롭게 삭제/타이핑) -->
+      <section id="tabPanelText" class="tab-panel hidden flex flex-col gap-3 flex-1">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3 flex-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white">추출된 전체 텍스트</h2>
+              <p id="rawTextStats" class="text-[11px] text-slate-400 mt-0.5">아직 추출된 텍스트가 없습니다.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="copyRawBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">복사</button>
+              <button id="clearRawBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-medium transition">지우기</button>
+            </div>
+          </div>
+
+          <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 메모장처럼 자유롭게 타이핑·삭제·수정할 수 있으며, 아래 버튼으로 단어를 추출하면 자동으로 voca 폴더에 저장됩니다." class="w-full flex-1 min-h-[320px] sm:min-h-[420px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-bold transition">
+              이 텍스트로 단어 다시 추출 · 자동 저장
             </button>
-            <label class="cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition shadow-md shadow-indigo-600/20">
-              <span>이미지 불러오기</span>
-              <input id="imageInput" type="file" accept="image/*" class="hidden" />
+            <button id="goToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
+              단어추출기 탭으로 이동 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 탭 3: 단어추출기 화면 -->
+      <section id="tabPanelVocab" class="tab-panel hidden flex flex-col gap-3 flex-1 min-w-0">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h2 class="text-sm sm:text-base font-bold text-white">단어추출기</h2>
+              <span id="wordCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">0/0</span>
+              <span id="removedTypoBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-mono text-rose-300"></span>
+              <span id="autoSaveStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> voca 자동 저장
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600/25 hover:bg-fuchsia-600/40 text-fuchsia-200 border border-fuchsia-500/40 text-[11px] sm:text-xs font-semibold transition">
+                사전 재조회
+              </button>
+              <button id="copyWordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">복사</button>
+            </div>
+          </div>
+
+          <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-fuchsia-500/30 rounded-xl px-3 py-2">
+            <div class="flex items-center gap-2 text-[11px] text-fuchsia-300">
+              <div class="w-3.5 h-3.5 border-2 border-fuchsia-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
+              <span id="dictProgressText" class="truncate">단어·발음기호·뜻·용례 사전 연동 및 철자 검수 중...</span>
+              <span id="dictProgressCount" class="ml-auto font-mono text-slate-300 shrink-0">0/0</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="dictProgressBar" class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="levelSlider" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-800 select-none cursor-grab active:cursor-grabbing touch-pan-x snap-x">
+            <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white border border-cyan-400/60 transition">전체</button>
+            <button type="button" data-lv="1" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">Lv.1 기초</button>
+            <button type="button" data-lv="2" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/30 hover:bg-slate-700 transition">Lv.2 초급</button>
+            <button type="button" data-lv="3" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-amber-300 border border-amber-500/30 hover:bg-slate-700 transition">Lv.3 중급</button>
+            <button type="button" data-lv="4" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-orange-300 border border-orange-500/30 hover:bg-slate-700 transition">Lv.4 고급</button>
+            <button type="button" data-lv="5" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-rose-300 border border-rose-500/30 hover:bg-slate-700 transition">Lv.5 최상</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] sm:text-xs text-slate-300 pt-2 border-t border-slate-800">
+            <label class="flex items-center gap-1">
+              <span class="text-slate-400">최소</span>
+              <select id="minLenSelect" class="px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono">
+                <option value="2" selected>2자</option>
+                <option value="3">3자</option>
+                <option value="4">4자</option>
+              </select>
+            </label>
+
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="excludeFuncWordsChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+              <span>조사·전치사·관사 제외</span>
+            </label>
+
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="removeTyposChk" type="checkbox" checked class="accent-rose-500 w-3.5 h-3.5" />
+              <span>오타·철자오류 제거</span>
+            </label>
+
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="lowercaseChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+              <span>소문자</span>
+            </label>
+
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="translateExampleChk" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5" />
+              <span>용례 해석 포함</span>
+            </label>
+
+            <label class="flex items-center gap-1 ml-auto">
+              <select id="sortSelect" aria-label="정렬 기준" class="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white">
+                <option value="levelDesc" selected>난이도 높은순</option>
+                <option value="levelAsc">난이도 낮은순</option>
+                <option value="alpha">알파벳순</option>
+                <option value="freq">빈도순</option>
+                <option value="order">등장순</option>
+              </select>
             </label>
           </div>
 
-          <!-- 실시간 카메라 영역 -->
-          <div id="cameraPanel" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col items-center gap-3">
-            <video id="cameraVideo" autoplay playsinline class="w-full max-w-md rounded-lg bg-black border border-slate-800"></video>
-            <div class="flex items-center gap-2 w-full max-w-md">
-              <button id="capturePhotoBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">촬영하기</button>
-              <button id="closeCameraBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">닫기</button>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+            <form id="addWordForm" class="flex items-center gap-2">
+              <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (단어·발음기호·뜻·용례 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
+              <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition">검색·추가</button>
+            </form>
+            <div class="flex items-center gap-2">
+              <input id="vocabFilterInput" type="search" placeholder="추출 목록 내 검색 (단어 · 발음기호 · 뜻 · 용례)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500" />
+              <button id="clearFilterBtn" type="button" class="shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition">지움</button>
             </div>
           </div>
+        </div>
 
-          <!-- 빈 상태 안내 (이미지 불러오기 전) -->
-          <div id="emptyCanvasState" class="border-2 border-dashed border-slate-800 rounded-xl py-10 px-4 text-center flex flex-col items-center justify-center gap-2 bg-slate-950/50">
-            <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-cyan-400 font-bold text-sm">
-              OCR
-            </div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-300">이미지를 불러오거나 카메라로 촬영해 주세요</div>
-            <p class="text-[11px] text-slate-500">4점 투시(Perspective)와 곡면(Curved Skew) 보정이 자동으로 활성화됩니다.</p>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex-1 flex flex-col min-h-[380px]">
+          <div id="vocabScrollWrap" class="table-scroll overflow-x-auto overflow-y-auto flex-1 max-h-[65dvh] touch-pan-x touch-pan-y">
+            <table class="min-w-full w-max text-left border-collapse text-xs sm:text-sm">
+              <thead class="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800 z-20">
+                <tr>
+                  <th class="sticky left-0 z-30 bg-slate-950 py-2.5 px-3 border-r border-slate-800/80 whitespace-nowrap">영어 단어 · 발음</th>
+                  <th class="py-2.5 px-3 whitespace-nowrap">발음기호 · 강세</th>
+                  <th class="py-2.5 px-2.5 text-center whitespace-nowrap">난이도</th>
+                  <th class="py-2.5 px-2.5 text-center whitespace-nowrap">빈도</th>
+                  <th class="py-2.5 px-3.5 whitespace-nowrap min-w-[220px]">뜻 (한글 · 영영)</th>
+                  <th class="py-2.5 px-3.5 whitespace-nowrap min-w-[280px]">용례 (예문 · 해석)</th>
+                  <th class="py-2.5 px-2.5 text-center whitespace-nowrap">관리</th>
+                </tr>
+              </thead>
+              <tbody id="vocabTableBody" class="divide-y divide-slate-800/70">
+                <tr>
+                  <td colspan="7" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
+                    이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하거나<br />
+                    위 검색창에 영어 단어를 입력하면 <strong class="text-cyan-300">단어 · 발음기호 · 뜻 · 용례</strong>가 자동 연동되고<br />
+                    <strong class="text-emerald-300">voca/</strong> 폴더에 txt 파일로 자동 저장됩니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-
-          <!-- 캔버스 & 보정 컨트롤 영역 -->
-          <div id="canvasWorkspace" class="hidden flex flex-col gap-4">
-            <!-- 태블릿/데스크톱: 원본(4점)과 보정본 나란히 표시, 모바일: 세로 스택 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-semibold text-cyan-300">원본 (4개 꼭짓점 드래그)</span>
-                  <span class="text-slate-500">TL · TR · BR · BL</span>
-                </div>
-                <div class="flex items-center justify-center bg-black/50 rounded-lg overflow-hidden min-h-[160px]">
-                  <canvas id="editorCanvas"></canvas>
-                </div>
-              </div>
-
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-semibold text-emerald-300">보정 미리보기</span>
-                  <button id="applyWarpBtn" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium">갱신</button>
-                </div>
-                <div class="flex items-center justify-center bg-black/50 rounded-lg overflow-hidden min-h-[160px]">
-                  <canvas id="warpedCanvas" class="max-w-full h-auto block"></canvas>
-                </div>
-              </div>
-            </div>
-
-            <!-- 곡면 / 대비 슬라이더 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-slate-950/60 border border-slate-800/80 rounded-xl p-3 text-xs">
-              <label class="flex flex-col gap-1.5">
-                <div class="flex justify-between text-slate-300">
-                  <span>곡면 보정 (Curved Skew)</span>
-                  <span id="curveVal" class="font-mono text-cyan-300 font-semibold">0</span>
-                </div>
-                <input id="curveSlider" type="range" min="-60" max="60" value="0" />
-              </label>
-              <label class="flex flex-col gap-1.5">
-                <div class="flex justify-between text-slate-300">
-                  <span>OCR 선명도 (흑백/대비)</span>
-                  <span id="contrastVal" class="font-mono text-emerald-300 font-semibold">20</span>
-                </div>
-                <input id="contrastSlider" type="range" min="0" max="100" value="20" />
-              </label>
-            </div>
-
-            <!-- 추출 옵션 -->
-            <div class="flex flex-wrap items-center gap-4 px-1 text-xs text-slate-300">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input id="optWordsOnly" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-500" />
-                <span>영문 단어만</span>
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input id="optDedupe" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-500" />
-                <span>중복 제거</span>
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input id="optSort" type="checkbox" class="w-4 h-4 rounded accent-cyan-500" />
-                <span>알파벳 정렬</span>
-              </label>
-            </div>
-
-            <!-- OCR 실행 버튼 -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <button id="runOcrBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/20 transition">
-                OCR 단어 추출
-              </button>
-              <button id="appendRawBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
-                기존 내용에 이어붙이기
-              </button>
-            </div>
-
-            <!-- OCR 진행률 -->
-            <div id="ocrProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
-              <div class="flex justify-between text-[11px] text-slate-300">
-                <span id="ocrStatusText">OCR 준비 중...</span>
-                <span id="ocrPctText" class="font-mono text-cyan-300">0%</span>
-              </div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="ocrProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-200" style="width: 0%;"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 2. 단어장 서버 저장 패널 -->
-        <section id="workspaceSection" class="xl:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-white">2. 단어장 서버 저장 (voca/)</h2>
-              <p class="text-[11px] text-slate-400">추출된 단어를 확인·편집하고 GitHub에 자동 저장합니다.</p>
-            </div>
-            <span id="wordCountBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-mono text-cyan-300 shrink-0">
-              0 단어
-            </span>
-          </div>
-
-          <div class="flex flex-col gap-2 text-xs">
-            <label class="text-[11px] font-semibold text-slate-400">저장 파일명</label>
-            <input id="saveFilenameInput" type="text" placeholder="2026-12-31.txt" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
-          </div>
-
-          <button id="saveVocaBtn" type="button" disabled class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/20 transition">
-            voca 자동 저장
-          </button>
-
-          <div class="flex flex-col gap-1.5">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span class="font-semibold">추출된 단어 목록</span>
-              <button id="clearTextBtn" type="button" class="text-slate-400 hover:text-rose-400 transition">내용 비우기</button>
-            </div>
-            <textarea id="saveContentInput" rows="13" placeholder="# 위 OCR 스캐너로 단어를 추출하거나 영어 단어를 한 줄에 하나씩 입력해 주세요." class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-slate-100 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
-          </div>
-        </section>
-
-      </div>
+        </div>
+      </section>
     </main>
+  </div>
+
+  <!-- 실시간 카메라 촬영 모달 -->
+  <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col justify-between">
+    <div class="flex items-center justify-between px-4 py-3 bg-black/70 border-b border-white/10">
+      <span class="text-sm font-bold text-white">카메라 촬영</span>
+      <div class="flex items-center gap-2">
+        <button id="switchCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">전·후면 전환</button>
+        <button id="closeCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-semibold transition">닫기</button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden bg-black">
+      <video id="cameraVideo" playsinline autoplay muted class="w-full h-full object-contain"></video>
+      <div class="pointer-events-none absolute inset-6 border border-cyan-400/50 rounded-xl cam-guide"></div>
+    </div>
+
+    <div class="py-5 px-4 bg-black/80 border-t border-white/10 flex flex-col items-center gap-2 safe-bottom">
+      <button id="capturePhotoBtn" type="button" aria-label="사진 찍기" class="w-16 h-16 rounded-full bg-white border-4 border-cyan-400 shadow-lg active:scale-90 transition flex items-center justify-center">
+        <span class="w-12 h-12 rounded-full bg-slate-100 border border-slate-300"></span>
+      </button>
+      <span class="text-[11px] text-slate-300">문서 모서리나 곡면이 화면 안에 들어오게 촬영하세요</span>
+    </div>
+  </div>
+
+  <!-- 단어 편집 모달 -->
+  <div id="editWordModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-sm font-bold text-white">단어 상세 편집: <span id="editWordTitle" class="font-mono text-cyan-300"></span></h3>
+        <button id="closeEditWordBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
+      </div>
+      <form id="editWordForm" class="flex flex-col gap-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex flex-col gap-1">
+            <span class="text-slate-400">발음기호 (IPA)</span>
+            <input id="editPhoneticInput" type="text" placeholder="/ɪˈfɪʃ.ənt/" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-slate-400">강세 (액센트)</span>
+            <input id="editStressInput" type="text" placeholder="['fɪʃ]-ənt · ○●○" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-mono" />
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="text-slate-400">뜻 (한글 · 영영)</span>
+          <textarea id="editMeaningInput" rows="2" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white resize-y"></textarea>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-slate-400">용례 (영어 예문)</span>
+          <textarea id="editExampleInput" rows="2" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white resize-y"></textarea>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-slate-400">용례 해석 (한글)</span>
+          <input id="editExampleKoInput" type="text" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelEditWordBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">적용</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Admin 회원 승인 모달 -->
@@ -349,15 +539,122 @@
     </div>
   </div>
 
-  <!-- 토스트 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60]"></div>
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 max-w-[90vw] px-4 py-2.5 rounded-xl bg-slate-800/95 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60] text-center"></div>
 
   <script>
-    // 배포한 Cloudflare Worker 주소
+    // 보안: 마우스 우클릭(컨텍스트 메뉴) 방지
+    document.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
+
     const WORKER_URL = 'https://englibook-auth-worker.ybcho8.workers.dev';
     const SESSION_KEY = 'englibook_session_token';
+    const BASE_URL = 'https://ybcho.github.io/englibook/';
+    const VOCA_REMOTE_URL = `${BASE_URL}voca/`;
+    const DB_NAME = 'englibook_voca_db';
+    const DB_VERSION = 1;
+    const LS_NAMES_KEY = 'englibook_voca_saved_names';
+
+    const FUNCTION_WORDS = new Set([
+      'a','an','the',
+      'in','on','at','to','for','with','by','from','of','about','as','into','like','through',
+      'after','over','between','out','against','during','without','before','under','around',
+      'among','upon','above','below','across','behind','beyond','near','off','onto','per',
+      'since','toward','towards','until','within','via','beside','besides','despite','except',
+      'and','but','or','nor','so','yet','if','because','although','though','while','whereas',
+      'unless','whether','than','that','when','where','why','how',
+      'i','me','my','mine','you','your','yours','he','him','his','she','her','hers',
+      'it','its','we','us','our','ours','they','them','their','theirs',
+      'this','that','these','those','who','whom','whose','which','what',
+      'am','is','are','was','were','be','been','being',
+      'do','does','did','have','has','had','will','would','shall','should','can','could','may','might','must',
+      'not','no','yes','there','here','all','any','some','each','every','both','either','neither','much','many','more','most','other','such'
+    ]);
+
+    const LEVEL1_WORDS = new Set([
+      'time','year','people','way','day','man','thing','woman','life','child','world','school',
+      'state','family','student','group','country','problem','hand','part','place','case','week',
+      'company','system','program','question','work','number','night','point','home','water','room',
+      'mother','area','money','story','fact','month','lot','right','study','book','eye','job',
+      'word','business','issue','side','kind','head','house','service','friend','father','power',
+      'hour','game','line','end','member','law','car','city','name','team','minute','idea','body',
+      'back','parent','face','level','office','door','health','person','art','war','history','party',
+      'good','new','first','last','long','great','little','own','old','big','high','small','large',
+      'next','early','young','few','public','bad','same','able','make','get','go','know','take',
+      'see','come','think','look','want','give','use','find','tell','ask','seem','feel','try',
+      'leave','call','keep','let','begin','help','talk','turn','start','show','hear','play','run',
+      'move','live','hold','bring','write','sit','stand','lose','pay','meet','read','learn','change'
+    ]);
+
+    const VALID_TWO_LETTER = new Set([
+      'am','an','as','at','be','by','do','go','he','hi','if','in','is','it','me','my',
+      'no','of','oh','ok','on','or','ox','so','to','up','us','we'
+    ]);
+
+    const POS_KO = {
+      noun: '명', verb: '동', adjective: '형', adverb: '부',
+      pronoun: '대', preposition: '전', conjunction: '접', interjection: '감',
+      n: '명', v: '동', adj: '형', adv: '부'
+    };
+
+    const ACADEMIC_SUFFIXES = /(tion|sion|ment|ness|ity|ance|ence|logy|graphy|ism|ist|eous|ious|able|ible|ative|itive|ical|ular|ize|ise|ify)$/;
+    const LEVEL_BADGE_CLS = {
+      1: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+      2: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+      3: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      4: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+      5: 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+    };
+
+    const MAX_CANVAS_SIDE = 1900;
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 4.0;
+
+    let currentUser = null;
+    let sourceImage = null;
+    let sourceCanvas = document.createElement('canvas');
+    let sourceImageData = null;
+    let rectifiedCanvas = document.createElement('canvas');
+    let rectifiedDirty = true;
+
+    let geoMode = 'quad';
+    let autoDetectedMode = 'quad';
+    let autoDetectReason = '';
+    let viewMode = 'edit';
+    let quadPts = [
+      { x: 0.05, y: 0.05 }, { x: 0.95, y: 0.05 },
+      { x: 0.95, y: 0.95 }, { x: 0.05, y: 0.95 }
+    ];
+    let curvePts = {
+      top: [
+        { x: 0.05, y: 0.08 }, { x: 0.35, y: 0.04 },
+        { x: 0.65, y: 0.04 }, { x: 0.95, y: 0.08 }
+      ],
+      bot: [
+        { x: 0.05, y: 0.92 }, { x: 0.35, y: 0.96 },
+        { x: 0.65, y: 0.96 }, { x: 0.95, y: 0.92 }
+      ]
+    };
+
+    let zoom = 1.0, panX = 0, panY = 0;
+    const activePointers = new Map();
+    let dragHandle = null, panStart = null, pinchStart = null;
+
+    let vocabList = [];
+    let selectedLevels = new Set([1, 2, 3, 4, 5]);
+    let removedAutoCount = 0;
+    let ocrLowConfSet = new Set();
+    let lookupRunId = 0;
+    let cameraStream = null;
+    let currentFacingMode = 'environment';
+    let editingWordKey = null;
+    const dictCache = new Map();
+    const translationCache = new Map();
+    let currentAudio = null;
 
     const els = {
+      // 인증/관리자
       kakaoLoginBtn: document.getElementById('kakaoLoginBtn'),
       logoutBtn: document.getElementById('logoutBtn'),
       adminBtn: document.getElementById('adminBtn'),
@@ -367,46 +664,106 @@
       authStatusBadge: document.getElementById('authStatusBadge'),
       sideUserName: document.getElementById('sideUserName'),
       sideUserRole: document.getElementById('sideUserRole'),
+      sideStatusDot: document.getElementById('sideStatusDot'),
+      sideStatusText: document.getElementById('sideStatusText'),
       applySection: document.getElementById('applySection'),
       applyForm: document.getElementById('applyForm'),
       applyName: document.getElementById('applyName'),
       applyEmail: document.getElementById('applyEmail'),
       applyPhone: document.getElementById('applyPhone'),
-      saveFilenameInput: document.getElementById('saveFilenameInput'),
-      saveContentInput: document.getElementById('saveContentInput'),
-      wordCountBadge: document.getElementById('wordCountBadge'),
-      clearTextBtn: document.getElementById('clearTextBtn'),
-      saveVocaBtn: document.getElementById('saveVocaBtn'),
       adminModal: document.getElementById('adminModal'),
       closeAdminModalBtn: document.getElementById('closeAdminModalBtn'),
       adminUsersBody: document.getElementById('adminUsersBody'),
-      toast: document.getElementById('toast'),
-      // OCR 요소
-      imageInput: document.getElementById('imageInput'),
+      // 탭
+      tabBtnImage: document.getElementById('tabBtnImage'),
+      tabBtnText: document.getElementById('tabBtnText'),
+      tabBtnVocab: document.getElementById('tabBtnVocab'),
+      sideTabImage: document.getElementById('sideTabImage'),
+      sideTabText: document.getElementById('sideTabText'),
+      sideTabVocab: document.getElementById('sideTabVocab'),
+      tabPanelImage: document.getElementById('tabPanelImage'),
+      tabPanelText: document.getElementById('tabPanelText'),
+      tabPanelVocab: document.getElementById('tabPanelVocab'),
+      tabBadgeText: document.getElementById('tabBadgeText'),
+      tabBadgeVocab: document.getElementById('tabBadgeVocab'),
+      sideBadgeText: document.getElementById('sideBadgeText'),
+      sideBadgeVocab: document.getElementById('sideBadgeVocab'),
+      statusPill: document.getElementById('statusPill'),
+      ocrLangSelect: document.getElementById('ocrLangSelect'),
+      // 이미지/OCR
+      fileInput: document.getElementById('fileInput'),
+      nativeCameraInput: document.getElementById('nativeCameraInput'),
       openCameraBtn: document.getElementById('openCameraBtn'),
-      cameraPanel: document.getElementById('cameraPanel'),
-      cameraVideo: document.getElementById('cameraVideo'),
-      capturePhotoBtn: document.getElementById('capturePhotoBtn'),
-      closeCameraBtn: document.getElementById('closeCameraBtn'),
-      resetPointsBtn: document.getElementById('resetPointsBtn'),
-      emptyCanvasState: document.getElementById('emptyCanvasState'),
-      canvasWorkspace: document.getElementById('canvasWorkspace'),
+      openNativeCamBtn: document.getElementById('openNativeCamBtn'),
+      openFileBtn: document.getElementById('openFileBtn'),
+      viewEditBtn: document.getElementById('viewEditBtn'),
+      viewResultBtn: document.getElementById('viewResultBtn'),
+      zoomOutBtn: document.getElementById('zoomOutBtn'),
+      zoomLabelBtn: document.getElementById('zoomLabelBtn'),
+      zoomInBtn: document.getElementById('zoomInBtn'),
+      zoomFitBtn: document.getElementById('zoomFitBtn'),
+      dropZone: document.getElementById('dropZone'),
+      uploadPrompt: document.getElementById('uploadPrompt'),
       editorCanvas: document.getElementById('editorCanvas'),
-      warpedCanvas: document.getElementById('warpedCanvas'),
-      curveSlider: document.getElementById('curveSlider'),
-      curveVal: document.getElementById('curveVal'),
-      contrastSlider: document.getElementById('contrastSlider'),
-      contrastVal: document.getElementById('contrastVal'),
-      applyWarpBtn: document.getElementById('applyWarpBtn'),
-      optWordsOnly: document.getElementById('optWordsOnly'),
-      optDedupe: document.getElementById('optDedupe'),
-      optSort: document.getElementById('optSort'),
-      runOcrBtn: document.getElementById('runOcrBtn'),
-      appendRawBtn: document.getElementById('appendRawBtn'),
-      ocrProgressWrap: document.getElementById('ocrProgressWrap'),
+      detectedModeBadge: document.getElementById('detectedModeBadge'),
+      imgInfoBadge: document.getElementById('imgInfoBadge'),
+      ocrOverlay: document.getElementById('ocrOverlay'),
       ocrStatusText: document.getElementById('ocrStatusText'),
-      ocrPctText: document.getElementById('ocrPctText'),
-      ocrProgressBar: document.getElementById('ocrProgressBar')
+      ocrProgressBar: document.getElementById('ocrProgressBar'),
+      ocrProgressPct: document.getElementById('ocrProgressPct'),
+      modeIndicatorDot: document.getElementById('modeIndicatorDot'),
+      showGuideChk: document.getElementById('showGuideChk'),
+      resetGeoBtn: document.getElementById('resetGeoBtn'),
+      modeAutoBtn: document.getElementById('modeAutoBtn'),
+      modeQuadBtn: document.getElementById('modeQuadBtn'),
+      modeCurveBtn: document.getElementById('modeCurveBtn'),
+      geoHintText: document.getElementById('geoHintText'),
+      runOcrBtn: document.getElementById('runOcrBtn'),
+      cameraModal: document.getElementById('cameraModal'),
+      cameraVideo: document.getElementById('cameraVideo'),
+      switchCameraBtn: document.getElementById('switchCameraBtn'),
+      closeCameraBtn: document.getElementById('closeCameraBtn'),
+      capturePhotoBtn: document.getElementById('capturePhotoBtn'),
+      // 추출 텍스트
+      rawTextStats: document.getElementById('rawTextStats'),
+      copyRawBtn: document.getElementById('copyRawBtn'),
+      clearRawBtn: document.getElementById('clearRawBtn'),
+      reparseToVocabBtn: document.getElementById('reparseToVocabBtn'),
+      goToVocabBtn: document.getElementById('goToVocabBtn'),
+      rawTextArea: document.getElementById('rawTextArea'),
+      // 단어추출기
+      wordCountBadge: document.getElementById('wordCountBadge'),
+      removedTypoBadge: document.getElementById('removedTypoBadge'),
+      autoSaveStatusBadge: document.getElementById('autoSaveStatusBadge'),
+      recheckDictBtn: document.getElementById('recheckDictBtn'),
+      copyWordsBtn: document.getElementById('copyWordsBtn'),
+      dictProgressWrap: document.getElementById('dictProgressWrap'),
+      dictProgressText: document.getElementById('dictProgressText'),
+      dictProgressBar: document.getElementById('dictProgressBar'),
+      dictProgressCount: document.getElementById('dictProgressCount'),
+      levelSlider: document.getElementById('levelSlider'),
+      minLenSelect: document.getElementById('minLenSelect'),
+      excludeFuncWordsChk: document.getElementById('excludeFuncWordsChk'),
+      removeTyposChk: document.getElementById('removeTyposChk'),
+      lowercaseChk: document.getElementById('lowercaseChk'),
+      translateExampleChk: document.getElementById('translateExampleChk'),
+      sortSelect: document.getElementById('sortSelect'),
+      addWordForm: document.getElementById('addWordForm'),
+      newWordInput: document.getElementById('newWordInput'),
+      vocabFilterInput: document.getElementById('vocabFilterInput'),
+      clearFilterBtn: document.getElementById('clearFilterBtn'),
+      vocabTableBody: document.getElementById('vocabTableBody'),
+      editWordModal: document.getElementById('editWordModal'),
+      closeEditWordBtn: document.getElementById('closeEditWordBtn'),
+      cancelEditWordBtn: document.getElementById('cancelEditWordBtn'),
+      editWordForm: document.getElementById('editWordForm'),
+      editWordTitle: document.getElementById('editWordTitle'),
+      editPhoneticInput: document.getElementById('editPhoneticInput'),
+      editStressInput: document.getElementById('editStressInput'),
+      editMeaningInput: document.getElementById('editMeaningInput'),
+      editExampleInput: document.getElementById('editExampleInput'),
+      editExampleKoInput: document.getElementById('editExampleKoInput'),
+      toast: document.getElementById('toast')
     };
 
     let toastTimer = null;
@@ -417,26 +774,35 @@
       toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 3500);
     }
 
-    function updateWordCount() {
-      const lines = els.saveContentInput.value
-        .split('\n')
-        .map(s => s.trim())
-        .filter(s => s && !s.startsWith('#'));
-      els.wordCountBadge.textContent = `${lines.length} 단어`;
+    function setStatus(text) { els.statusPill.textContent = text; }
+    function setAutoSaveBadge(colorCls, text) {
+      els.autoSaveStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${colorCls}"></span> ${escapeHtml(text)}`;
+    }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function formatLocalDate(d = new Date()) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function formatLocalDateTime(d = new Date()) {
+      return `${formatLocalDate(d)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function escapeAttr(str) { return escapeHtml(str); }
+    function safeUrl(u) {
+      if (!u) return '';
+      if (u.startsWith('//')) u = 'https:' + u;
+      return /^https?:\/\//i.test(u) ? u : '';
     }
 
-    els.saveContentInput.addEventListener('input', updateWordCount);
-    els.clearTextBtn.addEventListener('click', () => {
-      els.saveContentInput.value = '';
-      updateWordCount();
-      showToast('내용을 비웠습니다.');
-    });
-
+    /* =========================================================================
+       카카오 OAuth & Cloudflare Worker 인증 / 승인 관리
+       ========================================================================= */
     function getSessionToken() {
       return localStorage.getItem(SESSION_KEY) || '';
     }
 
-    // URL 해시에서 콜백 세션 토큰 수거
     (function captureSessionFromHash() {
       if (location.hash.includes('session=')) {
         const params = new URLSearchParams(location.hash.slice(1));
@@ -461,61 +827,63 @@
     async function refreshAuthState() {
       const token = getSessionToken();
       if (!token) {
+        currentUser = null;
         els.kakaoLoginBtn.classList.remove('hidden');
         els.logoutBtn.classList.add('hidden');
         els.adminBtn.classList.add('hidden');
         els.applySection.classList.add('hidden');
-        els.saveVocaBtn.disabled = true;
         els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-slate-500';
         els.authTitle.textContent = '로그인이 필요합니다';
-        els.authDesc.textContent = '카카오 계정으로 로그인 후 가입 승인을 받으면 voca 폴더에 저장됩니다.';
+        els.authDesc.textContent = '카카오 로그인 후 승인을 받으면 voca 폴더에 자동 저장됩니다.';
         els.authStatusBadge.textContent = '비로그인';
         els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0';
-        if (els.sideUserName) els.sideUserName.textContent = '비로그인 상태';
-        if (els.sideUserRole) els.sideUserRole.textContent = '카카오 로그인 필요';
+        els.sideUserName.textContent = '비로그인 상태';
+        els.sideUserRole.textContent = '카카오 로그인 필요';
+        els.sideStatusDot.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-500"></span><span>비로그인</span>';
         return;
       }
 
       try {
         const me = await apiFetch('/api/me');
+        currentUser = me;
         els.kakaoLoginBtn.classList.add('hidden');
         els.logoutBtn.classList.remove('hidden');
         els.adminBtn.classList.toggle('hidden', !me.isAdmin);
         const displayName = me.real_name || me.nickname;
-        if (els.sideUserName) els.sideUserName.textContent = `${displayName}님`;
+        els.sideUserName.textContent = `${displayName}님`;
 
         if (me.status === 'approved') {
           els.applySection.classList.add('hidden');
-          els.saveVocaBtn.disabled = false;
           els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-400';
           els.authTitle.textContent = `${displayName}님 (${me.isAdmin ? 'Admin' : '승인 완료'})`;
-          els.authDesc.textContent = '승인된 계정입니다. 단어장을 voca 폴더에 안전하게 저장할 수 있습니다.';
+          els.authDesc.textContent = '승인된 계정입니다. 추출한 단어장이 voca 폴더에 자동 저장됩니다.';
           els.authStatusBadge.textContent = '승인 완료';
           els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300 shrink-0';
-          if (els.sideUserRole) els.sideUserRole.textContent = me.isAdmin ? 'Admin · 승인 완료' : '승인 완료';
+          els.sideUserRole.textContent = me.isAdmin ? 'Admin · 승인 완료' : '승인 완료';
+          els.sideStatusDot.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="text-emerald-300 font-semibold">승인 완료</span>';
         } else if (me.status === 'rejected') {
           els.applySection.classList.add('hidden');
-          els.saveVocaBtn.disabled = true;
           els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-rose-400';
           els.authTitle.textContent = `${me.nickname}님 (접근 거절됨)`;
           els.authDesc.textContent = '관리자에 의해 승인이 거절되었습니다.';
           els.authStatusBadge.textContent = '거절됨';
           els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-[11px] font-semibold text-rose-300 shrink-0';
-          if (els.sideUserRole) els.sideUserRole.textContent = '접근 거절됨';
+          els.sideUserRole.textContent = '접근 거절됨';
+          els.sideStatusDot.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span><span class="text-rose-300 font-semibold">거절됨</span>';
         } else {
           els.applySection.classList.remove('hidden');
-          els.saveVocaBtn.disabled = true;
           els.applyName.value = me.real_name || '';
           els.applyEmail.value = me.email || '';
           els.applyPhone.value = me.phone || '';
           els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-amber-400';
           els.authTitle.textContent = `${me.nickname}님 (승인 대기 중)`;
           els.authDesc.textContent = me.real_name
-            ? '신청이 접수되었습니다. Admin이 승인하면 저장 기능이 활성화됩니다.'
+            ? '신청이 접수되었습니다. Admin이 승인하면 voca 자동 저장이 활성화됩니다.'
             : '아래 가입 승인 신청 폼에 이름·이메일·전화번호를 입력해 주세요.';
           els.authStatusBadge.textContent = '승인 대기';
           els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-[11px] font-semibold text-amber-300 shrink-0';
-          if (els.sideUserRole) els.sideUserRole.textContent = '승인 대기 중';
+          els.sideUserRole.textContent = '승인 대기 중';
+          els.sideStatusDot.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-amber-300 font-semibold">승인 대기</span>';
         }
       } catch {
         localStorage.removeItem(SESSION_KEY);
@@ -552,45 +920,26 @@
       }
     });
 
-    els.saveVocaBtn.addEventListener('click', async () => {
-      const filename = els.saveFilenameInput.value.trim();
-      const content = els.saveContentInput.value.trim();
-      if (!filename || !content) return showToast('파일명과 단어장 내용을 입력해 주세요.');
-      try {
-        els.saveVocaBtn.disabled = true;
-        await apiFetch('/api/voca/save', {
-          method: 'POST',
-          body: JSON.stringify({ filename, content })
-        });
-        showToast(`저장 완료: voca/${filename}`);
-      } catch (err) {
-        showToast(`저장 실패: ${err.message}`);
-      } finally {
-        els.saveVocaBtn.disabled = false;
-      }
-    });
-
-    // Admin 회원 목록 & 승인/거절
     async function loadAdminUsers() {
       const { users } = await apiFetch('/api/admin/users');
       els.adminUsersBody.innerHTML = users.map(u => `
         <tr>
           <td class="py-2.5 px-2">
-            <div class="font-bold text-white">${u.real_name || '(미입력)'}</div>
-            <div class="text-[11px] text-slate-400">${u.nickname || ''} · ID: ${u.kakao_id}</div>
+            <div class="font-bold text-white">${escapeHtml(u.real_name || '(미입력)')}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(u.nickname || '')} · ID: ${escapeHtml(u.kakao_id)}</div>
           </td>
-          <td class="py-2.5 px-2 text-slate-300">${u.email || '-'}</td>
-          <td class="py-2.5 px-2 text-slate-300 font-mono">${u.phone || '-'}</td>
+          <td class="py-2.5 px-2 text-slate-300">${escapeHtml(u.email || '-')}</td>
+          <td class="py-2.5 px-2 text-slate-300 font-mono">${escapeHtml(u.phone || '-')}</td>
           <td class="py-2.5 px-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-bold ${
               u.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' :
               u.status === 'rejected' ? 'bg-rose-500/20 text-rose-300' :
               'bg-amber-500/20 text-amber-300'
-            }">${u.status}</span>
+            }">${escapeHtml(u.status)}</span>
           </td>
           <td class="py-2.5 px-2 text-right whitespace-nowrap">
-            <button type="button" data-id="${u.kakao_id}" data-status="approved" class="adm-act px-2 py-1 rounded bg-emerald-600/80 hover:bg-emerald-500 text-white text-[11px] font-bold mr-1">승인</button>
-            <button type="button" data-id="${u.kakao_id}" data-status="rejected" class="adm-act px-2 py-1 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-[11px] font-bold">거절</button>
+            <button type="button" data-id="${escapeAttr(u.kakao_id)}" data-status="approved" class="adm-act px-2 py-1 rounded bg-emerald-600/80 hover:bg-emerald-500 text-white text-[11px] font-bold mr-1">승인</button>
+            <button type="button" data-id="${escapeAttr(u.kakao_id)}" data-status="rejected" class="adm-act px-2 py-1 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-[11px] font-bold">거절</button>
           </td>
         </tr>
       `).join('');
@@ -617,341 +966,725 @@
     });
     els.closeAdminModalBtn.addEventListener('click', () => els.adminModal.classList.add('hidden'));
 
-    // =========================================================================
-    // OCR & 4점 투시 / 곡면 보정 (Skew/Dewarp) 로직
-    // =========================================================================
-    let sourceImage = null;
-    let sourceCanvas = document.createElement('canvas');
-    let sourceCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
-    let editorCtx = els.editorCanvas.getContext('2d');
-    let warpedCtx = els.warpedCanvas.getContext('2d', { willReadFrequently: true });
-    let points = []; // [{x,y} x 4] (0:TL, 1:TR, 2:BR, 3:BL)
-    let dragIndex = -1;
-    let cameraStream = null;
-
-    function loadImageToWorkspace(img) {
-      sourceImage = img;
-      const maxW = 1200;
-      const scale = img.width > maxW ? maxW / img.width : 1;
-      sourceCanvas.width = Math.round(img.width * scale);
-      sourceCanvas.height = Math.round(img.height * scale);
-      sourceCtx.drawImage(img, 0, 0, sourceCanvas.width, sourceCanvas.height);
-
-      els.editorCanvas.width = sourceCanvas.width;
-      els.editorCanvas.height = sourceCanvas.height;
-
-      resetPoints();
-      els.emptyCanvasState.classList.add('hidden');
-      els.canvasWorkspace.classList.remove('hidden');
-      els.resetPointsBtn.classList.remove('hidden');
-      renderEditor();
-      renderWarpedPreview();
-    }
-
-    function resetPoints() {
-      const w = els.editorCanvas.width;
-      const h = els.editorCanvas.height;
-      const padX = w * 0.06;
-      const padY = h * 0.06;
-      points = [
-        { x: padX, y: padY },
-        { x: w - padX, y: padY },
-        { x: w - padX, y: h - padY },
-        { x: padX, y: h - padY }
-      ];
-    }
-
-    function renderEditor() {
-      if (!sourceImage) return;
-      const w = els.editorCanvas.width;
-      const h = els.editorCanvas.height;
-      editorCtx.clearRect(0, 0, w, h);
-      editorCtx.drawImage(sourceCanvas, 0, 0);
-
-      editorCtx.save();
-      editorCtx.beginPath();
-      editorCtx.moveTo(points[0].x, points[0].y);
-      for (let i = 1; i < 4; i++) editorCtx.lineTo(points[i].x, points[i].y);
-      editorCtx.closePath();
-      editorCtx.strokeStyle = '#34d399';
-      editorCtx.lineWidth = Math.max(2, w / 260);
-      editorCtx.stroke();
-      editorCtx.fillStyle = 'rgba(52, 211, 153, 0.12)';
-      editorCtx.fill();
-
-      const r = Math.max(10, w / 46);
-      const labels = ['TL', 'TR', 'BR', 'BL'];
-      points.forEach((p, i) => {
-        editorCtx.beginPath();
-        editorCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        editorCtx.fillStyle = dragIndex === i ? '#f43f5e' : '#38bdf8';
-        editorCtx.fill();
-        editorCtx.lineWidth = 2.5;
-        editorCtx.strokeStyle = '#ffffff';
-        editorCtx.stroke();
-
-        editorCtx.fillStyle = '#0f172a';
-        editorCtx.font = `bold ${Math.round(r * 0.8)}px sans-serif`;
-        editorCtx.textAlign = 'center';
-        editorCtx.textBaseline = 'middle';
-        editorCtx.fillText(labels[i], p.x, p.y);
+    /* =========================================================================
+       IndexedDB (voca.html 로컬 즉시 열람용)
+       ========================================================================= */
+    function openVocaDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB unsupported'));
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'name' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
-      editorCtx.restore();
     }
 
-    function getCanvasPoint(evt) {
-      const rect = els.editorCanvas.getBoundingClientRect();
-      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-      return {
-        x: (clientX - rect.left) * (els.editorCanvas.width / rect.width),
-        y: (clientY - rect.top) * (els.editorCanvas.height / rect.height)
-      };
+    async function idbPut(storeName, value) {
+      try {
+        const db = await openVocaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(value);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch { return false; }
     }
 
-    function onPointerDown(evt) {
-      if (!points.length) return;
-      const p = getCanvasPoint(evt);
-      const hitDist = Math.max(24, els.editorCanvas.width / 20);
-      let best = -1;
-      let bestD = hitDist;
-      points.forEach((pt, idx) => {
-        const d = Math.hypot(pt.x - p.x, pt.y - p.y);
-        if (d < bestD) { bestD = d; best = idx; }
-      });
-      if (best !== -1) {
-        dragIndex = best;
-        evt.preventDefault();
-        renderEditor();
+    async function idbGetAll(storeName) {
+      try {
+        const db = await openVocaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch { return []; }
+    }
+
+    function recordSavedNameFallback(name) {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LS_NAMES_KEY) || '[]');
+        if (!arr.includes(name)) {
+          arr.push(name);
+          localStorage.setItem(LS_NAMES_KEY, JSON.stringify(arr));
+        }
+      } catch {}
+    }
+
+    function getSavedNamesFallback() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LS_NAMES_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+
+    /* =========================================================================
+       발음 재생 & 강세 분석
+       ========================================================================= */
+    let cachedVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) cachedVoices = speechSynthesis.getVoices() || [];
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakWord(word, audioUrl = '') {
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio = null; } catch {}
+      }
+      const cleanUrl = safeUrl(audioUrl);
+      if (cleanUrl) {
+        const audio = new Audio(cleanUrl);
+        currentAudio = audio;
+        audio.play().catch(() => fallbackTTS(word));
+        return;
+      }
+      fallbackTTS(word);
+    }
+
+    function fallbackTTS(word) {
+      if (!('speechSynthesis' in window)) return showToast('이 브라우저는 음성 합성을 지원하지 않습니다.');
+      try {
+        speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(word);
+        utt.lang = 'en-US';
+        utt.rate = 0.92;
+        const voice = cachedVoices.find(v => /^en[-_]US/i.test(v.lang)) || cachedVoices.find(v => /^en/i.test(v.lang));
+        if (voice) utt.voice = voice;
+        speechSynthesis.speak(utt);
+      } catch {
+        showToast('발음 재생에 실패했습니다.');
       }
     }
 
-    function onPointerMove(evt) {
-      if (dragIndex === -1) return;
-      const p = getCanvasPoint(evt);
-      points[dragIndex].x = Math.max(0, Math.min(els.editorCanvas.width, p.x));
-      points[dragIndex].y = Math.max(0, Math.min(els.editorCanvas.height, p.y));
-      evt.preventDefault();
-      renderEditor();
-    }
-
-    function onPointerUp() {
-      if (dragIndex !== -1) {
-        dragIndex = -1;
-        renderEditor();
-        renderWarpedPreview();
+    function deriveStressFromArpabet(arpabet) {
+      if (!arpabet) return '';
+      const tokens = arpabet.trim().split(/\s+/);
+      const syls = [];
+      let cur = [];
+      for (const t of tokens) {
+        cur.push(t);
+        if (/[012]$/.test(t)) { syls.push(cur.join(' ')); cur = []; }
       }
+      if (cur.length && syls.length) syls[syls.length - 1] += ' ' + cur.join(' ');
+      if (syls.length === 0) return '';
+      const idx = syls.findIndex(s => /1/.test(s));
+      const dots = syls.map(s => /1/.test(s) ? '●' : /2/.test(s) ? '◐' : '○').join('');
+      return idx >= 0 ? `${idx + 1}/${syls.length}음절 (${dots})` : '';
     }
 
-    els.editorCanvas.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
-    els.editorCanvas.addEventListener('touchstart', onPointerDown, { passive: false });
-    window.addEventListener('touchmove', onPointerMove, { passive: false });
-    window.addEventListener('touchend', onPointerUp);
-
-    function renderWarpedPreview() {
-      if (!sourceImage || points.length !== 4) return;
-      const [tl, tr, br, bl] = points;
-
-      const topW = Math.hypot(tr.x - tl.x, tr.y - tl.y);
-      const botW = Math.hypot(br.x - bl.x, br.y - bl.y);
-      const leftH = Math.hypot(bl.x - tl.x, bl.y - tl.y);
-      const rightH = Math.hypot(br.x - tr.x, br.y - tr.y);
-
-      const dstW = Math.max(120, Math.min(1000, Math.round(Math.max(topW, botW))));
-      const dstH = Math.max(120, Math.min(1000, Math.round(Math.max(leftH, rightH))));
-
-      els.warpedCanvas.width = dstW;
-      els.warpedCanvas.height = dstH;
-
-      const srcW = sourceCanvas.width;
-      const srcH = sourceCanvas.height;
-      const srcData = sourceCtx.getImageData(0, 0, srcW, srcH).data;
-      const dstImg = warpedCtx.createImageData(dstW, dstH);
-      const dstData = dstImg.data;
-
-      const curveStrength = Number(els.curveSlider.value);
-      const contrastAmt = Number(els.contrastSlider.value);
-      const factor = (259 * (contrastAmt * 1.6 + 255)) / (255 * (259 - contrastAmt * 1.6));
-
-      for (let y = 0; y < dstH; y++) {
-        const v = y / (dstH - 1);
-        for (let x = 0; x < dstW; x++) {
-          const u = x / (dstW - 1);
-          const curveOffset = Math.sin(u * Math.PI) * curveStrength * 1.2;
-
-          const topX = tl.x + (tr.x - tl.x) * u;
-          const topY = tl.y + (tr.y - tl.y) * u + curveOffset;
-          const botX = bl.x + (br.x - bl.x) * u;
-          const botY = bl.y + (br.y - bl.y) * u + curveOffset;
-
-          const sx = Math.round(topX + (botX - topX) * v);
-          const sy = Math.round(topY + (botY - topY) * v);
-          const dIdx = (y * dstW + x) * 4;
-
-          if (sx >= 0 && sx < srcW && sy >= 0 && sy < srcH) {
-            const sIdx = (sy * srcW + sx) * 4;
-            const r = srcData[sIdx];
-            const g = srcData[sIdx + 1];
-            const b = srcData[sIdx + 2];
-
-            if (contrastAmt > 0) {
-              let gray = 0.299 * r + 0.587 * g + 0.114 * b;
-              gray = Math.max(0, Math.min(255, factor * (gray - 128) + 128));
-              dstData[dIdx] = gray;
-              dstData[dIdx + 1] = gray;
-              dstData[dIdx + 2] = gray;
-            } else {
-              dstData[dIdx] = r;
-              dstData[dIdx + 1] = g;
-              dstData[dIdx + 2] = b;
-            }
-            dstData[dIdx + 3] = 255;
-          } else {
-            dstData[dIdx] = 255;
-            dstData[dIdx + 1] = 255;
-            dstData[dIdx + 2] = 255;
-            dstData[dIdx + 3] = 255;
-          }
+    function deriveStressLabel(word, phonetic = '', arpabet = '') {
+      const ipa = (phonetic || '').replace(/^\/|\/$/g, '').trim();
+      if (ipa && /[ˈˌ]/.test(ipa)) {
+        const rawParts = ipa.split(/(?=[ˈˌ])|\./).filter(Boolean);
+        if (rawParts.length > 0) {
+          const formatted = rawParts.map(p => {
+            if (p.startsWith('ˈ')) return `['${p.slice(1)}]`;
+            if (p.startsWith('ˌ')) return `(${p.slice(1)})`;
+            return p;
+          }).join('-');
+          const primaryIdx = rawParts.findIndex(p => p.startsWith('ˈ'));
+          const dots = rawParts.map(p => p.startsWith('ˈ') ? '●' : p.startsWith('ˌ') ? '◐' : '○').join('');
+          if (primaryIdx >= 0) return `${formatted} · ${dots}`;
         }
       }
-      warpedCtx.putImageData(dstImg, 0, 0);
+      return deriveStressFromArpabet(arpabet);
     }
 
-    els.imageInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    /* =========================================================================
+       탭 전환 (모바일 상단 탭 + 데스크톱 사이드바 동기화)
+       ========================================================================= */
+    function switchTab(tab) {
+      const map = {
+        image: [els.tabBtnImage, els.sideTabImage, els.tabPanelImage],
+        text: [els.tabBtnText, els.sideTabText, els.tabPanelText],
+        vocab: [els.tabBtnVocab, els.sideTabVocab, els.tabPanelVocab]
+      };
+      Object.entries(map).forEach(([key, [mBtn, sBtn, panel]]) => {
+        const active = key === tab;
+        panel.classList.toggle('hidden', !active);
+        mBtn.className = active
+          ? 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition'
+          : 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition';
+        sBtn.className = active
+          ? 'side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 text-white shadow transition'
+          : 'side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition';
+      });
+      if (tab === 'image' && sourceImage) {
+        requestAnimationFrame(() => { resizeEditorCanvas(); renderEditor(); });
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    [els.tabBtnImage, els.tabBtnText, els.tabBtnVocab, els.sideTabImage, els.sideTabText, els.sideTabVocab].forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    els.goToVocabBtn.addEventListener('click', () => switchTab('vocab'));
+
+    function updateTabBadges() {
+      const textLen = els.rawTextArea.value.trim().length;
+      if (textLen > 0) {
+        const lines = els.rawTextArea.value.trim().split(/\r?\n/).filter(Boolean).length;
+        els.tabBadgeText.textContent = lines;
+        els.tabBadgeText.classList.remove('hidden');
+        els.sideBadgeText.textContent = lines;
+        els.sideBadgeText.classList.remove('hidden');
+        els.rawTextStats.textContent = `${textLen.toLocaleString()}자 · ${lines}줄 추출됨`;
+      } else {
+        els.tabBadgeText.classList.add('hidden');
+        els.sideBadgeText.classList.add('hidden');
+        els.rawTextStats.textContent = '아직 추출된 텍스트가 없습니다.';
+      }
+      if (vocabList.length > 0) {
+        els.tabBadgeVocab.textContent = vocabList.length;
+        els.tabBadgeVocab.classList.remove('hidden');
+        els.sideBadgeVocab.textContent = vocabList.length;
+        els.sideBadgeVocab.classList.remove('hidden');
+      } else {
+        els.tabBadgeVocab.classList.add('hidden');
+        els.sideBadgeVocab.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================================
+       이미지 로드 · 드래그 앤 드롭 · 붙여넣기 · 카메라
+       ========================================================================= */
+    function setControlsEnabled(enabled) {
+      [
+        els.viewEditBtn, els.viewResultBtn,
+        els.zoomOutBtn, els.zoomLabelBtn, els.zoomInBtn, els.zoomFitBtn,
+        els.resetGeoBtn, els.modeAutoBtn, els.modeQuadBtn, els.modeCurveBtn,
+        els.runOcrBtn
+      ].forEach(el => { el.disabled = !enabled; });
+    }
+
+    function loadImageElement(img) {
+      sourceImage = img;
+      const origW = img.naturalWidth || img.width;
+      const origH = img.naturalHeight || img.height;
+      const scale = Math.min(1, MAX_CANVAS_SIDE / Math.max(origW, origH));
+      const sw = Math.max(64, Math.round(origW * scale));
+      const sh = Math.max(64, Math.round(origH * scale));
+
+      sourceCanvas.width = sw;
+      sourceCanvas.height = sh;
+      const sCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, sw, sh);
+      sCtx.drawImage(img, 0, 0, sw, sh);
+      sourceImageData = sCtx.getImageData(0, 0, sw, sh);
+
+      els.uploadPrompt.classList.add('hidden');
+      els.editorCanvas.classList.remove('hidden');
+      els.dropZone.classList.remove('border-dashed');
+      els.dropZone.classList.add('border-solid', 'border-slate-800');
+      setControlsEnabled(true);
+      switchTab('image');
+      resizeEditorCanvas();
+      resetZoom();
+      runAutoDetectAndSwitch();
+    }
+
+    function loadImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return showToast('이미지 파일만 불러올 수 있습니다.');
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = (e) => {
         const img = new Image();
-        img.onload = () => loadImageToWorkspace(img);
-        img.src = reader.result;
+        img.onload = () => loadImageElement(img);
+        img.onerror = () => showToast('이미지를 읽을 수 없습니다.');
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    els.openFileBtn.addEventListener('click', () => els.fileInput.click());
+    els.openNativeCamBtn.addEventListener('click', () => els.nativeCameraInput.click());
+    els.fileInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadImageFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    els.nativeCameraInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadImageFile(e.target.files[0]);
       e.target.value = '';
     });
 
-    els.resetPointsBtn.addEventListener('click', () => {
-      resetPoints();
-      renderEditor();
-      renderWarpedPreview();
+    // 드래그 앤 드롭 & 붙여넣기(Ctrl+V) 지원
+    ['dragenter', 'dragover', 'drop'].forEach(evt => {
+      window.addEventListener(evt, (e) => e.preventDefault(), false);
     });
-
-    els.curveSlider.addEventListener('input', () => {
-      els.curveVal.textContent = els.curveSlider.value;
+    els.dropZone.addEventListener('click', (e) => {
+      if (!sourceImage && e.target.closest('#uploadPrompt')) els.fileInput.click();
     });
-    els.curveSlider.addEventListener('change', renderWarpedPreview);
-
-    els.contrastSlider.addEventListener('input', () => {
-      els.contrastVal.textContent = els.contrastSlider.value;
+    ['dragenter', 'dragover'].forEach(evt => {
+      els.dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        els.dropZone.classList.add('drop-active');
+      });
     });
-    els.contrastSlider.addEventListener('change', renderWarpedPreview);
-    els.applyWarpBtn.addEventListener('click', renderWarpedPreview);
-
-    // 카메라 제어
-    els.openCameraBtn.addEventListener('click', async () => {
-      try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-          audio: false
-        });
-        els.cameraVideo.srcObject = cameraStream;
-        els.cameraPanel.classList.remove('hidden');
-      } catch (err) {
-        showToast(`카메라 실행 실패: ${err.message}`);
+    ['dragleave', 'drop'].forEach(evt => {
+      els.dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        els.dropZone.classList.remove('drop-active');
+      });
+    });
+    els.dropZone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) {
+        loadImageFile(file);
+      } else {
+        const uri = e.dataTransfer?.getData('text/uri-list') || '';
+        if (uri && /^https?:\/\//i.test(uri)) {
+          showToast('보안상 외부 URL 대신 PC에 저장된 이미지 파일을 끌어다 놓아주세요.');
+        }
+      }
+    });
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) loadImageFile(file);
+          break;
+        }
       }
     });
 
-    function stopCamera() {
+    function stopCameraStream() {
       if (cameraStream) {
         cameraStream.getTracks().forEach(t => t.stop());
         cameraStream = null;
       }
       els.cameraVideo.srcObject = null;
-      els.cameraPanel.classList.add('hidden');
     }
 
-    els.closeCameraBtn.addEventListener('click', stopCamera);
-
-    els.capturePhotoBtn.addEventListener('click', () => {
-      if (!els.cameraVideo.videoWidth) return;
-      const c = document.createElement('canvas');
-      c.width = els.cameraVideo.videoWidth;
-      c.height = els.cameraVideo.videoHeight;
-      c.getContext('2d').drawImage(els.cameraVideo, 0, 0);
-      const img = new Image();
-      img.onload = () => loadImageToWorkspace(img);
-      img.src = c.toDataURL('image/png');
-      stopCamera();
-    });
-
-    // OCR 실행
-    async function executeOcr(isAppend) {
-      if (!sourceImage) return showToast('먼저 이미지를 불러오거나 촬영해 주세요.');
-      renderWarpedPreview();
-
-      els.runOcrBtn.disabled = true;
-      els.ocrProgressWrap.classList.remove('hidden');
-      els.ocrProgressBar.style.width = '0%';
-      els.ocrPctText.textContent = '0%';
-      els.ocrStatusText.textContent = 'OCR 엔진 초기화 중...';
-
+    async function startCamera(facingMode) {
+      stopCameraStream();
       try {
-        const result = await Tesseract.recognize(els.warpedCanvas, 'eng', {
-          logger: (m) => {
-            if (m.status) els.ocrStatusText.textContent = m.status;
-            if (typeof m.progress === 'number') {
-              const pct = Math.round(m.progress * 100);
-              els.ocrProgressBar.style.width = `${pct}%`;
-              els.ocrPctText.textContent = `${pct}%`;
-            }
-          }
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          audio: false
         });
-
-        let text = result.data.text || '';
-        if (els.optWordsOnly.checked) {
-          let words = text.match(/[A-Za-z][A-Za-z'-]*/g) || [];
-          if (els.optDedupe.checked) {
-            const seen = new Set();
-            words = words.filter(w => {
-              const lw = w.toLowerCase();
-              if (seen.has(lw)) return false;
-              seen.add(lw);
-              return true;
-            });
-          }
-          if (els.optSort.checked) {
-            words.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-          }
-          text = words.join('\n');
-        } else {
-          text = text.trim();
-        }
-
-        if (isAppend && els.saveContentInput.value.trim()) {
-          els.saveContentInput.value = `${els.saveContentInput.value.trim()}\n${text}`;
-        } else {
-          els.saveContentInput.value = text;
-        }
-        updateWordCount();
-        showToast('OCR 단어 추출이 완료되었습니다.');
+        els.cameraVideo.srcObject = cameraStream;
+        await els.cameraVideo.play();
       } catch (err) {
-        showToast(`OCR 실패: ${err.message}`);
-      } finally {
-        els.runOcrBtn.disabled = false;
+        console.error(err);
+        closeCameraModal();
+        showToast('실시간 카메라를 열 수 없어 기본 카메라 앱으로 전환합니다.');
+        els.nativeCameraInput.click();
       }
     }
 
-    els.runOcrBtn.addEventListener('click', () => executeOcr(false));
-    els.appendRawBtn.addEventListener('click', () => executeOcr(true));
+    function openCameraModal() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('현재 환경에서는 기본 카메라 앱으로 촬영합니다.');
+        els.nativeCameraInput.click();
+        return;
+      }
+      els.cameraModal.classList.remove('hidden');
+      startCamera(currentFacingMode);
+    }
 
-    // 기본 파일명 오늘 날짜로 채우기
-    const now = new Date();
-    els.saveFilenameInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}.txt`;
+    function closeCameraModal() {
+      stopCameraStream();
+      els.cameraModal.classList.add('hidden');
+    }
 
-    refreshAuthState();
-    updateWordCount();
-  </script>
-</body>
-</html>
+    els.openCameraBtn.addEventListener('click', openCameraModal);
+    els.closeCameraBtn.addEventListener('click', closeCameraModal);
+    els.switchCameraBtn.addEventListener('click', () => {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      startCamera(currentFacingMode);
+    });
+    els.capturePhotoBtn.addEventListener('click', () => {
+      const video = els.cameraVideo;
+      if (!video.videoWidth || !video.videoHeight) return showToast('카메라 화면이 아직 준비되지 않았습니다.');
+      const cap = document.createElement('canvas');
+      cap.width = video.videoWidth;
+      cap.height = video.videoHeight;
+      cap.getContext('2d').drawImage(video, 0, 0, cap.width, cap.height);
+      const dataUrl = cap.toDataURL('image/jpeg', 0.95);
+      closeCameraModal();
+      const img = new Image();
+      img.onload = () => loadImageElement(img);
+      img.src = dataUrl;
+    });
+
+    /* =========================================================================
+       수학 유틸 (사점/8점 곡면 자동 보정)
+       ========================================================================= */
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let col = 0; col < n; col++) {
+        let maxRow = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(M[r][col]) > Math.abs(M[maxRow][col])) maxRow = r;
+        }
+        if (Math.abs(M[maxRow][col]) < 1e-12) return null;
+        [M[col], M[maxRow]] = [M[maxRow], M[col]];
+        const piv = M[col][col];
+        for (let c = col; c <= n; c++) M[col][c] /= piv;
+        for (let r = 0; r < n; r++) {
+          if (r === col) continue;
+          const factor = M[r][col];
+          for (let c = col; c <= n; c++) M[r][c] -= factor * M[col][c];
+        }
+      }
+      return M.map(row => row[n]);
+    }
+
+    function fitLine(pts, swapXY = false) {
+      if (pts.length < 2) return null;
+      const runOLS = (arr) => {
+        let sx = 0, sy = 0, sxx = 0, sxy = 0;
+        for (const p of arr) {
+          const x = swapXY ? p.y : p.x;
+          const y = swapXY ? p.x : p.y;
+          sx += x; sy += y; sxx += x * x; sxy += x * y;
+        }
+        const n = arr.length;
+        const denom = n * sxx - sx * sx;
+        if (Math.abs(denom) < 1e-9) return null;
+        const m = (n * sxy - sx * sy) / denom;
+        const c = (sy - m * sx) / n;
+        return { m, c };
+      };
+      let model = runOLS(pts);
+      if (!model) return null;
+      if (pts.length >= 6) {
+        const res = pts.map(p => {
+          const x = swapXY ? p.y : p.x;
+          const y = swapXY ? p.x : p.y;
+          return { p, err: Math.abs(y - (model.m * x + model.c)) };
+        }).sort((a, b) => a.err - b.err);
+        const keep = res.slice(0, Math.max(4, Math.floor(res.length * 0.72))).map(r => r.p);
+        model = runOLS(keep) || model;
+      }
+      return { ...model, swapXY };
+    }
+
+    function intersectLines(L1, L2) {
+      if (!L1 || !L2) return null;
+      const denom = 1 - L1.m * L2.m;
+      if (Math.abs(denom) < 1e-6) return null;
+      const y = (L1.m * L2.c + L1.c) / denom;
+      const x = L2.m * y + L2.c;
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      return { x, y };
+    }
+
+    function fitQuadratic(pts) {
+      if (pts.length < 4) return null;
+      let s0 = pts.length, s1 = 0, s2 = 0, s3 = 0, s4 = 0, sy = 0, sxy = 0, sx2y = 0;
+      for (const p of pts) {
+        const x = p.x, x2 = x * x, y = p.y;
+        s1 += x; s2 += x2; s3 += x2 * x; s4 += x2 * x2;
+        sy += y; sxy += x * y; sx2y += x2 * y;
+      }
+      const sol = solveLinearSystem(
+        [[s4, s3, s2], [s3, s2, s1], [s2, s1, s0]],
+        [sx2y, sxy, sy]
+      );
+      if (!sol) return null;
+      return { a: sol[0], b: sol[1], c: sol[2] };
+    }
+
+    function median(arr) {
+      if (!arr.length) return 0;
+      const s = [...arr].sort((a, b) => a - b);
+      const m = Math.floor(s.length / 2);
+      return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    }
+
+    function evalCatmullRom4(pts, u) {
+      const p0 = pts[0], p1 = pts[1], p2 = pts[2], p3 = pts[3];
+      const pm1 = { x: 2 * p0.x - p1.x, y: 2 * p0.y - p1.y };
+      const p4 = { x: 2 * p3.x - p2.x, y: 2 * p3.y - p2.y };
+      const segs = [[pm1, p0, p1, p2], [p0, p1, p2, p3], [p1, p2, p3, p4]];
+      const scaled = clamp(u, 0, 1) * 3;
+      const idx = Math.min(2, Math.floor(scaled));
+      const t = scaled - idx;
+      const t2 = t * t, t3 = t2 * t;
+      const [a, b, c, d] = segs[idx];
+      return {
+        x: 0.5 * ((2 * b.x) + (-a.x + c.x) * t + (2 * a.x - 5 * b.x + 4 * c.x - d.x) * t2 + (-a.x + 3 * b.x - 3 * c.x + d.x) * t3),
+        y: 0.5 * ((2 * b.y) + (-a.y + c.y) * t + (2 * a.y - 5 * b.y + 4 * c.y - d.y) * t2 + (-a.y + 3 * b.y - 3 * c.y + d.y) * t3)
+      };
+    }
+
+    function computeInverseHomography(outW, outH, srcQuadPx) {
+      const dst = [[0, 0], [outW - 1, 0], [outW - 1, outH - 1], [0, outH - 1]];
+      const A = [], b = [];
+      for (let i = 0; i < 4; i++) {
+        const [xd, yd] = dst[i];
+        const { x: xs, y: ys } = srcQuadPx[i];
+        A.push([xd, yd, 1, 0, 0, 0, -xd * xs, -yd * xs]);
+        b.push(xs);
+        A.push([0, 0, 0, xd, yd, 1, -xd * ys, -yd * ys]);
+        b.push(ys);
+      }
+      const h = solveLinearSystem(A, b);
+      return h ? [...h, 1] : null;
+    }
+
+    function detectDocumentQuadAndBow(gray, dw, dh) {
+      let bgSum = 0, bgCnt = 0;
+      const border = Math.max(2, Math.floor(Math.min(dw, dh) * 0.04));
+      for (let y = 0; y < dh; y++) {
+        for (let x = 0; x < dw; x++) {
+          if (x < border || x >= dw - border || y < border || y >= dh - border) {
+            bgSum += gray[y * dw + x]; bgCnt++;
+          }
+        }
+      }
+      let fgSum = 0, fgCnt = 0;
+      for (let y = Math.floor(dh * 0.3); y < Math.floor(dh * 0.7); y++) {
+        for (let x = Math.floor(dw * 0.3); x < Math.floor(dw * 0.7); x++) {
+          fgSum += gray[y * dw + x]; fgCnt++;
+        }
+      }
+      const bgMean = bgSum / Math.max(1, bgCnt);
+      const fgMean = fgSum / Math.max(1, fgCnt);
+      if (Math.abs(fgMean - bgMean) < 20 || fgMean <= bgMean) return null;
+
+      const mw = Math.max(32, Math.floor(dw / 2));
+      const mh = Math.max(32, Math.floor(dh / 2));
+      const thresh = bgMean + (fgMean - bgMean) * 0.45;
+      const mask = new Uint8Array(mw * mh);
+      for (let y = 0; y < mh; y++) {
+        for (let x = 0; x < mw; x++) {
+          const sx = Math.min(dw - 1, x * 2), sy = Math.min(dh - 1, y * 2);
+          if (gray[sy * dw + sx] >= thresh) mask[y * mw + x] = 1;
+        }
+      }
+
+      const visited = new Uint8Array(mw * mh);
+      const q = new Int32Array(mw * mh);
+      let bestArea = 0, bestLabel = -1;
+      const labels = new Int32Array(mw * mh);
+      let curLabel = 0;
+
+      for (let i = 0; i < mw * mh; i++) {
+        if (!mask[i] || visited[i]) continue;
+        curLabel++;
+        let head = 0, tail = 0;
+        q[tail++] = i; visited[i] = 1; labels[i] = curLabel;
+        while (head < tail) {
+          const idx = q[head++];
+          const cx = idx % mw, cy = (idx - cx) / mw;
+          if (cx > 0 && mask[idx - 1] && !visited[idx - 1]) { visited[idx - 1] = 1; labels[idx - 1] = curLabel; q[tail++] = idx - 1; }
+          if (cx < mw - 1 && mask[idx + 1] && !visited[idx + 1]) { visited[idx + 1] = 1; labels[idx + 1] = curLabel; q[tail++] = idx + 1; }
+          if (cy > 0 && mask[idx - mw] && !visited[idx - mw]) { visited[idx - mw] = 1; labels[idx - mw] = curLabel; q[tail++] = idx - mw; }
+          if (cy < mh - 1 && mask[idx + mw] && !visited[idx + mw]) { visited[idx + mw] = 1; labels[idx + mw] = curLabel; q[tail++] = idx + mw; }
+        }
+        if (tail > bestArea) { bestArea = tail; bestLabel = curLabel; }
+      }
+
+      const areaRatio = bestArea / (mw * mh);
+      if (bestLabel === -1 || areaRatio < 0.14 || areaRatio > 0.94) return null;
+
+      const edgePts = [];
+      let tl = null, tr = null, br = null, bl = null;
+      let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
+
+      for (let y = 0; y < mh; y++) {
+        for (let x = 0; x < mw; x++) {
+          const idx = y * mw + x;
+          if (labels[idx] !== bestLabel) continue;
+          const isBorder = x === 0 || x === mw - 1 || y === 0 || y === mh - 1 ||
+            labels[idx - 1] !== bestLabel || labels[idx + 1] !== bestLabel ||
+            labels[idx - mw] !== bestLabel || labels[idx + mw] !== bestLabel;
+          if (!isBorder) continue;
+          const nx = x / (mw - 1), ny = y / (mh - 1);
+          edgePts.push({ x: nx, y: ny });
+          const sum = nx + ny, diff = nx - ny;
+          if (sum < minSum) { minSum = sum; tl = { x: nx, y: ny }; }
+          if (sum > maxSum) { maxSum = sum; br = { x: nx, y: ny }; }
+          if (diff > maxDiff) { maxDiff = diff; tr = { x: nx, y: ny }; }
+          if (diff < minDiff) { minDiff = diff; bl = { x: nx, y: ny }; }
+        }
+      }
+      if (!tl || !tr || !br || !bl) return null;
+
+      const gatherSidePts = (pA, pB) => {
+        const dx = pB.x - pA.x, dy = pB.y - pA.y;
+        const len2 = dx * dx + dy * dy, len = Math.sqrt(len2);
+        if (len < 0.08) return [];
+        const out = [];
+        for (const p of edgePts) {
+          const t = ((p.x - pA.x) * dx + (p.y - pA.y) * dy) / len2;
+          if (t < 0.12 || t > 0.88) continue;
+          const perp = ((p.x - pA.x) * (-dy) + (p.y - pA.y) * dx) / len;
+          if (Math.abs(perp) < 0.09) out.push({ x: p.x, y: p.y, t, perp });
+        }
+        return out;
+      };
+
+      const topSide = gatherSidePts(tl, tr);
+      const rightSide = gatherSidePts(tr, br);
+      const botSide = gatherSidePts(bl, br);
+      const leftSide = gatherSidePts(tl, bl);
+
+      const topL = fitLine(topSide, false), botL = fitLine(botSide, false);
+      const leftL = fitLine(leftSide, true), rightL = fitLine(rightSide, true);
+      const safeCorner = (p, fallback) => {
+        if (!p || p.x < -0.04 || p.x > 1.04 || p.y < -0.04 || p.y > 1.04) return fallback;
+        return { x: clamp(p.x, 0.005, 0.995), y: clamp(p.y, 0.005, 0.995) };
+      };
+      const quad = [
+        safeCorner(intersectLines(topL, leftL), tl),
+        safeCorner(intersectLines(topL, rightL), tr),
+        safeCorner(intersectLines(botL, rightL), br),
+        safeCorner(intersectLines(botL, leftL), bl)
+      ];
+
+      const buildEdgeProfile = (sidePts, pA, pB) => {
+        if (sidePts.length < 10) return { bow: 0, pts: null };
+        const bins = 7, grouped = Array.from({ length: bins }, () => []);
+        for (const p of sidePts) grouped[clamp(Math.floor(p.t * bins), 0, bins - 1)].push(p.perp);
+        const centers = [];
+        for (let i = 0; i < bins; i++) {
+          if (grouped[i].length >= 2) centers.push({ x: (i + 0.5) / bins, y: median(grouped[i]) });
+        }
+        if (centers.length < 5) return { bow: 0, pts: null };
+        const qFit = fitQuadratic(centers);
+        if (!qFit) return { bow: 0, pts: null };
+        const dx = pB.x - pA.x, dy = pB.y - pA.y, len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const sampleAt = (t) => {
+          const off = qFit.a * t * t + qFit.b * t + qFit.c;
+          return { x: clamp(pA.x + dx * t + nx * off, 0.005, 0.995), y: clamp(pA.y + dy * t + ny * off, 0.005, 0.995) };
+        };
+        return { bow: Math.abs(qFit.a) * 0.25, qFit, pts: [sampleAt(0), sampleAt(1 / 3), sampleAt(2 / 3), sampleAt(1)] };
+      };
+
+      const topProf = buildEdgeProfile(topSide, quad[0], quad[1]);
+      const botProf = buildEdgeProfile(botSide, quad[3], quad[2]);
+      return { quad, edgeBow: Math.max(topProf.bow, botProf.bow), topCurve: topProf.pts, botCurve: botProf.pts };
+    }
+
+    function analyzeTextCurvature(gray, dw, dh) {
+      const stride = dw + 1;
+      const integral = new Float64Array(stride * (dh + 1));
+      for (let y = 0; y < dh; y++) {
+        let rowSum = 0;
+        for (let x = 0; x < dw; x++) {
+          rowSum += gray[y * dw + x];
+          integral[(y + 1) * stride + (x + 1)] = integral[y * stride + (x + 1)] + rowSum;
+        }
+      }
+
+      const rad = Math.max(6, Math.round(Math.min(dw, dh) * 0.035));
+      const ink = new Uint8Array(dw * dh);
+      let inkMinX = dw, inkMaxX = 0, inkMinY = dh, inkMaxY = 0, inkCnt = 0;
+      const mX = Math.floor(dw * 0.04), mY = Math.floor(dh * 0.04);
+
+      for (let y = mY; y < dh - mY; y++) {
+        const y0 = Math.max(0, y - rad), y1 = Math.min(dh - 1, y + rad);
+        for (let x = mX; x < dw - mX; x++) {
+          const x0 = Math.max(0, x - rad), x1 = Math.min(dw - 1, x + rad);
+          const area = (x1 - x0 + 1) * (y1 - y0 + 1);
+          const sum = integral[(y1 + 1) * stride + (x1 + 1)]
+            - integral[y0 * stride + (x1 + 1)]
+            - integral[(y1 + 1) * stride + x0]
+            + integral[y0 * stride + x0];
+          if (gray[y * dw + x] < (sum / area) - 16) {
+            ink[y * dw + x] = 1; inkCnt++;
+            if (x < inkMinX) inkMinX = x; if (x > inkMaxX) inkMaxX = x;
+            if (y < inkMinY) inkMinY = y; if (y > inkMaxY) inkMaxY = y;
+          }
+        }
+      }
+
+      if (inkCnt < 60) return { curved: false, linesCount: 0, textBow: 0, bounds: null, topFit: null, botFit: null };
+      const bounds = {
+        x0: clamp((inkMinX / dw) - 0.025, 0.01, 0.9),
+        y0: clamp((inkMinY / dh) - 0.03, 0.01, 0.9),
+        x1: clamp((inkMaxX / dw) + 0.025, 0.1, 0.99),
+        y1: clamp((inkMaxY / dh) + 0.03, 0.1, 0.99)
+      };
+
+      const gap = clamp(Math.round(dw * 0.026), 3, 10);
+      const smear = new Uint8Array(ink);
+      for (let y = mY; y < dh - mY; y++) {
+        let lastX = -100; const off = y * dw;
+        for (let x = mX; x < dw - mX; x++) {
+          if (ink[off + x]) {
+            if (x - lastX <= gap && x - lastX > 1) {
+              for (let k = lastX + 1; k < x; k++) smear[off + k] = 1;
+            }
+            lastX = x;
+          }
+        }
+      }
+
+      const visited = new Uint8Array(dw * dh), q = new Int32Array(dw * dh), lineFits = [];
+      for (let i = 0; i < dw * dh; i++) {
+        if (!smear[i] || visited[i]) continue;
+        let head = 0, tail = 0;
+        q[tail++] = i; visited[i] = 1;
+        let minX = dw, maxX = 0, minY = dh, maxY = 0;
+        while (head < tail) {
+          const idx = q[head++]; const cx = idx % dw, cy = (idx - cx) / dw;
+          if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+          if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+          if (cx > 0 && smear[idx - 1] && !visited[idx - 1]) { visited[idx - 1] = 1; q[tail++] = idx - 1; }
+          if (cx < dw - 1 && smear[idx + 1] && !visited[idx + 1]) { visited[idx + 1] = 1; q[tail++] = idx + 1; }
+          if (cy > 0 && smear[idx - dw] && !visited[idx - dw]) { visited[idx - dw] = 1; q[tail++] = idx - dw; }
+          if (cy < dh - 1 && smear[idx + dw] && !visited[idx + dw]) { visited[idx + dw] = 1; q[tail++] = idx + dw; }
+        }
+        const bw = maxX - minX + 1, bh = maxY - minY + 1;
+        if (bw < dw * 0.28 || bh < 2 || bh > dh * 0.085) continue;
+
+        const bins = 7, binYs = Array.from({ length: bins }, () => []);
+        for (let k = 0; k < tail; k++) {
+          const idx = q[k]; const cx = idx % dw, cy = (idx - cx) / dw;
+          binYs[clamp(Math.floor(((cx - minX) / bw) * bins), 0, bins - 1)].push(cy / dh);
+        }
+        const centers = [];
+        for (let b = 0; b < bins; b++) {
+          if (binYs[b].length >= 2) centers.push({ x: (minX + (b + 0.5) * (bw / bins)) / dw, y: median(binYs[b]) });
+        }
+        if (centers.length < 5) continue;
+        const lin = fitLine(centers, false), quad = fitQuadratic(centers);
+        if (!lin || !quad) continue;
+
+        let linSq = 0, quadSq = 0;
+        for (const p of centers) {
+          linSq += (p.y - (lin.m * p.x + lin.c)) ** 2;
+          quadSq += (p.y - (quad.a * p.x * p.x + quad.b * p.x + quad.c)) ** 2;
+        }
+        const linRmse = Math.sqrt(linSq / centers.length);
+        const quadRmse = Math.sqrt(quadSq / centers.length);
+        const xSpan = centers[centers.length - 1].x - centers[0].x;
+        const bow = Math.abs(quad.a) * (xSpan * xSpan * 0.25);
+
+        if (quadRmse < 0.015) {
+          lineFits.push({
+            midY: median(centers.map(c => c.y)),
+            bow,
+            improveRatio: linRmse > 1e-5 ? quadRmse / linRmse : 1,
+            quad
+          });
+        }
+      }
+
+      if (lineFits.length === 0) return { curved: false, linesCount: 0, textBow: 0, bounds, topFit: null, botFit: null };
+      lineFits.sort((a, b) => a.midY - b.midY);
+      const medBow = median(lineFits.map(l => l.bow));
+      const medImprove = median(lineFits.map(l => l.improveRatio));
+      const curved = medBow >= 0.0085 && medImprove <= 0.68 && lineFits.length >= 2;
+      const topLines = lineFits.slice(0, Math.max(1, Math.ceil(lineFits.length / 2)));
+      const botLines = lineFits.slice(Math.floor(lineFits.length / 2));
+      return {
+        curved, linesCount: lineFits.length, textBow: medBow, bounds,
