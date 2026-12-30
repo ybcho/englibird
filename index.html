@@ -14,7 +14,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      background-color: #090d16;
+      background-color: #0b1120;
       color: #f1f5f9;
       font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
       min-height: 100dvh;
@@ -25,181 +25,305 @@
       height: auto;
       display: block;
     }
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* 슬라이더 스타일 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #f8fafc;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
 
-  <!-- 상단 헤더 -->
-  <header class="sticky top-0 z-40 bg-slate-900/95 border-b border-slate-800 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+  <!-- 상단 헤더 (모바일/태블릿/데스크톱 공통) -->
+  <header class="sticky top-0 z-40 bg-[#0f172a]/95 border-b border-slate-800/80 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow">
+        <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-cyan-500/20">
           EN
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white truncate">단어추출기</h1>
-          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">카카오 인증 · Admin 승인 · OCR 4점/곡면 보정 · Worker 프록시 저장</p>
+          <h1 class="text-sm sm:text-base font-bold text-white truncate tracking-tight">단어추출기</h1>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate">카카오 인증 · 4점/곡면 OCR · Worker 프록시 저장</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <a href="voca.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">단어장 보기</a>
-        <button id="adminBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-fuchsia-600/80 hover:bg-fuchsia-500 text-white text-xs font-bold transition">회원 승인</button>
-        <button id="kakaoLoginBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-bold transition">카카오 로그인</button>
-        <button id="logoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">로그아웃</button>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="voca.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition">
+          단어장 보기
+        </a>
+        <button id="adminBtn" type="button" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold shadow-md shadow-pink-600/20 transition">
+          회원 승인
+        </button>
+        <button id="kakaoLoginBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-bold transition">
+          카카오 로그인
+        </button>
+        <button id="logoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition">
+          로그아웃
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 flex flex-col gap-4">
+  <!-- 전체 앱 프레임: 데스크톱에서는 좌측 사이드바 + 우측 메인 -->
+  <div class="flex-1 max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row">
 
-    <!-- 인증 / 승인 상태 배너 -->
-    <section id="authBanner" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-col gap-0.5">
-        <div id="authTitle" class="text-sm font-bold text-white">로그인이 필요합니다</div>
-        <div id="authDesc" class="text-xs text-slate-400">카카오 계정으로 로그인 후 가입 승인 신청을 완료하면 단어장을 안전하게 자동 저장할 수 있습니다.</div>
-      </div>
-      <span id="authStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300">비로그인</span>
-    </section>
-
-    <!-- 가입 승인 신청 폼 (신규/대기 사용자에게 표시) -->
-    <section id="applySection" class="hidden bg-slate-900 border border-cyan-500/40 rounded-2xl p-5 flex flex-col gap-3">
-      <div>
-        <h2 class="text-sm font-bold text-cyan-300">가입 승인 신청 (개인정보는 암호화된 D1 DB에만 저장됩니다)</h2>
-        <p class="text-xs text-slate-400 mt-0.5">카카오에서 기본 인증(ID·닉네임)만 받으며, 아래 정보는 Admin 승인 확인 용도로만 수집됩니다.</p>
-      </div>
-      <form id="applyForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <label class="flex flex-col gap-1">
-          <span class="text-slate-300 font-semibold">이름</span>
-          <input id="applyName" type="text" required placeholder="홍길동" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-slate-300 font-semibold">이메일</span>
-          <input id="applyEmail" type="email" required placeholder="user@example.com" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-slate-300 font-semibold">전화번호</span>
-          <input id="applyPhone" type="tel" required placeholder="010-1234-5678" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
-        </label>
-        <div class="sm:col-span-3 flex items-center justify-end gap-2 pt-1">
-          <button type="submit" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition">승인 신청 제출</button>
+    <!-- 데스크톱 전용 좌측 사이드바 -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 xl:w-64 shrink-0 border-r border-slate-800/80 bg-[#0d1424] p-4 gap-5">
+      <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-700 flex items-center justify-center text-sm font-bold text-cyan-300">
+          EN
         </div>
-      </form>
-    </section>
+        <div class="min-w-0">
+          <div id="sideUserName" class="text-xs font-bold text-white truncate">비로그인 상태</div>
+          <div id="sideUserRole" class="text-[11px] text-slate-400 truncate">카카오 로그인 필요</div>
+        </div>
+      </div>
 
-    <!-- OCR 스캐너 (이미지 / 카메라 / 4점 & 곡면 Skew 보정) -->
-    <section id="ocrSection" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <nav class="flex flex-col gap-1 text-xs font-medium">
+        <a href="#ocrSection" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-800/80 text-white border border-slate-700/70">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          OCR 스캐너
+        </a>
+        <a href="#workspaceSection" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          단어장 저장 (voca/)
+        </a>
+        <a href="#authBanner" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          인증 및 승인 상태
+        </a>
+        <a href="voca.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition">
+          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          저장된 단어장 열기
+        </a>
+      </nav>
+
+      <div class="mt-auto p-3 rounded-xl bg-slate-900/70 border border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
+        <div class="font-semibold text-slate-200 mb-1">보안 안내</div>
+        GitHub Token 및 API 키는 Cloudflare Worker에서만 안전하게 처리됩니다.
+      </div>
+    </aside>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-1 min-w-0 p-3 sm:p-5 flex flex-col gap-4">
+
+      <!-- 인증 / 승인 상태 배너 -->
+      <section id="authBanner" class="bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="authDot" class="w-2.5 h-2.5 shrink-0 rounded-full bg-slate-500"></span>
+          <div class="min-w-0">
+            <div id="authTitle" class="text-xs sm:text-sm font-bold text-white truncate">로그인이 필요합니다</div>
+            <div id="authDesc" class="text-[11px] text-slate-400 truncate">카카오 계정으로 로그인 후 가입 승인을 받으면 voca 폴더에 저장됩니다.</div>
+          </div>
+        </div>
+        <span id="authStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">
+          비로그인
+        </span>
+      </section>
+
+      <!-- 가입 승인 신청 폼 (신규/대기 사용자에게만 노출) -->
+      <section id="applySection" class="hidden bg-slate-900 border border-cyan-500/40 rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
         <div>
-          <h2 class="text-sm font-bold text-white">1. 이미지 / 카메라 OCR 단어 추출 (4점 투시 · 곡면 보정)</h2>
-          <p class="text-[11px] text-slate-400">이미지를 불러온 뒤 4개 꼭짓점을 드래그하거나 곡면 보정 슬라이더를 조절해 텍스트를 선명하게 추출하세요.</p>
+          <h2 class="text-sm font-bold text-cyan-300">가입 승인 신청 (개인정보는 암호화된 D1 DB에만 저장됩니다)</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">카카오에서 기본 인증(ID·닉네임)만 받으며, 아래 정보는 Admin 승인 확인 용도로만 수집됩니다.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
-            이미지 불러오기
-            <input id="imageInput" type="file" accept="image/*" class="hidden" />
+        <form id="applyForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <label class="flex flex-col gap-1">
+            <span class="text-slate-300 font-semibold">이름</span>
+            <input id="applyName" type="text" required placeholder="홍길동" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
           </label>
-          <button id="openCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">카메라 촬영</button>
-          <button id="resetPointsBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">4점 초기화</button>
-        </div>
-      </div>
-
-      <!-- 실시간 카메라 영역 -->
-      <div id="cameraPanel" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col items-center gap-3">
-        <video id="cameraVideo" autoplay playsinline class="w-full max-w-lg rounded-lg bg-black border border-slate-800"></video>
-        <div class="flex items-center gap-2">
-          <button id="capturePhotoBtn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">촬영하기</button>
-          <button id="closeCameraBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">닫기</button>
-        </div>
-      </div>
-
-      <!-- 이미지 편집 및 보정 캔버스 영역 -->
-      <div id="canvasWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- 좌측: 원본 + 4점 드래그 -->
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-cyan-300">원본 이미지 (4개 꼭짓점 드래그)</span>
-            <span class="text-[11px] text-slate-400">좌상·우상·우하·좌하</span>
+          <label class="flex flex-col gap-1">
+            <span class="text-slate-300 font-semibold">이메일</span>
+            <input id="applyEmail" type="email" required placeholder="user@example.com" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-slate-300 font-semibold">전화번호</span>
+            <input id="applyPhone" type="tel" required placeholder="010-1234-5678" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+          </label>
+          <div class="sm:col-span-3 flex items-center justify-end pt-1">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition">승인 신청 제출</button>
           </div>
-          <div class="relative flex items-center justify-center bg-black/50 rounded-lg overflow-hidden">
-            <canvas id="editorCanvas"></canvas>
-          </div>
-        </div>
+        </form>
+      </section>
 
-        <!-- 우측: 보정 미리보기 + 슬라이더 -->
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col gap-3">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-emerald-300">보정 미리보기 (투시 + 곡면 + 대비)</span>
-            <button id="applyWarpBtn" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700">미리보기 갱신</button>
-          </div>
-          <div class="relative flex items-center justify-center bg-black/50 rounded-lg overflow-hidden min-h-[180px]">
-            <canvas id="warpedCanvas" class="max-w-full h-auto block"></canvas>
-          </div>
+      <!-- 핵심 워크스페이스: 데스크톱 2컬럼 (좌: OCR 스캐너 / 우: voca 저장), 모바일/태블릿은 상하 스택 -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
-            <label class="flex flex-col gap-1">
-              <div class="flex justify-between text-slate-300">
-                <span>곡면 보정 (Curved Skew)</span>
-                <span id="curveVal" class="font-mono text-cyan-300">0</span>
-              </div>
-              <input id="curveSlider" type="range" min="-60" max="60" value="0" class="accent-cyan-500" />
-            </label>
-            <label class="flex flex-col gap-1">
-              <div class="flex justify-between text-slate-300">
-                <span>흑백/대비 강화 (OCR 선명도)</span>
-                <span id="contrastVal" class="font-mono text-emerald-300">20</span>
-              </div>
-              <input id="contrastSlider" type="range" min="0" max="100" value="20" class="accent-emerald-500" />
-            </label>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="optWordsOnly" type="checkbox" checked class="accent-cyan-500" />
-              영문 단어만 추출
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="optDedupe" type="checkbox" checked class="accent-cyan-500" />
-              중복 제거
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="optSort" type="checkbox" class="accent-cyan-500" />
-              알파벳 정렬
-            </label>
-          </div>
-
-          <div class="flex items-center gap-2 pt-1">
-            <button id="runOcrBtn" type="button" class="flex-1 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">OCR 실행 및 단어 추출</button>
-            <button id="appendRawBtn" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">기존 내용에 이어붙이기</button>
-          </div>
-
-          <!-- 진행률 표시 -->
-          <div id="ocrProgressWrap" class="hidden flex flex-col gap-1">
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span id="ocrStatusText">OCR 준비 중...</span>
-              <span id="ocrPctText" class="font-mono">0%</span>
+        <!-- 1. OCR 스캐너 패널 -->
+        <section id="ocrSection" class="xl:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white">1. OCR 스캐너 (4점 투시 · 곡면 보정)</h2>
+              <p class="text-[11px] text-slate-400">책·문서 사진을 불러와 꼭짓점을 맞추고 영문 단어를 추출하세요.</p>
             </div>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-              <div id="ocrProgressBar" class="h-full bg-cyan-500 transition-all duration-200" style="width: 0%;"></div>
+            <button id="resetPointsBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+              4점 초기화
+            </button>
+          </div>
+
+          <!-- 카메라 / 이미지 업로드 버튼 (모바일 터치 최적화 2분할) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="openCameraBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-semibold transition">
+              <span>카메라 촬영</span>
+            </button>
+            <label class="cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition shadow-md shadow-indigo-600/20">
+              <span>이미지 불러오기</span>
+              <input id="imageInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- 실시간 카메라 영역 -->
+          <div id="cameraPanel" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col items-center gap-3">
+            <video id="cameraVideo" autoplay playsinline class="w-full max-w-md rounded-lg bg-black border border-slate-800"></video>
+            <div class="flex items-center gap-2 w-full max-w-md">
+              <button id="capturePhotoBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">촬영하기</button>
+              <button id="closeCameraBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">닫기</button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 단어장 저장 작업 영역 (승인된 사용자 전용) -->
-    <section id="workspaceSection" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-bold text-white">2. 단어장 파일 서버 저장 (GitHub Token 비노출)</h2>
-        <span class="text-[11px] text-slate-400">Cloudflare Worker가 대신 <code class="text-cyan-300">voca/</code> 폴더에 저장합니다.</span>
+          <!-- 빈 상태 안내 (이미지 불러오기 전) -->
+          <div id="emptyCanvasState" class="border-2 border-dashed border-slate-800 rounded-xl py-10 px-4 text-center flex flex-col items-center justify-center gap-2 bg-slate-950/50">
+            <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-cyan-400 font-bold text-sm">
+              OCR
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-300">이미지를 불러오거나 카메라로 촬영해 주세요</div>
+            <p class="text-[11px] text-slate-500">4점 투시(Perspective)와 곡면(Curved Skew) 보정이 자동으로 활성화됩니다.</p>
+          </div>
+
+          <!-- 캔버스 & 보정 컨트롤 영역 -->
+          <div id="canvasWorkspace" class="hidden flex flex-col gap-4">
+            <!-- 태블릿/데스크톱: 원본(4점)과 보정본 나란히 표시, 모바일: 세로 스택 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold text-cyan-300">원본 (4개 꼭짓점 드래그)</span>
+                  <span class="text-slate-500">TL · TR · BR · BL</span>
+                </div>
+                <div class="flex items-center justify-center bg-black/50 rounded-lg overflow-hidden min-h-[160px]">
+                  <canvas id="editorCanvas"></canvas>
+                </div>
+              </div>
+
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold text-emerald-300">보정 미리보기</span>
+                  <button id="applyWarpBtn" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium">갱신</button>
+                </div>
+                <div class="flex items-center justify-center bg-black/50 rounded-lg overflow-hidden min-h-[160px]">
+                  <canvas id="warpedCanvas" class="max-w-full h-auto block"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- 곡면 / 대비 슬라이더 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-slate-950/60 border border-slate-800/80 rounded-xl p-3 text-xs">
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-slate-300">
+                  <span>곡면 보정 (Curved Skew)</span>
+                  <span id="curveVal" class="font-mono text-cyan-300 font-semibold">0</span>
+                </div>
+                <input id="curveSlider" type="range" min="-60" max="60" value="0" />
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-slate-300">
+                  <span>OCR 선명도 (흑백/대비)</span>
+                  <span id="contrastVal" class="font-mono text-emerald-300 font-semibold">20</span>
+                </div>
+                <input id="contrastSlider" type="range" min="0" max="100" value="20" />
+              </label>
+            </div>
+
+            <!-- 추출 옵션 -->
+            <div class="flex flex-wrap items-center gap-4 px-1 text-xs text-slate-300">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="optWordsOnly" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-500" />
+                <span>영문 단어만</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="optDedupe" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-500" />
+                <span>중복 제거</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="optSort" type="checkbox" class="w-4 h-4 rounded accent-cyan-500" />
+                <span>알파벳 정렬</span>
+              </label>
+            </div>
+
+            <!-- OCR 실행 버튼 -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <button id="runOcrBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/20 transition">
+                OCR 단어 추출
+              </button>
+              <button id="appendRawBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+                기존 내용에 이어붙이기
+              </button>
+            </div>
+
+            <!-- OCR 진행률 -->
+            <div id="ocrProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+              <div class="flex justify-between text-[11px] text-slate-300">
+                <span id="ocrStatusText">OCR 준비 중...</span>
+                <span id="ocrPctText" class="font-mono text-cyan-300">0%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="ocrProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-200" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 단어장 서버 저장 패널 -->
+        <section id="workspaceSection" class="xl:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white">2. 단어장 서버 저장 (voca/)</h2>
+              <p class="text-[11px] text-slate-400">추출된 단어를 확인·편집하고 GitHub에 자동 저장합니다.</p>
+            </div>
+            <span id="wordCountBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-mono text-cyan-300 shrink-0">
+              0 단어
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-2 text-xs">
+            <label class="text-[11px] font-semibold text-slate-400">저장 파일명</label>
+            <input id="saveFilenameInput" type="text" placeholder="2026-12-31.txt" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <button id="saveVocaBtn" type="button" disabled class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/20 transition">
+            voca 자동 저장
+          </button>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span class="font-semibold">추출된 단어 목록</span>
+              <button id="clearTextBtn" type="button" class="text-slate-400 hover:text-rose-400 transition">내용 비우기</button>
+            </div>
+            <textarea id="saveContentInput" rows="13" placeholder="# 위 OCR 스캐너로 단어를 추출하거나 영어 단어를 한 줄에 하나씩 입력해 주세요." class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-slate-100 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
+          </div>
+        </section>
+
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
-        <input id="saveFilenameInput" type="text" placeholder="2026-12-30.txt" class="sm:col-span-3 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-500" />
-        <button id="saveVocaBtn" type="button" disabled class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-white font-bold transition">voca 자동 저장</button>
-      </div>
-      <textarea id="saveContentInput" rows="10" placeholder="# 위 OCR 스캐너로 추출하거나 영어 단어 목록을 직접 입력한 뒤 저장하세요." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-slate-200 font-mono focus:outline-none focus:border-cyan-500 resize-y"></textarea>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <!-- Admin 회원 승인 모달 -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -226,7 +350,7 @@
   </div>
 
   <!-- 토스트 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60]"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60]"></div>
 
   <script>
     // 배포한 Cloudflare Worker 주소
@@ -237,9 +361,12 @@
       kakaoLoginBtn: document.getElementById('kakaoLoginBtn'),
       logoutBtn: document.getElementById('logoutBtn'),
       adminBtn: document.getElementById('adminBtn'),
+      authDot: document.getElementById('authDot'),
       authTitle: document.getElementById('authTitle'),
       authDesc: document.getElementById('authDesc'),
       authStatusBadge: document.getElementById('authStatusBadge'),
+      sideUserName: document.getElementById('sideUserName'),
+      sideUserRole: document.getElementById('sideUserRole'),
       applySection: document.getElementById('applySection'),
       applyForm: document.getElementById('applyForm'),
       applyName: document.getElementById('applyName'),
@@ -247,6 +374,8 @@
       applyPhone: document.getElementById('applyPhone'),
       saveFilenameInput: document.getElementById('saveFilenameInput'),
       saveContentInput: document.getElementById('saveContentInput'),
+      wordCountBadge: document.getElementById('wordCountBadge'),
+      clearTextBtn: document.getElementById('clearTextBtn'),
       saveVocaBtn: document.getElementById('saveVocaBtn'),
       adminModal: document.getElementById('adminModal'),
       closeAdminModalBtn: document.getElementById('closeAdminModalBtn'),
@@ -260,6 +389,7 @@
       capturePhotoBtn: document.getElementById('capturePhotoBtn'),
       closeCameraBtn: document.getElementById('closeCameraBtn'),
       resetPointsBtn: document.getElementById('resetPointsBtn'),
+      emptyCanvasState: document.getElementById('emptyCanvasState'),
       canvasWorkspace: document.getElementById('canvasWorkspace'),
       editorCanvas: document.getElementById('editorCanvas'),
       warpedCanvas: document.getElementById('warpedCanvas'),
@@ -286,6 +416,21 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 3500);
     }
+
+    function updateWordCount() {
+      const lines = els.saveContentInput.value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(s => s && !s.startsWith('#'));
+      els.wordCountBadge.textContent = `${lines.length} 단어`;
+    }
+
+    els.saveContentInput.addEventListener('input', updateWordCount);
+    els.clearTextBtn.addEventListener('click', () => {
+      els.saveContentInput.value = '';
+      updateWordCount();
+      showToast('내용을 비웠습니다.');
+    });
 
     function getSessionToken() {
       return localStorage.getItem(SESSION_KEY) || '';
@@ -321,10 +466,13 @@
         els.adminBtn.classList.add('hidden');
         els.applySection.classList.add('hidden');
         els.saveVocaBtn.disabled = true;
+        els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-slate-500';
         els.authTitle.textContent = '로그인이 필요합니다';
-        els.authDesc.textContent = '카카오 계정으로 로그인 후 가입 승인 신청을 완료하면 단어장을 안전하게 자동 저장할 수 있습니다.';
+        els.authDesc.textContent = '카카오 계정으로 로그인 후 가입 승인을 받으면 voca 폴더에 저장됩니다.';
         els.authStatusBadge.textContent = '비로그인';
-        els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300';
+        els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0';
+        if (els.sideUserName) els.sideUserName.textContent = '비로그인 상태';
+        if (els.sideUserRole) els.sideUserRole.textContent = '카카오 로그인 필요';
         return;
       }
 
@@ -333,33 +481,41 @@
         els.kakaoLoginBtn.classList.add('hidden');
         els.logoutBtn.classList.remove('hidden');
         els.adminBtn.classList.toggle('hidden', !me.isAdmin);
+        const displayName = me.real_name || me.nickname;
+        if (els.sideUserName) els.sideUserName.textContent = `${displayName}님`;
 
         if (me.status === 'approved') {
           els.applySection.classList.add('hidden');
           els.saveVocaBtn.disabled = false;
-          els.authTitle.textContent = `${me.real_name || me.nickname}님 (${me.isAdmin ? 'Admin' : '승인 완료'})`;
+          els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-400';
+          els.authTitle.textContent = `${displayName}님 (${me.isAdmin ? 'Admin' : '승인 완료'})`;
           els.authDesc.textContent = '승인된 계정입니다. 단어장을 voca 폴더에 안전하게 저장할 수 있습니다.';
           els.authStatusBadge.textContent = '승인 완료';
-          els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-xs font-semibold text-emerald-300';
+          els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300 shrink-0';
+          if (els.sideUserRole) els.sideUserRole.textContent = me.isAdmin ? 'Admin · 승인 완료' : '승인 완료';
         } else if (me.status === 'rejected') {
           els.applySection.classList.add('hidden');
           els.saveVocaBtn.disabled = true;
+          els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-rose-400';
           els.authTitle.textContent = `${me.nickname}님 (접근 거절됨)`;
           els.authDesc.textContent = '관리자에 의해 승인이 거절되었습니다.';
           els.authStatusBadge.textContent = '거절됨';
-          els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-xs font-semibold text-rose-300';
+          els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-[11px] font-semibold text-rose-300 shrink-0';
+          if (els.sideUserRole) els.sideUserRole.textContent = '접근 거절됨';
         } else {
           els.applySection.classList.remove('hidden');
           els.saveVocaBtn.disabled = true;
           els.applyName.value = me.real_name || '';
           els.applyEmail.value = me.email || '';
           els.applyPhone.value = me.phone || '';
+          els.authDot.className = 'w-2.5 h-2.5 shrink-0 rounded-full bg-amber-400';
           els.authTitle.textContent = `${me.nickname}님 (승인 대기 중)`;
           els.authDesc.textContent = me.real_name
             ? '신청이 접수되었습니다. Admin이 승인하면 저장 기능이 활성화됩니다.'
             : '아래 가입 승인 신청 폼에 이름·이메일·전화번호를 입력해 주세요.';
           els.authStatusBadge.textContent = '승인 대기';
-          els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-xs font-semibold text-amber-300';
+          els.authStatusBadge.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-[11px] font-semibold text-amber-300 shrink-0';
+          if (els.sideUserRole) els.sideUserRole.textContent = '승인 대기 중';
         }
       } catch {
         localStorage.removeItem(SESSION_KEY);
@@ -469,14 +625,12 @@
     let sourceCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
     let editorCtx = els.editorCanvas.getContext('2d');
     let warpedCtx = els.warpedCanvas.getContext('2d', { willReadFrequently: true });
-    let points = []; // [{x,y} x 4] (0:TL, 1:TR, 2:BR, 3:BL) in editorCanvas coords
+    let points = []; // [{x,y} x 4] (0:TL, 1:TR, 2:BR, 3:BL)
     let dragIndex = -1;
     let cameraStream = null;
-    let appendMode = false;
 
     function loadImageToWorkspace(img) {
       sourceImage = img;
-      // 원본 이미지 최대 폭 제한 (성능 최적화)
       const maxW = 1200;
       const scale = img.width > maxW ? maxW / img.width : 1;
       sourceCanvas.width = Math.round(img.width * scale);
@@ -487,6 +641,7 @@
       els.editorCanvas.height = sourceCanvas.height;
 
       resetPoints();
+      els.emptyCanvasState.classList.add('hidden');
       els.canvasWorkspace.classList.remove('hidden');
       els.resetPointsBtn.classList.remove('hidden');
       renderEditor();
@@ -513,32 +668,30 @@
       editorCtx.clearRect(0, 0, w, h);
       editorCtx.drawImage(sourceCanvas, 0, 0);
 
-      // 선택 영역 테두리
       editorCtx.save();
       editorCtx.beginPath();
       editorCtx.moveTo(points[0].x, points[0].y);
       for (let i = 1; i < 4; i++) editorCtx.lineTo(points[i].x, points[i].y);
       editorCtx.closePath();
-      editorCtx.strokeStyle = '#22d3ee';
-      editorCtx.lineWidth = Math.max(2, w / 280);
+      editorCtx.strokeStyle = '#34d399';
+      editorCtx.lineWidth = Math.max(2, w / 260);
       editorCtx.stroke();
-      editorCtx.fillStyle = 'rgba(34, 211, 238, 0.12)';
+      editorCtx.fillStyle = 'rgba(52, 211, 153, 0.12)';
       editorCtx.fill();
 
-      // 꼭짓점 핸들
-      const r = Math.max(10, w / 48);
+      const r = Math.max(10, w / 46);
       const labels = ['TL', 'TR', 'BR', 'BL'];
       points.forEach((p, i) => {
         editorCtx.beginPath();
         editorCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        editorCtx.fillStyle = dragIndex === i ? '#f43f5e' : '#06b6d4';
+        editorCtx.fillStyle = dragIndex === i ? '#f43f5e' : '#38bdf8';
         editorCtx.fill();
         editorCtx.lineWidth = 2.5;
         editorCtx.strokeStyle = '#ffffff';
         editorCtx.stroke();
 
         editorCtx.fillStyle = '#0f172a';
-        editorCtx.font = `bold ${Math.round(r * 0.85)}px sans-serif`;
+        editorCtx.font = `bold ${Math.round(r * 0.8)}px sans-serif`;
         editorCtx.textAlign = 'center';
         editorCtx.textBaseline = 'middle';
         editorCtx.fillText(labels[i], p.x, p.y);
@@ -559,7 +712,7 @@
     function onPointerDown(evt) {
       if (!points.length) return;
       const p = getCanvasPoint(evt);
-      const hitDist = Math.max(24, els.editorCanvas.width / 22);
+      const hitDist = Math.max(24, els.editorCanvas.width / 20);
       let best = -1;
       let bestD = hitDist;
       points.forEach((pt, idx) => {
@@ -597,7 +750,6 @@
     window.addEventListener('touchmove', onPointerMove, { passive: false });
     window.addEventListener('touchend', onPointerUp);
 
-    // 4점 투시 + 곡면 보정 (Bilinear + Vertical Quadratic Curve)
     function renderWarpedPreview() {
       if (!sourceImage || points.length !== 4) return;
       const [tl, tr, br, bl] = points;
@@ -619,19 +771,16 @@
       const dstImg = warpedCtx.createImageData(dstW, dstH);
       const dstData = dstImg.data;
 
-      const curveStrength = Number(els.curveSlider.value); // -60 ~ 60
-      const contrastAmt = Number(els.contrastSlider.value); // 0 ~ 100
+      const curveStrength = Number(els.curveSlider.value);
+      const contrastAmt = Number(els.contrastSlider.value);
       const factor = (259 * (contrastAmt * 1.6 + 255)) / (255 * (259 - contrastAmt * 1.6));
 
       for (let y = 0; y < dstH; y++) {
         const v = y / (dstH - 1);
         for (let x = 0; x < dstW; x++) {
           const u = x / (dstW - 1);
-
-          // 곡면 오프셋 (중앙 u=0.5에서 최대)
           const curveOffset = Math.sin(u * Math.PI) * curveStrength * 1.2;
 
-          // 쌍선형 보간으로 원본 좌표 계산
           const topX = tl.x + (tr.x - tl.x) * u;
           const topY = tl.y + (tr.y - tl.y) * u + curveOffset;
           const botX = bl.x + (br.x - bl.x) * u;
@@ -648,7 +797,6 @@
             const b = srcData[sIdx + 2];
 
             if (contrastAmt > 0) {
-              // 그레이스케일 변환 후 대비 강화
               let gray = 0.299 * r + 0.587 * g + 0.114 * b;
               gray = Math.max(0, Math.min(255, factor * (gray - 128) + 128));
               dstData[dIdx] = gray;
@@ -741,7 +889,6 @@
     // OCR 실행
     async function executeOcr(isAppend) {
       if (!sourceImage) return showToast('먼저 이미지를 불러오거나 촬영해 주세요.');
-      appendMode = isAppend;
       renderWarpedPreview();
 
       els.runOcrBtn.disabled = true;
@@ -782,11 +929,12 @@
           text = text.trim();
         }
 
-        if (appendMode && els.saveContentInput.value.trim()) {
+        if (isAppend && els.saveContentInput.value.trim()) {
           els.saveContentInput.value = `${els.saveContentInput.value.trim()}\n${text}`;
         } else {
           els.saveContentInput.value = text;
         }
+        updateWordCount();
         showToast('OCR 단어 추출이 완료되었습니다.');
       } catch (err) {
         showToast(`OCR 실패: ${err.message}`);
@@ -803,6 +951,7 @@
     els.saveFilenameInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}.txt`;
 
     refreshAuthState();
+    updateWordCount();
   </script>
 </body>
 </html>
