@@ -3454,7 +3454,7 @@ html, body {
       showToast(`${filename} 다운로드 완료`);
     });
 
-    els.exportCsvBtn.addEventListener('click', () => {
+    /*els.exportCsvBtn.addEventListener('click', () => {
       const list = getFilteredVocabList();
       if (list.length === 0) return showToast('내보낼 단어가 없습니다.');
       const esc = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
@@ -3464,7 +3464,7 @@ html, body {
       const filename = `voca_${formatLocalDate(new Date())}.csv`;
       downloadTextFile(filename, csv, 'text/csv;charset=utf-8');
       showToast(`${filename} 다운로드 완료`);
-    });
+    });  */
 
     els.copyWordsBtn.addEventListener('click', async () => {
       const list = getFilteredVocabList();
