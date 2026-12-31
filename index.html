@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Englibird · 영어를 쪼아먹는 화난 새</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #070b14;
+      font-family: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* 전체 스테이지 */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #1e40af 0%, #0f172a 65%, #050811 100%);
+    }
+
+    /* 포스터 레이어 (동영상처럼 움직이는 카메라 팬/줌 + 흔들림) */
+    .poster-layer {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
+      transition: filter 0.9s ease, opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: posterKenBurns 3.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    .poster-layer.to-logo {
+      filter: blur(7px) brightness(0.42) saturate(1.2);
+      transform: scale(1.12);
+    }
+
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: none;
+    }
+
+    .poster-img.loaded {
+      display: block;
+    }
+
+    /* 포스터 이미지 파일이 없을 때 자동 표시되는 고화질 내장 일러스트 SVG */
+    .fallback-poster {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #1d7fe8 0%, #5cb8ff 52%, #a6e3ff 78%, #68b845 78%, #3c8724 100%);
+    }
+
+    .fallback-poster.hidden {
+      display: none;
+    }
+
+    .fallback-poster svg {
+      width: 100%;
+      height: 100%;
+      max-width: 960px;
+      object-fit: cover;
+    }
+
+    /* 속도선 오버레이 */
+    .speed-lines {
+      position: absolute;
+      inset: -20%;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.08) 0deg 2deg,
+        transparent 2deg 14deg
+      );
+      opacity: 0.55;
+      animation: spinLines 18s linear infinite;
+      mix-blend-mode: overlay;
+    }
+
+    /* 파티클 캔버스 (깃털, 나무 파편, 알파벳 블록, 스파크) */
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* 포스터 -> 로고 전환 시 가로지르는 화난 새 + 섬광 */
+    .swoosh-bird {
+      position: absolute;
+      left: -220px;
+      top: 52%;
+      width: 160px;
+      height: 160px;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+    }
+
+    .swoosh-bird.fly {
+      animation: birdFlyAcross 0.95s cubic-bezier(0.22, 0.9, 0.36, 1) forwards;
+    }
+
+    .impact-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      background: radial-gradient(circle at center, #ffffff 0%, #fde047 38%, rgba(239, 68, 68, 0.45) 75%, transparent 100%);
+      opacity: 0;
+    }
+
+    .impact-flash.boom {
+      animation: flashBoom 0.65s ease-out forwards;
+    }
+
+    /* Scene 2: Englibird 타이틀 스플래시 레이어 */
+    .logo-layer {
+      position: relative;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 20px;
+      max-width: 680px;
+      width: 100%;
+      opacity: 0;
+      transform: scale(0.75);
+      pointer-events: none;
+    }
+
+    .logo-layer.show {
+      animation: logoSlamIn 0.85s cubic-bezier(0.18, 1.35, 0.32, 1) forwards;
+    }
+
+    .mascot-badge {
+      position: relative;
+      width: clamp(112px, 24vw, 152px);
+      height: clamp(112px, 24vw, 152px);
+      margin-bottom: 14px;
+      animation: mascotBounce 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .brand-title-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', 'Noto Sans KR', sans-serif;
+      font-size: clamp(3.1rem, 11vw, 5.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff7ad 0%, #ffd23f 42%, #f97316 88%, #dc2626 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2.5px #451a03;
+      filter: drop-shadow(0 6px 0 #451a03) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+      position: relative;
+    }
+
+    .brand-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.72) 48%, transparent 70%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      pointer-events: none;
+      animation: titleShine 2.8s ease-in-out infinite 0.8s;
+    }
+
+    .brand-tagline {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      font-size: clamp(0.82rem, 2.8vw, 1.05rem);
+      font-weight: 700;
+      color: #fef08a;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      margin-top: 10px;
+      font-size: clamp(0.78rem, 2.4vw, 0.95rem);
+      color: #e2e8f0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      font-weight: 500;
+    }
+
+    /* 하단 터치/클릭 안내 바 */
+    .tap-prompt {
+      position: absolute;
+      left: 50%;
+      bottom: max(28px, env(safe-area-inset-bottom) + 18px);
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      max-width: 92vw;
+      pointer-events: none;
+    }
+
+    .tap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ef4444 0%, #f97316 55%, #f59e0b 100%);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.45), 0 0 0 0 rgba(251, 191, 36, 0.7);
+      color: #ffffff;
+      font-size: clamp(0.9rem, 3.2vw, 1.08rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      animation: pulsePill 1.6s ease-in-out infinite;
+    }
+
+    .tap-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.82);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      letter-spacing: 0.06em;
+    }
+
+    /* 우측 상단 컨트롤 (다시보기 버튼) */
+    .top-controls {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top) + 10px);
+      right: 14px;
+      z-index: 12;
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(30, 41, 59, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* 진행 바 (동영상 인트로 느낌) */
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #facc15, #f97316, #ef4444);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+    }
+
+    .progress-fill.running {
+      animation: progressBar 3.6s linear forwards;
+    }
+
+    /* 페이지 이동 전환 오버레이 */
+    .exit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at center, #fbbf24 0%, #dc2626 45%, #090d16 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease-in;
+    }
+
+    .exit-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* 키프레임 애니메이션 */
+    @keyframes posterKenBurns {
+      0%   { transform: scale(1.16) translate(0, 0); opacity: 0.2; }
+      14%  { opacity: 1; }
+      45%  { transform: scale(1.03) translate(-0.8%, -0.5%); }
+      58%  { transform: scale(1.07) translate(1.2%, 0.6%) rotate(-0.6deg); }
+      63%  { transform: scale(1.05) translate(-1.1%, -0.7%) rotate(0.6deg); }
+      68%  { transform: scale(1.04) translate(0.7%, 0.4%) rotate(-0.3deg); }
+      74%  { transform: scale(1.02) translate(0, 0) rotate(0deg); }
+      100% { transform: scale(1.06) translate(0, 0); }
+    }
+
+    @keyframes spinLines {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes birdFlyAcross {
+      0%   { left: -200px; top: 68%; transform: scale(0.7) rotate(-18deg); opacity: 1; }
+      45%  { left: 46%; top: 38%; transform: scale(1.28) rotate(12deg); opacity: 1; }
+      100% { left: 118%; top: 24%; transform: scale(0.95) rotate(28deg); opacity: 0; }
+    }
+
+    @keyframes flashBoom {
+      0%   { opacity: 0; }
+      25%  { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes logoSlamIn {
+      0%   { opacity: 0; transform: scale(1.55) translateY(-18px); }
+      55%  { opacity: 1; transform: scale(0.94) translateY(4px); }
+      78%  { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    @keyframes titleShine {
+      0%   { background-position: 180% 0; }
+      100% { background-position: -80% 0; }
+    }
+
+    @keyframes pulsePill {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 28px rgba(239, 68, 68, 0.45), 0 0 0 0 rgba(251, 191, 36, 0.65);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 14px 34px rgba(239, 68, 68, 0.6), 0 0 0 14px rgba(251, 191, 36, 0);
+      }
+    }
+
+    @keyframes progressBar {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main id="introStage" class="stage" role="button" tabindex="0" aria-label="화면을 터치하거나 클릭하여 Englibird 시작하기">
+    <!-- 상단 진행 바 -->
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <!-- 우측 상단 다시보기 버튼 -->
+    <div class="top-controls">
+      <button id="replayBtn" class="ctrl-btn" type="button">↻ 인트로 다시보기</button>
+    </div>
+
+    <!-- Scene 1: 포스터 동영상 레이어 -->
+    <div id="posterLayer" class="poster-layer">
+      <!-- 같은 폴더에 englibird_poster.png 저장 시 자동 로드 -->
+      <img id="posterImg" class="poster-img" alt="Englibird 포스터" />
+
+      <!-- 포스터 파일이 없어도 즉시 고화질로 재생되는 내장 Englibird 포스터 일러스트 -->
+      <div id="fallbackPoster" class="fallback-poster">
+        <svg viewBox="0 0 900 1200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1769d4" />
+              <stop offset="55%" stop-color="#4eb5ff" />
+              <stop offset="100%" stop-color="#b9ebff" />
+            </linearGradient>
+            <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c98541" />
+              <stop offset="50%" stop-color="#a8682b" />
+              <stop offset="100%" stop-color="#7c4717" />
+            </linearGradient>
+            <radialGradient id="birdRed" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#ff5a5f" />
+              <stop offset="55%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#881337" />
+            </radialGradient>
+            <radialGradient id="pigGreen" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#a3e635" />
+              <stop offset="65%" stop-color="#65a30d" />
+              <stop offset="100%" stop-color="#365314" />
+            </radialGradient>
+          </defs>
+
+          <!-- 하늘 & 구름 -->
+          <rect width="900" height="1200" fill="url(#skyG)" />
+          <g fill="#ffffff" opacity="0.88">
+            <ellipse cx="140" cy="240" rx="110" ry="48" />
+            <ellipse cx="215" cy="225" rx="75" ry="44" />
+            <ellipse cx="760" cy="210" rx="125" ry="50" />
+            <ellipse cx="670" cy="230" rx="72" ry="38" />
+          </g>
+
+          <!-- 초원 바닥 -->
+          <path d="M0 950 Q260 900 520 945 T900 920 L900 1200 L0 1200 Z" fill="#5fb43c" />
+          <path d="M0 1015 Q320 975 620 1015 T900 995 L900 1200 L0 1200 Z" fill="#3b7d1f" />
+
+          <!-- 새총 -->
+          <g transform="translate(85, 815)">
+            <path d="M45 190 L45 95 L12 20 L34 10 L58 78 L86 12 L108 22 L72 95 L72 190 Z" fill="#6b3e19" stroke="#3b1f09" stroke-width="6" stroke-linejoin="round" />
+            <path d="M22 28 Q58 55 96 28" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round" />
+          </g>
+
+          <!-- 비행 궤적 -->
+          <path d="M145 845 Q300 620 435 550" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="14 18" stroke-linecap="round" opacity="0.8" />
+
+          <!-- 영어 단어 책 & 나무 요새 -->
+          <g transform="translate(495, 435)">
+            <!-- 나무 기둥 -->
+            <rect x="20" y="210" width="28" height="315" rx="4" fill="url(#woodG)" stroke="#4a280b" stroke-width="5" />
+            <rect x="235" y="190" width="28" height="335" rx="4" fill="url(#woodG)" stroke="#4a280b" stroke-width="5" />
+            <rect x="10" y="190" width="270" height="28" rx="4" fill="url(#woodG)" stroke="#4a280b" stroke-width="5" />
+            <rect x="5" y="365" width="280" height="28" rx="4" fill="url(#woodG)" stroke="#4a280b" stroke-width="5" />
+
+            <!-- 영단어 책 (VOCABULARY / WORDS / DICTIONARY) -->
+            <g transform="rotate(-5 145 165)">
+              <rect x="22" y="135" width="240" height="52" rx="8" fill="#b91c1c" stroke="#450a0a" stroke-width="5" />
+              <text x="142" y="169" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="26" font-weight="700" text-anchor="middle">VOCABULARY</text>
+            </g>
+            <g transform="rotate(3 145 340)">
+              <rect x="18" y="310" width="250" height="54" rx="8" fill="#1d4ed8" stroke="#172554" stroke-width="5" />
+              <text x="143" y="346" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" text-anchor="middle">WORDS A-Z</text>
+            </g>
+            <g transform="rotate(-2 145 485)">
+              <rect x="15" y="460" width="260" height="58" rx="8" fill="#0f766e" stroke="#042f2e" stroke-width="5" />
+              <text x="145" y="498" fill="#fde047" font-family="Fredoka, sans-serif" font-size="27" font-weight="700" text-anchor="middle">DICTIONARY</text>
+            </g>
+
+            <!-- 당황한 초록 돼지 1 (상단) -->
+            <g transform="translate(145, 85)">
+              <circle cx="-38" cy="-34" r="14" fill="url(#pigGreen)" stroke="#1a2e05" stroke-width="4" />
+              <circle cx="38" cy="-34" r="14" fill="url(#pigGreen)" stroke="#1a2e05" stroke-width="4" />
+              <circle cx="0" cy="0" r="46" fill="url(#pigGreen)" stroke="#1a2e05" stroke-width="5" />
+              <circle cx="-20" cy="-8" r="12" fill="#ffffff" stroke="#1a2e05" stroke-width="3" />
+              <circle cx="20" cy="-8" r="12" fill="#ffffff" stroke="#1a2e05" stroke-width="3" />
+              <circle cx="-18" cy="-8" r="4" fill="#0f172a" />
+              <circle cx="22" cy="-8" r="4" fill="#0f172a" />
+              <ellipse cx="0" cy="7" rx="18" ry="13" fill="#bef264" stroke="#1a2e05" stroke-width="3.5" />
+              <circle cx="-6" cy="7" r="3.5" fill="#1a2e05" />
+              <circle cx="6" cy="7" r="3.5" fill="#1a2e05" />
+              <path d="M-12 28 Q0 18 12 28" fill="none" stroke="#1a2e05" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <!-- 당황한 초록 돼지 2 (중단) -->
+            <g transform="translate(148, 258)">
+              <circle cx="0" cy="0" r="42" fill="url(#pigGreen)" stroke="#1a2e05" stroke-width="5" />
+              <circle cx="-18" cy="-8" r="11" fill="#ffffff" stroke="#1a2e05" stroke-width="3" />
+              <circle cx="18" cy="-8" r="11" fill="#ffffff" stroke="#1a2e05" stroke-width="3" />
+              <circle cx="-20" cy="-6" r="4" fill="#0f172a" />
+              <circle cx="16" cy="-6" r="4" fill="#0f172a" />
+              <ellipse cx="0" cy="6" rx="16" ry="12" fill="#bef264" stroke="#1a2e05" stroke-width="3" />
+              <circle cx="-5" cy="6" r="3" fill="#1a2e05" />
+              <circle cx="5" cy="6" r="3" fill="#1a2e05" />
+              <ellipse cx="0" cy="24" rx="12" ry="8" fill="#7f1d1d" stroke="#1a2e05" stroke-width="3" />
+            </g>
+          </g>
+
+          <!-- 충돌 폭발 스타버스트 -->
+          <polygon points="505,460 538,510 595,495 555,542 602,585 540,582 522,638 492,588 432,602 468,552 425,505 485,512" fill="#fde047" stroke="#f97316" stroke-width="6" opacity="0.92" />
+
+          <!-- 날아가는 화난 빨간 새 (Englibird) -->
+          <g transform="translate(385, 535) rotate(-10)">
+            <!-- 꼬리 깃털 -->
+            <path d="M-112 -10 L-156 -32 L-144 -2 L-164 16 L-112 14 Z" fill="#1e293b" stroke="#090d16" stroke-width="4" />
+            <!-- 벼슬 -->
+            <path d="M-18 -108 Q-45 -158 -6 -144 Q12 -172 34 -128 Q16 -104 2 -102 Z" fill="#dc2626" stroke="#450a0a" stroke-width="6" />
+            <!-- 몸통 -->
+            <circle cx="0" cy="0" r="112" fill="url(#birdRed)" stroke="#450a0a" stroke-width="7" />
+            <!-- 배 -->
+            <path d="M-76 74 Q0 28 84 68 Q40 112 -22 108 Q-58 104 -76 74 Z" fill="#fde68a" opacity="0.92" />
+            <!-- 눈 -->
+            <circle cx="14" cy="-8" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="5" />
+            <circle cx="62" cy="-8" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="5" />
+            <circle cx="20" cy="-6" r="8.5" fill="#0f172a" />
+            <circle cx="66" cy="-6" r="8.5" fill="#0f172a" />
+            <circle cx="23" cy="-10" r="3" fill="#ffffff" />
+            <circle cx="69" cy="-10" r="3" fill="#ffffff" />
+            <!-- 화난 굵은 눈썹 -->
+            <polygon points="-24,-46 44,-14 38,0 -32,-26" fill="#0f172a" />
+            <polygon points="104,-46 38,-14 44,0 110,-26" fill="#0f172a" />
+            <!-- 부리 -->
+            <polygon points="36,2 104,22 36,42" fill="#facc15" stroke="#713f12" stroke-width="5" stroke-linejoin="round" />
+            <polygon points="38,24 88,36 42,56" fill="#eab308" stroke="#713f12" stroke-width="5" stroke-linejoin="round" />
+          </g>
+
+          <!-- 흩날리는 알파벳 블록 -->
+          <g font-family="Fredoka, sans-serif" font-weight="700" font-size="34" text-anchor="middle">
+            <g transform="translate(210, 390) rotate(-18)">
+              <rect x="-28" y="-28" width="56" height="56" rx="10" fill="#22c55e" stroke="#14532d" stroke-width="4" />
+              <text x="0" y="12" fill="#ffffff">A</text>
+            </g>
+            <g transform="translate(760, 360) rotate(22)">
+              <rect x="-28" y="-28" width="56" height="56" rx="10" fill="#f43f5e" stroke="#881337" stroke-width="4" />
+              <text x="0" y="12" fill="#ffffff">B</text>
+            </g>
+            <g transform="translate(300, 825) rotate(14)">
+              <rect x="-28" y="-28" width="56" height="56" rx="10" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4" />
+              <text x="0" y="12" fill="#ffffff">C</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 만화 속도선 -->
+    <div class="speed-lines"></div>
+
+    <!-- 파티클 FX 캔버스 -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- 전환 시 날아가는 화난 새 -->
+    <div id="swooshBird" class="swoosh-bird" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 92 L2 76 L10 98 L0 112 L24 108 Z" fill="#0f172a" />
+        <path d="M84 28 Q70 2 96 14 Q108 -2 120 26 Z" fill="#dc2626" stroke="#450a0a" stroke-width="5" />
+        <circle cx="102" cy="102" r="72" fill="#dc2626" stroke="#450a0a" stroke-width="7" />
+        <path d="M52 148 Q102 122 152 146 Q128 174 88 174 Q64 170 52 148 Z" fill="#fde68a" />
+        <circle cx="110" cy="96" r="16" fill="#fff" stroke="#0f172a" stroke-width="4" />
+        <circle cx="144" cy="96" r="16" fill="#fff" stroke="#0f172a" stroke-width="4" />
+        <circle cx="114" cy="97" r="6" fill="#0f172a" />
+        <circle cx="148" cy="97" r="6" fill="#0f172a" />
+        <polygon points="84,70 130,90 126,99 78,82" fill="#0f172a" />
+        <polygon points="172,70 126,90 130,99 176,82" fill="#0f172a" />
+        <polygon points="126,104 174,118 126,134" fill="#facc15" stroke="#713f12" stroke-width="4.5" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <!-- 임팩트 플래시 -->
+    <div id="impactFlash" class="impact-flash" aria-hidden="true"></div>
+
+    <!-- Scene 2: Englibird 타이틀 스플래시 -->
+    <section id="logoLayer" class="logo-layer" aria-live="polite">
+      <div class="mascot-badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="badgeBird" cx="36%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#ff6b6b" />
+              <stop offset="55%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#7f1d1d" />
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="92" fill="rgba(250,204,21,0.18)" stroke="#facc15" stroke-width="4" stroke-dasharray="10 8" />
+          <path d="M84 32 Q68 6 96 18 Q110 2 122 30 Z" fill="#dc2626" stroke="#450a0a" stroke-width="5" />
+          <circle cx="100" cy="106" r="68" fill="url(#badgeBird)" stroke="#450a0a" stroke-width="6.5" />
+          <path d="M54 150 Q100 126 146 148 Q124 172 88 172 Q66 168 54 150 Z" fill="#fef08a" />
+          <circle cx="84" cy="100" r="15" fill="#fff" stroke="#0f172a" stroke-width="4" />
+          <circle cx="118" cy="100" r="15" fill="#fff" stroke="#0f172a" stroke-width="4" />
+          <circle cx="88" cy="101" r="5.5" fill="#0f172a" />
+          <circle cx="122" cy="101" r="5.5" fill="#0f172a" />
+          <polygon points="58,74 104,94 100,102 52,86" fill="#0f172a" />
+          <polygon points="146,74 100,94 104,102 150,86" fill="#0f172a" />
+          <polygon points="94,108 136,120 94,136" fill="#facc15" stroke="#713f12" stroke-width="4.5" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="brand-title-wrap">
+        <h1 class="brand-title">
+          Englibird
+          <span class="brand-shine" aria-hidden="true">Englibird</span>
+        </h1>
+      </div>
+
+      <div class="brand-tagline">
+        <span>🔥</span>
+        <span>영어를 쪼아먹는 Englibird · 영단어 격파!</span>
+      </div>
+      <p class="brand-sub">돼지 요새를 무너뜨리고 나만의 영단어장을 완성하세요</p>
+    </section>
+
+    <!-- 하단 터치/클릭 유도 프롬프트 -->
+    <div class="tap-prompt">
+      <div class="tap-pill">
+        <span>👆</span>
+        <span>화면을 터치하거나 클릭하여 시작</span>
+      </div>
+      <span class="tap-sub">TAP OR CLICK ANYWHERE TO ENTER ENGLIBIRD</span>
+    </div>
+  </main>
+
+  <!-- 페이지 이동 오버레이 -->
+  <div id="exitOverlay" class="exit-overlay" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const TARGET_URL = 'englibird.html';
+      const POSTER_CANDIDATES = [
+        'englibird_poster.png',
+        'englibird_poster.jpg',
+        'englibird_poster.webp',
+        'poster.png',
+        'poster.jpg'
+      ];
+
+      const stage = document.getElementById('introStage');
+      const posterLayer = document.getElementById('posterLayer');
+      const posterImg = document.getElementById('posterImg');
+      const fallbackPoster = document.getElementById('fallbackPoster');
+      const swooshBird = document.getElementById('swooshBird');
+      const impactFlash = document.getElementById('impactFlash');
+      const logoLayer = document.getElementById('logoLayer');
+      const progressFill = document.getElementById('progressFill');
+      const replayBtn = document.getElementById('replayBtn');
+      const exitOverlay = document.getElementById('exitOverlay');
+      const canvas = document.getElementById('fxCanvas');
+      const ctx = canvas.getContext('2d');
+
+      let navigating = false;
+      let timers = [];
+      let particles = [];
+      let rafId = null;
+
+      // 같은 폴더에 포스터 이미지 파일이 있으면 자동 로드, 없으면 내장 SVG 포스터 표시
+      function tryLoadPoster(idx = 0) {
+        if (idx >= POSTER_CANDIDATES.length) return;
+        const img = new Image();
+        img.onload = () => {
+          posterImg.src = POSTER_CANDIDATES[idx];
+          posterImg.classList.add('loaded');
+          fallbackPoster.classList.add('hidden');
+        };
+        img.onerror = () => tryLoadPoster(idx + 1);
+        img.src = POSTER_CANDIDATES[idx];
+      }
+      tryLoadPoster();
+
+      // 캔버스 크기 동기화
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // 파티클 생성 (깃털, 알파벳 블록, 나무 파편, 황금 스파크)
+      const LETTERS = ['A', 'B', 'C', 'E', 'G', 'L', 'N', 'W', 'Z'];
+      const COLORS = ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#f97316', '#fde047'];
+
+      function spawnBurst(cx, cy, count = 34) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 8.5;
+          const r = Math.random();
+          const type = r < 0.42 ? 'feather' : r < 0.7 ? 'letter' : 'spark';
+          particles.push({
+            type,
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (2 + Math.random() * 3),
+            gravity: type === 'feather' ? 0.08 : 0.22,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.18,
+            size: type === 'letter' ? 22 + Math.random() * 14 : 10 + Math.random() * 12,
+            color: type === 'feather' ? (Math.random() < 0.7 ? '#ef4444' : '#b91c1c') : COLORS[Math.floor(Math.random() * COLORS.length)],
+            char: LETTERS[Math.floor(Math.random() * LETTERS.length)],
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.012
+          });
+        }
+      }
+
+      function spawnAmbientFeather() {
+        if (particles.length > 65) return;
+        particles.push({
+          type: Math.random() < 0.75 ? 'feather' : 'spark',
+          x: Math.random() * window.innerWidth,
+          y: -20,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: 1.0 + Math.random() * 1.8,
+          gravity: 0.015,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.06,
+          size: 9 + Math.random() * 9,
+          color: Math.random() < 0.65 ? '#ef4444' : '#facc15',
+          alpha: 0.85,
+          decay: 0.0045
+        });
+      }
+
+      let frameTick = 0;
+      function tickParticles() {
+        frameTick++;
+        if (frameTick % 14 === 0) spawnAmbientFeather();
+
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rot += p.vrot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y > window.innerHeight + 60) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+
+          if (p.type === 'feather') {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.36, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(-p.size * 0.8, 0);
+            ctx.lineTo(p.size * 0.8, 0);
+            ctx.stroke();
+          } else if (p.type === 'letter') {
+            const s = p.size;
+            ctx.fillStyle = p.color;
+            ctx.strokeStyle = 'rgba(15,23,42,0.75)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(-s / 2, -s / 2, s, s, 6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `700 ${Math.round(s * 0.62)}px Fredoka, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(p.char, 0, 1);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        rafId = requestAnimationFrame(tickParticles);
+      }
+
+      // 인트로 동영상 시퀀스 재생 (포스터 모션 -> 새 비행 & 충돌 -> Englibird 로고 전환)
+      function clearTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+      }
+
+      function playIntroSequence() {
+        clearTimers();
+        particles = [];
+
+        // 초기 상태 리셋
+        posterLayer.classList.remove('to-logo');
+        swooshBird.classList.remove('fly');
+        impactFlash.classList.remove('boom');
+        logoLayer.classList.remove('show');
+        progressFill.classList.remove('running');
+
+        // 리플로우 강제 후 애니메이션 재시작
+        posterLayer.style.animation = 'none';
+        void posterLayer.offsetWidth;
+        posterLayer.style.animation = '';
+        progressFill.classList.add('running');
+
+        const cx = window.innerWidth * 0.52;
+        const cy = window.innerHeight * 0.48;
+
+        // 1.7초: 포스터 충돌 임팩트 파티클
+        timers.push(setTimeout(() => {
+          spawnBurst(cx, cy, 32);
+        }, 1700));
+
+        // 2.45초: 화난 새가 화면을 가로지르며 비행
+        timers.push(setTimeout(() => {
+          swooshBird.classList.add('fly');
+        }, 2450));
+
+        // 2.85초: 섬광 + 포스터 블러/다크 전환 + 폭발 파티클
+        timers.push(setTimeout(() => {
+          impactFlash.classList.add('boom');
+          posterLayer.classList.add('to-logo');
+          spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.46, 46);
+        }, 2850));
+
+        // 3.05초: Englibird 타이틀 등장
+        timers.push(setTimeout(() => {
+          logoLayer.classList.add('show');
+        }, 3050));
+      }
+
+      // 화면 터치 / 클릭 시 즉시 englibird.html로 이동
+      function goToEnglibird(clientX, clientY) {
+        if (navigating) return;
+        navigating = true;
+        spawnBurst(clientX || window.innerWidth / 2, clientY || window.innerHeight / 2, 28);
+        exitOverlay.classList.add('active');
+        setTimeout(() => {
+          window.location.href = TARGET_URL;
+        }, 240);
+      }
+
+      // 터치 및 마우스 클릭 모두 즉각 반응 (이중 발화 방지)
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#replayBtn')) return;
+        goToEnglibird(e.clientX, e.clientY);
+      });
+
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          goToEnglibird(window.innerWidth / 2, window.innerHeight / 2);
+        }
+      });
+
+      replayBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      replayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playIntroSequence();
+      });
+
+      if (!rafId) tickParticles();
+      playIntroSequence();
+    })();
+  </script>
+</body>
+</html>
