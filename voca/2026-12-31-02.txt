@@ -1,0 +1,376 @@
+# Englibird
+# 생성날짜: 2026-12-31
+# 생성일시: 2026-12-31 14:51:18
+# 파일명: 2026-12-31-02.txt
+# 단어수: 46
+# 서버URL: https://ybcho.github.io/englibird/
+# 저장폴더: https://ybcho.github.io/englibird/voca/
+============================================================
+
+1. [Lv.5] abodes (빈도: 1)
+   발음기호: /ʌbˈoʊdz/
+   강세: ʌb-['oʊdz] · ○●
+   뜻: [명] (formal) A residence, dwelling or habitation. | [명] (dated or law) Stay or continuance in a place; sojourn.
+   용례: 
+   용례해석: 
+   오디오: 
+
+2. [Lv.5] dong (빈도: 1)
+   발음기호: /dɒŋ/
+   강세: 1/1음절 (●)
+   뜻: [명] The currency of Vietnam, 100 xus. Symbol: ₫ | [명] A penis.; (by extension) A dildo, specifically a synthetic anatomical replica of the penis.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/dong-au.mp3
+
+3. [Lv.5] hoon (빈도: 1)
+   발음기호: /huːn/
+   강세: 1/1음절 (●)
+   뜻: [명] A worthless person; a hooligan or lout.; A pimp. | [동] To act loutishly; specifically, to drive excessively quickly, loudly or irresponsibly.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hoon-au.mp3
+
+4. [Lv.5] jae (빈도: 2)
+   발음기호: /dʒˈeɪ/
+   강세: dʒ-['eɪ] · ○●
+   뜻: [명] A male given name. | [명] A female given name.
+   용례: 
+   용례해석: 
+   오디오: 
+
+5. [Lv.5] oid (빈도: 1)
+   발음기호: /ɔɪd/
+   강세: 
+   뜻: [명] (aviation, travel) Initialism of office ID.
+   용례: 
+   용례해석: 
+   오디오: 
+
+6. [Lv.5] tranquil (빈도: 1)
+   발음기호: /trˈæŋkwʌɫ/
+   강세: tr-['æŋkwʌɫ] · ○●
+   뜻: [형] Calm; without motion or sound. | [형] Free from emotional or mental disturbance.
+   용례: 
+   용례해석: 
+   오디오: 
+
+7. [Lv.5] yul (빈도: 1)
+   발음기호: /jˈʌɫ/
+   강세: j-['ʌɫ] · ○●
+   뜻: [N] a given name and surname.
+   용례: 
+   용례해석: 
+   오디오: 
+
+8. [Lv.4] alley (빈도: 1)
+   발음기호: /ˈæɫi/
+   강세: ['æɫi] · ●
+   뜻: [명] A narrow street or passageway, especially one through the middle of a block giving access to the rear of lots of buildings. | [명] (bowling) An establishment where bowling is played.
+   용례: 
+   용례해석: 
+   오디오: 
+
+9. [Lv.4] bilingual (빈도: 1)
+   발음기호: /baɪˈlɪŋ.ɡju.əl/
+   강세: baɪ-['lɪŋ]-ɡju-əl · ○●○○
+   뜻: [명] A person who is able to use two languages. | [형] Having the ability to speak two languages.; Spoken or written in two different languages.
+   용례: a bilingual dictionary
+   용례해석: 
+   오디오: 
+
+10. [Lv.4] clustered (빈도: 1)
+   발음기호: /kɫˈʌstɝd/
+   강세: kɫ-['ʌstɝd] · ○●
+   뜻: [형] Grouped into a cluster. | [형] (databases, of a primary key) Used as the clustering key of a clustered index.
+   용례: 
+   용례해석: 
+   오디오: 
+
+11. [Lv.4] crooked (빈도: 1)
+   발음기호: /krˈʊkʌd/
+   강세: kr-['ʊkʌd] · ○●
+   뜻: [형] Not straight; having one or more bends or angles. | [형] Set at an angle; not vertical or square.
+   용례: 
+   용례해석: 
+   오디오: 
+
+12. [Lv.4] galleries (빈도: 1)
+   발음기호: /gˈæɫɝiz/
+   강세: g-['æɫɝiz] · ○●
+   뜻: [형] Having a gallery structure, particularly in the form of a covered passage supported by columns, or arches.
+   용례: 
+   용례해석: 
+   오디오: 
+
+13. [Lv.4] humble (빈도: 1)
+   발음기호: /hˈʌmbʌɫ/
+   강세: h-['ʌmbʌɫ] · ○●
+   뜻: [형] Having a low opinion of oneself; not proud, arrogant, or assuming; modest. | [형] Not pretentious or magnificent; unpretending; unassuming.
+   용례: 
+   용례해석: 
+   오디오: 
+
+14. [Lv.4] seoul (빈도: 1)
+   발음기호: /sˈoʊɫ/
+   강세: s-['oʊɫ] · ○●
+   뜻: [명] The capital city of South Korea, also the historical capital of Korea from 1394 until the country was divided in 1945. | [명] (metonymic) the South Korean government
+   용례: 
+   용례해석: 
+   오디오: 
+
+15. [Lv.3] atmosphere (빈도: 1)
+   발음기호: /ˈætmʌsfɪr/
+   강세: ['ætmʌsfɪr] · ●
+   뜻: [명] The gases surrounding the Earth or any astronomical body. | [명] The air in a particular place.
+   용례: 
+   용례해석: 
+   오디오: 
+
+16. [Lv.3] engineer (빈도: 1)
+   발음기호: /ˌɛnd͡ʒɪˈnɪɹ/
+   강세: (ɛnd͡ʒɪ)-['nɪɹ] · ◐●
+   뜻: [명] A person who is qualified or professionally engaged in any branch of engineering.; A title given to an engineer. | [동] To design, construct or manage something as an engineer.; To alter or construct something by means of genetic engineering.
+   용례: a graphics engine
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/engineer-us.mp3
+
+17. [Lv.3] korean (빈도: 1)
+   발음기호: /kɔrˈiʌn/
+   강세: kɔr-['iʌn] · ○●
+   뜻: [명] (uncountable) Official language of the people residing on the Korean Peninsula, and language of approximately 60 million people, in Asia, North America, and elsewhere. | [형] Of or relating to the Asian Peninsula comprising North Korea and South Korea.
+   용례: 
+   용례해석: 
+   오디오: 
+
+18. [Lv.3] narrow (빈도: 1)
+   발음기호: /nˈɛroʊ/
+   강세: n-['ɛroʊ] · ○●
+   뜻: [형] Having a small width; not wide; having opposite edges or sides that are close, especially by comparison to length or depth. | [형] Of little extent; very limited; circumscribed.
+   용례: 
+   용례해석: 
+   오디오: 
+
+19. [Lv.3] onestory (빈도: 1)
+   발음기호: 
+   강세: 
+   뜻: 사전 뜻 없음
+   용례: 
+   용례해석: 
+   오디오: 
+
+20. [Lv.3] palace (빈도: 1)
+   발음기호: /pˈæɫʌs/
+   강세: p-['æɫʌs] · ○●
+   뜻: [명] Official residence of a head of state or other dignitary, especially in a monarchical or imperial governmental system. | [명] A large and lavishly ornate residence.
+   용례: 
+   용례해석: 
+   오디오: 
+
+21. [Lv.3] peaceful (빈도: 1)
+   발음기호: /pˈisfʌɫ/
+   강세: p-['isfʌɫ] · ○●
+   뜻: [형] Not at war; not disturbed by strife or turmoil. | [형] Inclined to peace.
+   용례: 
+   용례해석: 
+   오디오: 
+
+22. [Lv.2] ago (빈도: 1)
+   발음기호: /ʌgˈoʊ/
+   강세: ʌg-['oʊ] · ○●
+   뜻: [형] (archaic or dialectal) Gone; gone by; gone away; passed; passed away. | [형] (archaic or dialectal) Nearly gone; dead. (used in Devonshire at the turn of the 19th century)
+   용례: 
+   용례해석: 
+   오디오: 
+
+23. [Lv.2] august (빈도: 1)
+   발음기호: /ɔːˈɡʌst/
+   강세: ɔː-['ɡʌst] · ○●
+   뜻: [형] Awe-inspiring, majestic, noble, venerable.; Of noble birth. | [동] To make ripe; ripen.; To bring to realization.
+   용례: an august patron of the arts
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/august-us.mp3
+
+24. [Lv.2] believed (빈도: 1)
+   발음기호: /bɪɫˈivd/
+   강세: bɪɫ-['ivd] · ○●
+   뜻: [동] To accept as true, particularly without absolute certainty (i.e., as opposed to knowing); To accept that someone is telling the truth.
+   용례: I believe there are faeries.
+   용례해석: 
+   오디오: 
+
+25. [Lv.2] built (빈도: 1)
+   발음기호: /bˈɪɫt/
+   강세: b-['ɪɫt] · ○●
+   뜻: [형] (informal) well-built, muscular or toned. | [명] (obsolete) Shape; build; form of structure.
+   용례: 
+   용례해석: 
+   오디오: 
+
+26. [Lv.2] central (빈도: 1)
+   발음기호: /ˈsɛntɹəl/
+   강세: ['sɛntɹəl] · ●
+   뜻: [형] Being in the centre.; Having or containing the centre of something.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/central-us.mp3
+
+27. [Lv.2] create (빈도: 1)
+   발음기호: /kriˈeɪt/
+   강세: kri-['eɪt] · ○●
+   뜻: [동] (transitive) To bring into existence; (sometimes in particular:) | [동] To make or produce from other (e.g. raw, unrefined or scattered) materials or combinable elements or ideas; to design or invest with a new form, shape, function, etc.
+   용례: 
+   용례해석: 
+   오디오: 
+
+28. [Lv.2] happy (빈도: 1)
+   발음기호: /hˈæpi/
+   강세: h-['æpi] · ○●
+   뜻: [형] Having a feeling arising from a consciousness of well-being or of enjoyment; enjoying good of any kind, such as comfort, peace, or tranquillity; blissful, contented, joyous. | [형] (of people) Experiencing the effect of favourable fortune; favored by fortune or luck; fortunate, lucky.
+   용례: 
+   용례해석: 
+   오디오: 
+
+29. [Lv.2] located (빈도: 1)
+   발음기호: /ɫˈoʊkeɪtʌd/
+   강세: ɫ-['oʊkeɪtʌd] · ○●
+   뜻: [형] situated in a particular spot or position
+   용례: 
+   용례해석: 
+   오디오: 
+
+30. [Lv.2] moved (빈도: 1)
+   발음기호: /muːvd/
+   강세: 1/1음절 (●)
+   뜻: [동] To change place or posture; to go, in any manner, from one place or position to another.; To act; to take action; to begin to act | [형] Emotionally affected; touched.
+   용례: A ship moves rapidly.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/moved-us.mp3
+
+31. [Lv.2] reading (빈도: 1)
+   발음기호: /ˈɹidiŋ/
+   강세: ['ɹidiŋ] · ●
+   뜻: [동] To look at and interpret letters or other information that is written.; To speak aloud words or other information that is written. Often construed with a to phrase or an indirect object. | [명] The process of interpreting written language.; The process of interpreting a symbol, a sign or a measuring device.
+   용례: Have you read this book?
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/reading-us.mp3
+
+32. [Lv.2] sound (빈도: 1)
+   발음기호: /saʊnd/
+   강세: 1/1음절 (●)
+   뜻: [형] Healthy.; Complete, solid, or secure. | [부] Soundly.
+   용례: He was safe and sound.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/sound-us.mp3
+
+33. [Lv.2] traditional (빈도: 1)
+   발음기호: /tɹəˈdɪʃnəl/
+   강세: tɹə-['dɪʃnəl] · ○●
+   뜻: [명] A person with traditional beliefs.; Short for traditional Chinese. | [형] Of, relating to, or derived from tradition.; Communicated from ancestors to descendants by word only.
+   용례: I think her traditional values are antiquated.
+   용례해석: 
+   오디오: 
+
+34. [Lv.2] wife (빈도: 1)
+   발음기호: /waɪf/
+   강세: 1/1음절 (●)
+   뜻: [명] A married woman, especially in relation to her spouse.; The female of a pair of mated animals. | [동] (said of men) to marry
+   용례: A new wife for the gander is introduced into the pen.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/wife-us.mp3
+
+35. [Lv.1] area (빈도: 1)
+   발음기호: /ˈɛriʌ/
+   강세: ['ɛriʌ] · ●
+   뜻: [명] A particular geographic region. | [명] Any particular extent of surface, especially an empty or unused extent.
+   용례: 
+   용례해석: 
+   오디오: 
+
+36. [Lv.1] children (빈도: 1)
+   발음기호: /tʃˈɪɫdrʌn/
+   강세: tʃ-['ɪɫdrʌn] · ○●
+   뜻: [명] A surname.
+   용례: 
+   용례해석: 
+   오디오: 
+
+37. [Lv.1] ever (빈도: 1)
+   발음기호: /ˈɛvɝ/
+   강세: ['ɛvɝ] · ●
+   뜻: [부] At any time. | [부] Continuously, constantly, all the time (for the complete duration).
+   용례: 
+   용례해석: 
+   오디오: 
+
+38. [Lv.1] house (빈도: 2)
+   발음기호: /haʊz/
+   강세: 1/1음절 (●)
+   뜻: [명] A structure built or serving as an abode of human beings.; The people who live in a house; a household. | [동] To keep within a structure or container.; To admit to residence; to harbor/harbour.
+   용례: This is my house and my family's ancestral home.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/house-1-us.mp3
+
+39. [Lv.1] month (빈도: 1)
+   발음기호: /mˈʌnθ/
+   강세: m-['ʌnθ] · ○●
+   뜻: [명] A period into which a year is divided, historically based on the phases of the moon. | [명] A period of 30 days, 31 days, or some alternation thereof.
+   용례: 
+   용례해석: 
+   오디오: 
+
+40. [Lv.1] move (빈도: 1)
+   발음기호: /mˈuv/
+   강세: m-['uv] · ○●
+   뜻: [동] (intransitive) To change place or posture; to go, in any manner, from one place or position to another. | [동] (intransitive) To act; to take action; to begin to act
+   용례: 
+   용례해석: 
+   오디오: 
+
+41. [Lv.1] old (빈도: 2)
+   발음기호: /ˈoʊɫd/
+   강세: ['oʊɫd] · ●
+   뜻: [형] Of an object, concept, relationship, etc., having existed for a relatively long period of time. | [형] Of a living being, having lived for most of the expected years.
+   용례: 
+   용례해석: 
+   오디오: 
+
+42. [Lv.1] one (빈도: 1)
+   발음기호: /wʌn/
+   강세: 1/1음절 (●)
+   뜻: [명] The digit or figure 1.; The neutral element with respect to multiplication in a ring. | [동] To cause to become one; to gather into a single whole; to unite.
+   용례: I knew as soon I met him that John was the one for me and we were married within a month.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/one-us.mp3
+
+43. [Lv.1] small (빈도: 1)
+   발음기호: /smˈɔɫ/
+   강세: sm-['ɔɫ] · ○●
+   뜻: [형] Not large or big; insignificant; few in number. | [형] Humiliated or insignificant.
+   용례: 
+   용례해석: 
+   오디오: 
+
+44. [Lv.1] story (빈도: 1)
+   발음기호: /ˈstɔː.ɹi/
+   강세: ['stɔː]-ɹi · ●○
+   뜻: [명] A sequence of real or fictional events; or, an account of such a sequence.; A lie, fiction. | [동] To tell as a story; to relate or narrate about.
+   용례: The book tells the story of two roommates.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/story-us.mp3
+
+45. [Lv.1] year (빈도: 1)
+   발음기호: /jˈɪr/
+   강세: j-['ɪr] · ○●
+   뜻: [명] The length of a year as marked by a calendar, 365 or 366 days in the Gregorian calendar; a calendar year. | [명] A period of time akin to the time taken for the Earth to undergo a full cycle of seasons.
+   용례: 
+   용례해석: 
+   오디오: 
+
+46. [Lv.1] years (빈도: 1)
+   발음기호: /jˈɪrz/
+   강세: j-['ɪrz] · ○●
+   뜻: [명] (colloquial, hyperbolic) A very long time.
+   용례: 
+   용례해석: 
+   오디오: 
