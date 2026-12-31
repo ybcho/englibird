@@ -3,79 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나만의 단어장 뷰어 (voca.html)</title>
+  <title>Englibird 단어장 · Piggy Fortress</title>
+  <!-- Englibird 돼지 컨셉 파비콘 (외부 파일 없이 즉시 표시되는 내장 SVG 아이콘) -->
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23fef9c3'/%3E%3Cstop offset='48%25' stop-color='%23c98541'/%3E%3Cstop offset='100%25' stop-color='%235c3410'/%3E%3C/radialGradient%3E%3CradialGradient id='pig' cx='38%25' cy='32%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23a3e635'/%3E%3Cstop offset='65%25' stop-color='%2365a30d'/%3E%3Cstop offset='100%25' stop-color='%23365314'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='256' height='256' rx='56' fill='url(%23bg)'/%3E%3Ccircle cx='72' cy='76' r='22' fill='url(%23pig)' stroke='%231a2e05' stroke-width='7'/%3E%3Ccircle cx='184' cy='76' r='22' fill='url(%23pig)' stroke='%231a2e05' stroke-width='7'/%3E%3Ccircle cx='128' cy='138' r='78' fill='url(%23pig)' stroke='%231a2e05' stroke-width='8'/%3E%3Ccircle cx='88' cy='120' r='19' fill='%23fff' stroke='%231a2e05' stroke-width='5'/%3E%3Ccircle cx='168' cy='120' r='19' fill='%23fff' stroke='%231a2e05' stroke-width='5'/%3E%3Ccircle cx='92' cy='120' r='7' fill='%230f172a'/%3E%3Ccircle cx='164' cy='120' r='7' fill='%230f172a'/%3E%3Cellipse cx='128' cy='154' rx='30' ry='22' fill='%23bef264' stroke='%231a2e05' stroke-width='6'/%3E%3Cellipse cx='117' cy='154' rx='6' ry='8' fill='%231a2e05'/%3E%3Cellipse cx='139' cy='154' rx='6' ry='8' fill='%231a2e05'/%3E%3Cpath d='M108 189 Q128 178 148 189' fill='none' stroke='%231a2e05' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="englipig_icon.png" />
+  <meta name="theme-color" content="#081109" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Englibird 단어장" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />  
   <style>
-    :root {
-      --bg: #f4f6fb;
+:root {
+      /* 라이트 모드: 햇살 초원 & 나무 요새 */
+      --bg: #f3f8ec;
+      --bg-glow-1: rgba(132, 204, 22, 0.16);
+      --bg-glow-2: rgba(201, 133, 65, 0.12);
+      --bg-glow-3: rgba(56, 189, 248, 0.10);
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
+      --surface-2: #edf5e1;
+      --surface-deep: #e3efd2;
+      --border: #c9dda9;
+      --border-accent: rgba(101, 163, 13, 0.38);
+      --text: #1a2e05;
+      --text-muted: #4d6b28;
+
+      /* Pig Green (메인) */
+      --primary: #4d7c0f;
+      --primary-bright: #84cc16;
+      --primary-dark: #365314;
+      --primary-soft: #ecfccb;
+      --primary-border: #a3e635;
+      --primary-glow: rgba(101, 163, 13, 0.22);
+
+      /* Wooden Fortress (보조 포인트) */
+      --wood: #a8682b;
+      --wood-light: #c98541;
+      --wood-dark: #6b3e19;
+      --wood-soft: #fbf3e4;
+      --wood-border: #dcb282;
+
+      /* Bird Return Button (추출기 복귀용) */
+      --bird-red: #dc2626;
+      --bird-amber: #f59e0b;
+
+      /* Level & Status Tokens */
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --sky-border: #7dd3fc;
       --emerald: #059669;
       --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --orange: #ea580c;
-      --orange-soft: #fff7ed;
-      --orange-border: #fed7aa;
-      --rose: #e11d48;
-      --rose-soft: #fff1f2;
-      --rose-border: #fecdd3;
+      --emerald-border: #6ee7b7;
+      --amber: #b45309;
+      --amber-soft: #fef9c3;
+      --amber-border: #fde047;
+      --orange: #c2410c;
+      --orange-soft: #ffedd5;
+      --orange-border: #fdba74;
+      --rose: #dc2626;
+      --rose-soft: #fee2e2;
+      --rose-border: #fca5a5;
+
       --today-bg: #fefce8;
-      --hover-row: #fafcff;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --hover-row: #f7fce9;
+      --thead-bg: #e7f2d3;
+      --thead-text: #365314;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(26, 46, 5, 0.08);
+      --shadow-lg: 0 18px 42px rgba(26, 46, 5, 0.22);
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --primary: #60a5fa;
-      --primary-soft: #172554;
-      --primary-border: #1d4ed8;
+      /* 다크 모드 (기본): 나이트 포레스트 돼지 요새 */
+      --bg: #081109;
+      --bg-glow-1: rgba(132, 204, 22, 0.14);
+      --bg-glow-2: rgba(201, 133, 65, 0.11);
+      --bg-glow-3: rgba(22, 101, 52, 0.18);
+      --surface: #101c11;
+      --surface-2: #162617;
+      --surface-deep: #0b140c;
+      --border: #2a4220;
+      --border-accent: rgba(163, 230, 53, 0.28);
+      --text: #f4fbe8;
+      --text-muted: #9eb887;
+
+      /* Pig Green (메인) */
+      --primary: #84cc16;
+      --primary-bright: #a3e635;
+      --primary-dark: #3f6212;
+      --primary-soft: rgba(132, 204, 22, 0.15);
+      --primary-border: rgba(163, 230, 53, 0.45);
+      --primary-glow: rgba(132, 204, 22, 0.25);
+
+      /* Wooden Fortress (보조 포인트) */
+      --wood: #c98541;
+      --wood-light: #e0a360;
+      --wood-dark: #7c4717;
+      --wood-soft: rgba(201, 133, 65, 0.14);
+      --wood-border: rgba(201, 133, 65, 0.42);
+
+      /* Bird Return Button */
+      --bird-red: #ef4444;
+      --bird-amber: #facc15;
+
+      /* Level & Status Tokens */
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --sky-border: rgba(56, 189, 248, 0.42);
       --emerald: #34d399;
-      --emerald-soft: #064e3b;
-      --emerald-border: #059669;
-      --amber: #fbbf24;
-      --amber-soft: #451a03;
-      --amber-border: #b45309;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.4);
+      --amber: #facc15;
+      --amber-soft: rgba(250, 204, 21, 0.14);
+      --amber-border: rgba(250, 204, 21, 0.42);
       --orange: #fb923c;
-      --orange-soft: #431407;
-      --orange-border: #c2410c;
-      --rose: #fb7185;
-      --rose-soft: #4c0519;
-      --rose-border: #be123c;
-      --today-bg: #1e293b;
-      --hover-row: #172033;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --orange-soft: rgba(249, 115, 22, 0.14);
+      --orange-border: rgba(251, 146, 60, 0.42);
+      --rose: #f87171;
+      --rose-soft: rgba(239, 68, 68, 0.15);
+      --rose-border: rgba(248, 113, 113, 0.42);
+
+      --today-bg: rgba(250, 204, 21, 0.08);
+      --hover-row: rgba(132, 204, 22, 0.06);
+      --thead-bg: #0c170d;
+      --thead-text: #bef264;
+      --shadow: 0 10px 28px rgba(2, 8, 3, 0.48);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.65);
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--bg);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 0%, var(--bg-glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 8%, var(--bg-glow-2) 0%, transparent 34%),
+        radial-gradient(circle at 50% 100%, var(--bg-glow-3) 0%, transparent 48%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
-      transition: background 0.2s ease, color 0.2s ease;
+      min-height: 100dvh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--surface-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--wood); }
 
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 52px;
     }
 
+    /* 상단 헤더 & 돼지 브랜드 마크 */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -83,53 +168,134 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      border-bottom: 3px solid var(--wood);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
     }
-    .brand h1 {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .pig-icon-shell {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--wood-light);
+      box-shadow: 0 6px 16px rgba(101, 163, 13, 0.35), 0 0 12px rgba(163, 230, 53, 0.22);
+      background: radial-gradient(circle at 50% 45%, #fef9c3 0%, #c98541 48%, #5c3410 100%);
+      animation: pigFloat 3.2s ease-in-out infinite;
+    }
+    .pig-icon-shell img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .pig-icon-shell img.loaded { display: block; }
+    .pig-icon-shell svg.hidden { display: none; }
+    @keyframes pigFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand h1.brand-title {
       margin: 0;
+      font-family: "Fredoka", "Noto Sans KR", sans-serif;
       font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ecfccb 0%, #a3e635 55%, #4d7c0f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(54, 83, 20, 0.45));
+    }
+    :root:not([data-theme="dark"]) .brand h1.brand-title {
+      background: linear-gradient(180deg, #84cc16 0%, #4d7c0f 65%, #365314 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    .brand-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--wood-soft);
+      border: 1px solid var(--wood-border);
+      color: var(--wood);
+      letter-spacing: 0.04em;
     }
     .brand p {
-      margin: 4px 0 0;
-      font-size: 13px;
+      margin: 3px 0 0;
+      font-size: 12px;
       color: var(--text-muted);
     }
     .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
+      align-items: center;
     }
 
+    /* 버튼 (아케이드 질감) */
     button, .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 9px;
+      padding: 8px 13px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
     button:hover, .btn:hover {
-      background: var(--surface-2);
-      border-color: var(--text-muted);
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      transform: translateY(-1px);
     }
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #84cc16 0%, #65a30d 55%, #3f6212 100%);
+      color: #fefce8;
+      border: 1px solid rgba(217, 249, 157, 0.55);
+      box-shadow: 0 5px 14px rgba(101, 163, 13, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      font-weight: 700;
     }
     .btn-primary:hover {
-      filter: brightness(0.92);
-      background: var(--primary);
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #84cc16 0%, #65a30d 55%, #3f6212 100%);
+      border-color: #bef264;
+      filter: brightness(1.07);
+    }
+    /* Englibird(화난 빨간 새) 추출기 복귀 버튼 */
+    .btn-bird {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+      color: #fffbeb;
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 5px 14px rgba(220, 38, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      font-weight: 700;
+    }
+    .btn-bird:hover {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+      border-color: #fde047;
+      filter: brightness(1.08);
     }
     .btn-danger {
       background: var(--rose-soft);
@@ -137,18 +303,18 @@
       border-color: var(--rose-border);
     }
     .btn-danger:hover {
-      background: var(--rose);
+      background: #dc2626;
       color: #fff;
-      border-color: var(--rose);
+      border-color: #dc2626;
     }
     .btn-sm {
       padding: 5px 10px;
       font-size: 12px;
-      border-radius: 7px;
+      border-radius: 8px;
       white-space: nowrap;
     }
 
-    /* Status bar */
+    /* 상태 표시 바 */
     .status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -157,6 +323,7 @@
       gap: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--wood);
       border-radius: var(--radius);
       padding: 10px 14px;
       margin-bottom: 16px;
@@ -164,11 +331,11 @@
       color: var(--text-muted);
       box-shadow: var(--shadow);
     }
-    .status-bar.ok { border-left: 4px solid var(--emerald); color: var(--text); }
-    .status-bar.err { border-left: 4px solid var(--rose); color: var(--rose); }
-    .status-bar.loading { border-left: 4px solid var(--primary); color: var(--primary); }
+    .status-bar.ok { border-left-color: var(--primary); color: var(--text); }
+    .status-bar.err { border-left-color: var(--rose); color: var(--rose); }
+    .status-bar.loading { border-left-color: var(--amber); color: var(--amber); }
 
-    /* Stats */
+    /* 통계 카드 (돼지 요새 나무 블록 느낌) */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -176,40 +343,48 @@
       margin-bottom: 16px;
     }
     .stat-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--wood-light);
       border-radius: var(--radius);
       padding: 14px 16px;
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
+    .stat-card:nth-child(2) { border-top-color: var(--primary-bright); }
+    .stat-card:nth-child(3) { border-top-color: var(--amber); }
+    .stat-card:nth-child(4) { border-top-color: var(--bird-red); }
     .stat-label {
       font-size: 12px;
       color: var(--text-muted);
       font-weight: 600;
     }
     .stat-value {
-      font-size: 24px;
-      font-weight: 800;
+      font-family: "Fredoka", "JetBrains Mono", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
       margin-top: 4px;
-      letter-spacing: -0.02em;
+      color: var(--text);
+      letter-spacing: 0.01em;
     }
 
-    /* Panel */
+    /* 메인 패널 */
     .panel {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
 
-    /* Tabs */
+    /* 탭 바 */
     .tabs {
       display: flex;
       gap: 4px;
       padding: 10px 14px 0;
       border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface-deep);
       overflow-x: auto;
     }
     .tab-btn {
@@ -222,50 +397,62 @@
       font-size: 13px;
       font-weight: 700;
       margin-bottom: -1px;
+      white-space: nowrap;
+      transform: none;
     }
     .tab-btn:hover {
-      color: var(--text);
-      background: rgba(148, 163, 184, 0.12);
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: transparent;
+      transform: none;
     }
     .tab-btn.active {
       background: var(--surface);
       color: var(--primary);
       border-color: var(--border);
+      border-top: 2px solid var(--primary-bright);
     }
 
-    /* Calendar */
+    /* 달력 */
     .calendar-wrap { padding: 18px 16px; }
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .cal-title { font-size: 18px; font-weight: 800; }
+    .cal-title {
+      font-family: "Fredoka", "Noto Sans KR", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
     .cal-nav { display: flex; gap: 6px; }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       border-top: 1px solid var(--border);
       border-left: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
     }
     .cal-dow {
-      background: var(--surface-2);
+      background: var(--thead-bg);
       text-align: center;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-muted);
-      padding: 8px 4px;
+      color: var(--thead-text);
+      padding: 9px 4px;
       border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--wood-border);
     }
     .cal-dow.sun { color: var(--rose); }
-    .cal-dow.sat { color: var(--primary); }
+    .cal-dow.sat { color: var(--sky); }
 
     .cal-cell {
-      min-height: 92px;
+      min-height: 94px;
       padding: 8px;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -274,9 +461,17 @@
       flex-direction: column;
       gap: 6px;
     }
-    .cal-cell.other-month { background: var(--surface-2); opacity: 0.45; }
-    .cal-cell.today { background: var(--today-bg); }
-    .cal-day-num { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .cal-cell.other-month { background: var(--surface-deep); opacity: 0.45; }
+    .cal-cell.today {
+      background: var(--today-bg);
+      box-shadow: inset 0 0 0 1px var(--amber-border);
+    }
+    .cal-day-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
     .cal-cell.today .cal-day-num { color: var(--amber); }
     .cal-voca-link {
       display: inline-flex;
@@ -284,7 +479,7 @@
       align-items: flex-start;
       width: 100%;
       padding: 6px 8px;
-      border-radius: 7px;
+      border-radius: 8px;
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       color: var(--primary);
@@ -296,13 +491,14 @@
       text-decoration: none;
     }
     .cal-voca-link:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #84cc16 0%, #4d7c0f 100%);
+      color: #fefce8;
+      border-color: #bef264;
+      transform: translateY(-1px);
     }
-    .cal-voca-sub { font-size: 11px; font-weight: 500; opacity: 0.85; }
+    .cal-voca-sub { font-size: 11px; font-weight: 500; opacity: 0.88; }
 
-    /* Toolbar */
+    /* 툴바 */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -310,6 +506,7 @@
       gap: 10px;
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
     }
     .toolbar input[type="text"],
     .toolbar input[type="date"],
@@ -317,27 +514,28 @@
     .toolbar select {
       height: 36px;
       padding: 0 10px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       font-size: 13px;
+      font-family: inherit;
       color: var(--text);
       background: var(--surface);
       outline: none;
     }
     .toolbar input[type="text"] { flex: 1 1 220px; min-width: 180px; }
     .toolbar input:focus, .toolbar select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      border-color: var(--primary-bright);
+      box-shadow: 0 0 0 3px var(--primary-glow);
     }
 
-    /* Files strip (개별 파일 선택 가능) */
+    /* 파일 선택 칩 바 */
     .files-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       padding: 9px 14px;
-      background: var(--surface-2);
+      background: var(--surface-deep);
       border-bottom: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-muted);
@@ -349,41 +547,41 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 4px 12px;
       color: var(--text);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .file-chip:hover {
-      border-color: var(--primary);
+      border-color: var(--primary-border);
       color: var(--primary);
       background: var(--primary-soft);
     }
     .file-chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #84cc16 0%, #4d7c0f 100%);
+      color: #fefce8;
+      border-color: #bef264;
       font-weight: 700;
     }
     .file-chip.active:hover {
-      background: var(--primary);
-      color: #fff;
-      filter: brightness(0.95);
+      background: linear-gradient(135deg, #84cc16 0%, #4d7c0f 100%);
+      color: #fefce8;
+      filter: brightness(1.06);
     }
 
-    /* Table */
+    /* 단어 테이블 */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 780px; }
     th {
       text-align: left;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-muted);
-      background: var(--surface-2);
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+      color: var(--thead-text);
+      background: var(--thead-bg);
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--wood-border);
     }
     td {
       padding: 13px 14px;
@@ -395,14 +593,28 @@
     tr:hover td { background: var(--hover-row); }
 
     .word-main-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .word-text { font-size: 16px; font-weight: 800; color: var(--text); }
-    .badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .word-text {
+      font-family: "Fredoka", "Noto Sans KR", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
     .word-meta { margin-top: 4px; font-size: 11px; color: var(--text-muted); }
 
     .pron-cell { display: flex; align-items: flex-start; gap: 8px; }
     .play-btn {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       padding: 0;
       border-radius: 50%;
       flex-shrink: 0;
@@ -411,14 +623,22 @@
       border: 1px solid var(--primary-border);
       font-size: 11px;
     }
-    .play-btn:hover { background: var(--primary); color: #fff; }
+    .play-btn:hover {
+      background: linear-gradient(135deg, #84cc16 0%, #4d7c0f 100%);
+      color: #fefce8;
+      border-color: #bef264;
+    }
     .accent-box { display: flex; flex-direction: column; gap: 3px; }
-    .ipa-line { font-family: "Lucida Sans Unicode", "Segoe UI", sans-serif; font-size: 13px; color: var(--text-muted); }
+    .ipa-line {
+      font-family: "JetBrains Mono", "Lucida Sans Unicode", sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
     .stress-badge {
       display: inline-flex;
       width: fit-content;
-      padding: 1px 6px;
-      border-radius: 4px;
+      padding: 1px 7px;
+      border-radius: 5px;
       font-size: 11px;
       font-weight: 700;
       background: var(--amber-soft);
@@ -426,16 +646,16 @@
       border: 1px solid var(--amber-border);
     }
 
-    .meaning-text { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .meaning-text { font-weight: 700; color: var(--text); margin-bottom: 5px; }
     .example-text {
       font-size: 13px;
       color: var(--text);
       background: var(--surface-2);
-      border-left: 3px solid var(--primary-border);
-      padding: 6px 10px;
-      border-radius: 0 6px 6px 0;
+      border-left: 3px solid var(--wood-light);
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
     }
-    .example-trans { color: var(--emerald); font-size: 12px; margin-top: 2px; }
+    .example-trans { color: var(--primary); font-size: 12px; margin-top: 3px; font-weight: 500; }
     .action-btns {
       display: flex;
       flex-direction: column;
@@ -444,12 +664,12 @@
     }
     .empty-state { text-align: center; padding: 48px 16px; color: var(--text-muted); font-size: 14px; }
 
-    /* Modal */
+    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(2px);
+      background: rgba(4, 10, 5, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -461,9 +681,10 @@
       width: 100%;
       max-width: 480px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-accent);
+      border-top: 4px solid var(--wood-light);
       border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
       max-height: 92vh;
       display: flex;
@@ -473,11 +694,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface-deep);
     }
-    .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
     .modal-body {
       padding: 18px;
       display: flex;
@@ -491,7 +712,7 @@
       gap: 8px;
       padding: 12px 18px;
       border-top: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface-deep);
     }
     .field-row {
       display: grid;
@@ -502,9 +723,9 @@
     .field label { font-size: 12px; font-weight: 700; color: var(--text); }
     .field input, .field select, .field textarea {
       padding: 8px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-deep);
       color: var(--text);
       font-size: 13px;
       font-family: inherit;
@@ -513,8 +734,8 @@
     .field input, .field select { height: 38px; padding: 0 12px; }
     .field textarea { resize: vertical; min-height: 58px; line-height: 1.4; }
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      border-color: var(--primary-bright);
+      box-shadow: 0 0 0 3px var(--primary-glow);
     }
     .field .hint { font-size: 11px; color: var(--text-muted); }
     .modal-msg {
@@ -524,10 +745,13 @@
       display: none;
     }
     .modal-msg.err { display: block; background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
-    .modal-msg.ok { display: block; background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .modal-msg.ok { display: block; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
     .divider { height: 1px; background: var(--border); margin: 4px 0; }
 
     @media (max-width: 720px) {
+      header { padding: 12px; }
+      .pig-icon-shell { width: 42px; height: 42px; border-radius: 12px; }
+      .brand h1.brand-title { font-size: 19px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cal-cell { min-height: 68px; padding: 4px; }
       .field-row { grid-template-columns: 1fr; }
@@ -538,16 +762,59 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>📚 나만의 단어장 뷰어</h1>
-        <p>달력 / 일간 / 주간 / 월간 단어장</p>
+        <!-- Englibird 돼지 컨셉 아이콘 (englipig_icon.png 자동 전환 지원) -->
+        <div class="pig-icon-shell" aria-hidden="true">
+          <img class="englipig-icon-img" src="englipig_icon.png" alt="Englibird 돼지 아이콘" />
+          <svg class="englipig-icon-svg" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <defs>
+              <radialGradient id="pigFortBg" cx="50%" cy="45%" r="68%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="48%" stop-color="#c98541" />
+                <stop offset="100%" stop-color="#5c3410" />
+              </radialGradient>
+              <radialGradient id="pigIconBody" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#a3e635" />
+                <stop offset="65%" stop-color="#65a30d" />
+                <stop offset="100%" stop-color="#365314" />
+              </radialGradient>
+            </defs>
+            <rect width="256" height="256" fill="url(#pigFortBg)" />
+            <circle cx="72" cy="76" r="22" fill="url(#pigIconBody)" stroke="#1a2e05" stroke-width="7" />
+            <circle cx="72" cy="78" r="10" fill="#4d7c0f" />
+            <circle cx="184" cy="76" r="22" fill="url(#pigIconBody)" stroke="#1a2e05" stroke-width="7" />
+            <circle cx="184" cy="78" r="10" fill="#4d7c0f" />
+            <circle cx="128" cy="138" r="78" fill="url(#pigIconBody)" stroke="#1a2e05" stroke-width="8" />
+            <path d="M72 95 Q90 82 108 91" fill="none" stroke="#1a2e05" stroke-width="6" stroke-linecap="round" />
+            <path d="M184 95 Q166 82 148 91" fill="none" stroke="#1a2e05" stroke-width="6" stroke-linecap="round" />
+            <circle cx="88" cy="120" r="19" fill="#ffffff" stroke="#1a2e05" stroke-width="5" />
+            <circle cx="168" cy="120" r="19" fill="#ffffff" stroke="#1a2e05" stroke-width="5" />
+            <circle cx="92" cy="120" r="7" fill="#0f172a" />
+            <circle cx="164" cy="120" r="7" fill="#0f172a" />
+            <circle cx="95" cy="117" r="2.5" fill="#ffffff" />
+            <circle cx="167" cy="117" r="2.5" fill="#ffffff" />
+            <ellipse cx="128" cy="154" rx="30" ry="22" fill="#bef264" stroke="#1a2e05" stroke-width="6" />
+            <ellipse cx="117" cy="154" rx="6" ry="8" fill="#1a2e05" />
+            <ellipse cx="139" cy="154" rx="6" ry="8" fill="#1a2e05" />
+            <path d="M108 189 Q128 178 148 189" fill="none" stroke="#1a2e05" stroke-width="6" stroke-linecap="round" />
+            <path d="M206 72 Q219 92 206 102 Q193 92 206 72 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Englibird 단어장</h1>
+            <span class="brand-badge">PIGGY VAULT</span>
+          </div>
+          <p>잡아둔 초록 돼지(영단어) 요새 · 달력 / 일간 / 주간 / 월간 보기</p>
+        </div>
       </div>
       <div class="header-actions">
-        <a class="btn btn-primary" href="index.html">📝 단어추출기</a>
+        <!-- 추출기 파일명이 index.html이라면 href="index.html"로 유지하세요 -->
+        <a class="btn btn-bird" href="englibird.html">🐦 Englibird 추출기</a>
         <input id="fileInput" type="file" accept=".txt" multiple hidden />
         <button onclick="document.getElementById('fileInput').click()">📂 로컬 .txt 추가</button>
         <button onclick="exportCurrentCsv()">⬇️ CSV 내보내기</button>
-        <button type="button" onclick="openSettingsModal()">⚙️</button>
-        <button id="themeToggleBtn" type="button" onclick="toggleTheme()">🌙</button>
+        <button type="button" onclick="openSettingsModal()" title="설정">⚙️</button>
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="초원(낮)/요새(밤) 전환">☀️</button>
       </div>
     </header>
 
@@ -933,8 +1200,8 @@
     }
 
     function initTheme() {
-      let saved = 'light';
-      try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+      let saved = 'dark'; // 기존 'light' -> 'dark'
+      try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
       applyTheme(saved);
     }
 
@@ -981,7 +1248,7 @@
     function getLevelBadgeStyle(level) {
       const styles = {
         1: 'background:var(--emerald-soft); color:var(--emerald); border:1px solid var(--emerald-border);',
-        2: 'background:var(--primary-soft); color:var(--primary); border:1px solid var(--primary-border);',
+        2: 'background:var(--sky-soft); color:var(--sky); border:1px solid var(--sky-border);',
         3: 'background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border);',
         4: 'background:var(--orange-soft); color:var(--orange); border:1px solid var(--orange-border);',
         5: 'background:var(--rose-soft); color:var(--rose); border:1px solid var(--rose-border);'
@@ -1021,6 +1288,7 @@
 
       const isExtractorFormat =
         raw.includes('# 단어추출기') ||
+        raw.includes('# Englibird') ||
         /^\s*\d+\.\s+\[Lv\.\d+\]\s+/m.test(raw);
 
       if (isExtractorFormat) {
@@ -1664,6 +1932,26 @@
 
     renderCalendar();
     loadRemoteVocaFiles();
+    // englipig_icon.png 파일이 같은 폴더에 있으면 헤더 아이콘과 파비콘에 자동 적용
+    (function initEnglipigIcons() {
+      const faviconLink = document.getElementById('faviconLink');
+      const imgs = document.querySelectorAll('.englipig-icon-img');
+      let faviconUpdated = false;
+      imgs.forEach((img) => {
+        const applyLoaded = () => {
+          img.classList.add('loaded');
+          const svg = img.parentElement?.querySelector('.englipig-icon-svg');
+          if (svg) svg.classList.add('hidden');
+          if (!faviconUpdated && faviconLink) {
+            faviconUpdated = true;
+            faviconLink.type = 'image/png';
+            faviconLink.href = 'englipig_icon.png';
+          }
+        };
+        if (img.complete && img.naturalWidth > 0) applyLoaded();
+        else img.addEventListener('load', applyLoaded);
+      });
+    })();
   </script>
 </body>
 </html>
