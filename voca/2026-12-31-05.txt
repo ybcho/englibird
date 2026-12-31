@@ -1,0 +1,432 @@
+# Englibird
+# 생성날짜: 2026-12-31
+# 생성일시: 2026-12-31 17:01:22
+# 파일명: 2026-12-31-05.txt
+# 단어수: 53
+# 서버URL: https://ybcho.github.io/englibird/
+# 저장폴더: https://ybcho.github.io/englibird/voca/
+============================================================
+
+1. [Lv.5] bight (빈도: 1)
+   발음기호: /baɪt/
+   강세: 1/1음절 (●)
+   뜻: [명] A corner, bend, or angle; a hollow; An area of sea lying between two promontories, larger than a bay, wider than a gulf
+   용례: the bight of a horse's knee
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/bight-uk.mp3
+
+2. [Lv.5] bly (빈도: 1)
+   발음기호: /bɫˈaɪ/
+   강세: bɫ-['aɪ] · ○●
+   뜻: [명] (now chiefly dialectal) Likeness; resemblance; look aspect; species; character. | [명] A surname.
+   용례: 
+   용례해석: 
+   오디오: 
+
+3. [Lv.5] carer (빈도: 1)
+   발음기호: /ˈkɛəɹə(ɹ)/
+   강세: ['kɛəɹə(ɹ)] · ●
+   뜻: [명] Someone who regularly looks after another person, either as a job or often through family responsibilities.
+   용례: Have you thought of a job as a carer for disabled people?
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/carer-au.mp3
+
+4. [Lv.5] croc (빈도: 1)
+   발음기호: /krˈɑk/
+   강세: kr-['ɑk] · ○●
+   뜻: [명] A type of EVA foam slip-on clog-style shoe with an open heel, thick sole, rounded toe, retractable heel strap, and ventilation holes on the top and sides. | [명] (colloquial) A crocodile.
+   용례: 
+   용례해석: 
+   오디오: 
+
+5. [Lv.5] dhe (빈도: 1)
+   발음기호: /d/
+   강세: 
+   뜻: 사전 뜻 없음
+   용례: 
+   용례해석: 
+   오디오: 
+
+6. [Lv.5] ethan (빈도: 1)
+   발음기호: /ˈiθʌn/
+   강세: ['iθʌn] · ●
+   뜻: [명] A male given name from Hebrew, of mostly American usage since the 18th century; popular in the 2000s. | [명] A town in South Dakota, United States.
+   용례: 
+   용례해석: 
+   오디오: 
+
+7. [Lv.5] hows (빈도: 1)
+   발음기호: /hˈaʊz/
+   강세: h-['aʊz] · ○●
+   뜻: [부] (interrogative) In what manner: | [부] By what means.
+   용례: I am not interested in the why, but in the how.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/how-us.mp3
+
+8. [Lv.5] isi (빈도: 1)
+   발음기호: /ˈisi/
+   강세: ['isi] · ●
+   뜻: [명] (Pakistan) Initialism of Inter-Services Intelligence. | [명] Initialism of Islamic State in Iraq. [(former name) ISIL/ISIS/Islamic State]
+   용례: 
+   용례해석: 
+   오디오: 
+
+9. [Lv.5] leah (빈도: 1)
+   발음기호: /ɫˈiʌ/
+   강세: ɫ-['iʌ] · ○●
+   뜻: [명] A female given name from Hebrew. | [명] (biblical) The elder daughter of Laban, sister to Rachel, and first wife of Jacob.
+   용례: 
+   용례해석: 
+   오디오: 
+
+10. [Lv.5] ost (빈도: 1)
+   발음기호: /ˈoʊst/
+   강세: ['oʊst] · ●
+   뜻: [명] Obsolete form of oast. [(British) A kiln for drying tobacco, malt and especially hops.] | [명] Initialism of original soundtrack.
+   용례: 
+   용례해석: 
+   오디오: 
+
+11. [Lv.5] pai (빈도: 1)
+   발음기호: /pˈɑi/
+   강세: p-['ɑi] · ○●
+   뜻: [N] a surname from coastal Karnataka, Kerala and Goa in India. | [N] Pai or sometimes called Pahi is a fish trap fabricated by using Thakal daantha and Beshram/byaye/ajambari thoroughly knitting with rope to make large rectangular sheets suitable for the filtration of water and it is mainly famous in Tharu, Kumal and Majhi communities of western Nepal.
+   용례: 
+   용례해석: 
+   오디오: 
+
+12. [Lv.5] resi (빈도: 1)
+   발음기호: /rˈɛsi/
+   강세: r-['ɛsi] · ○●
+   뜻: [형] (real estate, property law) Clipping of residential. [Of or pertaining to a place of personal residence or to a location for such places.] | [명] (real estate, property law) Clipping of residential real estate.
+   용례: 
+   용례해석: 
+   오디오: 
+
+13. [Lv.5] sear (빈도: 1)
+   발음기호: /sɪə(ɹ)/
+   강세: 1/1음절 (●)
+   뜻: [형] Dry; withered, especially of vegetation. | [명] A scar produced by searing; Part of a gun that retards the hammer until the trigger is pulled.
+   용례: The events of that day were seared into her memory.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/sear-uk.mp3
+
+14. [Lv.5] sil (빈도: 1)
+   발음기호: /sˈɪɫ/
+   강세: s-['ɪɫ] · ○●
+   뜻: [명] A yellowish pigment used by painters in ancient times. | [명] A male given name.
+   용례: 
+   용례해석: 
+   오디오: 
+
+15. [Lv.5] sock (빈도: 1)
+   발음기호: /sˈɑk/
+   강세: s-['ɑk] · ○●
+   뜻: [명] (clothing) A knitted or woven covering for the foot. | [동] (slang, transitive) To hit or strike violently; to deliver a blow to.
+   용례: 
+   용례해석: 
+   오디오: 
+
+16. [Lv.5] sof (빈도: 1)
+   발음기호: /sˈɑf/
+   강세: s-['ɑf] · ○●
+   뜻: [명] (military) Initialism of special operations force. | [명] (military, aviation) Acronym of supervisor of flying
+   용례: 
+   용례해석: 
+   오디오: 
+
+17. [Lv.5] tacky (빈도: 1)
+   발음기호: /tˈæki/
+   강세: t-['æki] · ○●
+   뜻: [형] (colloquial) Of low quality. | [형] (colloquial) In poor taste.
+   용례: 
+   용례해석: 
+   오디오: 
+
+18. [Lv.5] tha (빈도: 1)
+   발음기호: /ðʌ/
+   강세: 
+   뜻: [동] Alternative spelling of thass. [(dialect or representing slurred or drunken speech) That’s.]
+   용례: 
+   용례해석: 
+   오디오: 
+
+19. [Lv.5] tian (빈도: 1)
+   발음기호: /tjˈɑn/
+   강세: tj-['ɑn] · ○●
+   뜻: [명] A Provençal dish of layered baked vegetables. | [명] An oval cooking-pot, traditionally used in Provence.
+   용례: 
+   용례해석: 
+   오디오: 
+
+20. [Lv.5] tof (빈도: 1)
+   발음기호: /tɔf/
+   강세: 
+   뜻: [명] Initialism of time of flight. [(spectroscopy) The measurement of the time taken by an object, particle or wave to travel a distance through a medium.] | [명] (pathology) Initialism of tetralogy of Fallot. [(pathology) A congenital heart defect, characterised by the four findings of ventricular septal defect, pulmonary stenosis, right ventricular hypertrophy and an overriding aorta.]
+   용례: 
+   용례해석: 
+   오디오: 
+
+21. [Lv.5] whit (빈도: 1)
+   발음기호: /wɪt/
+   강세: 1/1음절 (●)
+   뜻: [명] The smallest part or particle imaginable; an iota. | [전] Against.; In the company of; alongside, close to; near to.
+   용례: He worked tirelessly to collect and wind a ball of string eight feet around, and it matters not one whit.
+   용례해석: 
+   오디오: 
+
+22. [Lv.5] wih (빈도: 2)
+   발음기호: /wˈɪ/
+   강세: w-['ɪ] · ○●
+   뜻: 사전 뜻 없음
+   용례: 
+   용례해석: 
+   오디오: 
+
+23. [Lv.4] burnt (빈도: 1)
+   발음기호: /bˈɝnt/
+   강세: b-['ɝnt] · ○●
+   뜻: [형] Damaged or injured by fire or heat. | [형] (of food) Carbonised.
+   용례: 
+   용례해석: 
+   오디오: 
+
+24. [Lv.4] cop (빈도: 2)
+   발음기호: /kɒp/
+   강세: 1/1음절 (●)
+   뜻: [명] A spider. | [동] To obtain, to purchase (as in drugs), to get hold of, to take.; To (be forced to) take; to receive; to shoulder; to bear, especially blame or punishment for a particular instance of wrongdoing.
+   용례: When caught, he would often cop a vicious blow from his father
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/cop-au.mp3
+
+25. [Lv.4] doc (빈도: 1)
+   발음기호: /dˈɑk/
+   강세: d-['ɑk] · ○●
+   뜻: [명] (informal) A doctor. | [명] (informal, usually in the plural) A document, especially (in professional jargon) a piece of technical documentation or legal evidence.
+   용례: 
+   용례해석: 
+   오디오: 
+
+26. [Lv.4] pie (빈도: 1)
+   발음기호: /paɪ/
+   강세: 1/1음절 (●)
+   뜻: [명] A type of pastry that consists of an outer crust and a filling.; Any of various other, non-pastry dishes that maintain the general concept of a shell with a filling. | [동] To hit in the face with a pie, either for comic effect or as a means of protest (see also pieing).; To go around (a corner) in a guarded manner.
+   용례: The family had steak and kidney pie for dinner and cherry pie for dessert.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/pie-us.mp3
+
+27. [Lv.4] pres (빈도: 1)
+   발음기호: /prˈɛz/
+   강세: pr-['ɛz] · ○●
+   뜻: [형] President (used as a title written before a president's name) | [명] (law) Abbreviation of preserve. [A sweet spread made of any of a variety of fruits.]
+   용례: 
+   용례해석: 
+   오디오: 
+
+28. [Lv.4] prologue (빈도: 1)
+   발음기호: /ˈpɹəʊlɒɡ/
+   강세: ['pɹəʊlɒɡ] · ●
+   뜻: [명] A speech or section used as an introduction, especially to a play or novel.; One who delivers a prologue. | [동] To introduce with a formal preface, or prologue.
+   용례: 
+   용례해석: 
+   오디오: 
+
+29. [Lv.4] sway (빈도: 1)
+   발음기호: /sweɪ/
+   강세: 1/1음절 (●)
+   뜻: [명] The act of swaying; a swaying motion; a swing or sweep of a weapon.; A rocking or swinging motion. | [동] To move or swing from side to side; or backward and forward; to rock.; To move or wield with the hand; to swing; to wield.
+   용례: The old song caused a little sway in everyone in the room.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/sway-us.mp3
+
+30. [Lv.3] fur (빈도: 1)
+   발음기호: /fˈɝ/
+   강세: f-['ɝ] · ○●
+   뜻: [명] (uncountable) The hairy coat of various mammal species, especially when fine, soft and thick. | [명] (uncountable) The hairy skins of animals used as a material for clothing.
+   용례: 
+   용례해석: 
+   오디오: 
+
+31. [Lv.3] hat (빈도: 1)
+   발음기호: /hæt/
+   강세: 1/1음절 (●)
+   뜻: [명] A covering for the head, often in the approximate form of a cone or a cylinder closed at its top end, and sometimes having a brim and other decoration.; A particular role or capacity that a person might fill. | [동] To place a hat on.; To appoint as cardinal.
+   용례: I hit the jackpot.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hat-us.mp3
+
+32. [Lv.3] hi (빈도: 2)
+   발음기호: /haɪ/
+   강세: 1/1음절 (●)
+   뜻: [명] The word "hi" used as a greeting. | [감] A friendly, informal, casual greeting said when meeting someone.; An exclamation to call attention.
+   용례: I didn't even get a hi.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hi-1-us.mp3
+
+33. [Lv.3] shot (빈도: 1)
+   발음기호: /ʃˈɑt/
+   강세: ʃ-['ɑt] · ○●
+   뜻: [형] Tired, weary. | [형] Discharged, cleared, or rid of something.
+   용례: 
+   용례해석: 
+   오디오: 
+
+34. [Lv.3] wonder (빈도: 1)
+   발음기호: /wˈʌndɝ/
+   강세: w-['ʌndɝ] · ○●
+   뜻: [명] (uncountable) A sense of awe, astonishment and curiosity, inspired by unexpected events, novel experiences and inexplicable circumstances, sometimes accompanied by surprise, shock or reverence. | [명] (countable) Something that causes amazement or awe; a marvel.
+   용례: 
+   용례해석: 
+   오디오: 
+
+35. [Lv.2] chance (빈도: 1)
+   발음기호: /[tʃʰeəns]/
+   강세: 1/1음절 (●)
+   뜻: [명] An opportunity or possibility.; Random occurrence; luck. | [형] Happening by chance, casual.
+   용례: We had the chance to meet the president last week.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/chance-us.mp3
+
+36. [Lv.2] color (빈도: 1)
+   발음기호: /kˈʌɫɝ/
+   강세: k-['ʌɫɝ] · ○●
+   뜻: [명] (uncountable) The spectral composition of visible light. | [명] A subset thereof:
+   용례: 
+   용례해석: 
+   오디오: 
+
+37. [Lv.2] covered (빈도: 1)
+   발음기호: /kˈʌvɝd/
+   강세: k-['ʌvɝd] · ○●
+   뜻: [형] Overlaid (with) or enclosed (within something). | [형] (figuratively) Prepared for, or having dealt with, some matter
+   용례: 
+   용례해석: 
+   오디오: 
+
+38. [Lv.2] dead (빈도: 1)
+   발음기호: /dˈɛd/
+   강세: d-['ɛd] · ○●
+   뜻: [형] (usually not comparable) No longer living; deceased. (Also used as a noun.) | [형] (usually not comparable) Devoid of living things; barren.
+   용례: 
+   용례해석: 
+   오디오: 
+
+39. [Lv.2] gone (빈도: 1)
+   발음기호: /ɡɔːn/
+   강세: 1/1음절 (●)
+   뜻: [동] To move:; (chiefly of a machine) To work or function (properly); to move or perform (as required). | [형] Away, having left.; No longer part of the present situation.
+   용례: The engine just won't go anymore.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/gone-us.mp3
+
+40. [Lv.2] maybe (빈도: 1)
+   발음기호: /ˈmeɪbi/
+   강세: ['meɪbi] · ●
+   뜻: [명] Something that is possibly true.; An answer that shows neither agreement nor disagreement. | [형] Possible; uncertain.
+   용례: The results of the poll were inconclusive. We got two yeses, three nos, and four maybes.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/maybe-us.mp3
+
+41. [Lv.2] range (빈도: 1)
+   발음기호: /rˈeɪndʒ/
+   강세: r-['eɪndʒ] · ○●
+   뜻: [명] A line or series of mountains, buildings, etc. | [명] A fireplace; a fire or other cooking apparatus; now specifically, a large cooking stove with many burners (hotplates).
+   용례: 
+   용례해석: 
+   오디오: 
+
+42. [Lv.2] says (빈도: 1)
+   발음기호: /sˈɛz/
+   강세: s-['ɛz] · ○●
+   뜻: [명] A chance to speak; the right or power to influence or make a decision. | [동] To pronounce.; To recite.
+   용례: Please say your name slowly and clearly.
+   용례해석: 
+   오디오: 
+
+43. [Lv.2] sure (빈도: 1)
+   발음기호: /ʃɔɹ/
+   강세: 1/1음절 (●)
+   뜻: [형] Physically secure and certain, non-failing, reliable.; Certain in one's knowledge or belief. | [부] (modal adverb) Without doubt, certainly.
+   용례: This investment is a sure thing.   The bailiff had a sure grip on the prisoner's arm.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/sure-us.mp3
+
+44. [Lv.2] thinking (빈도: 1)
+   발음기호: /θˈɪŋkɪŋ/
+   강세: θ-['ɪŋkɪŋ] · ○●
+   뜻: [명] Thought; verbal noun of think.
+   용례: 
+   용례해석: 
+   오디오: 
+
+45. [Lv.2] wishin (빈도: 1)
+   발음기호: 
+   강세: 
+   뜻: 사전 뜻 없음
+   용례: 
+   용례해석: 
+   오디오: 
+
+46. [Lv.1] body (빈도: 1)
+   발음기호: /bˈɑdi/
+   강세: b-['ɑdi] · ○●
+   뜻: [명] Physical frame. | [명] (countable) The physical structure of a human or animal seen as one single organism.
+   용례: 
+   용례해석: 
+   오디오: 
+
+47. [Lv.1] go (빈도: 1)
+   발음기호: /gˈoʊ/
+   강세: g-['oʊ] · ○●
+   뜻: [동] To move, either physically or in an abstract sense: | [동] (intransitive) To move through space (especially to or through a place). (May be used of tangible things such as people or cars, or intangible things such as moods or information.)
+   용례: 
+   용례해석: 
+   오디오: 
+
+48. [Lv.1] good (빈도: 1)
+   발음기호: /[ɡɪ̈d]/
+   강세: 1/1음절 (●)
+   뜻: [형] (of people); (of capabilities) | [감] That is good; an elliptical exclamation of satisfaction or commendation.
+   용례: The soup is good and hot.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/good-us.mp3
+
+49. [Lv.1] home (빈도: 1)
+   발음기호: /hˈoʊm/
+   강세: h-['oʊm] · ○●
+   뜻: [명] One’s own dwelling place; the house or structure in which one lives; especially the house in which one lives with one's family; the habitual abode of one’s family. | [명] A dwelling.
+   용례: 
+   용례해석: 
+   오디오: 
+
+50. [Lv.1] let (빈도: 1)
+   발음기호: /ɫˈɛt/
+   강세: ɫ-['ɛt] · ○●
+   뜻: [동] (transitive) To allow to, not to prevent (+ infinitive, but usually without to). | [동] (transitive) To allow to be or do without interference; to not disturb or meddle with; to leave alone.
+   용례: 
+   용례해석: 
+   오디오: 
+
+51. [Lv.1] now (빈도: 2)
+   발음기호: /naʊ/
+   강세: 1/1음절 (●)
+   뜻: [명] The present time.; (often with "the") The state of not paying attention to the future or the past. | [형] Present; current.; Fashionable; popular; up to date; current.
+   용례: Now is the right time.
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/now-us.mp3
+
+52. [Lv.1] one (빈도: 2)
+   발음기호: /wˈʌn/
+   강세: w-['ʌn] · ○●
+   뜻: [명] The digit or figure 1. | [명] (by ellipsis) Used to briefly refer to a noun phrase understood by context
+   용례: 
+   용례해석: 
+   오디오: 
+
+53. [Lv.1] time (빈도: 1)
+   발음기호: /tˈaɪm/
+   강세: t-['aɪm] · ○●
+   뜻: [명] (uncountable) The inevitable progression into the future with the passing of present and past events. | [명] (uncountable) The feeling of the passage of events and their relative duration, as experienced by an individual.
+   용례: 
+   용례해석: 
+   오디오: 
