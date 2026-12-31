@@ -432,6 +432,10 @@ html, body {
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
+              <div class="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-700" role="group" aria-label="사전 모드 선택">
+                <button id="dictModeKoBtn" type="button" data-dict-mode="ko" class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-sky-600 text-white transition">영한</button>
+                <button id="dictModeEnBtn" type="button" data-dict-mode="en" class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white transition">영영</button>
+              </div>
               <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 text-amber-200 border border-amber-500/40 text-[11px] sm:text-xs font-semibold transition">
                 사전 재조회
               </button>
@@ -439,7 +443,6 @@ html, body {
               <button id="exportCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] sm:text-xs font-medium transition">CSV</button>
               <button id="copyWordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">복사</button>
             </div>
-          </div>
 
           <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-amber-500/30 rounded-xl px-3 py-2">
             <div class="flex items-center gap-2 text-[11px] text-amber-300">
@@ -491,10 +494,18 @@ html, body {
               <span>소문자</span>
             </label>
 
-            <label class="flex items-center gap-1.5 cursor-pointer">
+            <!-- 용례 해석 포함 체크박스 래퍼 -->
+            <label id="translateExampleWrap" class="flex items-center gap-1.5 cursor-pointer transition">
               <input id="translateExampleChk" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5" />
               <span>용례 해석 포함</span>
             </label>
+            
+            <!-- 테이블 헤더 뜻 컬럼 -->
+            <th id="meaningColHeader" class="py-2.5 px-3.5 whitespace-nowrap min-w-[240px]">뜻 (영한)</th>
+            <!-- 빈 테이블 안내문 -->
+            위 검색창에 영어 단어를 입력하면 <strong id="emptyMeaningLabel" class="text-sky-300">단어 · 발음기호 · 영한 뜻 · 용례</strong>가 자동 연동되고<br />
+                  <!-- 단어 편집 모달 뜻 라벨 -->
+            <span id="editMeaningLabel" class="text-slate-400">뜻 (영한 · 한글)</span>
 
             <label class="flex items-center gap-1 ml-auto">
               <select id="sortSelect" aria-label="정렬 기준" class="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white">
@@ -510,7 +521,7 @@ html, body {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 border-t border-slate-800">
             <form id="addWordForm" class="flex items-center gap-2">
               <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (발음기호·한영/영영 뜻·용례 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500" />
-              <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition">검색·추가</button>
+              <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition">·추가</button>
             </form>
             <div class="flex items-center gap-2">
               <input id="vocabFilterInput" type="search" placeholder="추출 목록 내 검색 (단어 · 발음기호 · 뜻 · 용례)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500" />
@@ -2723,6 +2734,11 @@ html, body {
         } else {
           const cached = dictCache.get(lower);
           const hasCache = !!cached && !cached.networkError;
+          const readyForMode = hasCache && (
+            dictMode === 'en'
+              ? !!cached.enLoaded
+              : (!!cached.koLoaded && (!els.translateExampleChk.checked || !cached.example || !!cached.exKoLoaded))
+          );
           map.set(key, {
             word: key,
             count: 1,
@@ -2731,11 +2747,16 @@ html, body {
             phonetic: hasCache ? cached.phonetic : '',
             stress: hasCache ? cached.stress : '',
             audioUrl: hasCache ? cached.audioUrl : '',
-            meaning: hasCache ? cached.meaning : '',
+            meaningKo: hasCache ? (cached.meaningKo || '') : '',
+            meaningEn: hasCache ? (cached.meaningEn || '') : '',
+            meaning: hasCache ? getDisplayMeaning(cached) : '',
             example: hasCache ? cached.example : '',
-            exampleKo: hasCache ? cached.exampleKo : '',
+            exampleKo: hasCache ? (cached.exampleKo || '') : '',
+            koLoaded: hasCache ? !!cached.koLoaded : false,
+            enLoaded: hasCache ? !!cached.enLoaded : false,
+            exKoLoaded: hasCache ? !!cached.exKoLoaded : false,
             verified: hasCache ? cached.valid : null,
-            status: hasCache ? 'done' : 'pending'
+            status: readyForMode ? 'done' : 'pending'
           });
         }
       }
@@ -3339,6 +3360,7 @@ html, body {
     function buildVocabTxtContent(list, filename, dateStr, createdAt) {
       const lines = [
         '# Englibird',
+        `# 사전모드: ${dictMode === 'en' ? '영영' : '영한'}`,
         `# 생성날짜: ${dateStr}`,
         `# 생성일시: ${createdAt}`,
         `# 파일명: ${filename}`,
@@ -3352,9 +3374,9 @@ html, body {
         lines.push(`${i + 1}. [Lv.${v.level}] ${v.word} (빈도: ${v.count})`);
         lines.push(`   발음기호: ${v.phonetic || ''}`);
         lines.push(`   강세: ${v.stress || ''}`);
-        lines.push(`   뜻: ${v.meaning || ''}`);
+        lines.push(`   뜻: ${getDisplayMeaning(v) || ''}`);
         lines.push(`   용례: ${v.example || ''}`);
-        lines.push(`   용례해석: ${v.exampleKo || ''}`);
+        lines.push(`   용례해석: ${getDisplayExampleKo(v) || ''}`);
         lines.push(`   오디오: ${v.audioUrl || ''}`);
         lines.push('');
       });
