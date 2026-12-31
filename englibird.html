@@ -3,24 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Englibird</title>
-  <!-- Englibird 파비콘 (외부 파일 없이 즉시 표시되는 내장 SVG 아이콘) -->
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='50%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fff7b2'/%3E%3Cstop offset='42%25' stop-color='%2360a5fa'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/radialGradient%3E%3CradialGradient id='bird' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ff5a5a'/%3E%3Cstop offset='55%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%237f1d1d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='256' height='256' rx='56' fill='url(%23bg)'/%3E%3Cpath d='M104 44 Q86 14 122 28 Q140 8 154 44 Z' fill='%23dc2626' stroke='%23450a0a' stroke-width='7'/%3E%3Ccircle cx='128' cy='138' r='82' fill='url(%23bird)' stroke='%23450a0a' stroke-width='8'/%3E%3Cpath d='M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z' fill='%23fef3c7'/%3E%3Ccircle cx='106' cy='134' r='19' fill='%23fff' stroke='%23111827' stroke-width='5'/%3E%3Ccircle cx='150' cy='134' r='19' fill='%23fff' stroke='%23111827' stroke-width='5'/%3E%3Ccircle cx='111' cy='136' r='7' fill='%23111827'/%3E%3Ccircle cx='145' cy='136' r='7' fill='%23111827'/%3E%3Cpolygon points='72,102 130,126 126,138 66,118' fill='%231f130d'/%3E%3Cpolygon points='184,102 126,126 130,138 190,118' fill='%231f130d'/%3E%3Cpolygon points='128,140 162,162 128,186 94,162' fill='%23facc15' stroke='%23713f12' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="englibird_icon.png" />
-  <meta name="theme-color" content="#0b1120" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Englibird" />
-
-  <!-- 기존 구글 폰트 링크에 Fredoka 폰트 추가 -->
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-
+  <title>단어추출기 · 카카오 로그인 & OCR 스캐너</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Fredoka"', '"Noto Sans KR"', 'sans-serif'], // 추가
             sans: ['"Noto Sans KR"', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
@@ -33,133 +27,74 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #090e1c;
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 38%),
-        radial-gradient(circle at 88% 8%, rgba(250, 204, 21, 0.09) 0%, transparent 32%),
-        radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.12) 0%, transparent 45%);
-      background-attachment: fixed;
-      color: #f8fafc;
+      background-color: #0b1120;
+      color: #f1f5f9;
       font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
       min-height: 100dvh;
     }
-
-    /* Englibird 브랜드 타이포그래피 & 아이콘 */
-    .brand-title {
-      font-family: 'Fredoka', 'Noto Sans KR', sans-serif;
-      background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #f97316 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(220, 38, 38, 0.45));
-      letter-spacing: 0.01em;
-    }
-    .bird-icon-shell {
-      position: relative;
-      overflow: hidden;
-      border: 2px solid rgba(250, 204, 21, 0.85);
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35), 0 0 12px rgba(250, 204, 21, 0.25);
-      background: radial-gradient(circle at 50% 50%, #fff7b2 0%, #60a5fa 45%, #1d4ed8 100%);
-    }
-    .bird-icon-shell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-    .bird-icon-shell img.loaded { display: block; }
-    .bird-icon-shell svg.hidden { display: none; }
-
-    /* Englibird 아케이드 카드 & 버튼 질감 */
-    .engli-card {
-      background: linear-gradient(180deg, rgba(17, 24, 43, 0.94) 0%, rgba(12, 18, 34, 0.96) 100%);
-      border: 1px solid rgba(248, 113, 113, 0.16);
-      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
-    }
-    .engli-btn-primary {
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
-      border: 1px solid rgba(253, 224, 71, 0.45);
-      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-    .engli-btn-primary:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-    .engli-btn-sky {
-      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-      border: 1px solid rgba(125, 211, 252, 0.4);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-    .engli-btn-sky:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    /* 드롭존 아이콘 둥실거리는 애니메이션 */
-    @keyframes birdFloat {
-      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-      50% { transform: translateY(-5px) rotate(1.5deg); }
-    }
-    .bird-float { animation: birdFloat 3s ease-in-out infinite; }
-
-    /* 기존 .drop-active, .cam-guide, 스크롤바 컬러 변경 */
     .drop-active {
-      border-color: #facc15 !important;
-      background-color: rgba(250, 204, 21, 0.08) !important;
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.08) !important;
     }
     .cam-guide {
       background-image:
-        linear-gradient(to right, rgba(250, 204, 21, 0.26) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(250, 204, 21, 0.26) 1px, transparent 1px);
-      background-size: 33.333% 33.333%;
+        linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
     }
-    .table-scroll { scrollbar-color: #475569 #0b1120; }
-    .table-scroll::-webkit-scrollbar-track { background: #0b1120; }
-    .table-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 999px; }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-color: #334155 #0f172a;
+      scrollbar-width: thin;
+    }
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #0f172a; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
 
   <!-- 상단 고정 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#0b1224]/92 border-b border-red-500/20 backdrop-blur-md shadow-lg shadow-black/30">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-15 py-2 flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-40 bg-[#0f172a]/95 border-b border-slate-800/80 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Englibird 헤더 아이콘 -->
-        <div class="bird-icon-shell w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center">
-          <img class="englibird-icon-img" src="englibird_icon.png" alt="Englibird 아이콘" />
-          <svg class="englibird-icon-svg w-full h-full" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="hdrSky" cx="50%" cy="50%" r="65%">
-                <stop offset="0%" stop-color="#fff7b2" />
-                <stop offset="42%" stop-color="#60a5fa" />
-                <stop offset="100%" stop-color="#1d4ed8" />
-              </radialGradient>
-              <radialGradient id="hdrBird" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#ff6b6b" />
-                <stop offset="55%" stop-color="#dc2626" />
-                <stop offset="100%" stop-color="#7f1d1d" />
-              </radialGradient>
-            </defs>
-            <rect width="256" height="256" fill="url(#hdrSky)" />
-            <path d="M104 44 Q86 14 122 28 Q140 8 154 44 Z" fill="#dc2626" stroke="#450a0a" stroke-width="7" />
-            <circle cx="128" cy="138" r="82" fill="url(#hdrBird)" stroke="#450a0a" stroke-width="8" />
-            <path d="M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z" fill="#fef3c7" />
-            <circle cx="106" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
-            <circle cx="150" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
-            <circle cx="111" cy="136" r="7" fill="#111827" />
-            <circle cx="145" cy="136" r="7" fill="#111827" />
-            <polygon points="72,102 130,126 126,138 66,118" fill="#1f130d" />
-            <polygon points="184,102 126,126 130,138 190,118" fill="#1f130d" />
-            <polygon points="128,140 162,162 128,186 94,162" fill="#facc15" stroke="#713f12" stroke-width="6" stroke-linejoin="round" />
-          </svg>
+        <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-cyan-500/20">
+          EN
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="brand-title text-lg sm:text-xl font-bold truncate leading-none">Englibird</h1>
-            <span class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-500/15 border border-red-400/30 text-[10px] font-bold text-amber-300">VOCA</span>
-          </div>
-          <p class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">영어를 쪼아먹는 화난 새 · 사점/곡면 보정 → OCR → 발음·뜻·용례 → voca 자동 저장</p>
+          <h1 class="text-sm sm:text-base font-bold text-white truncate tracking-tight">단어추출기</h1>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·한영/영영 뜻·용례 → voca 자동 저장</p>
         </div>
       </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
+          <option value="eng+kor" selected>영+한</option>
+          <option value="eng">영어만</option>
+        </select>
+        <button id="openVocaModalBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition whitespace-nowrap inline-flex items-center gap-1">
+          <span>단어장 보기</span>
+          <span id="headerVocaCount" class="px-1.5 py-0.2 rounded-full bg-emerald-950/60 text-[10px] font-mono">0</span>
+        </button>
+        <button id="adminBtn" type="button" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold transition whitespace-nowrap">
+          회원 승인
+        </button>
+        <button id="kakaoLoginBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-bold transition whitespace-nowrap">
+          카카오 로그인
+        </button>
+        <button id="logoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition whitespace-nowrap">
+          로그아웃
+        </button>
+        <span id="statusPill" class="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[10px] font-mono text-slate-300">대기</span>
+      </div>
+    </div>
 
     <!-- 모바일/태블릿 전용 3탭 바 -->
     <nav aria-label="화면 전환 탭" class="lg:hidden max-w-[1440px] mx-auto px-3 sm:px-5 pb-2">
@@ -284,7 +219,7 @@
             <span class="truncate">기본 카메라</span>
           </button>
 
-          <button id="openFileBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-cyan-600/20 transition">
+          <button id="openFileBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-cyan-600/20 transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
@@ -297,7 +232,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2">
           <div class="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
-            <button id="viewEditBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-red-600 text-white disabled:opacity-40 transition">영역 조정</button>
+            <button id="viewEditBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition">영역 조정</button>
             <button id="viewResultBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition">보정 결과</button>
           </div>
 
@@ -309,14 +244,15 @@
           </div>
         </div>
 
-        <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-red-400/35 bg-[#070c18] overflow-hidden ...">
-          <!-- 중앙 아이콘 래퍼에 bird-float 추가 -->
-          <div class="bird-icon-shell bird-float w-16 h-16 mx-auto mb-3.5 rounded-2xl flex items-center justify-center">
-            <img class="englibird-icon-img" src="englibird_icon.png" alt="Englibird" />
-            <!-- 위와 동일한 SVG (id만 dropSky, dropBird로 변경) -->
-          </div>
-          <p class="text-sm sm:text-base font-bold text-white mb-1">영어 지문을 올려주시면 Englibird가 단어를 쪼아냅니다!</p>
-          <p class="text-xs text-slate-400">위 버튼으로 촬영하거나 이미지를 드래그 · Ctrl+V 붙여넣기 지원</p>
+        <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950 overflow-hidden h-[46dvh] min-h-[280px] sm:h-[50dvh] sm:min-h-[340px] flex items-center justify-center transition">
+          <div id="uploadPrompt" class="text-center py-8 px-4 cursor-pointer select-none z-10">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-cyan-400">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-white mb-1">위 버튼으로 촬영하거나 이미지를 드래그해 올려주세요</p>
+            <p class="text-xs text-slate-400">PC: 드래그 앤 드롭 · Ctrl+V 붙여넣기 지원</p>
           </div>
 
           <canvas id="editorCanvas" class="hidden absolute inset-0 w-full h-full touch-none select-none cursor-grab active:cursor-grabbing"></canvas>
@@ -436,7 +372,7 @@
           </div>
 
           <div id="levelSlider" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-800 select-none cursor-grab active:cursor-grabbing touch-pan-x snap-x">
-            <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white border border-cyan-400/60 transition">전체</button>
+            <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white border border-cyan-400/60 transition">전체</button>
             <button type="button" data-lv="1" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">Lv.1 기초</button>
             <button type="button" data-lv="2" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/30 hover:bg-slate-700 transition">Lv.2 초급</button>
             <button type="button" data-lv="3" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-amber-300 border border-amber-500/30 hover:bg-slate-700 transition">Lv.3 중급</button>
@@ -1229,7 +1165,7 @@
       els.archiveFileList.innerHTML = files.map(f => `
         <button type="button" data-fname="${escapeAttr(f.name)}" class="archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition ${
           selectedArchiveName === f.name
-            ? 'bg-amber-500/20 border-sky-400/60 text-sky-200 font-bold'
+            ? 'bg-cyan-600/20 border-cyan-500/60 text-cyan-200 font-bold'
             : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800'
         }">
           <div class="font-mono truncate">${escapeHtml(f.name)}</div>
@@ -1246,7 +1182,7 @@
         els.archiveFileList.querySelectorAll('.archive-item').forEach(btn => {
           const active = btn.dataset.fname === fileObj.name;
           btn.className = active
-            ? 'archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition bg-amber-500/20 border-sky-400/60 text-sky-200 font-bold'
+            ? 'archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition bg-cyan-600/20 border-cyan-500/60 text-cyan-200 font-bold'
             : 'archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800';
         });
       };
@@ -1376,7 +1312,7 @@
         const active = key === tab;
         panel.classList.toggle('hidden', !active);
         mBtn.className = active
-          ? 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-amber-500 text-white shadow transition'
+          ? 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition'
           : 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition';
         sBtn.className = active
           ? 'side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 text-white shadow transition'
@@ -2067,12 +2003,12 @@
       const isCurve = geoMode === 'curve';
       const activeCls = isCurve
         ? 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-400/70 shadow transition'
-        : 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-amber-500/25 text-sky-200 border-amber-400/70 shadow transition';
+        : 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-cyan-600/30 text-cyan-200 border border-cyan-400/70 shadow transition';
       const idleCls = 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition';
 
       els.modeQuadBtn.className = geoMode === 'quad' ? activeCls : idleCls;
       els.modeCurveBtn.className = geoMode === 'curve' ? activeCls : idleCls;
-      els.modeIndicatorDot.className = isCurve ? 'w-2.5 h-2.5 rounded-full bg-amber-400' : 'w-2.5 h-2.5 rounded-full bg-sky-400';
+      els.modeIndicatorDot.className = isCurve ? 'w-2.5 h-2.5 rounded-full bg-fuchsia-400' : 'w-2.5 h-2.5 rounded-full bg-cyan-400';
 
       if (sourceImage) {
         const badgeText = isCurve ? '곡면 보정 (8점)' : '사점 보정 (4점)';
@@ -2377,7 +2313,7 @@
       viewMode = mode;
       const isEdit = mode === 'edit';
       els.viewEditBtn.className = isEdit
-        ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-red-600 text-white disabled:opacity-40 transition'
+        ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition'
         : 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition';
       els.viewResultBtn.className = !isEdit
         ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-emerald-600 text-white disabled:opacity-40 transition'
@@ -2979,7 +2915,7 @@
         const lv = btn.dataset.lv;
         if (lv === 'all') {
           btn.className = isAll
-            ? 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-cyan-400/60 transition'
+            ? 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white border border-cyan-400/60 transition'
             : 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
         } else {
           const num = parseInt(lv, 10);
@@ -3265,7 +3201,7 @@
 
     function buildVocabTxtContent(list, filename, dateStr, createdAt) {
       const lines = [
-        '# Englibird',
+        '# 단어추출기',
         `# 생성날짜: ${dateStr}`,
         `# 생성일시: ${createdAt}`,
         `# 파일명: ${filename}`,
