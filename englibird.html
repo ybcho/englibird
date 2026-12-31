@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -156,6 +156,10 @@ html, body {
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+          <option value="eng+kor" selected>영+한</option>
+          <option value="eng">영어만</option>
+        </select>
         <button id="openVocaModalBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-red-500/25 hover:from-amber-500/30 hover:to-red-500/35 text-amber-200 text-xs font-bold border border-amber-400/45 shadow-md shadow-black/40 transition whitespace-nowrap inline-flex items-center gap-1.5">
           <span>Englibird 단어장</span>
           <span id="headerVocaCount" class="px-1.5 py-0.5 rounded-full bg-red-600/85 border border-amber-300/35 text-amber-100 text-[10px] font-mono leading-none">0</span>
@@ -380,7 +384,7 @@ html, body {
           </p>
 
           <button id="runOcrBtn" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 active:scale-[0.99] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-bold text-sm shadow-lg transition">
-            보정된 이미지로 글자 추출 (OCR 실행)
+            보정된 이미지로 글자 추출 (OCR 실행 · voca 자동 저장)
           </button>
         </div>
       </section>
@@ -400,11 +404,11 @@ html, body {
             </div>
           </div>
 
-          <textarea id="rawTextArea" placeholder="아래 버튼으로 단어추출기에 보낸 뒤 [영영] 또는 [영한] 버튼을 눌러 단어를 추출하세요." class="w-full flex-1 min-h-[320px] sm:min-h-[420px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-sky-500 resize-y"></textarea>
+          <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 메모장처럼 자유롭게 타이핑·삭제·수정할 수 있으며, 아래 버튼으로 단어를 추출하면 자동으로 voca 폴더에 저장됩니다." class="w-full flex-1 min-h-[320px] sm:min-h-[420px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-sky-500 resize-y"></textarea>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 text-xs sm:text-sm font-bold transition">
-              단어추출기로 보내기 (영영 · 영한 선택)
+              이 텍스트로 단어 다시 추출 · 자동 저장
             </button>
             <button id="goToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
               단어추출기 탭으로 이동 →
@@ -426,14 +430,7 @@ html, body {
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> voca 자동 저장
               </span>
             </div>
-            <div class="inline-flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-700" role="group" aria-label="사전 추출 모드 선택">
-              <button id="dictModeEnBtn" type="button" data-mode="en" aria-pressed="false" class="dict-mode-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition whitespace-nowrap">
-                영영
-              </button>
-              <button id="dictModeKoBtn" type="button" data-mode="ko" aria-pressed="false" class="dict-mode-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition whitespace-nowrap">
-                영한
-              </button>
-            </div>
+
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600/25 hover:bg-amber-600/40 text-amber-200 border border-amber-500/40 text-[11px] sm:text-xs font-semibold transition">
                 사전 재조회
@@ -447,7 +444,7 @@ html, body {
           <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-amber-500/30 rounded-xl px-3 py-2">
             <div class="flex items-center gap-2 text-[11px] text-amber-300">
               <div class="w-3.5 h-3.5 border-2 border-amber-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
-              <span id="dictProgressText" class="truncate">단어·발음기호·뜻·용례 사전 연동 및 철자 검수 중...</span>
+              <span id="dictProgressText" class="truncate">단어·발음기호·한영/영영 뜻·용례 사전 연동 및 철자 검수 중...</span>
               <span id="dictProgressCount" class="ml-auto font-mono text-slate-300 shrink-0">0/0</span>
             </div>
             <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -512,7 +509,7 @@ html, body {
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 border-t border-slate-800">
             <form id="addWordForm" class="flex items-center gap-2">
-              <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (선택된 영영/영한 모드 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500" />
+              <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (발음기호·한영/영영 뜻·용례 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500" />
               <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition">검색·추가</button>
             </form>
             <div class="flex items-center gap-2">
@@ -531,7 +528,7 @@ html, body {
                   <th class="py-2.5 px-3 whitespace-nowrap">발음기호 · 강세</th>
                   <th class="py-2.5 px-2.5 text-center whitespace-nowrap">난이도</th>
                   <th class="py-2.5 px-2.5 text-center whitespace-nowrap">빈도</th>
-                  <th id="meaningColHeader" class="py-2.5 px-3.5 whitespace-nowrap min-w-[240px]">뜻 (영영 · 영한 선택)</th>
+                  <th class="py-2.5 px-3.5 whitespace-nowrap min-w-[240px]">뜻 (한영 · 영영 병행)</th>
                   <th class="py-2.5 px-3.5 whitespace-nowrap min-w-[280px]">용례 (예문 · 해석)</th>
                   <th class="py-2.5 px-2.5 text-center whitespace-nowrap">관리</th>
                 </tr>
@@ -539,9 +536,9 @@ html, body {
               <tbody id="vocabTableBody" class="divide-y divide-slate-800/70">
                 <tr>
                   <td colspan="7" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
-                    이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하거나 텍스트를 입력한 뒤<br />
-                    상단의 <strong class="text-sky-300">[영영]</strong> 또는 <strong class="text-emerald-300">[영한]</strong> 버튼을 누르면<br />
-                    단어 · 발음기호 · 뜻 · 용례가 연동되고 <strong class="text-emerald-300">voca/</strong> 아카이브에 자동 저장됩니다.
+                    이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하거나<br />
+                    위 검색창에 영어 단어를 입력하면 <strong class="text-sky-300">단어 · 발음기호 · 한영/영영 뜻 · 용례</strong>가 자동 연동되고<br />
+                    <strong class="text-emerald-300">voca/</strong> 아카이브에 txt 파일로 자동 저장됩니다.
                   </td>
                 </tr>
               </tbody>
@@ -594,7 +591,7 @@ html, body {
           </label>
         </div>
         <label class="flex flex-col gap-1">
-          <span id="editMeaningLabel" class="text-slate-400">뜻</span>
+          <span class="text-slate-400">뜻 (한글 · 영영 병행)</span>
           <textarea id="editMeaningInput" rows="2" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white resize-y"></textarea>
         </label>
         <label class="flex flex-col gap-1">
@@ -857,9 +854,6 @@ html, body {
     let removedFilterStats = { func: 0, surname: 0 };
     let ocrLowConfSet = new Set();
     let lookupRunId = 0;
-    let dictMode = null;        // null(미선택) | 'en'(영영) | 'ko'(영한)
-    let pendingOcrConf = false; // OCR 직후 저신뢰 오타 필터 유지 여부
-    let needsExtract = true;    // 텍스트 변경 후 단어 재추출 필요 여부
     let cameraStream = null;
     let currentFacingMode = 'environment';
     let editingWordKey = null;
@@ -916,6 +910,7 @@ html, body {
       sideBadgeText: document.getElementById('sideBadgeText'),
       sideBadgeVocab: document.getElementById('sideBadgeVocab'),
       statusPill: document.getElementById('statusPill'),
+      ocrLangSelect: document.getElementById('ocrLangSelect'),
       // 이미지/OCR
       fileInput: document.getElementById('fileInput'),
       nativeCameraInput: document.getElementById('nativeCameraInput'),
@@ -994,11 +989,7 @@ html, body {
       editMeaningInput: document.getElementById('editMeaningInput'),
       editExampleInput: document.getElementById('editExampleInput'),
       editExampleKoInput: document.getElementById('editExampleKoInput'),
-      toast: document.getElementById('toast'),
-      dictModeEnBtn: document.getElementById('dictModeEnBtn'),
-      dictModeKoBtn: document.getElementById('dictModeKoBtn'),
-      meaningColHeader: document.getElementById('meaningColHeader'),
-      editMeaningLabel: document.getElementById('editMeaningLabel')
+      toast: document.getElementById('toast')
     };
 
     let toastTimer = null;
@@ -1475,33 +1466,7 @@ html, body {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
     els.goToVocabBtn.addEventListener('click', () => switchTab('vocab'));
-    function getDisplayMeaning(item, mode = dictMode) {
-      if (mode === 'en') return item.meaningEn || '영영 사전 뜻 없음';
-      if (mode === 'ko') return item.meaningKo || '한글 뜻 없음';
-      return item.meaning || '';
-    }
 
-    function getDisplayExampleKo(item, mode = dictMode) {
-      return mode === 'en' ? '' : (item.exampleKo || '');
-    }
-
-    function updateDictModeButtons() {
-      const idleCls = 'dict-mode-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition whitespace-nowrap';
-      const activeEnCls = 'dict-mode-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-sky-600 text-white shadow transition whitespace-nowrap';
-      const activeKoCls = 'dict-mode-btn px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-emerald-600 text-white shadow transition whitespace-nowrap';
-
-      els.dictModeEnBtn.className = dictMode === 'en' ? activeEnCls : idleCls;
-      els.dictModeKoBtn.className = dictMode === 'ko' ? activeKoCls : idleCls;
-      els.dictModeEnBtn.setAttribute('aria-pressed', String(dictMode === 'en'));
-      els.dictModeKoBtn.setAttribute('aria-pressed', String(dictMode === 'ko'));
-
-      els.meaningColHeader.textContent = dictMode === 'en'
-        ? '뜻 (영영)'
-        : dictMode === 'ko'
-          ? '뜻 (영한)'
-          : '뜻 (영영 · 영한 선택)';
-      }
-    
     function updateTabBadges() {
       const textLen = els.rawTextArea.value.trim().length;
       if (textLen > 0) {
@@ -2598,7 +2563,7 @@ html, body {
 
     async function runOCR() {
       if (!sourceImage) return;
-      const lang = 'eng';
+      const lang = els.ocrLangSelect.value;
       els.ocrOverlay.classList.remove('hidden');
       els.runOcrBtn.disabled = true;
       els.ocrStatusText.textContent = '사점·곡면 보정 이미지 생성 중...';
@@ -2635,23 +2600,14 @@ html, body {
           if (clean && !goodSeen.has(clean) && (w.confidence ?? 100) < 45) ocrLowConfSet.add(clean);
         }
 
-      const rawText = (result.data?.text || '').trim();
+        const rawText = (result.data?.text || '').trim();
         els.rawTextArea.value = rawText;
-        pendingOcrConf = true;
-        needsExtract = true;
-        dictMode = null;
-        vocabList = [];
-        removedAutoCount = 0;
-        removedFilterStats = { func: 0, surname: 0 };
-        lookupRunId++; // 진행 중이던 이전 사전 조회 중단
-        els.dictProgressWrap.classList.add('hidden');
-        updateRemovedBadge();
-        updateDictModeButtons();
         updateTabBadges();
-        renderTable();
+
+        extractEnglishWords(rawText, { useOcrConfidence: true });
         switchTab('vocab');
-        setStatus('모드 선택 대기');
-        showToast('글자 인식 완료! 단어추출기에서 [영영] 또는 [영한] 버튼을 눌러 추출하세요.');
+        showToast('추출 완료! 발음기호·한영/영영 뜻·용례 연동 후 voca에 자동 저장됩니다.');
+        runAutoDictionaryLookup({ autoSave: true });
       } catch (err) {
         console.error(err);
         showToast('OCR 추출 중 오류가 발생했습니다.');
@@ -2664,19 +2620,13 @@ html, body {
     els.runOcrBtn.addEventListener('click', runOCR);
 
     /* 추출 텍스트 탭 */
-    els.rawTextArea.addEventListener('input', () => {
-      pendingOcrConf = false;
-      needsExtract = true;
-      updateTabBadges();
-    });
+    els.rawTextArea.addEventListener('input', updateTabBadges);
     els.sampleTextBtn.addEventListener('click', () => {
       els.rawTextArea.value =
         'Professor Smith and Dr. Kim presented a sustainable architecture for modern innovation. ' +
         'Their strategy improved the resilience and efficiency of the algorithm across global networks.';
-      pendingOcrConf = false;
-      needsExtract = true;
       updateTabBadges();
-      showToast('샘플 영문 텍스트가 입력되었습니다. 단어추출기에서 [영영] 또는 [영한] 버튼을 눌러 추출하세요.');
+      showToast('샘플 영문 텍스트가 입력되었습니다.');
     });
     els.copyRawBtn.addEventListener('click', async () => {
       if (!els.rawTextArea.value.trim()) return showToast('복사할 텍스트가 없습니다.');
@@ -2688,36 +2638,14 @@ html, body {
     els.clearRawBtn.addEventListener('click', () => {
       els.rawTextArea.value = '';
       ocrLowConfSet.clear();
-      pendingOcrConf = false;
-      needsExtract = true;
-      dictMode = null;
-      vocabList = [];
-      removedAutoCount = 0;
-      removedFilterStats = { func: 0, surname: 0 };
-      lookupRunId++;
-      els.dictProgressWrap.classList.add('hidden');
-      updateRemovedBadge();
-      updateDictModeButtons();
       updateTabBadges();
-      renderTable();
       showToast('텍스트를 비웠습니다.');
     });
     els.reparseToVocabBtn.addEventListener('click', () => {
       ocrLowConfSet.clear();
-      pendingOcrConf = false;
-      needsExtract = true;
-      dictMode = null;
-      vocabList = [];
-      removedAutoCount = 0;
-      removedFilterStats = { func: 0, surname: 0 };
-      lookupRunId++;
-      els.dictProgressWrap.classList.add('hidden');
-      updateRemovedBadge();
-      updateDictModeButtons();
-      updateTabBadges();
-      renderTable();
+      extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
       switchTab('vocab');
-      showToast('단어추출기로 이동했습니다. [영영] 또는 [영한] 버튼을 눌러 추출하세요.');
+      runAutoDictionaryLookup({ autoSave: true });
     });
 
     /* 철자·오타 판별 & 난이도 계산 */
@@ -2768,7 +2696,7 @@ html, body {
       }
     }
 
-    function extractEnglishWords(text, { useOcrConfidence = false, mode = dictMode } = {})
+    function extractEnglishWords(text, { useOcrConfidence = false } = {}) {
       const minLen = parseInt(els.minLenSelect.value, 10) || 2;
       const excludeFunc = els.excludeFuncWordsChk.checked;
       const excludeSurnames = els.excludeSurnamesChk.checked;
@@ -2795,11 +2723,6 @@ html, body {
         } else {
           const cached = dictCache.get(lower);
           const hasCache = !!cached && !cached.networkError;
-          const cached = dictCache.get(lower);
-          const hasCache = !!cached && !cached.networkError;
-          const modeReady = hasCache && !!mode && (mode === 'en' ? cached.hasEn : cached.hasKo);
-          const meaningEn = hasCache ? (cached.meaningEn || '') : '';
-          const meaningKo = hasCache ? (cached.meaningKo || '') : '';
           map.set(key, {
             word: key,
             count: 1,
@@ -2808,15 +2731,11 @@ html, body {
             phonetic: hasCache ? cached.phonetic : '',
             stress: hasCache ? cached.stress : '',
             audioUrl: hasCache ? cached.audioUrl : '',
-            meaningEn,
-            meaningKo,
-            hasEn: hasCache ? !!cached.hasEn : false,
-            hasKo: hasCache ? !!cached.hasKo : false,
-            meaning: modeReady ? getDisplayMeaning({ meaningEn, meaningKo }, mode) : '',
+            meaning: hasCache ? cached.meaning : '',
             example: hasCache ? cached.example : '',
             exampleKo: hasCache ? cached.exampleKo : '',
             verified: hasCache ? cached.valid : null,
-            status: modeReady ? 'done' : 'pending'
+            status: hasCache ? 'done' : 'pending'
           });
         }
       }
@@ -2967,71 +2886,41 @@ html, body {
       } catch { return ''; }
     }
 
-    async function lookupWordFull(word, mode = 'en') {
+    async function lookupWordFull(word) {
       const lower = word.toLowerCase();
-      const cached = dictCache.get(lower);
-      const hasUsableCache = !!cached && !cached.networkError;
-    
-      if (hasUsableCache) {
-        if (mode === 'en' && cached.hasEn) return cached;
-        if (mode === 'ko' && cached.hasKo) return cached;
-        if (!cached.valid) return cached;
-        if (mode === 'ko' && cached.hasEn && !cached.hasKo) {
-          const localFallback = LOCAL_DICT[lower] || null;
-          const [korMeaningApi, exampleKoApi] = await Promise.all([
-            fetchKoreanGloss(lower, false),
-            (cached.example && els.translateExampleChk.checked && !cached.exampleKo)
-              ? fetchKoreanGloss(cached.example, true)
-              : Promise.resolve(cached.exampleKo || '')
-          ]);
-          const merged = {
-            ...cached,
-            meaningKo: korMeaningApi || (localFallback ? localFallback.ko : ''),
-            exampleKo: exampleKoApi || cached.exampleKo || '',
-            hasKo: true
-          };
-          dictCache.set(lower, merged);
-          return merged;
-        }
-      }
-    
+      if (dictCache.has(lower) && !dictCache.get(lower).networkError) return dictCache.get(lower);
+
       const localFallback = LOCAL_DICT[lower] || null;
       let freeRes = { ok: false, notFound: false, meaning: '', phonetic: '', audioUrl: '', example: '' };
       let dmRes = { ok: false, exactMatch: false, freq: null, ipa: '', arpabet: '', defs: '' };
       let netErrCount = 0;
-    
+
       await Promise.all([
         fetchFreeDict(lower).then(r => { freeRes = r; }).catch(() => { netErrCount++; }),
         fetchDatamuseCheck(lower).then(r => { dmRes = r; }).catch(() => { netErrCount++; })
       ]);
-    
+
       if (netErrCount === 2) {
         if (localFallback) {
           const resObj = {
             valid: true, phonetic: '', stress: '', audioUrl: '',
-            meaningEn: localFallback.en,
-            meaningKo: localFallback.ko,
-            hasEn: true, hasKo: true,
+            meaning: `${localFallback.ko} · ${localFallback.en}`,
             example: '', exampleKo: '', freq: null, networkError: false
           };
           dictCache.set(lower, resObj);
           return resObj;
         }
-        const resObj = {
-          valid: true, phonetic: '', stress: '', audioUrl: '',
-          meaningEn: '', meaningKo: '', hasEn: false, hasKo: false,
-          example: '', exampleKo: '', freq: null, networkError: true
-        };
+        const resObj = { valid: true, phonetic: '', stress: '', audioUrl: '', meaning: '', example: '', exampleKo: '', freq: null, networkError: true };
         dictCache.set(lower, resObj);
         return resObj;
       }
-    
+
       let valid = true;
       let engMeaning = freeRes.meaning || dmRes.defs || (localFallback ? localFallback.en : '');
       let phonetic = freeRes.phonetic || dmRes.ipa;
       let audioUrl = freeRes.audioUrl;
       let example = freeRes.example;
-    
+
       if (freeRes.notFound || (!engMeaning || !example || !phonetic)) {
         if (freeRes.notFound && dmRes.ok && !dmRes.exactMatch && !localFallback) {
           valid = false;
@@ -3053,26 +2942,23 @@ html, body {
           }
         }
       }
-    
-      const needKo = valid && mode === 'ko';
-      const [korMeaningApi, exampleKo] = needKo
+
+      const [korMeaningApi, exampleKo] = valid
         ? await Promise.all([
             fetchKoreanGloss(lower, false),
             (example && els.translateExampleChk.checked) ? fetchKoreanGloss(example, true) : Promise.resolve('')
           ])
         : ['', ''];
-    
-      const korMeaning = needKo ? (korMeaningApi || (localFallback ? localFallback.ko : '')) : '';
+
+      const korMeaning = korMeaningApi || (localFallback ? localFallback.ko : '');
+      const fullMeaning = [korMeaning, engMeaning].filter(Boolean).join(' · ');
       const stress = deriveStressLabel(lower, phonetic, dmRes.arpabet);
       const result = {
         valid,
         phonetic: phonetic || '',
         stress: stress || '',
         audioUrl: audioUrl || '',
-        meaningEn: engMeaning || '',
-        meaningKo: korMeaning,
-        hasEn: true,
-        hasKo: mode === 'ko',
+        meaning: fullMeaning || (valid ? '사전 뜻 없음' : ''),
         example: example || '',
         exampleKo: exampleKo || '',
         freq: dmRes.freq,
@@ -3082,66 +2968,42 @@ html, body {
       return result;
     }
 
-    async function runAutoDictionaryLookup({ force = false, autoSave = false, mode = dictMode } = {}) {
-      if (!mode) return;
+    async function runAutoDictionaryLookup({ force = false, autoSave = false } = {}) {
       const runId = ++lookupRunId;
-      const modeLabel = mode === 'en' ? '영영' : '영한';
-    
-      if (!force) {
-        vocabList.forEach(item => {
-          const ready = mode === 'en' ? item.hasEn : item.hasKo;
-          if (ready) {
-            item.meaning = getDisplayMeaning(item, mode);
-            item.status = 'done';
-          }
-        });
-      }
-    
-      const targets = vocabList.filter(item => {
-        if (force) return true;
-        if (item.status === 'failed') return true;
-        return mode === 'en' ? !item.hasEn : !item.hasKo;
-      });
-    
+      const targets = vocabList.filter(item => force || item.status !== 'done');
       if (targets.length === 0) {
         els.dictProgressWrap.classList.add('hidden');
         setStatus('완료');
-        renderTable();
         if (autoSave && vocabList.length > 0) await autoSaveToVoca();
-        else showToast(`${modeLabel} 모드로 전환되었습니다.`);
         return;
       }
-    
+
       targets.forEach(t => { t.status = 'loading'; });
       renderTable();
-    
+
       els.dictProgressWrap.classList.remove('hidden');
       els.dictProgressBar.style.width = '0%';
       els.dictProgressCount.textContent = `0/${targets.length}`;
-      setStatus(`${modeLabel} 조회 중`);
-    
+      setStatus('사전 조회 중');
+
       const removeTypos = els.removeTyposChk.checked;
       let done = 0, removedHere = 0, cursor = 0;
-    
+
       const worker = async () => {
         while (cursor < targets.length) {
           if (runId !== lookupRunId) return;
           const item = targets[cursor++];
-          els.dictProgressText.textContent = `'${item.word}' 발음기호·${modeLabel} 뜻·용례 연동 중...`;
-          const info = await lookupWordFull(item.word, mode);
+          els.dictProgressText.textContent = `'${item.word}' 발음기호·한영/영영 뜻·용례 연동 중...`;
+          const info = await lookupWordFull(item.word);
           if (runId !== lookupRunId) return;
-    
+
           if (!info.networkError) {
             item.verified = info.valid;
             item.level = estimateWordLevel(item.word, info.freq);
             item.phonetic = info.phonetic;
             item.stress = info.stress;
             item.audioUrl = info.audioUrl;
-            item.meaningEn = info.meaningEn;
-            item.meaningKo = info.meaningKo;
-            item.hasEn = info.hasEn;
-            item.hasKo = info.hasKo;
-            item.meaning = getDisplayMeaning(item, mode);
+            item.meaning = info.meaning;
             item.example = info.example;
             item.exampleKo = info.exampleKo;
             item.status = 'done';
@@ -3155,7 +3017,7 @@ html, body {
             item.status = 'failed';
             item.meaning = '네트워크 오류 (재조회 필요)';
           }
-    
+
           done++;
           els.dictProgressBar.style.width = `${Math.round((done / targets.length) * 100)}%`;
           els.dictProgressCount.textContent = `${done}/${targets.length}`;
@@ -3164,50 +3026,18 @@ html, body {
           await new Promise(r => setTimeout(r, 100));
         }
       };
-    
+
       await Promise.all(Array.from({ length: Math.min(2, targets.length) }, worker));
       if (runId !== lookupRunId) return;
       els.dictProgressWrap.classList.add('hidden');
       setStatus('완료');
-    
+
       if (autoSave && vocabList.length > 0) {
         await autoSaveToVoca();
       } else {
-        showToast(removedHere > 0
-          ? `${modeLabel} 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)`
-          : `단어·발음기호·${modeLabel} 뜻·용례 연동 완료!`);
+        showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '단어·발음기호·한영/영영 뜻·용례 연동 완료!');
       }
     }
-    
-    function triggerDictExtract(mode) {
-      const rawText = els.rawTextArea.value.trim();
-      if (!rawText && vocabList.length === 0) {
-        return showToast('추출할 텍스트가 없습니다. 이미지 OCR을 실행하거나 텍스트를 입력해 주세요.');
-      }
-    
-      const isNewExtract = needsExtract || vocabList.length === 0;
-      dictMode = mode;
-      updateDictModeButtons();
-    
-      if (isNewExtract && rawText) {
-        extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: pendingOcrConf, mode });
-        needsExtract = false;
-      }
-    
-      const needSave = isNewExtract || vocabList.some(item => mode === 'en' ? !item.hasEn : !item.hasKo);
-      runAutoDictionaryLookup({ autoSave: needSave, mode });
-    }
-    
-    els.dictModeEnBtn.addEventListener('click', () => triggerDictExtract('en'));
-    els.dictModeKoBtn.addEventListener('click', () => triggerDictExtract('ko'));
-    
-    els.recheckDictBtn.addEventListener('click', () => {
-      if (!dictMode) return showToast('먼저 [영영] 또는 [영한] 버튼을 선택해 주세요.');
-      dictCache.clear();
-      translationCache.clear();
-      vocabList.forEach(item => { item.hasEn = false; item.hasKo = false; });
-      runAutoDictionaryLookup({ force: true, autoSave: true, mode: dictMode });
-    });
 
     els.recheckDictBtn.addEventListener('click', () => {
       dictCache.clear();
@@ -3272,9 +3102,8 @@ html, body {
     /* 필터 · 정렬 · 렌더링 · 수동 편집 */
     [els.minLenSelect, els.excludeFuncWordsChk, els.excludeSurnamesChk, els.removeTyposChk, els.lowercaseChk].forEach(el => {
       el.addEventListener('change', () => {
-        if (!dictMode) return;
-        extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: pendingOcrConf, mode: dictMode });
-        if (vocabList.some(v => v.status !== 'done')) runAutoDictionaryLookup({ autoSave: false, mode: dictMode });
+        extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
+        if (vocabList.some(v => v.status !== 'done')) runAutoDictionaryLookup({ autoSave: false });
       });
     });
     els.sortSelect.addEventListener('change', renderTable);
@@ -3634,7 +3463,6 @@ html, body {
     /* 초기 실행 */
     window.addEventListener('DOMContentLoaded', () => {
       updateLevelFilterButtons();
-      updateDictModeButtons();
       updateTabBadges();
       refreshHeaderVocaCount();
       refreshAuthState();
