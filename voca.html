@@ -809,10 +809,10 @@
       </div>
       <div class="header-actions">
         <!-- 추출기 파일명이 index.html이라면 href="index.html"로 유지하세요 -->
-        <a class="btn btn-bird" href="englibird.html">🐦 EngliBird 추출기</a>
+        <a class="btn btn-primary" href="englibird.html">🐦 EngliBird 추출기</a>
         <input id="fileInput" type="file" accept=".txt" multiple hidden />
-        <button onclick="document.getElementById('fileInput').click()">📂 로컬 .txt 추가</button>
-        <button onclick="exportCurrentCsv()">⬇️ CSV 내보내기</button>
+        <!-- <button onclick="document.getElementById('fileInput').click()">📂 로컬 .txt 추가</button> -->
+        <!-- <button onclick="exportCurrentCsv()">⬇️ CSV 내보내기</button> -->
         <button type="button" onclick="openSettingsModal()" title="설정">⚙️</button>
         <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="초원(낮)/요새(밤) 전환">☀️</button>
       </div>
@@ -1894,7 +1894,7 @@
       }
     }
 
-    function exportCurrentCsv() {
+    /*function exportCurrentCsv() {
       const { list, activeFiles } = getFilteredAggregatedEntries();
       if (!list.length) {
         alert('내보낼 단어가 없습니다.');
@@ -1917,13 +1917,13 @@
       a.download = `voca_${fileLabel}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-    }
+    } */
 
     /* ================= 초기화 ================= */
-    document.getElementById('fileInput').addEventListener('change', (e) => {
+    /* document.getElementById('fileInput').addEventListener('change', (e) => {
       handleLocalFiles(e.target.files);
       e.target.value = '';
-    });
+    }); */
 
     initTheme();
     const t = todayStr();
