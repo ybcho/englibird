@@ -157,8 +157,8 @@ html, body {
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-sky-500">
-          <option value="eng+kor" selected>영+한</option>
-          <option value="eng">영어만</option>
+          <option value="eng" selected>영어만</option>
+          <option value="eng+kor">영+한</option>
         </select>
         <button id="openVocaModalBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-red-500/25 hover:from-amber-500/30 hover:to-red-500/35 text-amber-200 text-xs font-bold border border-amber-400/45 shadow-md shadow-black/40 transition whitespace-nowrap inline-flex items-center gap-1.5">
           <span>Englibird 단어장</span>
@@ -440,7 +440,7 @@ html, body {
                 사전 재조회
               </button>
               <button id="exportTxtBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[11px] sm:text-xs font-medium transition">TXT</button>
-              <button id="exportCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] sm:text-xs font-medium transition">CSV</button>
+              <!--<button id="exportCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] sm:text-xs font-medium transition">CSV</button> -->
               <button id="copyWordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-medium transition">복사</button>
             </div>
 
@@ -457,19 +457,19 @@ html, body {
 
           <div id="levelSlider" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-800 select-none cursor-grab active:cursor-grabbing touch-pan-x snap-x">
             <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white border border-sky-400/60 transition">전체</button>
-            <button type="button" data-lv="1" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">Lv.1 기초</button>
-            <button type="button" data-lv="2" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/30 hover:bg-slate-700 transition">Lv.2 초급</button>
-            <button type="button" data-lv="3" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-amber-300 border border-amber-500/30 hover:bg-slate-700 transition">Lv.3 중급</button>
-            <button type="button" data-lv="4" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-orange-300 border border-orange-500/30 hover:bg-slate-700 transition">Lv.4 고급</button>
-            <button type="button" data-lv="5" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-rose-300 border border-rose-500/30 hover:bg-slate-700 transition">Lv.5 최상</button>
+            <button type="button" data-lv="1" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">Lv.1</button>
+            <button type="button" data-lv="2" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/30 hover:bg-slate-700 transition">Lv.2</button>
+            <button type="button" data-lv="3" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-amber-300 border border-amber-500/30 hover:bg-slate-700 transition">Lv.3</button>
+            <button type="button" data-lv="4" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-orange-300 border border-orange-500/30 hover:bg-slate-700 transition">Lv.4</button>
+            <button type="button" data-lv="5" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-rose-300 border border-rose-500/30 hover:bg-slate-700 transition">Lv.5</button>
           </div>
 
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] sm:text-xs text-slate-300 pt-2 border-t border-slate-800">
             <label class="flex items-center gap-1">
               <span class="text-slate-400">최소</span>
               <select id="minLenSelect" class="px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono">
-                <option value="2" selected>2자</option>
-                <option value="3">3자</option>
+                <option value="2">2자</option>
+                <option value="3" selected>3자</option>
                 <option value="4">4자</option>
               </select>
             </label>
@@ -500,11 +500,6 @@ html, body {
               <span>용례 해석 포함</span>
             </label>
             
-            <!-- 테이블 헤더 뜻 컬럼 -->
-            <th id="meaningColHeader" class="py-2.5 px-3.5 whitespace-nowrap min-w-[240px]">뜻 (영한)</th>
-            <!-- 빈 테이블 안내문 -->
-            위 검색창에 영어 단어를 입력하면 <strong id="emptyMeaningLabel" class="text-sky-300">단어 · 발음기호 · 영한 뜻 · 용례</strong>가 자동 연동되고<br />
-                  <!-- 단어 편집 모달 뜻 라벨 -->
             <span id="editMeaningLabel" class="text-slate-400">뜻 (영한 · 한글)</span>
 
             <label class="flex items-center gap-1 ml-auto">
