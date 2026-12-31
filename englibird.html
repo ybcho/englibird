@@ -27,26 +27,6 @@
         }
       }
     };
-    // englibird_icon.png 파일이 같은 폴더에 있으면 모든 아이콘과 파비콘에 자동 적용
-    (function initEnglibirdIcons() {
-      const faviconLink = document.getElementById('faviconLink');
-      const imgs = document.querySelectorAll('.englibird-icon-img');
-      let faviconUpdated = false;
-      imgs.forEach((img) => {
-        const applyLoaded = () => {
-          img.classList.add('loaded');
-          const svg = img.parentElement?.querySelector('.englibird-icon-svg');
-          if (svg) svg.classList.add('hidden');
-          if (!faviconUpdated && faviconLink) {
-            faviconUpdated = true;
-            faviconLink.type = 'image/png';
-            faviconLink.href = 'englibird_icon.png';
-          }
-        };
-        if (img.complete && img.naturalWidth > 0) applyLoaded();
-        else img.addEventListener('load', applyLoaded);
-      });
-    })();
   </script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
