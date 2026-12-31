@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>단어추출기 · 카카오 로그인 & OCR 스캐너</title>
+  <title>Englibird</title>
+  <!-- Englibird 파비콘 (외부 파일 없이 즉시 표시되는 내장 SVG 아이콘) -->
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='50%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fff7b2'/%3E%3Cstop offset='42%25' stop-color='%2360a5fa'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/radialGradient%3E%3CradialGradient id='bird' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ff5a5a'/%3E%3Cstop offset='55%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%237f1d1d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='256' height='256' rx='56' fill='url(%23bg)'/%3E%3Cpath d='M104 44 Q86 14 122 28 Q140 8 154 44 Z' fill='%23dc2626' stroke='%23450a0a' stroke-width='7'/%3E%3Ccircle cx='128' cy='138' r='82' fill='url(%23bird)' stroke='%23450a0a' stroke-width='8'/%3E%3Cpath d='M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z' fill='%23fef3c7'/%3E%3Ccircle cx='106' cy='134' r='19' fill='%23fff' stroke='%23111827' stroke-width='5'/%3E%3Ccircle cx='150' cy='134' r='19' fill='%23fff' stroke='%23111827' stroke-width='5'/%3E%3Ccircle cx='111' cy='136' r='7' fill='%23111827'/%3E%3Ccircle cx='145' cy='136' r='7' fill='%23111827'/%3E%3Cpolygon points='72,102 130,126 126,138 66,118' fill='%231f130d'/%3E%3Cpolygon points='184,102 126,126 130,138 190,118' fill='%231f130d'/%3E%3Cpolygon points='128,140 162,162 128,186 94,162' fill='%23facc15' stroke='%23713f12' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="englibird_icon.png" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Englibird" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
+            display: ['"Fredoka"', '"Noto Sans KR"', 'sans-serif'],
             sans: ['"Noto Sans KR"', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
@@ -27,19 +35,91 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #0b1120;
-      color: #f1f5f9;
+      background-color: #090e1c;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(250, 204, 21, 0.09) 0%, transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.12) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: #f8fafc;
       font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
       min-height: 100dvh;
     }
+
+    /* Englibird 브랜드 타이포그래피 & 아이콘 */
+    .brand-title {
+      font-family: 'Fredoka', 'Noto Sans KR', sans-serif;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(220, 38, 38, 0.45));
+      letter-spacing: 0.01em;
+    }
+    .bird-icon-shell {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(250, 204, 21, 0.85);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35), 0 0 12px rgba(250, 204, 21, 0.25);
+      background: radial-gradient(circle at 50% 50%, #fff7b2 0%, #60a5fa 45%, #1d4ed8 100%);
+    }
+    .bird-icon-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .bird-icon-shell img.loaded { display: block; }
+    .bird-icon-shell svg.hidden { display: none; }
+
+    /* Englibird 아케이드 카드 & 버튼 질감 */
+    .engli-card {
+      background: linear-gradient(180deg, rgba(17, 24, 43, 0.94) 0%, rgba(12, 18, 34, 0.96) 100%);
+      border: 1px solid rgba(248, 113, 113, 0.16);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+    }
+    .engli-btn-primary {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .engli-btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .engli-btn-gold {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #1c1917;
+      border: 1px solid rgba(254, 240, 138, 0.75);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .engli-btn-gold:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .engli-btn-sky {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .engli-btn-sky:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    @keyframes birdFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    .bird-float { animation: birdFloat 3s ease-in-out infinite; }
+
     .drop-active {
-      border-color: #38bdf8 !important;
-      background-color: rgba(56, 189, 248, 0.08) !important;
+      border-color: #facc15 !important;
+      background-color: rgba(250, 204, 21, 0.08) !important;
     }
     .cam-guide {
       background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+        linear-gradient(to right, rgba(250, 204, 21, 0.26) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(250, 204, 21, 0.26) 1px, transparent 1px);
       background-size: 33.33% 33.33%;
     }
     .no-scrollbar {
@@ -50,64 +130,93 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .table-scroll {
       -webkit-overflow-scrolling: touch;
-      scrollbar-color: #334155 #0f172a;
+      scrollbar-color: #475569 #0b1120;
       scrollbar-width: thin;
     }
     .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
-    .table-scroll::-webkit-scrollbar-track { background: #0f172a; }
-    .table-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .table-scroll::-webkit-scrollbar-track { background: #0b1120; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 999px; }
     .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
 
   <!-- 상단 고정 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#0f172a]/95 border-b border-slate-800/80 backdrop-blur-md">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-40 bg-[#0b1224]/92 border-b border-red-500/20 backdrop-blur-md shadow-lg shadow-black/30">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-15 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-cyan-500/20">
-          EN
+        <!-- Englibird 헤더 아이콘 -->
+        <div class="bird-icon-shell w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center">
+          <img class="englibird-icon-img" src="englibird_icon.png" alt="Englibird 아이콘" />
+          <svg class="englibird-icon-svg w-full h-full" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="hdrSky" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#fff7b2" />
+                <stop offset="42%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </radialGradient>
+              <radialGradient id="hdrBird" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#ff6b6b" />
+                <stop offset="55%" stop-color="#dc2626" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+              </radialGradient>
+            </defs>
+            <rect width="256" height="256" fill="url(#hdrSky)" />
+            <path d="M104 44 Q86 14 122 28 Q140 8 154 44 Z" fill="#dc2626" stroke="#450a0a" stroke-width="7" />
+            <circle cx="128" cy="138" r="82" fill="url(#hdrBird)" stroke="#450a0a" stroke-width="8" />
+            <path d="M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z" fill="#fef3c7" />
+            <circle cx="106" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+            <circle cx="150" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+            <circle cx="111" cy="136" r="7" fill="#111827" />
+            <circle cx="145" cy="136" r="7" fill="#111827" />
+            <polygon points="72,102 130,126 126,138 66,118" fill="#1f130d" />
+            <polygon points="184,102 126,126 130,138 190,118" fill="#1f130d" />
+            <polygon points="128,140 162,162 128,186 94,162" fill="#facc15" stroke="#713f12" stroke-width="6" stroke-linejoin="round" />
+          </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white truncate tracking-tight">단어추출기</h1>
-          <p class="hidden sm:block text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·한영/영영 뜻·용례 → voca 자동 저장</p>
+          <div class="flex items-center gap-1.5">
+            <h1 class="brand-title text-lg sm:text-xl font-bold truncate leading-none">Englibird</h1>
+            <span class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-500/15 border border-red-400/30 text-[10px] font-bold text-amber-300 tracking-wide">VOCA CRUSHER</span>
+          </div>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">영어를 쪼아먹는 화난 새</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
+        <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700/90 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-amber-400">
           <option value="eng+kor" selected>영+한</option>
           <option value="eng">영어만</option>
         </select>
-        <button id="openVocaModalBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition whitespace-nowrap inline-flex items-center gap-1">
-          <span>단어장 보기</span>
-          <span id="headerVocaCount" class="px-1.5 py-0.2 rounded-full bg-emerald-950/60 text-[10px] font-mono">0</span>
+        <button id="openVocaModalBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:brightness-110 text-white text-xs font-bold border border-emerald-400/40 shadow-md shadow-emerald-950/50 transition whitespace-nowrap inline-flex items-center gap-1">
+          <span>단어장</span>
+          <span id="headerVocaCount" class="px-1.5 py-0.2 rounded-full bg-emerald-950/70 text-emerald-200 text-[10px] font-mono">0</span>
         </button>
-        <button id="adminBtn" type="button" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold transition whitespace-nowrap">
+        <button id="adminBtn" type="button" class="hidden px-2.5 sm:px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold transition whitespace-nowrap">
           회원 승인
         </button>
-        <button id="kakaoLoginBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-bold transition whitespace-nowrap">
+        <button id="kakaoLoginBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-bold shadow transition whitespace-nowrap">
           카카오 로그인
         </button>
-        <button id="logoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition whitespace-nowrap">
+        <button id="logoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition whitespace-nowrap">
           로그아웃
         </button>
-        <span id="statusPill" class="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[10px] font-mono text-slate-300">대기</span>
+        <span id="statusPill" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-amber-400/25 text-[10px] font-mono text-amber-200">대기</span>
       </div>
     </div>
 
     <!-- 모바일/태블릿 전용 3탭 바 -->
-    <nav aria-label="화면 전환 탭" class="lg:hidden max-w-[1440px] mx-auto px-3 sm:px-5 pb-2">
-      <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
-        <button id="tabBtnImage" type="button" data-tab="image" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition">
+    <nav aria-label="화면 전환 탭" class="lg:hidden max-w-[1440px] mx-auto px-3 sm:px-5 pb-2.5">
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1 rounded-2xl border border-red-500/20">
+        <button id="tabBtnImage" type="button" data-tab="image" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-amber-500 text-white shadow transition">
           <span class="truncate">이미지·보정</span>
         </button>
-        <button id="tabBtnText" type="button" data-tab="text" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
+        <button id="tabBtnText" type="button" data-tab="text" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
           <span class="truncate">추출 텍스트</span>
-          <span id="tabBadgeText" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-cyan-300">0</span>
+          <span id="tabBadgeText" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-amber-300">0</span>
         </button>
-        <button id="tabBtnVocab" type="button" data-tab="vocab" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
-          <span class="truncate">단어추출기</span>
+        <button id="tabBtnVocab" type="button" data-tab="vocab" class="tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
+          <span class="truncate">단어 격파</span>
           <span id="tabBadgeVocab" class="hidden px-1.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-300">0</span>
         </button>
       </div>
@@ -117,46 +226,73 @@
   <!-- 전체 앱 프레임 -->
   <div class="flex-1 max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row">
 
-    <!-- 데스크톱 전용 좌측 사이드바 (로그인 정보 + 탭 네비게이션) -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-60 xl:w-64 shrink-0 border-r border-slate-800/80 bg-[#0d1424] p-4 gap-4">
-      <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col gap-2.5">
+    <!-- 데스크톱 전용 좌측 사이드바 -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 border-r border-red-500/15 bg-[#0b1121]/85 p-4 gap-4">
+      <div class="engli-card p-3.5 rounded-2xl flex flex-col gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-700 flex items-center justify-center text-sm font-bold text-cyan-300">
-            EN
+          <div class="bird-icon-shell w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center">
+            <img class="englibird-icon-img" src="englibird_icon.png" alt="Englibird" />
+            <svg class="englibird-icon-svg w-full h-full" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="sideSky" cx="50%" cy="50%" r="65%">
+                  <stop offset="0%" stop-color="#fff7b2" />
+                  <stop offset="42%" stop-color="#60a5fa" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </radialGradient>
+                <radialGradient id="sideBird" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#ff6b6b" />
+                  <stop offset="55%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#7f1d1d" />
+                </radialGradient>
+              </defs>
+              <rect width="256" height="256" fill="url(#sideSky)" />
+              <path d="M104 44 Q86 14 122 28 Q140 8 154 44 Z" fill="#dc2626" stroke="#450a0a" stroke-width="7" />
+              <circle cx="128" cy="138" r="82" fill="url(#sideBird)" stroke="#450a0a" stroke-width="8" />
+              <path d="M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z" fill="#fef3c7" />
+              <circle cx="106" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+              <circle cx="150" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+              <circle cx="111" cy="136" r="7" fill="#111827" />
+              <circle cx="145" cy="136" r="7" fill="#111827" />
+              <polygon points="72,102 130,126 126,138 66,118" fill="#1f130d" />
+              <polygon points="184,102 126,126 130,138 190,118" fill="#1f130d" />
+              <polygon points="128,140 162,162 128,186 94,162" fill="#facc15" stroke="#713f12" stroke-width="6" stroke-linejoin="round" />
+            </svg>
           </div>
           <div class="min-w-0">
             <div id="sideUserName" class="text-xs font-bold text-white truncate">비로그인 상태</div>
-            <div id="sideUserRole" class="text-[11px] text-slate-400 truncate">카카오 로그인 필요</div>
+            <div id="sideUserRole" class="text-[11px] text-amber-300/80 truncate">카카오 로그인 필요</div>
           </div>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+        <div class="flex items-center justify-between pt-2.5 border-t border-slate-800/90">
           <span id="sideStatusDot" class="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
             <span class="w-2 h-2 rounded-full bg-slate-500"></span>
             <span id="sideStatusText">비로그인</span>
           </span>
-          <button id="connectFolderSideBtn" type="button" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition" title="로컬 voca 폴더 연결">
+          <button id="connectFolderSideBtn" type="button" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 transition" title="로컬 voca 폴더 연결">
             voca 폴더 연결
           </button>
         </div>
       </div>
 
       <nav class="flex flex-col gap-1.5 text-xs font-semibold">
-        <button id="sideTabImage" type="button" data-tab="image" class="side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 text-white shadow transition">
+        <button id="sideTabImage" type="button" data-tab="image" class="side-tab-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md shadow-red-950/40 transition">
           <span>1. 이미지·보정</span>
         </button>
-        <button id="sideTabText" type="button" data-tab="text" class="side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition">
+        <button id="sideTabText" type="button" data-tab="text" class="side-tab-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
           <span>2. 추출 텍스트</span>
-          <span id="sideBadgeText" class="hidden px-1.5 py-0.5 rounded-full bg-slate-800 text-[10px] font-mono text-cyan-300">0</span>
+          <span id="sideBadgeText" class="hidden px-1.5 py-0.5 rounded-full bg-slate-800 text-[10px] font-mono text-amber-300">0</span>
         </button>
-        <button id="sideTabVocab" type="button" data-tab="vocab" class="side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition">
+        <button id="sideTabVocab" type="button" data-tab="vocab" class="side-tab-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/70 transition">
           <span>3. 단어추출기</span>
           <span id="sideBadgeVocab" class="hidden px-1.5 py-0.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-300">0</span>
         </button>
       </nav>
 
-      <div class="mt-auto p-3 rounded-xl bg-slate-900/70 border border-slate-800/80 text-[11px] text-slate-400 leading-relaxed flex flex-col gap-1.5">
-        <div class="font-semibold text-slate-200">보안 · 자동 저장 안내</div>
-        <p>승인된 계정은 프록시 서버 및 브라우저 <code class="text-cyan-300">voca/</code> 아카이브에 자동 저장됩니다.</p>
+      <div class="mt-auto p-3.5 rounded-2xl bg-gradient-to-br from-red-950/35 to-slate-900/90 border border-red-500/20 text-[11px] text-slate-300 leading-relaxed flex flex-col gap-1.5">
+        <div class="font-bold text-amber-300 flex items-center gap-1.5">
+          <span>Englibird 미션</span>
+        </div>
+        <p class="text-slate-400">영어 문서·책을 촬영하면 화난 새가 핵심 단어만 쪼아 <code class="text-amber-300">voca/</code> 아카이브에 자동 저장합니다.</p>
         <p id="folderStatusSide" class="text-[10px] text-emerald-400/90 hidden"></p>
       </div>
     </aside>
@@ -165,7 +301,7 @@
     <main class="flex-1 min-w-0 px-3 sm:px-5 py-3 sm:py-4 safe-bottom flex flex-col gap-3">
 
       <!-- 모바일/태블릿 전용 인증 상태 배너 -->
-      <section id="authBanner" class="lg:hidden bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <section id="authBanner" class="lg:hidden engli-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="authDot" class="w-2.5 h-2.5 shrink-0 rounded-full bg-slate-500"></span>
           <div class="min-w-0">
@@ -176,27 +312,27 @@
         <span id="authStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">비로그인</span>
       </section>
 
-      <!-- 가입 승인 신청 폼 (신규/대기 사용자에게만 표시) -->
-      <section id="applySection" class="hidden bg-slate-900 border border-cyan-500/40 rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+      <!-- 가입 승인 신청 폼 -->
+      <section id="applySection" class="hidden engli-card border-amber-400/40 rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
         <div>
-          <h2 class="text-sm font-bold text-cyan-300">가입 승인 신청 (개인정보는 암호화된 D1 DB에만 저장됩니다)</h2>
+          <h2 class="text-sm font-bold text-amber-300">가입 승인 신청 (개인정보는 암호화된 D1 DB에만 저장됩니다)</h2>
           <p class="text-[11px] text-slate-400 mt-0.5">카카오에서 기본 인증(ID·닉네임)만 받으며, 아래 정보는 Admin 승인 확인 용도로만 수집됩니다.</p>
         </div>
         <form id="applyForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <label class="flex flex-col gap-1">
             <span class="text-slate-300 font-semibold">이름</span>
-            <input id="applyName" type="text" required placeholder="홍길동" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            <input id="applyName" type="text" required placeholder="홍길동" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
           </label>
           <label class="flex flex-col gap-1">
             <span class="text-slate-300 font-semibold">이메일</span>
-            <input id="applyEmail" type="email" required placeholder="user@example.com" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            <input id="applyEmail" type="email" required placeholder="user@example.com" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
           </label>
           <label class="flex flex-col gap-1">
             <span class="text-slate-300 font-semibold">전화번호</span>
-            <input id="applyPhone" type="tel" required placeholder="010-1234-5678" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            <input id="applyPhone" type="tel" required placeholder="010-1234-5678" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400" />
           </label>
           <div class="sm:col-span-3 flex items-center justify-end pt-1">
-            <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition">승인 신청 제출</button>
+            <button type="submit" class="engli-btn-primary px-4 py-2 rounded-xl text-white font-bold transition">승인 신청 제출</button>
           </div>
         </form>
       </section>
@@ -204,7 +340,7 @@
       <!-- 탭 1: 이미지 확보 · 확대/축소 · 사점/곡면 자동 보정 -->
       <section id="tabPanelImage" class="tab-panel flex flex-col gap-3 flex-1">
         <div class="grid grid-cols-3 gap-2">
-          <button id="openCameraBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/20 transition">
+          <button id="openCameraBtn" type="button" class="engli-btn-primary flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl active:scale-[0.98] text-white text-xs sm:text-sm font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -212,14 +348,14 @@
             <span class="truncate">카메라 촬영</span>
           </button>
 
-          <button id="openNativeCamBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-100 border border-slate-700 text-xs sm:text-sm font-semibold transition">
-            <svg class="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="openNativeCamBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-[0.98] text-slate-100 border border-amber-400/30 text-xs sm:text-sm font-semibold transition">
+            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
             </svg>
             <span class="truncate">기본 카메라</span>
           </button>
 
-          <button id="openFileBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-cyan-600/20 transition">
+          <button id="openFileBtn" type="button" class="engli-btn-sky flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl active:scale-[0.98] text-white text-xs sm:text-sm font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
@@ -230,56 +366,79 @@
           <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2">
+        <div class="engli-card flex flex-wrap items-center justify-between gap-2 rounded-xl px-2.5 py-2">
           <div class="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
-            <button id="viewEditBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition">영역 조정</button>
+            <button id="viewEditBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-red-600 text-white disabled:opacity-40 transition">영역 조정</button>
             <button id="viewResultBtn" type="button" disabled class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition">보정 결과</button>
           </div>
 
           <div class="flex items-center gap-1">
             <button id="zoomOutBtn" type="button" disabled aria-label="축소" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white border border-slate-700 font-bold text-sm transition">−</button>
-            <button id="zoomLabelBtn" type="button" disabled title="100% 맞춤" class="min-w-[48px] px-1.5 h-7 sm:h-8 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-cyan-300 disabled:opacity-40 transition">100%</button>
+            <button id="zoomLabelBtn" type="button" disabled title="100% 맞춤" class="min-w-[48px] px-1.5 h-7 sm:h-8 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-amber-300 disabled:opacity-40 transition">100%</button>
             <button id="zoomInBtn" type="button" disabled aria-label="확대" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white border border-slate-700 font-bold text-sm transition">+</button>
             <button id="zoomFitBtn" type="button" disabled class="px-2 h-7 sm:h-8 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 text-[11px] font-medium transition">맞춤</button>
           </div>
         </div>
 
-        <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950 overflow-hidden h-[46dvh] min-h-[280px] sm:h-[50dvh] sm:min-h-[340px] flex items-center justify-center transition">
+        <div id="dropZone" class="relative rounded-2xl border-2 border-dashed border-red-400/35 bg-[#070c18] overflow-hidden h-[46dvh] min-h-[280px] sm:h-[50dvh] sm:min-h-[340px] flex items-center justify-center transition">
           <div id="uploadPrompt" class="text-center py-8 px-4 cursor-pointer select-none z-10">
-            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-cyan-400">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <div class="bird-icon-shell bird-float w-16 h-16 mx-auto mb-3.5 rounded-2xl flex items-center justify-center">
+              <img class="englibird-icon-img" src="englibird_icon.png" alt="Englibird" />
+              <svg class="englibird-icon-svg w-full h-full" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="dropSky" cx="50%" cy="50%" r="65%">
+                    <stop offset="0%" stop-color="#fff7b2" />
+                    <stop offset="42%" stop-color="#60a5fa" />
+                    <stop offset="100%" stop-color="#1d4ed8" />
+                  </radialGradient>
+                  <radialGradient id="dropBird" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#ff6b6b" />
+                    <stop offset="55%" stop-color="#dc2626" />
+                    <stop offset="100%" stop-color="#7f1d1d" />
+                  </radialGradient>
+                </defs>
+                <rect width="256" height="256" fill="url(#dropSky)" />
+                <path d="M104 44 Q86 14 122 28 Q140 8 154 44 Z" fill="#dc2626" stroke="#450a0a" stroke-width="7" />
+                <circle cx="128" cy="138" r="82" fill="url(#dropBird)" stroke="#450a0a" stroke-width="8" />
+                <path d="M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z" fill="#fef3c7" />
+                <circle cx="106" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+                <circle cx="150" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+                <circle cx="111" cy="136" r="7" fill="#111827" />
+                <circle cx="145" cy="136" r="7" fill="#111827" />
+                <polygon points="72,102 130,126 126,138 66,118" fill="#1f130d" />
+                <polygon points="184,102 126,126 130,138 190,118" fill="#1f130d" />
+                <polygon points="128,140 162,162 128,186 94,162" fill="#facc15" stroke="#713f12" stroke-width="6" stroke-linejoin="round" />
               </svg>
             </div>
-            <p class="text-sm sm:text-base font-semibold text-white mb-1">위 버튼으로 촬영하거나 이미지를 드래그해 올려주세요</p>
-            <p class="text-xs text-slate-400">PC: 드래그 앤 드롭 · Ctrl+V 붙여넣기 지원</p>
+            <p class="text-sm sm:text-base font-bold text-white mb-1">영어 지문을 올려주시면 Englibird가 단어를 쪼아냅니다!</p>
+            <p class="text-xs text-slate-400">위 버튼으로 촬영하거나 이미지를 드래그 · Ctrl+V 붙여넣기 지원</p>
           </div>
 
           <canvas id="editorCanvas" class="hidden absolute inset-0 w-full h-full touch-none select-none cursor-grab active:cursor-grabbing"></canvas>
 
-          <span id="detectedModeBadge" class="hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/40 text-[11px] font-bold text-cyan-200 backdrop-blur pointer-events-none z-10 shadow"></span>
+          <span id="detectedModeBadge" class="hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-amber-400/50 text-[11px] font-bold text-amber-200 backdrop-blur pointer-events-none z-10 shadow"></span>
           <span id="imgInfoBadge" class="hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-900/85 border border-slate-700 text-[10px] font-mono text-slate-300 backdrop-blur pointer-events-none z-10"></span>
 
-          <div id="ocrOverlay" class="hidden absolute inset-0 rounded-2xl bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 z-20 p-4">
-            <div class="w-9 h-9 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
-            <p id="ocrStatusText" class="text-sm font-semibold text-cyan-200 text-center">OCR 엔진 준비 중...</p>
+          <div id="ocrOverlay" class="hidden absolute inset-0 rounded-2xl bg-slate-950/88 backdrop-blur-sm flex flex-col items-center justify-center gap-3 z-20 p-4">
+            <div class="w-10 h-10 border-2 border-amber-400 border-t-red-500 rounded-full animate-spin"></div>
+            <p id="ocrStatusText" class="text-sm font-semibold text-amber-200 text-center">Englibird OCR 엔진 준비 중...</p>
             <div class="w-60 max-w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-              <div id="ocrProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all duration-200" style="width: 0%"></div>
+              <div id="ocrProgressBar" class="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 transition-all duration-200" style="width: 0%"></div>
             </div>
             <span id="ocrProgressPct" class="text-xs font-mono text-slate-300">0%</span>
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
+        <div class="engli-card rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span id="modeIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+              <span id="modeIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
               <h2 class="text-xs sm:text-sm font-bold text-white">사점 · 곡면 자동 보정</h2>
             </div>
 
             <div class="flex items-center gap-2">
               <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
-                <input id="showGuideChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+                <input id="showGuideChk" type="checkbox" checked class="accent-amber-400 w-3.5 h-3.5" />
                 <span>수평선</span>
               </label>
               <button id="resetGeoBtn" type="button" disabled class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 border border-slate-700 text-[11px] font-medium transition">초기화</button>
@@ -287,7 +446,7 @@
           </div>
 
           <div class="grid grid-cols-3 gap-1.5">
-            <button id="modeAutoBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white border border-fuchsia-400/50 disabled:opacity-40 transition">
+            <button id="modeAutoBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-amber-500 text-white border border-amber-300/50 disabled:opacity-40 transition">
               자동 재인식
             </button>
             <button id="modeQuadBtn" type="button" disabled class="geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition">
@@ -299,10 +458,10 @@
           </div>
 
           <p id="geoHintText" class="text-[11px] text-slate-400 leading-snug">
-            이미지를 넣으면 평면·사다리꼴은 <strong class="text-cyan-300">사점 인식</strong>, 휘어진 책·곡면은 <strong class="text-fuchsia-300">곡면 인식</strong>으로 자동 전환됩니다.
+            이미지를 넣으면 평면·사다리꼴은 <strong class="text-sky-300">사점 인식</strong>, 휘어진 책·곡면은 <strong class="text-amber-300">곡면 인식</strong>으로 자동 전환됩니다.
           </p>
 
-          <button id="runOcrBtn" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-[0.99] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-bold text-sm shadow-lg transition">
+          <button id="runOcrBtn" type="button" disabled class="engli-btn-primary w-full py-3.5 px-4 rounded-xl active:scale-[0.99] disabled:opacity-40 disabled:bg-slate-800 disabled:border-slate-700 disabled:shadow-none text-white font-bold text-sm transition">
             보정된 이미지로 글자 추출 (OCR 실행 · voca 자동 저장)
           </button>
         </div>
@@ -310,26 +469,26 @@
 
       <!-- 탭 2: 추출된 텍스트 화면 -->
       <section id="tabPanelText" class="tab-panel hidden flex flex-col gap-3 flex-1">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3 flex-1">
+        <div class="engli-card rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3 flex-1">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-sm sm:text-base font-bold text-white">추출된 전체 텍스트</h2>
               <p id="rawTextStats" class="text-[11px] text-slate-400 mt-0.5">아직 추출된 텍스트가 없습니다.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="sampleTextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-xs font-medium transition">샘플 넣기</button>
+              <button id="sampleTextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 text-xs font-medium transition">샘플 넣기</button>
               <button id="copyRawBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">복사</button>
               <button id="clearRawBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-medium transition">지우기</button>
             </div>
           </div>
 
-          <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 메모장처럼 자유롭게 타이핑·삭제·수정할 수 있으며, 아래 버튼으로 단어를 추출하면 자동으로 voca 폴더에 저장됩니다." class="w-full flex-1 min-h-[320px] sm:min-h-[420px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-cyan-500 resize-y"></textarea>
+          <textarea id="rawTextArea" placeholder="이미지에서 추출된 텍스트가 여기에 표시됩니다. 메모장처럼 자유롭게 타이핑·삭제·수정할 수 있으며, 아래 버튼으로 단어를 추출하면 자동으로 voca 폴더에 저장됩니다." class="w-full flex-1 min-h-[320px] sm:min-h-[420px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-amber-400 resize-y"></textarea>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-bold transition">
+            <button id="reparseToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 text-xs sm:text-sm font-bold transition">
               이 텍스트로 단어 다시 추출 · 자동 저장
             </button>
-            <button id="goToVocabBtn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
+            <button id="goToVocabBtn" type="button" class="engli-btn-primary py-3 px-4 rounded-xl text-white text-xs sm:text-sm font-bold transition">
               단어추출기 탭으로 이동 →
             </button>
           </div>
@@ -338,11 +497,11 @@
 
       <!-- 탭 3: 단어추출기 화면 -->
       <section id="tabPanelVocab" class="tab-panel hidden flex flex-col gap-3 flex-1 min-w-0">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5">
+        <div class="engli-card rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <h2 class="text-sm sm:text-base font-bold text-white">단어추출기</h2>
-              <span id="wordCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">0/0</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">Englibird 단어추출기</h2>
+              <span id="wordCountBadge" class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono text-amber-300">0/0</span>
               <span id="removedTypoBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-[10px] font-mono text-rose-300"></span>
               <span id="removedFilterBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] font-mono text-amber-300"></span>
               <span id="autoSaveStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-slate-300">
@@ -351,7 +510,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600/25 hover:bg-fuchsia-600/40 text-fuchsia-200 border border-fuchsia-500/40 text-[11px] sm:text-xs font-semibold transition">
+              <button id="recheckDictBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-[11px] sm:text-xs font-semibold transition">
                 사전 재조회
               </button>
               <button id="exportTxtBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[11px] sm:text-xs font-medium transition">TXT</button>
@@ -360,19 +519,19 @@
             </div>
           </div>
 
-          <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-fuchsia-500/30 rounded-xl px-3 py-2">
-            <div class="flex items-center gap-2 text-[11px] text-fuchsia-300">
-              <div class="w-3.5 h-3.5 border-2 border-fuchsia-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
+          <div id="dictProgressWrap" class="hidden flex flex-col gap-1.5 bg-slate-950/90 border border-amber-400/30 rounded-xl px-3 py-2">
+            <div class="flex items-center gap-2 text-[11px] text-amber-300">
+              <div class="w-3.5 h-3.5 border-2 border-amber-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
               <span id="dictProgressText" class="truncate">단어·발음기호·한영/영영 뜻·용례 사전 연동 및 철자 검수 중...</span>
               <span id="dictProgressCount" class="ml-auto font-mono text-slate-300 shrink-0">0/0</span>
             </div>
             <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div id="dictProgressBar" class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 transition-all duration-200" style="width: 0%"></div>
+              <div id="dictProgressBar" class="h-full bg-gradient-to-r from-red-500 to-amber-400 transition-all duration-200" style="width: 0%"></div>
             </div>
           </div>
 
           <div id="levelSlider" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-800 select-none cursor-grab active:cursor-grabbing touch-pan-x snap-x">
-            <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white border border-cyan-400/60 transition">전체</button>
+            <button type="button" data-lv="all" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-amber-500 text-white border border-amber-300/60 transition">전체</button>
             <button type="button" data-lv="1" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">Lv.1 기초</button>
             <button type="button" data-lv="2" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/30 hover:bg-slate-700 transition">Lv.2 초급</button>
             <button type="button" data-lv="3" class="lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-amber-300 border border-amber-500/30 hover:bg-slate-700 transition">Lv.3 중급</button>
@@ -391,7 +550,7 @@
             </label>
 
             <label class="flex items-center gap-1.5 cursor-pointer">
-              <input id="excludeFuncWordsChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+              <input id="excludeFuncWordsChk" type="checkbox" checked class="accent-amber-400 w-3.5 h-3.5" />
               <span>전치사·관사·대명사 제외</span>
             </label>
 
@@ -401,12 +560,12 @@
             </label>
 
             <label class="flex items-center gap-1.5 cursor-pointer">
-              <input id="removeTyposChk" type="checkbox" checked class="accent-rose-500 w-3.5 h-3.5" />
+              <input id="removeTyposChk" type="checkbox" checked class="accent-red-500 w-3.5 h-3.5" />
               <span>오타·철자오류 제거</span>
             </label>
 
             <label class="flex items-center gap-1.5 cursor-pointer">
-              <input id="lowercaseChk" type="checkbox" checked class="accent-cyan-500 w-3.5 h-3.5" />
+              <input id="lowercaseChk" type="checkbox" checked class="accent-amber-400 w-3.5 h-3.5" />
               <span>소문자</span>
             </label>
 
@@ -428,8 +587,8 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 border-t border-slate-800">
             <form id="addWordForm" class="flex items-center gap-2">
-              <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (발음기호·한영/영영 뜻·용례 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500" />
-              <button type="submit" class="shrink-0 px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition">검색·추가</button>
+              <input id="newWordInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="영어 단어 검색·추가 (발음기호·한영/영영 뜻·용례 자동 조회)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+              <button type="submit" class="engli-btn-primary shrink-0 px-3.5 py-2 rounded-lg text-white text-xs sm:text-sm font-bold transition">검색·추가</button>
             </form>
             <div class="flex items-center gap-2">
               <input id="vocabFilterInput" type="search" placeholder="추출 목록 내 검색 (단어 · 발음기호 · 뜻 · 용례)" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500" />
@@ -438,12 +597,12 @@
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex-1 flex flex-col min-h-[380px]">
+        <div class="engli-card rounded-2xl overflow-hidden flex-1 flex flex-col min-h-[380px]">
           <div id="vocabScrollWrap" class="table-scroll overflow-x-auto overflow-y-auto flex-1 max-h-[65dvh] touch-pan-x touch-pan-y">
             <table class="min-w-full w-max text-left border-collapse text-xs sm:text-sm">
-              <thead class="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800 z-20">
+              <thead class="sticky top-0 bg-[#0b1224] text-amber-200/80 border-b border-red-500/20 z-20">
                 <tr>
-                  <th class="sticky left-0 z-30 bg-slate-950 py-2.5 px-3 border-r border-slate-800/80 whitespace-nowrap">영어 단어 · 발음</th>
+                  <th class="sticky left-0 z-30 bg-[#0b1224] py-2.5 px-3 border-r border-slate-800/80 whitespace-nowrap">영어 단어 · 발음</th>
                   <th class="py-2.5 px-3 whitespace-nowrap">발음기호 · 강세</th>
                   <th class="py-2.5 px-2.5 text-center whitespace-nowrap">난이도</th>
                   <th class="py-2.5 px-2.5 text-center whitespace-nowrap">빈도</th>
@@ -454,9 +613,9 @@
               </thead>
               <tbody id="vocabTableBody" class="divide-y divide-slate-800/70">
                 <tr>
-                  <td colspan="7" class="py-16 px-4 text-center text-slate-500 whitespace-normal">
+                  <td colspan="7" class="py-16 px-4 text-center text-slate-400 whitespace-normal">
                     이미지·보정 탭에서 촬영 또는 업로드 후 OCR을 실행하거나<br />
-                    위 검색창에 영어 단어를 입력하면 <strong class="text-cyan-300">단어 · 발음기호 · 한영/영영 뜻 · 용례</strong>가 자동 연동되고<br />
+                    위 검색창에 영어 단어를 입력하면 <strong class="text-amber-300">단어 · 발음기호 · 한영/영영 뜻 · 용례</strong>가 자동 연동되고<br />
                     <strong class="text-emerald-300">voca/</strong> 아카이브에 txt 파일로 자동 저장됩니다.
                   </td>
                 </tr>
@@ -471,7 +630,7 @@
   <!-- 실시간 카메라 촬영 모달 -->
   <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col justify-between">
     <div class="flex items-center justify-between px-4 py-3 bg-black/70 border-b border-white/10">
-      <span class="text-sm font-bold text-white">카메라 촬영</span>
+      <span class="text-sm font-bold text-amber-300">Englibird 카메라 촬영</span>
       <div class="flex items-center gap-2">
         <button id="switchCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">전·후면 전환</button>
         <button id="closeCameraBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-semibold transition">닫기</button>
@@ -480,12 +639,12 @@
 
     <div class="relative flex-1 flex items-center justify-center overflow-hidden bg-black">
       <video id="cameraVideo" playsinline autoplay muted class="w-full h-full object-contain"></video>
-      <div class="pointer-events-none absolute inset-6 border border-cyan-400/50 rounded-xl cam-guide"></div>
+      <div class="pointer-events-none absolute inset-6 border border-amber-400/60 rounded-xl cam-guide"></div>
     </div>
 
     <div class="py-5 px-4 bg-black/80 border-t border-white/10 flex flex-col items-center gap-2 safe-bottom">
-      <button id="capturePhotoBtn" type="button" aria-label="사진 찍기" class="w-16 h-16 rounded-full bg-white border-4 border-cyan-400 shadow-lg active:scale-90 transition flex items-center justify-center">
-        <span class="w-12 h-12 rounded-full bg-slate-100 border border-slate-300"></span>
+      <button id="capturePhotoBtn" type="button" aria-label="사진 찍기" class="w-16 h-16 rounded-full bg-white border-4 border-red-500 shadow-lg active:scale-90 transition flex items-center justify-center">
+        <span class="w-12 h-12 rounded-full bg-amber-400 border border-amber-600"></span>
       </button>
       <span class="text-[11px] text-slate-300">문서 모서리나 곡면이 화면 안에 들어오게 촬영하세요</span>
     </div>
@@ -493,9 +652,9 @@
 
   <!-- 단어 편집 모달 -->
   <div id="editWordModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-5 flex flex-col gap-3 shadow-2xl">
+    <div class="engli-card border-amber-400/30 rounded-2xl w-full max-w-lg p-5 flex flex-col gap-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 class="text-sm font-bold text-white">단어 상세 편집: <span id="editWordTitle" class="font-mono text-cyan-300"></span></h3>
+        <h3 class="text-sm font-bold text-white">단어 상세 편집: <span id="editWordTitle" class="font-mono text-amber-300"></span></h3>
         <button id="closeEditWordBtn" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-lg leading-none">✕</button>
       </div>
       <form id="editWordForm" class="flex flex-col gap-2.5 text-xs">
@@ -523,7 +682,7 @@
         </label>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" id="cancelEditWordBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">취소</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">적용</button>
+          <button type="submit" class="engli-btn-primary px-4 py-2 rounded-lg text-white font-bold">적용</button>
         </div>
       </form>
     </div>
@@ -531,14 +690,14 @@
 
   <!-- 저장된 단어장 보기 모달 (voca 아카이브) -->
   <div id="vocaArchiveModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="engli-card border-amber-400/25 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <h3 class="text-sm font-bold text-white">저장된 단어장 아카이브 (voca/)</h3>
+          <h3 class="text-sm font-bold text-white">Englibird 단어장 아카이브 (voca/)</h3>
           <span id="archiveFileCount" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-mono">0개 파일</span>
         </div>
         <div class="flex items-center gap-2">
-          <a href="voca.html" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-xs font-medium transition">voca.html 열기 ↗</a>
+          <a href="voca.html" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 text-xs font-medium transition">voca.html 열기 ↗</a>
           <button id="closeVocaModalBtn" type="button" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
         </div>
       </div>
@@ -548,7 +707,7 @@
         </div>
         <div class="md:col-span-2 p-4 flex flex-col gap-2 overflow-hidden">
           <div class="flex items-center justify-between gap-2">
-            <span id="archivePreviewTitle" class="text-xs font-mono font-bold text-cyan-300 truncate">파일을 선택하세요</span>
+            <span id="archivePreviewTitle" class="text-xs font-mono font-bold text-amber-300 truncate">파일을 선택하세요</span>
             <div class="flex items-center gap-1.5">
               <button id="downloadArchiveBtn" type="button" disabled class="px-2.5 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 disabled:opacity-40 text-white text-xs font-semibold transition">TXT 다운로드</button>
               <button id="deleteArchiveBtn" type="button" disabled class="px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 disabled:opacity-40 text-white text-xs font-semibold transition">삭제</button>
@@ -562,7 +721,7 @@
 
   <!-- Admin 회원 승인 모달 -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="engli-card border-red-400/25 rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
         <h3 class="text-sm font-bold text-white">관리자(Admin) 회원 승인 관리</h3>
         <button id="closeAdminModalBtn" type="button" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
@@ -585,9 +744,30 @@
   </div>
 
   <!-- 토스트 알림 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 max-w-[90vw] px-4 py-2.5 rounded-xl bg-slate-800/95 border border-slate-700 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60] text-center"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 max-w-[90vw] px-4 py-2.5 rounded-xl bg-slate-900/95 border border-amber-400/40 text-xs font-medium text-amber-100 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[60] text-center"></div>
 
   <script>
+    // englibird_icon.png 파일이 같은 폴더에 있으면 모든 아이콘과 파비콘에 자동 적용
+    (function initEnglibirdIcons() {
+      const faviconLink = document.getElementById('faviconLink');
+      const imgs = document.querySelectorAll('.englibird-icon-img');
+      let faviconUpdated = false;
+      imgs.forEach((img) => {
+        const applyLoaded = () => {
+          img.classList.add('loaded');
+          const svg = img.parentElement?.querySelector('.englibird-icon-svg');
+          if (svg) svg.classList.add('hidden');
+          if (!faviconUpdated && faviconLink) {
+            faviconUpdated = true;
+            faviconLink.type = 'image/png';
+            faviconLink.href = 'englibird_icon.png';
+          }
+        };
+        if (img.complete && img.naturalWidth > 0) applyLoaded();
+        else img.addEventListener('load', applyLoaded);
+      });
+    })();
+
     const WORKER_URL = 'https://englibook-auth-worker.ybcho8.workers.dev';
     const SESSION_KEY = 'englibook_session_token';
     const BASE_URL = 'https://ybcho.github.io/englibird/';
@@ -596,7 +776,6 @@
     const DB_VERSION = 1;
     const LS_NAMES_KEY = 'englibook_voca_saved_names';
 
-    // 관사, 전치사, 접속사, 대명사, 조동사 등 기능어
     const FUNCTION_WORDS = new Set([
       'a','an','the',
       'in','on','at','to','for','with','by','from','of','about','as','into','like','through',
@@ -616,7 +795,6 @@
       'not','no','yes','there','here','all','any','some','each','every','both','either','neither','much','many','more','most','other','others','another','several','such'
     ]);
 
-    // 영미권 및 한국 주요 성씨(Surname) 자동 필터링 목록
     const SURNAMES = new Set([
       'smith','johnson','williams','brown','jones','garcia','miller','davis','rodriguez','martinez',
       'hernandez','lopez','gonzalez','wilson','anderson','thomas','taylor','moore','jackson','martin',
@@ -628,7 +806,6 @@
       'peterson','bailey','reed','kelly','howard','ramos','kim','park','choi','jung','kang','cho','yoon','jang','lim','han','shin'
     ]);
 
-    // 오프라인/빠른 폴백용 내장 사전
     const LOCAL_DICT = {
       innovation: { ko: '혁신, 쇄신', en: '[명] The introduction of new ideas, methods, or products.' },
       algorithm: { ko: '알고리즘, 연산 절차', en: '[명] A process or set of rules to be followed in calculations or problem-solving.' },
@@ -724,7 +901,6 @@
     let currentAudio = null;
 
     const els = {
-      // 인증/관리자
       kakaoLoginBtn: document.getElementById('kakaoLoginBtn'),
       logoutBtn: document.getElementById('logoutBtn'),
       adminBtn: document.getElementById('adminBtn'),
@@ -748,7 +924,6 @@
       adminModal: document.getElementById('adminModal'),
       closeAdminModalBtn: document.getElementById('closeAdminModalBtn'),
       adminUsersBody: document.getElementById('adminUsersBody'),
-      // 아카이브 모달
       vocaArchiveModal: document.getElementById('vocaArchiveModal'),
       closeVocaModalBtn: document.getElementById('closeVocaModalBtn'),
       archiveFileCount: document.getElementById('archiveFileCount'),
@@ -757,7 +932,6 @@
       archivePreviewContent: document.getElementById('archivePreviewContent'),
       downloadArchiveBtn: document.getElementById('downloadArchiveBtn'),
       deleteArchiveBtn: document.getElementById('deleteArchiveBtn'),
-      // 탭
       tabBtnImage: document.getElementById('tabBtnImage'),
       tabBtnText: document.getElementById('tabBtnText'),
       tabBtnVocab: document.getElementById('tabBtnVocab'),
@@ -773,7 +947,6 @@
       sideBadgeVocab: document.getElementById('sideBadgeVocab'),
       statusPill: document.getElementById('statusPill'),
       ocrLangSelect: document.getElementById('ocrLangSelect'),
-      // 이미지/OCR
       fileInput: document.getElementById('fileInput'),
       nativeCameraInput: document.getElementById('nativeCameraInput'),
       openCameraBtn: document.getElementById('openCameraBtn'),
@@ -807,7 +980,6 @@
       switchCameraBtn: document.getElementById('switchCameraBtn'),
       closeCameraBtn: document.getElementById('closeCameraBtn'),
       capturePhotoBtn: document.getElementById('capturePhotoBtn'),
-      // 추출 텍스트
       rawTextStats: document.getElementById('rawTextStats'),
       sampleTextBtn: document.getElementById('sampleTextBtn'),
       copyRawBtn: document.getElementById('copyRawBtn'),
@@ -815,7 +987,6 @@
       reparseToVocabBtn: document.getElementById('reparseToVocabBtn'),
       goToVocabBtn: document.getElementById('goToVocabBtn'),
       rawTextArea: document.getElementById('rawTextArea'),
-      // 단어추출기
       wordCountBadge: document.getElementById('wordCountBadge'),
       removedTypoBadge: document.getElementById('removedTypoBadge'),
       removedFilterBadge: document.getElementById('removedFilterBadge'),
@@ -1059,7 +1230,7 @@
     els.closeAdminModalBtn.addEventListener('click', () => els.adminModal.classList.add('hidden'));
 
     /* =========================================================================
-       IndexedDB & 로컬 voca 폴더 연결 (File System Access API)
+       IndexedDB & 로컬 voca 폴더 연결
        ========================================================================= */
     function openVocaDB() {
       return new Promise((resolve, reject) => {
@@ -1165,7 +1336,7 @@
       els.archiveFileList.innerHTML = files.map(f => `
         <button type="button" data-fname="${escapeAttr(f.name)}" class="archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition ${
           selectedArchiveName === f.name
-            ? 'bg-cyan-600/20 border-cyan-500/60 text-cyan-200 font-bold'
+            ? 'bg-amber-500/20 border-amber-400/60 text-amber-200 font-bold'
             : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800'
         }">
           <div class="font-mono truncate">${escapeHtml(f.name)}</div>
@@ -1182,7 +1353,7 @@
         els.archiveFileList.querySelectorAll('.archive-item').forEach(btn => {
           const active = btn.dataset.fname === fileObj.name;
           btn.className = active
-            ? 'archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition bg-cyan-600/20 border-cyan-500/60 text-cyan-200 font-bold'
+            ? 'archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition bg-amber-500/20 border-amber-400/60 text-amber-200 font-bold'
             : 'archive-item w-full text-left px-3 py-2 rounded-xl border text-xs transition bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800';
         });
       };
@@ -1300,7 +1471,7 @@
     }
 
     /* =========================================================================
-       탭 전환 (모바일 상단 탭 + 데스크톱 사이드바 동기화)
+       탭 전환 (Englibird 레드-골드 테마 동기화)
        ========================================================================= */
     function switchTab(tab) {
       const map = {
@@ -1312,11 +1483,11 @@
         const active = key === tab;
         panel.classList.toggle('hidden', !active);
         mBtn.className = active
-          ? 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition'
-          : 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition';
+          ? 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-amber-500 text-white shadow transition'
+          : 'tab-btn flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70 transition';
         sBtn.className = active
-          ? 'side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 text-white shadow transition'
-          : 'side-tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition';
+          ? 'side-tab-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md shadow-red-950/40 transition'
+          : 'side-tab-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/70 transition';
       });
       if (tab === 'image' && sourceImage) {
         requestAnimationFrame(() => { resizeEditorCanvas(); renderEditor(); });
@@ -2002,21 +2173,21 @@
     function updateModeUI() {
       const isCurve = geoMode === 'curve';
       const activeCls = isCurve
-        ? 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-400/70 shadow transition'
-        : 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-cyan-600/30 text-cyan-200 border border-cyan-400/70 shadow transition';
+        ? 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/70 shadow transition'
+        : 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-bold bg-sky-600/30 text-sky-200 border border-sky-400/70 shadow transition';
       const idleCls = 'geo-mode-btn py-2 px-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 transition';
 
       els.modeQuadBtn.className = geoMode === 'quad' ? activeCls : idleCls;
       els.modeCurveBtn.className = geoMode === 'curve' ? activeCls : idleCls;
-      els.modeIndicatorDot.className = isCurve ? 'w-2.5 h-2.5 rounded-full bg-fuchsia-400' : 'w-2.5 h-2.5 rounded-full bg-cyan-400';
+      els.modeIndicatorDot.className = isCurve ? 'w-2.5 h-2.5 rounded-full bg-amber-400' : 'w-2.5 h-2.5 rounded-full bg-sky-400';
 
       if (sourceImage) {
         const badgeText = isCurve ? '곡면 보정 (8점)' : '사점 보정 (4점)';
         const prefix = geoMode === autoDetectedMode ? '자동 전환 · ' : '수동 · ';
         els.detectedModeBadge.textContent = `${prefix}${badgeText}`;
         els.detectedModeBadge.className = isCurve
-          ? 'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-fuchsia-400/60 text-[11px] font-bold text-fuchsia-200 backdrop-blur pointer-events-none z-10 shadow'
-          : 'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-400/60 text-[11px] font-bold text-cyan-200 backdrop-blur pointer-events-none z-10 shadow';
+          ? 'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-amber-400/60 text-[11px] font-bold text-amber-200 backdrop-blur pointer-events-none z-10 shadow'
+          : 'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-sky-400/60 text-[11px] font-bold text-sky-200 backdrop-blur pointer-events-none z-10 shadow';
         els.detectedModeBadge.classList.remove('hidden');
         els.geoHintText.textContent = isCurve
           ? '상·하단 곡선 점 8개를 드래그해 휘어진 글자 줄을 감싸세요. 확대해서 보면 더 정확합니다.'
@@ -2122,1214 +2293,4 @@
         const outImg = rCtx.createImageData(outW, outH);
         const dst = outImg.data;
         for (let y = 0; y < outH; y++) {
-          const v = y / Math.max(1, outH - 1), iv = 1 - v;
-          let rowOff = y * outW * 4;
-          for (let x = 0; x < outW; x++) {
-            sampleBilinearWhiteBG(srcBuf, srcW, srcH, iv * topLUT.lutX[x] + v * botLUT.lutX[x], iv * topLUT.lutY[x] + v * botLUT.lutY[x], dst, rowOff);
-            rowOff += 4;
-          }
-        }
-        rCtx.putImageData(outImg, 0, 0);
-      }
-
-      els.imgInfoBadge.textContent = `${rectifiedCanvas.width}×${rectifiedCanvas.height}`;
-      els.imgInfoBadge.classList.remove('hidden');
-      rectifiedDirty = false;
-    }
-
-    function sampleBilinearWhiteBG(src, srcW, srcH, x, y, dst, dOff) {
-      if (x < 0 || y < 0 || x >= srcW - 1 || y >= srcH - 1) {
-        dst[dOff] = 255; dst[dOff + 1] = 255; dst[dOff + 2] = 255; dst[dOff + 3] = 255;
-        return;
-      }
-      const x0 = Math.floor(x), y0 = Math.floor(y);
-      const fx = x - x0, fy = y - y0;
-      const fx1 = 1 - fx, fy1 = 1 - fy;
-      const i00 = (y0 * srcW + x0) * 4, i10 = i00 + 4, i01 = i00 + srcW * 4, i11 = i01 + 4;
-      const w00 = fx1 * fy1, w10 = fx * fy1, w01 = fx1 * fy, w11 = fx * fy;
-      dst[dOff] = src[i00] * w00 + src[i10] * w10 + src[i01] * w01 + src[i11] * w11;
-      dst[dOff + 1] = src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11;
-      dst[dOff + 2] = src[i00 + 2] * w00 + src[i10 + 2] * w10 + src[i01 + 2] * w01 + src[i11 + 2] * w11;
-      dst[dOff + 3] = 255;
-    }
-
-    /* 캔버스 렌더링 & 터치 인터랙션 */
-    let viewW = 1, viewH = 1;
-    function resizeEditorCanvas() {
-      const rect = els.dropZone.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      viewW = rect.width; viewH = rect.height;
-      els.editorCanvas.width = Math.round(viewW * dpr);
-      els.editorCanvas.height = Math.round(viewH * dpr);
-      els.editorCanvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    new ResizeObserver(() => {
-      if (sourceImage && !els.tabPanelImage.classList.contains('hidden')) {
-        resizeEditorCanvas(); renderEditor();
-      }
-    }).observe(els.dropZone);
-
-    function getActiveCanvas() {
-      if (viewMode === 'result') { if (rectifiedDirty) rebuildRectifiedCanvas(); return rectifiedCanvas; }
-      return sourceCanvas;
-    }
-
-    function getDrawTransform() {
-      const c = getActiveCanvas();
-      const iw = c.width || 1, ih = c.height || 1;
-      const pad = 18;
-      const scale = Math.max(0.05, Math.min((viewW - pad * 2) / iw, (viewH - pad * 2) / ih) * zoom);
-      const dw = iw * scale, dh = ih * scale;
-      panX = clamp(panX, -Math.max(60, dw * 0.65), Math.max(60, dw * 0.65));
-      panY = clamp(panY, -Math.max(60, dh * 0.65), Math.max(60, dh * 0.65));
-      return { ox: viewW / 2 + panX - dw / 2, oy: viewH / 2 + panY - dh / 2, dw, dh, iw, ih, scale };
-    }
-
-    function renderEditor() {
-      if (!sourceImage) return;
-      const ctx = els.editorCanvas.getContext('2d');
-      ctx.clearRect(0, 0, viewW, viewH);
-      const c = getActiveCanvas();
-      const { ox, oy, dw, dh } = getDrawTransform();
-
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.45)';
-      ctx.shadowBlur = 16;
-      ctx.drawImage(c, ox, oy, dw, dh);
-      ctx.restore();
-
-      const toSX = (nx) => ox + nx * dw;
-      const toSY = (ny) => oy + ny * dh;
-
-      if (viewMode === 'result') {
-        if (els.showGuideChk.checked) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
-          ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-          const step = Math.max(24, Math.min(48, dh / 10));
-          for (let y = oy + step; y < oy + dh; y += step) {
-            ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + dw, y); ctx.stroke();
-          }
-          ctx.restore();
-        }
-        return;
-      }
-
-      if (geoMode === 'quad') {
-        const sPts = quadPts.map(p => ({ x: toSX(p.x), y: toSY(p.y) }));
-        ctx.save();
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.10)';
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(sPts[0].x, sPts[0].y);
-        for (let i = 1; i < 4; i++) ctx.lineTo(sPts[i].x, sPts[i].y);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-        ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-        for (let k = 1; k <= 2; k++) {
-          const t = k / 3;
-          ctx.beginPath();
-          ctx.moveTo(sPts[0].x + (sPts[3].x - sPts[0].x) * t, sPts[0].y + (sPts[3].y - sPts[0].y) * t);
-          ctx.lineTo(sPts[1].x + (sPts[2].x - sPts[1].x) * t, sPts[1].y + (sPts[2].y - sPts[1].y) * t);
-          ctx.stroke();
-        }
-        ctx.restore();
-        ['1', '2', '3', '4'].forEach((l, idx) => drawHandle(ctx, sPts[idx].x, sPts[idx].y, '#0ea5e9', l));
-      } else {
-        const N = 40;
-        const topLine = [], botLine = [];
-        for (let i = 0; i <= N; i++) {
-          const u = i / N;
-          const pt = evalCatmullRom4(curvePts.top, u);
-          const pb = evalCatmullRom4(curvePts.bot, u);
-          topLine.push({ x: toSX(pt.x), y: toSY(pt.y) });
-          botLine.push({ x: toSX(pb.x), y: toSY(pb.y) });
-        }
-        ctx.save();
-        ctx.fillStyle = 'rgba(217, 70, 239, 0.10)';
-        ctx.beginPath(); ctx.moveTo(topLine[0].x, topLine[0].y);
-        for (let i = 1; i <= N; i++) ctx.lineTo(topLine[i].x, topLine[i].y);
-        for (let i = N; i >= 0; i--) ctx.lineTo(botLine[i].x, botLine[i].y);
-        ctx.closePath(); ctx.fill();
-
-        ctx.strokeStyle = 'rgba(217, 70, 239, 0.4)';
-        ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-        for (let k = 1; k <= 2; k++) {
-          const v = k / 3;
-          ctx.beginPath();
-          for (let i = 0; i <= N; i++) {
-            const x = topLine[i].x + (botLine[i].x - topLine[i].x) * v;
-            const y = topLine[i].y + (botLine[i].y - topLine[i].y) * v;
-            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-        }
-        ctx.setLineDash([]);
-        ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 2.4;
-        [topLine, botLine].forEach(arr => {
-          ctx.beginPath(); ctx.moveTo(arr[0].x, arr[0].y);
-          for (let i = 1; i <= N; i++) ctx.lineTo(arr[i].x, arr[i].y);
-          ctx.stroke();
-        });
-        ctx.beginPath();
-        ctx.moveTo(topLine[0].x, topLine[0].y); ctx.lineTo(botLine[0].x, botLine[0].y);
-        ctx.moveTo(topLine[N].x, topLine[N].y); ctx.lineTo(botLine[N].x, botLine[N].y);
-        ctx.stroke();
-        ctx.restore();
-        curvePts.top.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#d946ef', `T${idx + 1}`));
-        curvePts.bot.forEach((p, idx) => drawHandle(ctx, toSX(p.x), toSY(p.y), '#a855f7', `B${idx + 1}`));
-      }
-    }
-
-    function drawHandle(ctx, x, y, color, label) {
-      ctx.save();
-      ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
-      ctx.fillStyle = color; ctx.fill();
-      ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, x, y + 0.5);
-      ctx.restore();
-    }
-
-    function updateZoomLabel() { els.zoomLabelBtn.textContent = `${Math.round(zoom * 100)}%`; }
-    function setZoomCentered(newZoom, pivotX = viewW / 2, pivotY = viewH / 2) {
-      const target = clamp(newZoom, MIN_ZOOM, MAX_ZOOM);
-      const ratio = target / zoom;
-      panX = (pivotX - viewW / 2) - (pivotX - viewW / 2 - panX) * ratio;
-      panY = (pivotY - viewH / 2) - (pivotY - viewH / 2 - panY) * ratio;
-      zoom = target; updateZoomLabel(); renderEditor();
-    }
-    function resetZoom() { zoom = 1.0; panX = 0; panY = 0; updateZoomLabel(); renderEditor(); }
-
-    els.zoomInBtn.addEventListener('click', () => setZoomCentered(zoom * 1.25));
-    els.zoomOutBtn.addEventListener('click', () => setZoomCentered(zoom / 1.25));
-    els.zoomFitBtn.addEventListener('click', resetZoom);
-    els.zoomLabelBtn.addEventListener('click', resetZoom);
-
-    function setViewMode(mode) {
-      viewMode = mode;
-      const isEdit = mode === 'edit';
-      els.viewEditBtn.className = isEdit
-        ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-cyan-600 text-white disabled:opacity-40 transition'
-        : 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition';
-      els.viewResultBtn.className = !isEdit
-        ? 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-emerald-600 text-white disabled:opacity-40 transition'
-        : 'px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-40 transition';
-      if (!isEdit && rectifiedDirty) rebuildRectifiedCanvas();
-      renderEditor();
-    }
-    els.viewEditBtn.addEventListener('click', () => setViewMode('edit'));
-    els.viewResultBtn.addEventListener('click', () => setViewMode('result'));
-    els.showGuideChk.addEventListener('change', renderEditor);
-
-    els.editorCanvas.addEventListener('wheel', (e) => {
-      if (!sourceImage) return;
-      e.preventDefault();
-      const rect = els.editorCanvas.getBoundingClientRect();
-      setZoomCentered(zoom * (e.deltaY < 0 ? 1.14 : 1 / 1.14), e.clientX - rect.left, e.clientY - rect.top);
-    }, { passive: false });
-
-    function findNearestHandle(sx, sy) {
-      if (viewMode !== 'edit') return null;
-      const { ox, oy, dw, dh } = getDrawTransform();
-      let best = null, bestDist = 28;
-      const check = (pt, meta) => {
-        const d = Math.hypot(ox + pt.x * dw - sx, oy + pt.y * dh - sy);
-        if (d < bestDist) { bestDist = d; best = meta; }
-      };
-      if (geoMode === 'quad') quadPts.forEach((p, idx) => check(p, { type: 'quad', index: idx }));
-      else {
-        curvePts.top.forEach((p, idx) => check(p, { type: 'curve', edge: 'top', index: idx }));
-        curvePts.bot.forEach((p, idx) => check(p, { type: 'curve', edge: 'bot', index: idx }));
-      }
-      return best;
-    }
-
-    els.editorCanvas.addEventListener('pointerdown', (e) => {
-      if (!sourceImage) return;
-      els.editorCanvas.setPointerCapture(e.pointerId);
-      const rect = els.editorCanvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
-      activePointers.set(e.pointerId, { x: sx, y: sy });
-
-      if (activePointers.size === 2) {
-        dragHandle = null; panStart = null;
-        const pts = Array.from(activePointers.values());
-        pinchStart = {
-          dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1,
-          midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2,
-          zoom, panX, panY
-        };
-        return;
-      }
-      const handle = findNearestHandle(sx, sy);
-      if (handle) dragHandle = handle;
-      else panStart = { x: sx, y: sy, panX, panY };
-    });
-
-    els.editorCanvas.addEventListener('pointermove', (e) => {
-      if (!activePointers.has(e.pointerId)) return;
-      const rect = els.editorCanvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
-      activePointers.set(e.pointerId, { x: sx, y: sy });
-
-      if (activePointers.size === 2 && pinchStart) {
-        const pts = Array.from(activePointers.values());
-        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-        const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
-        const newZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), MIN_ZOOM, MAX_ZOOM);
-        const ratio = newZoom / pinchStart.zoom;
-        panX = (midX - viewW / 2) - (pinchStart.midX - viewW / 2 - pinchStart.panX) * ratio;
-        panY = (midY - viewH / 2) - (pinchStart.midY - viewH / 2 - pinchStart.panY) * ratio;
-        zoom = newZoom; updateZoomLabel(); renderEditor();
-        return;
-      }
-
-      if (dragHandle) {
-        const { ox, oy, dw, dh } = getDrawTransform();
-        const nx = clamp((sx - ox) / dw, 0.002, 0.998);
-        const ny = clamp((sy - oy) / dh, 0.002, 0.998);
-        if (dragHandle.type === 'quad') quadPts[dragHandle.index] = { x: nx, y: ny };
-        else curvePts[dragHandle.edge][dragHandle.index] = { x: nx, y: ny };
-        rectifiedDirty = true; renderEditor();
-      } else if (panStart) {
-        panX = panStart.panX + (sx - panStart.x);
-        panY = panStart.panY + (sy - panStart.y);
-        renderEditor();
-      }
-    });
-
-    const releasePointer = (e) => {
-      activePointers.delete(e.pointerId);
-      if (activePointers.size < 2) pinchStart = null;
-      if (activePointers.size === 0) { dragHandle = null; panStart = null; }
-    };
-    els.editorCanvas.addEventListener('pointerup', releasePointer);
-    els.editorCanvas.addEventListener('pointercancel', releasePointer);
-
-    /* OCR 실행 */
-    function collectOcrWords(data) {
-      if (Array.isArray(data?.words) && data.words.length > 0) return data.words;
-      const out = [];
-      for (const blk of data?.blocks || []) {
-        for (const par of blk.paragraphs || []) {
-          for (const line of par.lines || []) {
-            for (const w of line.words || []) out.push(w);
-          }
-        }
-      }
-      return out;
-    }
-
-    async function runOCR() {
-      if (!sourceImage) return;
-      const lang = els.ocrLangSelect.value;
-      els.ocrOverlay.classList.remove('hidden');
-      els.runOcrBtn.disabled = true;
-      els.ocrStatusText.textContent = '사점·곡면 보정 이미지 생성 중...';
-      els.ocrProgressBar.style.width = '5%';
-      els.ocrProgressPct.textContent = '5%';
-      setStatus('보정·OCR 중');
-
-      await new Promise(r => setTimeout(r, 20));
-      if (rectifiedDirty) rebuildRectifiedCanvas();
-
-      try {
-        const result = await Tesseract.recognize(rectifiedCanvas, lang, {
-          logger: (m) => {
-            if (m.status === 'recognizing text') {
-              const pct = Math.round((m.progress || 0) * 100);
-              els.ocrStatusText.textContent = '보정된 이미지에서 글자 추출 중...';
-              els.ocrProgressBar.style.width = `${pct}%`;
-              els.ocrProgressPct.textContent = `${pct}%`;
-            } else if (m.status) {
-              els.ocrStatusText.textContent = m.status;
-            }
-          }
-        });
-
-        ocrLowConfSet = new Set();
-        const ocrWords = collectOcrWords(result.data);
-        const goodSeen = new Set();
-        for (const w of ocrWords) {
-          const clean = (w.text || '').replace(/[^A-Za-z]/g, '').toLowerCase();
-          if (clean && (w.confidence ?? 100) >= 55) goodSeen.add(clean);
-        }
-        for (const w of ocrWords) {
-          const clean = (w.text || '').replace(/[^A-Za-z]/g, '').toLowerCase();
-          if (clean && !goodSeen.has(clean) && (w.confidence ?? 100) < 45) ocrLowConfSet.add(clean);
-        }
-
-        const rawText = (result.data?.text || '').trim();
-        els.rawTextArea.value = rawText;
-        updateTabBadges();
-
-        extractEnglishWords(rawText, { useOcrConfidence: true });
-        switchTab('vocab');
-        showToast('추출 완료! 발음기호·한영/영영 뜻·용례 연동 후 voca에 자동 저장됩니다.');
-        runAutoDictionaryLookup({ autoSave: true });
-      } catch (err) {
-        console.error(err);
-        showToast('OCR 추출 중 오류가 발생했습니다.');
-        setStatus('오류');
-      } finally {
-        els.ocrOverlay.classList.add('hidden');
-        els.runOcrBtn.disabled = false;
-      }
-    }
-    els.runOcrBtn.addEventListener('click', runOCR);
-
-    /* 추출 텍스트 탭 */
-    els.rawTextArea.addEventListener('input', updateTabBadges);
-    els.sampleTextBtn.addEventListener('click', () => {
-      els.rawTextArea.value =
-        'Professor Smith and Dr. Kim presented a sustainable architecture for modern innovation. ' +
-        'Their strategy improved the resilience and efficiency of the algorithm across global networks.';
-      updateTabBadges();
-      showToast('샘플 영문 텍스트가 입력되었습니다.');
-    });
-    els.copyRawBtn.addEventListener('click', async () => {
-      if (!els.rawTextArea.value.trim()) return showToast('복사할 텍스트가 없습니다.');
-      try {
-        await navigator.clipboard.writeText(els.rawTextArea.value);
-        showToast('추출된 텍스트를 복사했습니다.');
-      } catch { showToast('클립보드 복사에 실패했습니다.'); }
-    });
-    els.clearRawBtn.addEventListener('click', () => {
-      els.rawTextArea.value = '';
-      ocrLowConfSet.clear();
-      updateTabBadges();
-      showToast('텍스트를 비웠습니다.');
-    });
-    els.reparseToVocabBtn.addEventListener('click', () => {
-      ocrLowConfSet.clear();
-      extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
-      switchTab('vocab');
-      runAutoDictionaryLookup({ autoSave: true });
-    });
-
-    /* 철자·오타 판별 & 난이도 계산 */
-    function isLikelyOcrTypo(word) {
-      const w = word.toLowerCase();
-      if (w.length < 2) return true;
-      if (!/[aeiouy]/.test(w)) return true;
-      if (/(.)\1\1/.test(w)) return true;
-      if (/[^aeiouy]{5,}/.test(w) || /[aeiou]{4,}/.test(w)) return true;
-      if (/q(?!u)/.test(w) && !/^(iraq|qat|qatar|faq)$/.test(w)) return true;
-      if (w.length === 2 && !VALID_TWO_LETTER.has(w)) return true;
-      if (/(vv|jj|qq|xx|zx|qz|qj|jx)/.test(w)) return true;
-      return false;
-    }
-
-    function estimateWordLevel(word, freq = null) {
-      const w = word.toLowerCase();
-      if (LEVEL1_WORDS.has(w)) return 1;
-      if (typeof freq === 'number' && !Number.isNaN(freq)) {
-        if (freq >= 150) return 1;
-        if (freq >= 40) return 2;
-        if (freq >= 10) return 3;
-        if (freq >= 2) return 4;
-        return 5;
-      }
-      let score = w.length <= 4 ? 1 : w.length <= 6 ? 2 : w.length <= 8 ? 3 : w.length <= 10 ? 4 : 5;
-      if (w.length >= 7 && ACADEMIC_SUFFIXES.test(w)) score = Math.min(5, score + 1);
-      if (w.length >= 6 && /[qxz]/.test(w)) score = Math.min(5, score + 1);
-      return Math.max(1, Math.min(5, score));
-    }
-
-    function updateRemovedBadge() {
-      if (removedAutoCount > 0) {
-        els.removedTypoBadge.textContent = `오타 ${removedAutoCount}개 제거`;
-        els.removedTypoBadge.classList.remove('hidden');
-      } else {
-        els.removedTypoBadge.classList.add('hidden');
-      }
-      const totalFiltered = removedFilterStats.func + removedFilterStats.surname;
-      if (totalFiltered > 0) {
-        const parts = [];
-        if (removedFilterStats.surname > 0) parts.push(`성씨 ${removedFilterStats.surname}`);
-        if (removedFilterStats.func > 0) parts.push(`기능어 ${removedFilterStats.func}`);
-        els.removedFilterBadge.textContent = `자동제외: ${parts.join(' · ')}`;
-        els.removedFilterBadge.classList.remove('hidden');
-      } else {
-        els.removedFilterBadge.classList.add('hidden');
-      }
-    }
-
-    function extractEnglishWords(text, { useOcrConfidence = false } = {}) {
-      const minLen = parseInt(els.minLenSelect.value, 10) || 2;
-      const excludeFunc = els.excludeFuncWordsChk.checked;
-      const excludeSurnames = els.excludeSurnamesChk.checked;
-      const removeTypos = els.removeTyposChk.checked;
-      const toLower = els.lowercaseChk.checked;
-
-      const normalized = text.replace(/([A-Za-z])-\s*\r?\n\s*([A-Za-z])/g, '$1$2');
-      const tokens = normalized.match(/[A-Za-z0-9]+/g) || [];
-      const map = new Map();
-      let order = 0, removed = 0, funcRemoved = 0, surnameRemoved = 0;
-
-      for (const tok of tokens) {
-        if (/\d/.test(tok) || tok.length < minLen) continue;
-        const lower = tok.toLowerCase();
-        if (excludeFunc && FUNCTION_WORDS.has(lower)) { funcRemoved++; continue; }
-        if (excludeSurnames && SURNAMES.has(lower)) { surnameRemoved++; continue; }
-        if (removeTypos && useOcrConfidence && ocrLowConfSet.has(lower)) { removed++; continue; }
-        if (removeTypos && isLikelyOcrTypo(tok)) { removed++; continue; }
-        if (removeTypos && dictCache.has(lower) && !dictCache.get(lower).valid && !dictCache.get(lower).networkError) { removed++; continue; }
-
-        const key = toLower ? lower : tok;
-        if (map.has(key)) {
-          map.get(key).count += 1;
-        } else {
-          const cached = dictCache.get(lower);
-          const hasCache = !!cached && !cached.networkError;
-          map.set(key, {
-            word: key,
-            count: 1,
-            order: order++,
-            level: estimateWordLevel(key, hasCache ? cached.freq : null),
-            phonetic: hasCache ? cached.phonetic : '',
-            stress: hasCache ? cached.stress : '',
-            audioUrl: hasCache ? cached.audioUrl : '',
-            meaning: hasCache ? cached.meaning : '',
-            example: hasCache ? cached.example : '',
-            exampleKo: hasCache ? cached.exampleKo : '',
-            verified: hasCache ? cached.valid : null,
-            status: hasCache ? 'done' : 'pending'
-          });
-        }
-      }
-
-      vocabList = Array.from(map.values());
-      removedAutoCount = removed;
-      removedFilterStats = { func: funcRemoved, surname: surnameRemoved };
-      updateRemovedBadge();
-      updateTabBadges();
-      renderTable();
-    }
-
-    /* 사전 자동 연동 (한영 + 영영 병행) */
-    function decodeHtmlEntities(str) {
-      const txt = document.createElement('textarea');
-      txt.innerHTML = str;
-      return txt.value;
-    }
-
-    async function fetchWithTimeout(url, ms = 7000) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), ms);
-      try {
-        return await fetch(url, { signal: ctrl.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    function getLemmaCandidates(lower) {
-      const cands = new Set();
-      if (lower.length > 4 && lower.endsWith('ies')) cands.add(lower.slice(0, -3) + 'y');
-      if (lower.length > 4 && lower.endsWith('es')) cands.add(lower.slice(0, -2));
-      if (lower.length > 3 && lower.endsWith('s') && !lower.endsWith('ss')) cands.add(lower.slice(0, -1));
-      if (lower.length > 4 && lower.endsWith('ied')) cands.add(lower.slice(0, -3) + 'y');
-      if (lower.length > 4 && lower.endsWith('ed')) {
-        cands.add(lower.slice(0, -2));
-        cands.add(lower.slice(0, -1));
-        if (lower.length > 5 && lower[lower.length - 3] === lower[lower.length - 4]) cands.add(lower.slice(0, -3));
-      }
-      if (lower.length > 5 && lower.endsWith('ing')) {
-        cands.add(lower.slice(0, -3));
-        cands.add(lower.slice(0, -3) + 'e');
-        if (lower.length > 6 && lower[lower.length - 4] === lower[lower.length - 5]) cands.add(lower.slice(0, -4));
-      }
-      if (lower.length > 4 && lower.endsWith('ly')) cands.add(lower.slice(0, -2));
-      if (lower.length > 4 && lower.endsWith('ier')) cands.add(lower.slice(0, -3) + 'y');
-      if (lower.length > 4 && lower.endsWith('iest')) cands.add(lower.slice(0, -4) + 'y');
-      if (lower.length > 4 && lower.endsWith('er')) cands.add(lower.slice(0, -2));
-      if (lower.length > 5 && lower.endsWith('est')) cands.add(lower.slice(0, -3));
-      cands.delete(lower);
-      return Array.from(cands).filter(c => c.length >= 2).slice(0, 3);
-    }
-
-    function parseFreeDictEntry(data) {
-      const entries = Array.isArray(data) ? data : [];
-      const parts = [];
-      let phonetic = '';
-      let audioUrl = '';
-      let example = '';
-
-      for (const entry of entries) {
-        if (!phonetic && entry.phonetic) phonetic = entry.phonetic.trim();
-        for (const ph of entry.phonetics || []) {
-          if (!phonetic && ph.text && ph.text.trim()) phonetic = ph.text.trim();
-          const a = safeUrl((ph.audio || '').trim());
-          if (a) {
-            if (!audioUrl) audioUrl = a;
-            else if (/-us\.mp3/i.test(a) && !/-us\.mp3/i.test(audioUrl)) audioUrl = a;
-          }
-          if (/-us\.mp3/i.test(a) && ph.text && ph.text.trim()) phonetic = ph.text.trim();
-        }
-        for (const m of entry.meanings || []) {
-          const posLabel = POS_KO[m.partOfSpeech] || m.partOfSpeech || '';
-          const defs = (m.definitions || []).map(d => (d.definition || '').trim()).filter(Boolean).slice(0, 2);
-          if (parts.length < 2 && defs.length > 0) {
-            parts.push(`${posLabel ? `[${posLabel}] ` : ''}${defs.join('; ')}`);
-          }
-          if (!example) {
-            for (const d of m.definitions || []) {
-              const ex = (d.example || '').trim();
-              if (ex && ex.length >= 8) { example = ex; break; }
-            }
-          }
-        }
-      }
-      if (phonetic && !phonetic.startsWith('/')) phonetic = `/${phonetic.replace(/\//g, '')}/`;
-      return { meaning: parts.join(' | '), phonetic, audioUrl, example };
-    }
-
-    async function fetchFreeDict(word) {
-      const res = await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`, 6500);
-      if (res.status === 404) return { ok: false, notFound: true, meaning: '', phonetic: '', audioUrl: '', example: '' };
-      if (!res.ok) return { ok: false, notFound: false, meaning: '', phonetic: '', audioUrl: '', example: '' };
-      return { ok: true, notFound: false, ...parseFreeDictEntry(await res.json()) };
-    }
-
-    async function fetchDatamuseCheck(word) {
-      const res = await fetchWithTimeout(`https://api.datamuse.com/words?sp=${encodeURIComponent(word)}&md=dfr&ipa=1&max=1`, 6500);
-      if (!res.ok) return { ok: false, exactMatch: false, freq: null, ipa: '', arpabet: '', defs: '' };
-      const first = (await res.json())?.[0];
-      if (!first || first.word?.toLowerCase() !== word) return { ok: true, exactMatch: false, freq: null, ipa: '', arpabet: '', defs: '' };
-      const tags = first.tags || [];
-      const fTag = tags.find(t => t.startsWith('f:'));
-      const freq = fTag ? parseFloat(fTag.slice(2)) : null;
-      const ipaTag = tags.find(t => t.startsWith('ipa_pron:'));
-      let ipa = ipaTag ? ipaTag.slice(9).trim() : '';
-      if (ipa && !ipa.startsWith('/')) ipa = `/${ipa}/`;
-      const pronTag = tags.find(t => t.startsWith('pron:'));
-      const arpabet = pronTag ? pronTag.slice(5).trim() : '';
-      const defs = (first.defs || []).slice(0, 2).map(d => {
-        const sp = d.split('\t');
-        const pos = POS_KO[sp[0]] || sp[0] || '';
-        return `${pos ? `[${pos}] ` : ''}${sp.slice(1).join(' ').trim()}`;
-      }).filter(Boolean).join(' | ');
-      return { ok: true, exactMatch: true, freq: Number.isFinite(freq) ? freq : null, ipa, arpabet, defs };
-    }
-
-    async function fetchKoreanGloss(text, isSentence = false) {
-      const clean = (text || '').trim();
-      if (!clean) return '';
-      const cacheKey = `${isSentence ? 'S:' : 'W:'}${clean.toLowerCase()}`;
-      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
-      try {
-        const res = await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0, 240))}&langpair=en|ko`, 6500);
-        if (!res.ok) return '';
-        const data = await res.json();
-        const rawMain = decodeHtmlEntities((data?.responseData?.translatedText || '').trim());
-        const isCleanKor = (s) => s && !/MYMEMORY WARNING/i.test(s) && /[가-힣]/.test(s) && s.toLowerCase() !== clean.toLowerCase();
-        if (isSentence) {
-          const out = isCleanKor(rawMain) ? rawMain : '';
-          translationCache.set(cacheKey, out);
-          return out;
-        }
-        const glosses = [];
-        if (isCleanKor(rawMain) && rawMain.length <= 45) glosses.push(rawMain);
-        if (Array.isArray(data?.matches)) {
-          for (const m of data.matches) {
-            if ((m.quality ?? 0) < 60) continue;
-            const tr = decodeHtmlEntities((m.translation || '').trim());
-            if (isCleanKor(tr) && tr.length <= 45 && !glosses.includes(tr)) glosses.push(tr);
-            if (glosses.length >= 3) break;
-          }
-        }
-        const out = glosses.join(', ');
-        translationCache.set(cacheKey, out);
-        return out;
-      } catch { return ''; }
-    }
-
-    async function lookupWordFull(word) {
-      const lower = word.toLowerCase();
-      if (dictCache.has(lower) && !dictCache.get(lower).networkError) return dictCache.get(lower);
-
-      const localFallback = LOCAL_DICT[lower] || null;
-      let freeRes = { ok: false, notFound: false, meaning: '', phonetic: '', audioUrl: '', example: '' };
-      let dmRes = { ok: false, exactMatch: false, freq: null, ipa: '', arpabet: '', defs: '' };
-      let netErrCount = 0;
-
-      await Promise.all([
-        fetchFreeDict(lower).then(r => { freeRes = r; }).catch(() => { netErrCount++; }),
-        fetchDatamuseCheck(lower).then(r => { dmRes = r; }).catch(() => { netErrCount++; })
-      ]);
-
-      if (netErrCount === 2) {
-        if (localFallback) {
-          const resObj = {
-            valid: true, phonetic: '', stress: '', audioUrl: '',
-            meaning: `${localFallback.ko} · ${localFallback.en}`,
-            example: '', exampleKo: '', freq: null, networkError: false
-          };
-          dictCache.set(lower, resObj);
-          return resObj;
-        }
-        const resObj = { valid: true, phonetic: '', stress: '', audioUrl: '', meaning: '', example: '', exampleKo: '', freq: null, networkError: true };
-        dictCache.set(lower, resObj);
-        return resObj;
-      }
-
-      let valid = true;
-      let engMeaning = freeRes.meaning || dmRes.defs || (localFallback ? localFallback.en : '');
-      let phonetic = freeRes.phonetic || dmRes.ipa;
-      let audioUrl = freeRes.audioUrl;
-      let example = freeRes.example;
-
-      if (freeRes.notFound || (!engMeaning || !example || !phonetic)) {
-        if (freeRes.notFound && dmRes.ok && !dmRes.exactMatch && !localFallback) {
-          valid = false;
-        } else if (freeRes.notFound && dmRes.ok && dmRes.exactMatch && dmRes.freq !== null && dmRes.freq < 0.05 && !localFallback) {
-          valid = false;
-        } else if (valid) {
-          for (const lemma of getLemmaCandidates(lower)) {
-            if (engMeaning && phonetic && example && audioUrl) break;
-            try {
-              const lRes = await fetchFreeDict(lemma);
-              if (lRes.ok) {
-                if (!engMeaning && lRes.meaning) engMeaning = lRes.meaning;
-                if (!phonetic && lRes.phonetic) phonetic = lRes.phonetic;
-                if (!audioUrl && lRes.audioUrl) audioUrl = lRes.audioUrl;
-                if (!example && lRes.example) example = lRes.example;
-                break;
-              }
-            } catch {}
-          }
-        }
-      }
-
-      const [korMeaningApi, exampleKo] = valid
-        ? await Promise.all([
-            fetchKoreanGloss(lower, false),
-            (example && els.translateExampleChk.checked) ? fetchKoreanGloss(example, true) : Promise.resolve('')
-          ])
-        : ['', ''];
-
-      const korMeaning = korMeaningApi || (localFallback ? localFallback.ko : '');
-      const fullMeaning = [korMeaning, engMeaning].filter(Boolean).join(' · ');
-      const stress = deriveStressLabel(lower, phonetic, dmRes.arpabet);
-      const result = {
-        valid,
-        phonetic: phonetic || '',
-        stress: stress || '',
-        audioUrl: audioUrl || '',
-        meaning: fullMeaning || (valid ? '사전 뜻 없음' : ''),
-        example: example || '',
-        exampleKo: exampleKo || '',
-        freq: dmRes.freq,
-        networkError: false
-      };
-      dictCache.set(lower, result);
-      return result;
-    }
-
-    async function runAutoDictionaryLookup({ force = false, autoSave = false } = {}) {
-      const runId = ++lookupRunId;
-      const targets = vocabList.filter(item => force || item.status !== 'done');
-      if (targets.length === 0) {
-        els.dictProgressWrap.classList.add('hidden');
-        setStatus('완료');
-        if (autoSave && vocabList.length > 0) await autoSaveToVoca();
-        return;
-      }
-
-      targets.forEach(t => { t.status = 'loading'; });
-      renderTable();
-
-      els.dictProgressWrap.classList.remove('hidden');
-      els.dictProgressBar.style.width = '0%';
-      els.dictProgressCount.textContent = `0/${targets.length}`;
-      setStatus('사전 조회 중');
-
-      const removeTypos = els.removeTyposChk.checked;
-      let done = 0, removedHere = 0, cursor = 0;
-
-      const worker = async () => {
-        while (cursor < targets.length) {
-          if (runId !== lookupRunId) return;
-          const item = targets[cursor++];
-          els.dictProgressText.textContent = `'${item.word}' 발음기호·한영/영영 뜻·용례 연동 중...`;
-          const info = await lookupWordFull(item.word);
-          if (runId !== lookupRunId) return;
-
-          if (!info.networkError) {
-            item.verified = info.valid;
-            item.level = estimateWordLevel(item.word, info.freq);
-            item.phonetic = info.phonetic;
-            item.stress = info.stress;
-            item.audioUrl = info.audioUrl;
-            item.meaning = info.meaning;
-            item.example = info.example;
-            item.exampleKo = info.exampleKo;
-            item.status = 'done';
-            if (!info.valid && removeTypos) {
-              vocabList = vocabList.filter(v => v.word !== item.word);
-              removedHere++;
-              removedAutoCount++;
-              updateRemovedBadge();
-            }
-          } else {
-            item.status = 'failed';
-            item.meaning = '네트워크 오류 (재조회 필요)';
-          }
-
-          done++;
-          els.dictProgressBar.style.width = `${Math.round((done / targets.length) * 100)}%`;
-          els.dictProgressCount.textContent = `${done}/${targets.length}`;
-          updateTabBadges();
-          renderTable();
-          await new Promise(r => setTimeout(r, 100));
-        }
-      };
-
-      await Promise.all(Array.from({ length: Math.min(2, targets.length) }, worker));
-      if (runId !== lookupRunId) return;
-      els.dictProgressWrap.classList.add('hidden');
-      setStatus('완료');
-
-      if (autoSave && vocabList.length > 0) {
-        await autoSaveToVoca();
-      } else {
-        showToast(removedHere > 0 ? `사전 연동 완료 (철자 오류 ${removedHere}개 자동 삭제)` : '단어·발음기호·한영/영영 뜻·용례 연동 완료!');
-      }
-    }
-
-    els.recheckDictBtn.addEventListener('click', () => {
-      dictCache.clear();
-      translationCache.clear();
-      runAutoDictionaryLookup({ force: true, autoSave: true });
-    });
-
-    /* 난이도 슬라이더 */
-    function updateLevelFilterButtons() {
-      const isAll = selectedLevels.size === 5;
-      els.levelSlider.querySelectorAll('.lv-filter-btn').forEach(btn => {
-        const lv = btn.dataset.lv;
-        if (lv === 'all') {
-          btn.className = isAll
-            ? 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white border border-cyan-400/60 transition'
-            : 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
-        } else {
-          const num = parseInt(lv, 10);
-          const active = !isAll && selectedLevels.has(num);
-          btn.className = active
-            ? `lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-bold border ring-1 ring-white/70 ${LEVEL_BADGE_CLS[num]} transition`
-            : 'lv-filter-btn shrink-0 whitespace-nowrap snap-start px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-400 border border-slate-700 hover:bg-slate-700 transition';
-        }
-      });
-    }
-
-    let sliderDragging = false, sliderMoved = false, sliderStartX = 0, sliderStartScroll = 0;
-    els.levelSlider.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      sliderDragging = true; sliderMoved = false; sliderStartX = e.clientX; sliderStartScroll = els.levelSlider.scrollLeft;
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!sliderDragging) return;
-      const dx = e.clientX - sliderStartX;
-      if (Math.abs(dx) > 4) sliderMoved = true;
-      els.levelSlider.scrollLeft = sliderStartScroll - dx;
-    });
-    window.addEventListener('pointerup', () => { sliderDragging = false; });
-    els.levelSlider.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && els.levelSlider.scrollWidth > els.levelSlider.clientWidth) {
-        e.preventDefault(); els.levelSlider.scrollLeft += e.deltaY;
-      }
-    }, { passive: false });
-
-    els.levelSlider.querySelectorAll('.lv-filter-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        if (sliderMoved) { e.preventDefault(); sliderMoved = false; return; }
-        const lv = btn.dataset.lv;
-        if (lv === 'all') selectedLevels = new Set([1, 2, 3, 4, 5]);
-        else {
-          const num = parseInt(lv, 10);
-          if (selectedLevels.size === 5) selectedLevels = new Set([num]);
-          else if (selectedLevels.has(num)) {
-            selectedLevels.delete(num);
-            if (selectedLevels.size === 0) selectedLevels = new Set([1, 2, 3, 4, 5]);
-          } else selectedLevels.add(num);
-        }
-        updateLevelFilterButtons(); renderTable();
-      });
-    });
-
-    /* 필터 · 정렬 · 렌더링 · 수동 편집 */
-    [els.minLenSelect, els.excludeFuncWordsChk, els.excludeSurnamesChk, els.removeTyposChk, els.lowercaseChk].forEach(el => {
-      el.addEventListener('change', () => {
-        extractEnglishWords(els.rawTextArea.value, { useOcrConfidence: false });
-        if (vocabList.some(v => v.status !== 'done')) runAutoDictionaryLookup({ autoSave: false });
-      });
-    });
-    els.sortSelect.addEventListener('change', renderTable);
-    els.vocabFilterInput.addEventListener('input', renderTable);
-    els.clearFilterBtn.addEventListener('click', () => { els.vocabFilterInput.value = ''; renderTable(); });
-
-    function getFilteredVocabList() {
-      const q = (els.vocabFilterInput.value || '').trim().toLowerCase();
-      const filtered = vocabList.filter(item => {
-        if (!selectedLevels.has(item.level)) return false;
-        if (!q) return true;
-        return item.word.toLowerCase().includes(q)
-          || (item.phonetic || '').toLowerCase().includes(q)
-          || (item.stress || '').toLowerCase().includes(q)
-          || (item.meaning || '').toLowerCase().includes(q)
-          || (item.example || '').toLowerCase().includes(q)
-          || (item.exampleKo || '').toLowerCase().includes(q);
-      });
-      const sortMode = els.sortSelect.value;
-      if (sortMode === 'levelDesc') filtered.sort((a, b) => b.level - a.level || a.word.localeCompare(b.word));
-      else if (sortMode === 'levelAsc') filtered.sort((a, b) => a.level - b.level || a.word.localeCompare(b.word));
-      else if (sortMode === 'alpha') filtered.sort((a, b) => a.word.toLowerCase().localeCompare(b.word.toLowerCase()));
-      else if (sortMode === 'freq') filtered.sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
-      else filtered.sort((a, b) => a.order - b.order);
-      return filtered;
-    }
-
-    function renderTable() {
-      const sorted = getFilteredVocabList();
-      els.wordCountBadge.textContent = `${sorted.length}/${vocabList.length}`;
-      if (sorted.length === 0) {
-        els.vocabTableBody.innerHTML = `<tr><td colspan="7" class="py-16 px-4 text-center text-slate-500 whitespace-normal">표시할 영어 단어가 없습니다. 이미지를 추출하거나 위 검색창에 단어를 입력해 보세요.</td></tr>`;
-        return;
-      }
-
-      els.vocabTableBody.innerHTML = '';
-      sorted.forEach((item) => {
-        const lvCls = LEVEL_BADGE_CLS[item.level] || LEVEL_BADGE_CLS[3];
-        const isLoading = item.status === 'loading' || item.status === 'pending';
-
-        let meaningHtml = '';
-        if (isLoading) {
-          meaningHtml = `<span class="inline-flex items-center gap-1.5 text-fuchsia-300/80 text-xs"><span class="w-3 h-3 border border-fuchsia-400 border-t-transparent rounded-full animate-spin"></span>조회 중...</span>`;
-        } else if (item.status === 'failed') {
-          meaningHtml = `<span class="text-amber-300/80 text-xs">${escapeHtml(item.meaning || '조회 실패')}</span>`;
-        } else {
-          meaningHtml = `<div class="text-slate-100 select-text max-w-[360px] whitespace-normal leading-snug">${escapeHtml(item.meaning || '사전 뜻 없음')}</div>`;
-        }
-
-        const phoneticHtml = isLoading
-          ? `<span class="text-slate-500 text-xs font-mono">...</span>`
-          : `<div class="flex flex-col gap-0.5 select-text">
-               <span class="font-mono text-xs text-sky-300 whitespace-nowrap">${escapeHtml(item.phonetic || '-')}</span>
-               ${item.stress ? `<span class="inline-flex w-fit items-center px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[10px] font-mono text-amber-300 whitespace-nowrap">강세 ${escapeHtml(item.stress)}</span>` : ''}
-             </div>`;
-
-        const exampleHtml = isLoading
-          ? `<span class="text-slate-500 text-xs">용례 검색 중...</span>`
-          : item.example
-            ? `<div class="flex flex-col gap-0.5 max-w-[380px] whitespace-normal select-text leading-snug">
-                 <span class="text-slate-200 text-xs">${escapeHtml(item.example)}</span>
-                 ${item.exampleKo ? `<span class="text-emerald-300/90 text-[11px]">${escapeHtml(item.exampleKo)}</span>` : ''}
-               </div>`
-            : `<span class="text-slate-500 text-xs">용례 없음</span>`;
-
-        const tr = document.createElement('tr');
-        tr.className = 'group hover:bg-slate-800/50 transition align-top';
-        tr.innerHTML = `
-          <td class="sticky left-0 z-10 bg-slate-900 group-hover:bg-slate-800/95 border-r border-slate-800/80 py-2.5 px-3 whitespace-nowrap">
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-play="${escapeAttr(item.word)}" class="play-btn w-6 h-6 shrink-0 rounded-full bg-cyan-500/20 hover:bg-cyan-500/40 text-cyan-300 border border-cyan-500/40 flex items-center justify-center text-[10px] transition" title="발음 듣기">▶</button>
-              <span class="font-mono font-semibold text-cyan-300 select-text">${escapeHtml(item.word)}</span>
-            </div>
-          </td>
-          <td class="py-2.5 px-3 whitespace-nowrap">${phoneticHtml}</td>
-          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs font-mono font-bold ${lvCls}">${item.level}</span>
-          </td>
-          <td class="py-2.5 px-2.5 text-center font-mono text-slate-400 whitespace-nowrap">${item.count}</td>
-          <td class="py-2.5 px-3.5">${meaningHtml}</td>
-          <td class="py-2.5 px-3.5">${exampleHtml}</td>
-          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
-            <div class="inline-flex items-center gap-1">
-              <button type="button" data-edit="${escapeAttr(item.word)}" class="edit-btn text-slate-400 hover:text-amber-300 px-1.5 py-0.5 rounded text-xs transition" title="편집">✎</button>
-              <button type="button" data-del="${escapeAttr(item.word)}" class="del-btn text-slate-500 hover:text-rose-400 font-bold px-1.5 py-0.5 rounded transition" title="삭제">✕</button>
-            </div>
-          </td>
-        `;
-        els.vocabTableBody.appendChild(tr);
-      });
-
-      els.vocabTableBody.querySelectorAll('.play-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const w = e.currentTarget.dataset.play;
-          const found = vocabList.find(v => v.word === w);
-          speakWord(w, found?.audioUrl || '');
-        });
-      });
-      els.vocabTableBody.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => openEditWordModal(e.currentTarget.dataset.edit));
-      });
-      els.vocabTableBody.querySelectorAll('.del-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          vocabList = vocabList.filter(v => v.word !== e.currentTarget.dataset.del);
-          updateTabBadges(); renderTable();
-        });
-      });
-    }
-
-    function openEditWordModal(wordKey) {
-      const item = vocabList.find(v => v.word === wordKey);
-      if (!item) return;
-      editingWordKey = wordKey;
-      els.editWordTitle.textContent = item.word;
-      els.editPhoneticInput.value = item.phonetic || '';
-      els.editStressInput.value = item.stress || '';
-      els.editMeaningInput.value = item.meaning || '';
-      els.editExampleInput.value = item.example || '';
-      els.editExampleKoInput.value = item.exampleKo || '';
-      els.editWordModal.classList.remove('hidden');
-    }
-
-    function closeEditWordModal() {
-      editingWordKey = null;
-      els.editWordModal.classList.add('hidden');
-    }
-    els.closeEditWordBtn.addEventListener('click', closeEditWordModal);
-    els.cancelEditWordBtn.addEventListener('click', closeEditWordModal);
-    els.editWordForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const item = vocabList.find(v => v.word === editingWordKey);
-      if (item) {
-        item.phonetic = els.editPhoneticInput.value.trim();
-        item.stress = els.editStressInput.value.trim();
-        item.meaning = els.editMeaningInput.value.trim();
-        item.example = els.editExampleInput.value.trim();
-        item.exampleKo = els.editExampleKoInput.value.trim();
-        item.status = 'done';
-        const lower = item.word.toLowerCase();
-        const prev = dictCache.get(lower) || {};
-        dictCache.set(lower, {
-          ...prev,
-          valid: true,
-          phonetic: item.phonetic,
-          stress: item.stress,
-          audioUrl: item.audioUrl || prev.audioUrl || '',
-          meaning: item.meaning,
-          example: item.example,
-          exampleKo: item.exampleKo,
-          networkError: false
-        });
-        renderTable();
-        showToast(`'${item.word}' 정보를 수정했습니다.`);
-      }
-      closeEditWordModal();
-    });
-
-    els.addWordForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const raw = els.newWordInput.value.trim().replace(/[^A-Za-z]/g, '');
-      if (!raw) return showToast('검색·추가할 영어 단어를 입력해 주세요.');
-      if (els.removeTyposChk.checked && isLikelyOcrTypo(raw)) return showToast('철자 오류로 보이는 단어는 추가할 수 없습니다.');
-
-      const word = els.lowercaseChk.checked ? raw.toLowerCase() : raw;
-      const existing = vocabList.find(v => v.word.toLowerCase() === word.toLowerCase());
-      if (existing) {
-        existing.count += 1;
-        els.newWordInput.value = '';
-        renderTable();
-        return showToast(`'${word}' 빈도가 증가했습니다.`);
-      }
-
-      const entry = {
-        word, count: 1, order: vocabList.length, level: estimateWordLevel(word),
-        phonetic: '', stress: '', audioUrl: '', meaning: '', example: '', exampleKo: '',
-        verified: null, status: 'loading'
-      };
-      vocabList.push(entry);
-      els.newWordInput.value = '';
-      updateTabBadges(); renderTable();
-
-      const info = await lookupWordFull(word);
-      if (!info.networkError && !info.valid && els.removeTyposChk.checked) {
-        vocabList = vocabList.filter(v => v.word !== word);
-        updateTabBadges(); renderTable();
-        return showToast(`'${word}'은(는) 사전에 없는 오타로 판단되어 제외되었습니다.`);
-      }
-      entry.verified = info.valid;
-      entry.level = estimateWordLevel(word, info.freq);
-      entry.phonetic = info.phonetic;
-      entry.stress = info.stress;
-      entry.audioUrl = info.audioUrl;
-      entry.meaning = info.meaning;
-      entry.example = info.example;
-      entry.exampleKo = info.exampleKo;
-      entry.status = info.networkError ? 'failed' : 'done';
-      renderTable();
-      await autoSaveToVoca();
-    });
-
-    /* =========================================================================
-       voca 폴더 자동 저장 (IndexedDB + 로컬 폴더 연결 + Worker 프록시)
-       ========================================================================= */
-    async function collectExistingFilenames() {
-      const names = new Set();
-      getSavedNamesFallback().forEach(n => { if (typeof n === 'string' && n.endsWith('.txt')) names.add(n); });
-      try {
-        const localFiles = await idbGetAll('files');
-        localFiles.forEach(f => { if (f?.name && f.name.endsWith('.txt')) names.add(f.name); });
-      } catch {}
-      try {
-        const res = await fetchWithTimeout(`${VOCA_REMOTE_URL}index.json?t=${Date.now()}`, 3000);
-        if (res.ok) {
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (data.files || []);
-          list.forEach(n => { if (typeof n === 'string' && n.endsWith('.txt')) names.add(n); });
-        }
-      } catch {}
-      return names;
-    }
-
-    function resolveNextFilename(dateStr, existingNames) {
-      const base = `${dateStr}.txt`;
-      if (!existingNames.has(base)) return base;
-      for (let i = 1; i <= 999; i++) {
-        const seq = String(i).padStart(2, '0');
-        const cand = `${dateStr}-${seq}.txt`;
-        if (!existingNames.has(cand)) return cand;
-      }
-      return `${dateStr}-${Date.now()}.txt`;
-    }
-
-    function buildVocabTxtContent(list, filename, dateStr, createdAt) {
-      const lines = [
-        '# 단어추출기',
-        `# 생성날짜: ${dateStr}`,
-        `# 생성일시: ${createdAt}`,
-        `# 파일명: ${filename}`,
-        `# 단어수: ${list.length}`,
-        `# 서버URL: ${BASE_URL}`,
-        `# 저장폴더: ${VOCA_REMOTE_URL}`,
-        '============================================================',
-        ''
-      ];
-      list.forEach((v, i) => {
-        lines.push(`${i + 1}. [Lv.${v.level}] ${v.word} (빈도: ${v.count})`);
-        lines.push(`   발음기호: ${v.phonetic || ''}`);
-        lines.push(`   강세: ${v.stress || ''}`);
-        lines.push(`   뜻: ${v.meaning || ''}`);
-        lines.push(`   용례: ${v.example || ''}`);
-        lines.push(`   용례해석: ${v.exampleKo || ''}`);
-        lines.push(`   오디오: ${v.audioUrl || ''}`);
-        lines.push('');
-      });
-      return lines.join('\n');
-    }
-
-    async function autoSaveToVoca() {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return;
-
-      const now = new Date();
-      const dateStr = formatLocalDate(now);
-      const createdAt = formatLocalDateTime(now);
-      setAutoSaveBadge('bg-amber-400', 'voca 저장 중...');
-
-      const existingNames = await collectExistingFilenames();
-      const filename = resolveNextFilename(dateStr, existingNames);
-      const content = buildVocabTxtContent(list, filename, dateStr, createdAt);
-      recordSavedNameFallback(filename);
-
-      // 1) 브라우저 IndexedDB 저장 (단어장 보기 모달 & voca.html 즉시 열람용)
-      await idbPut('files', {
-        name: filename,
-        content,
-        type: 'vocab',
-        dateStr,
-        createdAt,
-        updatedAt: createdAt,
-        source: 'local'
-      });
-      await refreshHeaderVocaCount();
-
-      // 2) 로컬 voca 폴더가 연결되어 있으면 직접 파일 쓰기
-      let savedLocalFolder = false;
-      if (vocaDirHandle) {
-        try {
-          const fh = await vocaDirHandle.getFileHandle(filename, { create: true });
-          const writable = await fh.createWritable();
-          await writable.write(content);
-          await writable.close();
-          savedLocalFolder = true;
-        } catch (err) {
-          console.warn('Local folder write failed:', err);
-        }
-      }
-
-      // 3) 승인된 계정은 Cloudflare Worker 프록시로 원격 voca 저장 시도
-      if (currentUser && currentUser.status === 'approved' && getSessionToken()) {
-        try {
-          await apiFetch('/api/voca/save', {
-            method: 'POST',
-            body: JSON.stringify({ filename, content, dateStr, createdAt })
-          });
-          setAutoSaveBadge('bg-emerald-400', `원격 저장됨: voca/${filename}`);
-          showToast(`voca 원격 및 아카이브 저장 완료: ${filename}`);
-          return;
-        } catch {
-          // Worker 저장 엔드포인트 실패 시 로컬 저장 결과 안내
-        }
-      }
-
-      if (savedLocalFolder) {
-        setAutoSaveBadge('bg-emerald-400', `폴더 저장됨: ${filename}`);
-        showToast(`연결된 '${vocaDirHandle.name}/${filename}'에 자동 저장되었습니다.`);
-      } else {
-        setAutoSaveBadge('bg-emerald-400', `저장됨: voca/${filename}`);
-        showToast(`단어장 아카이브에 자동 저장 완료: ${filename}`);
-      }
-    }
-
-    els.exportTxtBtn.addEventListener('click', () => {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return showToast('내보낼 단어가 없습니다.');
-      const now = new Date();
-      const filename = `voca_${formatLocalDate(now)}.txt`;
-      const content = buildVocabTxtContent(list, filename, formatLocalDate(now), formatLocalDateTime(now));
-      downloadTextFile(filename, content, 'text/plain;charset=utf-8');
-      showToast(`${filename} 다운로드 완료`);
-    });
-
-    els.exportCsvBtn.addEventListener('click', () => {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return showToast('내보낼 단어가 없습니다.');
-      const esc = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
-      const rows = [['Word', 'Phonetic', 'Stress', 'Level', 'Count', 'Meaning(KO/EN)', 'Example', 'Example_KO']];
-      list.forEach(v => rows.push([v.word, v.phonetic, v.stress, v.level, v.count, v.meaning, v.example, v.exampleKo]));
-      const csv = '\uFEFF' + rows.map(r => r.map(esc).join(',')).join('\n');
-      const filename = `voca_${formatLocalDate(new Date())}.csv`;
-      downloadTextFile(filename, csv, 'text/csv;charset=utf-8');
-      showToast(`${filename} 다운로드 완료`);
-    });
-
-    els.copyWordsBtn.addEventListener('click', async () => {
-      const list = getFilteredVocabList();
-      if (list.length === 0) return showToast('복사할 단어가 없습니다.');
-      try {
-        const txt = list.map(v => {
-          const head = `[Lv.${v.level}] ${v.word}${v.phonetic ? ' ' + v.phonetic : ''}${v.stress ? ' (강세: ' + v.stress + ')' : ''} - ${v.meaning}`;
-          return v.example ? `${head}\n   예) ${v.example}${v.exampleKo ? ' / ' + v.exampleKo : ''}` : head;
-        }).join('\n');
-        await navigator.clipboard.writeText(txt);
-        showToast('단어·발음기호·뜻·용례를 복사했습니다.');
-      } catch { showToast('클립보드 복사에 실패했습니다.'); }
-    });
-
-    /* 초기 실행 */
-    window.addEventListener('DOMContentLoaded', () => {
-      updateLevelFilterButtons();
-      updateTabBadges();
-      refreshHeaderVocaCount();
-      refreshAuthState();
-    });
-  </script>
-</body>
-</html>
+          const v = y / Math.max(1, outH -
