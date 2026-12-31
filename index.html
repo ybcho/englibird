@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Englibird · 영어를 쪼아먹는 화난 새</title>
+  <!-- Englibird 파비콘 (외부 파일 없이 브라우저에서 즉시 표시되는 내장 SVG 아이콘) -->
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='50%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fff7b2'/%3E%3Cstop offset='42%25' stop-color='%2360a5fa'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/radialGradient%3E%3CradialGradient id='bird' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ff5a5a'/%3E%3Cstop offset='55%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%237f1d1d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='256' height='256' rx='56' fill='url(%23bg)'/%3E%3Cpath d='M104 44 Q86 14 122 28 Q140 8 154 44 Z' fill='%23dc2626' stroke='%23450a0a' stroke-width='7'/%3E%3Ccircle cx='128' cy='138' r='82' fill='url(%23bird)' stroke='%23450a0a' stroke-width='8'/%3E%3Cpath d='M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z' fill='%23fef3c7'/%3E%3Ccircle cx='106' cy='134' r='19' fill='%23fff' stroke='%23111827' stroke-width='5'/%3E%3Ccircle cx='150' cy='134' r='19' fill='%23fff' stroke='%23111827' stroke-width='5'/%3E%3Ccircle cx='111' cy='136' r='7' fill='%23111827'/%3E%3Ccircle cx='145' cy='136' r='7' fill='%23111827'/%3E%3Cpolygon points='72,102 130,126 126,138 66,118' fill='%231f130d'/%3E%3Cpolygon points='184,102 126,126 130,138 190,118' fill='%231f130d'/%3E%3Cpolygon points='128,140 162,162 128,186 94,162' fill='%23facc15' stroke='%23713f12' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="englibird_icon.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Englibird" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -172,11 +178,29 @@
 
     .mascot-badge {
       position: relative;
-      width: clamp(112px, 24vw, 152px);
-      height: clamp(112px, 24vw, 152px);
+      width: clamp(116px, 25vw, 156px);
+      height: clamp(116px, 25vw, 156px);
       margin-bottom: 14px;
+      border-radius: 26%;
+      overflow: hidden;
+      border: 4px solid rgba(250, 204, 21, 0.85);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.35);
       animation: mascotBounce 2.2s ease-in-out infinite;
-      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .mascot-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .mascot-badge img.loaded {
+      display: block;
+    }
+
+    .mascot-badge svg.hidden {
+      display: none;
     }
 
     .brand-title-wrap {
@@ -596,26 +620,34 @@
 
     <!-- Scene 2: Englibird 타이틀 스플래시 -->
     <section id="logoLayer" class="logo-layer" aria-live="polite">
-      <div class="mascot-badge" aria-hidden="true">
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <div class="mascot-badge" aria-hidden="true">
+        <!-- 같은 폴더에 englibird_icon.png를 두면 자동 표시 -->
+        <img id="appIconImg" src="englibird_icon.png" alt="Englibird 아이콘" />
+        <!-- 파일이 없어도 즉시 표시되는 내장 SVG 아이콘 -->
+        <svg id="appIconFallback" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="badgeBird" cx="36%" cy="30%" r="68%">
+            <radialGradient id="iconSky" cx="50%" cy="50%" r="65%">
+              <stop offset="0%" stop-color="#fff7b2" />
+              <stop offset="42%" stop-color="#60a5fa" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </radialGradient>
+            <radialGradient id="badgeBird" cx="38%" cy="32%" r="68%">
               <stop offset="0%" stop-color="#ff6b6b" />
               <stop offset="55%" stop-color="#dc2626" />
               <stop offset="100%" stop-color="#7f1d1d" />
             </radialGradient>
           </defs>
-          <circle cx="100" cy="100" r="92" fill="rgba(250,204,21,0.18)" stroke="#facc15" stroke-width="4" stroke-dasharray="10 8" />
-          <path d="M84 32 Q68 6 96 18 Q110 2 122 30 Z" fill="#dc2626" stroke="#450a0a" stroke-width="5" />
-          <circle cx="100" cy="106" r="68" fill="url(#badgeBird)" stroke="#450a0a" stroke-width="6.5" />
-          <path d="M54 150 Q100 126 146 148 Q124 172 88 172 Q66 168 54 150 Z" fill="#fef08a" />
-          <circle cx="84" cy="100" r="15" fill="#fff" stroke="#0f172a" stroke-width="4" />
-          <circle cx="118" cy="100" r="15" fill="#fff" stroke="#0f172a" stroke-width="4" />
-          <circle cx="88" cy="101" r="5.5" fill="#0f172a" />
-          <circle cx="122" cy="101" r="5.5" fill="#0f172a" />
-          <polygon points="58,74 104,94 100,102 52,86" fill="#0f172a" />
-          <polygon points="146,74 100,94 104,102 150,86" fill="#0f172a" />
-          <polygon points="94,108 136,120 94,136" fill="#facc15" stroke="#713f12" stroke-width="4.5" stroke-linejoin="round" />
+          <rect width="256" height="256" fill="url(#iconSky)" />
+          <path d="M104 44 Q86 14 122 28 Q140 8 154 44 Z" fill="#dc2626" stroke="#450a0a" stroke-width="7" />
+          <circle cx="128" cy="138" r="82" fill="url(#badgeBird)" stroke="#450a0a" stroke-width="8" />
+          <path d="M74 190 Q128 164 182 190 Q158 216 128 216 Q98 216 74 190 Z" fill="#fef3c7" />
+          <circle cx="106" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+          <circle cx="150" cy="134" r="19" fill="#fff" stroke="#111827" stroke-width="5" />
+          <circle cx="111" cy="136" r="7" fill="#111827" />
+          <circle cx="145" cy="136" r="7" fill="#111827" />
+          <polygon points="72,102 130,126 126,138 66,118" fill="#1f130d" />
+          <polygon points="184,102 126,126 130,138 190,118" fill="#1f130d" />
+          <polygon points="128,140 162,162 128,186 94,162" fill="#facc15" stroke="#713f12" stroke-width="6" stroke-linejoin="round" />
         </svg>
       </div>
 
@@ -676,7 +708,20 @@
       let timers = [];
       let particles = [];
       let rafId = null;
-
+      // englibird_icon.png 파일이 같은 폴더에 있으면 인트로 아이콘 & 브라우저 탭 파비콘에 자동 적용
+      const appIconImg = document.getElementById('appIconImg');
+      const appIconFallback = document.getElementById('appIconFallback');
+      const faviconLink = document.getElementById('faviconLink');
+      if (appIconImg) {
+        appIconImg.addEventListener('load', () => {
+          appIconImg.classList.add('loaded');
+          if (appIconFallback) appIconFallback.classList.add('hidden');
+          if (faviconLink) {
+            faviconLink.type = 'image/png';
+            faviconLink.href = 'englibird_icon.png';
+          }
+        });
+      }
       // 같은 폴더에 포스터 이미지 파일이 있으면 자동 로드, 없으면 내장 SVG 포스터 표시
       function tryLoadPoster(idx = 0) {
         if (idx >= POSTER_CANDIDATES.length) return;
