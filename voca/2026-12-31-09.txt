@@ -1,0 +1,224 @@
+# Englibird
+# 생성날짜: 2026-12-31
+# 생성일시: 2026-12-31 19:09:29
+# 파일명: 2026-12-31-09.txt
+# 단어수: 27
+# 서버URL: https://ybcho.github.io/englibird/
+# 저장폴더: https://ybcho.github.io/englibird/voca/
+============================================================
+
+1. [Lv.5] blackboard (빈도: 2)
+   발음기호: /ˈblækboɹd/
+   강세: ['blækboɹd] · ●
+   뜻: 칠판 · [명] A large flat surface, finished with black slate or a similar material, that can be written upon with chalk and subsequently erased; a chalkboard. | [동] To use a blackboard to assist in an informal discussion.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/blackboard-us.mp3
+
+2. [Lv.5] hed (빈도: 1)
+   발음기호: /hˈɛd/
+   강세: h-['ɛd] · ○●
+   뜻: 수Ethiopian month 4 - ShortName, 헤드 · [명] The part of the body of an animal or human which contains the brain, mouth and main sense organs.; The topmost, foremost, or leading part. | [명] The headline of a news story.
+   용례: Be careful when you pet that dog on the head; it may bite.
+   용례해석: 그 개 머리를 쓰다듬을 때는 조심하세요. 물 수도 있어요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hed-au.mp3
+
+3. [Lv.5] lulu (빈도: 2)
+   발음기호: /ɫˈuɫu/
+   강세: ɫ-['uɫu] · ○●
+   뜻: 룰루, "루루씨..." · [명] A remarkable person, object or idea.; A very attractive or alluring person.
+   용례: 
+   용례해석: 
+   오디오: 
+
+4. [Lv.5] mach (빈도: 1)
+   발음기호: /mˈɑk/
+   강세: m-['ɑk] · ○●
+   뜻: 세제곱마일, 마하, 마하 (동음이의) · [명] (physics, uncountable) A ratio of the speed (of an object, etc.) to the speed of sound in the fluid or other medium through which the object travels. Usually used to describe supersonic speeds; always precedes the Mach number. | [명] Ernst Mach, Austrian physicist (1838–1916), born in Moravia (now Czech Republic).
+   용례: 
+   용례해석: 
+   오디오: 
+
+5. [Lv.5] mina (빈도: 2)
+   발음기호: /mˈinʌ/
+   강세: m-['inʌ] · ○●
+   뜻: 미나, 미치 · [명] (historical) A monetary unit of ancient Greece and the Middle East, originally equivalent to the weight of a mina of silver. | [명] (historical) A unit of weight of varying value used in the ancient Middle East, especially Babylonia, Mesopotamia and Egypt; also an ancient Greek measure of weight equivalent to 1/60th of a talent, approximately 400-700 grams.
+   용례: 
+   용례해석: 
+   오디오: 
+
+6. [Lv.5] pasa (빈도: 1)
+   발음기호: /pˈɑsʌ/
+   강세: p-['ɑsʌ] · ○●
+   뜻: 파사, 앞으로 나아가기 · [명] Abbreviation of polyaspartic acid.
+   용례: 
+   용례해석: 
+   오디오: 
+
+7. [Lv.5] sumi (빈도: 2)
+   발음기호: /sˈumi/
+   강세: s-['umi] · ○●
+   뜻: 수미.<g id="2"> </g>, 조수미 · [명] (often attributive) A Japanese inkstick.
+   용례: 
+   용례해석: 
+   오디오: 
+
+8. [Lv.4] beijing (빈도: 1)
+   발음기호: /beɪʒˈɪŋ/
+   강세: beɪʒ-['ɪŋ] · ○●
+   뜻: 베이징 · [명] A direct-administered municipality, the capital city of China. | [명] (metonymic) The government of the People's Republic of China.
+   용례: 
+   용례해석: 
+   오디오: 
+
+9. [Lv.4] erase (빈도: 1)
+   발음기호: /ɪˈɹeɪs/
+   강세: ɪ-['ɹeɪs] · ○●
+   뜻: 제거하기, 지우기 · [명] The operation of deleting data. | [동] To remove markings or information; To obliterate information from (a storage medium), such as to clear or (with magnetic storage) to demagnetize.
+   용례: I erased that note because it was wrong.
+   용례해석: 그 메모는 잘못되었기 때문에 지웠습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/erase-us.mp3
+
+10. [Lv.4] olympic (빈도: 1)
+   발음기호: /oʊɫˈɪmpɪk/
+   강세: oʊɫ-['ɪmpɪk] · ○●
+   뜻: 올림픽, 올림픽 팀 · [형] Of or pertaining to the Olympic Games. | [명] (cricket, slang) Five consecutive ducks.
+   용례: 
+   용례해석: 
+   오디오: 
+
+11. [Lv.4] trash (빈도: 2)
+   발음기호: /tɹæʃ/
+   강세: 1/1음절 (●)
+   뜻: 휴지통 · [명] Useless things to be discarded; rubbish; refuse.; A container into which things are discarded. | [동] To discard.; To make into a mess.
+   용례: I am Harry Potter trash.
+   용례해석: 저는 해리 포터 덕후예요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/trash-us.mp3
+
+12. [Lv.3] dog (빈도: 1)
+   발음기호: /dɔɡ/
+   강세: 1/1음절 (●)
+   뜻: 개 · [명] A mammal, Canis familiaris or Canis lupus familiaris, that has been domesticated for thousands of years, of highly variable appearance due to human breeding.; Any member of the Family Canidae, including domestic dogs, wolves, coyotes, jackals, foxes, and their relatives (extant and extinct); canid. | [동] To pursue with the intent to catch.; To follow in an annoying or harassing way.
+   용례: The dog barked all night long.
+   용례해석: 개는 밤새도록 짖었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/dog-us.mp3
+
+13. [Lv.3] empty (빈도: 1)
+   발음기호: /ˈɛmpti/
+   강세: ['ɛmpti] · ●
+   뜻: 비어 있는, 비어 있음 · [명] (usually plural) A container, especially a bottle, whose contents have been used up, leaving it empty. | [동] To make empty; to void; to remove the contents of.; Of a river, duct, etc: to drain or flow toward an ultimate destination.
+   용례: Put the empties out to be recycled.
+   용례해석: 빈 용기는 재활용하도록 내놓으세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/empty-us.mp3
+
+14. [Lv.3] games (빈도: 1)
+   발음기호: /ɡeɪmz/
+   강세: 1/1음절 (●)
+   뜻: 게임 · [명] A playful or competitive activity.; A video game. | [동] To gamble.; To play card games, board games, or video games.
+   용례: He's in the securities game somehow.
+   용례해석: 그는 어떻게든 증권 거래에 관여하고 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/games-us.mp3
+
+15. [Lv.3] lock (빈도: 1)
+   발음기호: /lɑk/
+   강세: 1/1음절 (●)
+   뜻: 자물쇠 · [명] Something used for fastening, which can only be opened with a key or combination.; (by extension) A mutex or other token restricting access to a resource. | [동] To become fastened in place.; To fasten with a lock.
+   용례: If you put the brakes on too hard, the wheels will lock.
+   용례해석: 브레이크를 너무 세게 밟으면 바퀴가 잠깁니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/lock-us.mp3
+
+16. [Lv.3] museum (빈도: 2)
+   발음기호: /mjuˈzi.əm/
+   강세: mju-['zi]-əm · ○●○
+   뜻: 의상, 박물관 · [명] A building or institution dedicated to the acquisition, conservation, study, exhibition, and educational interpretation of objects having scientific, historical, cultural or artistic value.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/museum-us.mp3
+
+17. [Lv.3] paintings (빈도: 1)
+   발음기호: /ˈpeɪntɪŋz/
+   강세: ['peɪntɪŋz] · ●
+   뜻: 그림, 4 미술품, 사실적인 그림? · [명] An illustration or artwork done with the use of paint.; The action of applying paint to a surface.
+   용례: The Mona Lisa is one of the most famous paintings.
+   용례해석: 모나리자는 가장 유명한 그림 중 하나입니다.
+   오디오: 
+
+18. [Lv.3] visited (빈도: 1)
+   발음기호: /ˈvɪzɪtɪd/
+   강세: ['vɪzɪtɪd] · ●
+   뜻: 방문한, 방문 · [동] To habitually go to (someone in distress, sickness etc.) to comfort them. (Now generally merged into later senses, below.); To go and meet (a person) as an act of friendliness or sociability. | [형] That has received a visit or visits.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/visited-us.mp3
+
+19. [Lv.2] winter (빈도: 1)
+   발음기호: /ˈwɪntɚ/
+   강세: ['wɪntɚ] · ●
+   뜻: 겨울 · [명] Traditionally the fourth of the four seasons, typically regarded as being from December 23 to March 20 in continental regions of the Northern Hemisphere or the months of June, July and August in the Southern Hemisphere. It is the time when the sun is lowest in the sky, resulting in short days, and the time of year with the lowest atmospheric temperatures for the region.; The period of decay, old age, death, or the like. | [동] To spend the winter (in a particular place).; To store something (for instance animals) somewhere over winter to protect it from cold.
+   용례: When they retired, they hoped to winter in Florida.
+   용례해석: 은퇴한 후에는 플로리다에서 겨울을 보내기를 바랐습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/winter-us.mp3
+
+20. [Lv.1] door (빈도: 2)
+   발음기호: /dɔɹ/
+   강세: 1/1음절 (●)
+   뜻: 문, 도어 · [명] A portal of entry into a building, room, or vehicle, consisting of a rigid plane movable on a hinge. Doors are frequently made of wood or metal. May have a handle to help open and close, a latch to hold the door closed and a lock that ensures the door cannot be opened without the key.; Any flap, etc. that opens like a door. | [동] To cause a collision by opening the door of a vehicle in front of an oncoming cyclist or pedestrian.
+   용례: I knocked on the vice president's door
+   용례해석: 저는 부사장의 문을 두드렸습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/door-us.mp3
+
+21. [Lv.1] find (빈도: 1)
+   발음기호: /faɪnd/
+   강세: 1/1음절 (●)
+   뜻: 발견 하다, 찾기, 채널을 만듭니다. · [명] Anything that is found (usually valuable), as objects on an archeological site or a person with talent.; The act of finding. | [동] To encounter or discover by accident; to happen upon.; To encounter or discover something being searched for; to locate.
+   용례: I found my car keys. They were under the couch.
+   용례해석: 저는 제 차 열쇠를 찾았어요. 소파 아래에 있었어요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/find-us.mp3
+
+22. [Lv.1] go (빈도: 1)
+   발음기호: /ɡoʊ/
+   강세: 1/1음절 (●)
+   뜻: 이동, 실행, 시작 · [명] The act of going.; A turn at something, or in something (e.g. a game). | [동] To move:; (chiefly of a machine) To work or function (properly); to move or perform (as required).
+   용례: It’s your go.
+   용례해석: 이제 회원님의 차례입니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/go-1-us.mp3
+
+23. [Lv.1] hold (빈도: 1)
+   발음기호: /hoʊld/
+   강세: 1/1음절 (●)
+   뜻: 소유하다, 보류, 유지 · [명] A grasp or grip.; An act or instance of holding. | [동] To grasp or grip.; To contain or store.
+   용례: Keep a firm hold on the handlebars.
+   용례해석: 핸들바를 단단히 잡으세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/hold-us.mp3
+
+24. [Lv.1] keep (빈도: 1)
+   발음기호: /kiːp/
+   강세: 1/1음절 (●)
+   뜻: 유지c, 보류 · [명] The main tower of a castle or fortress, located within the castle walls.; The food or money required to keep someone alive and healthy; one's support, maintenance. | [동] To continue in (a course or mode of action); not to intermit or fall from; to uphold or maintain.; (heading) To hold the status of something.
+   용례: He works as a cobbler's apprentice for his keep.
+   용례해석: 그는 생계를 위해 구두 수선공의 견습생으로 일하고 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/keep-us.mp3
+
+25. [Lv.1] put (빈도: 1)
+   발음기호: /pʊt/
+   강세: 1/1음절 (●)
+   뜻: 넣어, 놓기 · [명] A right to sell something at a predetermined price.; A contract to sell a security at a set price on or before a certain date. | [동] To place something somewhere.; To bring or set into a certain relation, state or condition.
+   용례: He bought a January '08 put for Procter and Gamble at 80 to hedge his bet.
+   용례해석: 그는 자신의 베팅을 헤지하기 위해 Procter and Gamble의 2008년 1월물 풋옵션을 80에 매수했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/put-1-us.mp3
+
+26. [Lv.1] take (빈도: 1)
+   발음기호: /teɪk/
+   강세: 1/1음절 (●)
+   뜻: 취하다, 획득 · [명] The or an act of taking.; Something that is taken; a haul. | [동] To get into one's hands, possession or control, with or without force.; To receive or accept (something) (especially something given or bestowed, awarded, etc).
+   용례: What's your take on this issue, Fred?
+   용례해석: 프레드 님, 이 문제에 대해 어떻게 생각하시나요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/take-us.mp3
+
+27. [Lv.1] woman (빈도: 1)
+   발음기호: /ˈwʊmən/
+   강세: ['wʊmən] · ●
+   뜻: 녀, 여자, 녀。 · [명] An adult female human.; (collective) All females collectively; womankind. | [동] To staff with female labor.; To make effeminate or womanish.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/woman-us.mp3
