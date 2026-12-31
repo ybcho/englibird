@@ -70,13 +70,14 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-white truncate tracking-tight">단어추출기</h1>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate">사점·곡면 보정 → OCR → 단어·발음기호·한영/영영 뜻·용례 → voca 자동 저장</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <select id="ocrLangSelect" aria-label="OCR 인식 언어" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] sm:text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
-          <option value="eng">영어만</option>
           <option value="eng+kor" selected>영+한</option>
+          <option value="eng">영어만</option>
         </select>
         <button id="openVocaModalBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition whitespace-nowrap inline-flex items-center gap-1">
           <span>단어장 보기</span>
@@ -771,7 +772,7 @@
       sideBadgeText: document.getElementById('sideBadgeText'),
       sideBadgeVocab: document.getElementById('sideBadgeVocab'),
       statusPill: document.getElementById('statusPill'),
-      : document.getElementById(''),
+      ocrLangSelect: document.getElementById('ocrLangSelect'),
       // 이미지/OCR
       fileInput: document.getElementById('fileInput'),
       nativeCameraInput: document.getElementById('nativeCameraInput'),
@@ -2425,7 +2426,7 @@
 
     async function runOCR() {
       if (!sourceImage) return;
-      const lang = els..value;
+      const lang = els.ocrLangSelect.value;
       els.ocrOverlay.classList.remove('hidden');
       els.runOcrBtn.disabled = true;
       els.ocrStatusText.textContent = '사점·곡면 보정 이미지 생성 중...';
