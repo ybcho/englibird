@@ -1,0 +1,16 @@
+# Englibird
+# 생성날짜: 2026-12-31
+# 생성일시: 2026-12-31 19:01:46
+# 파일명: 2026-12-31-07.txt
+# 단어수: 1
+# 서버URL: https://ybcho.github.io/englibird/
+# 저장폴더: https://ybcho.github.io/englibird/voca/
+============================================================
+
+1. [Lv.5] bop (빈도: 1)
+   발음기호: /bɒp/
+   강세: 1/1음절 (●)
+   뜻: [명] A very light smack, blow or punch. | [동] To strike gently or playfully.
+   용례: 
+   용례해석: 
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/bop-au.mp3
