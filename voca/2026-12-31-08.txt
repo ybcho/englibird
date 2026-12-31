@@ -1,0 +1,192 @@
+# Englibird
+# 생성날짜: 2026-12-31
+# 생성일시: 2026-12-31 19:02:52
+# 파일명: 2026-12-31-08.txt
+# 단어수: 23
+# 서버URL: https://ybcho.github.io/englibird/
+# 저장폴더: https://ybcho.github.io/englibird/voca/
+============================================================
+
+1. [Lv.4] bike (빈도: 1)
+   발음기호: /[bɐɪk]/
+   강세: 1/1음절 (●)
+   뜻: 자전거, 오토바이, 바이크 · [명] A vehicle that has two wheels, one behind the other, a steering handle, and a saddle seat or seats and is usually propelled by the action of a rider’s feet upon pedals.; A traveling block used on a cable in skidding logs. | [동] To ride a bike.; To travel by bike.
+   용례: I biked so much yesterday that I'm very sore today.
+   용례해석: 어제 자전거를 너무 많이 타서 오늘 몸이 많이 아픕니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/bike-us.mp3
+
+2. [Lv.4] concert (빈도: 1)
+   발음기호: /ˈkɒnsət/
+   강세: ['kɒnsət] · ●
+   뜻: 음악회, 연주회 · [명] Agreement in a design or plan; union formed by mutual communication of opinions and views; accordance in a scheme; harmony; simultaneous action.; Musical accordance or harmony; concord. | [동] To plan together; to settle or adjust by conference, agreement, or consultation.; To plan; to devise; to arrange.
+   용례: I'm going to the rock concert on Friday.
+   용례해석: 나는 금요일에 록 콘서트에 갈 거예요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/concert-uk.mp3
+
+3. [Lv.3] careful (빈도: 1)
+   발음기호: /ˈkɛ(ə)ɹfəl/
+   강세: ['kɛ(ə)ɹfəl] · ●
+   뜻: 잘 가, 조심하세요 · [형] Taking care; attentive to potential danger, error or harm; cautious.; Conscientious and painstaking; meticulous.
+   용례: He was a slow and careful driver.
+   용례해석: 그는 천천히 조심스럽게 운전하는 사람이었습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/careful-us.mp3
+
+4. [Lv.3] cars (빈도: 1)
+   발음기호: /ˈkɑɹz/
+   강세: ['kɑɹz] · ●
+   뜻: 렌터카, 증가합니다., 차량 · [명] A wheeled vehicle that moves independently, with at least three wheels, powered mechanically, steered by a driver and mostly for personal transportation.; A wheeled vehicle, drawn by a horse or other animal; a chariot. | [명] A turn.
+   용례: She drove her car to the mall.
+   용례해석: 그녀는 차를 몰고 쇼핑몰에 갔다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/cars-us.mp3
+
+5. [Lv.3] dangerous (빈도: 1)
+   발음기호: /ˈdeɪnd͡ʒəɹəs/
+   강세: ['deɪnd͡ʒəɹəs] · ●
+   뜻: 위험한, 위험 · [형] Full of danger.; Causing danger; ready to do harm or injury.
+   용례: Railway crossings without gates are highly dangerous.
+   용례해석: 차단기가 없는 철도 건널목은 매우 위험합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/dangerous-us.mp3
+
+6. [Lv.3] don (빈도: 1)
+   발음기호: /dɑn/
+   강세: 1/1음절 (●)
+   뜻: 돈 · [명] A university professor, particularly one at Oxford or Cambridge.; An employee of a university residence who lives among the student residents. | [동] (clothing) To put on, to dress in.
+   용례: To don one's clothes.
+   용례해석: 옷을 입다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/don-us.mp3
+
+7. [Lv.3] everyday (빈도: 1)
+   발음기호: /ˈɛvɹiˌdeɪ/
+   강세: ['ɛvɹi]-(deɪ) · ●◐
+   뜻: 매일 · [명] (rare) the ordinary or routine day or occasion | [형] Appropriate for ordinary use, rather than for special occasions; Commonplace, ordinary
+   용례: 
+   용례해석: 
+   오디오: 
+
+8. [Lv.3] exit (빈도: 1)
+   발음기호: /ˈɛksət/
+   강세: ['ɛksət] · ●
+   뜻: 출구, 종료, 나가기 · [명] An act of going out or going away, or leaving; a departure.; A way out. | [동] To go out or go away from a place or situation; to depart, to leave.; To depart from life; to die.
+   용례: He made his exit at the opportune time.
+   용례해석: 그는 적절한 시기에 퇴장했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/exit-us.mp3
+
+9. [Lv.3] ride (빈도: 1)
+   발음기호: /ɹaɪd/
+   강세: 1/1음절 (●)
+   뜻: 베스파 타기, 탑승 · [명] An instance of riding.; A vehicle. | [동] To transport oneself by sitting on and directing a horse, later also a bicycle etc.; To be transported in a vehicle; to travel as a passenger.
+   용례: Can I have a ride on your bike?
+   용례해석: 자전거 한 번 타도 될까요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/ride-us.mp3
+
+10. [Lv.3] rush (빈도: 1)
+   발음기호: /ɹʌʃ/
+   강세: 1/1음절 (●)
+   뜻: 골풀, 소탕, 러시 · [명] Any of several stiff plants of the genus Juncus, or the family Juncaceae, having hollow or pithy stems and small flowers, and often growing in marshes or near water.; The stem of such plants used in making baskets, mats, the seats of chairs, etc. | [명] A sudden forward motion.; A surge.
+   용례: A rush of business can be difficult to handle effectively for its unexpected volume.
+   용례해석: 예상치 못한 업무량이 급증하면 효과적으로 대처하기 어려울 수 있습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/rush-us.mp3
+
+11. [Lv.2] follow (빈도: 1)
+   발음기호: /ˈfɑloʊ/
+   강세: ['fɑloʊ] · ●
+   뜻: 팔로우, 구독 · [명] (sometimes attributive) In billiards and similar games, a stroke causing a ball to follow another ball after hitting it.; The act of following another user's online activity. | [동] To go after; to pursue; to move behind in the same path or direction.; To go or come after in a sequence.
+   용례: a follow shot
+   용례해석: 팔로우 샷
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/follow-us.mp3
+
+12. [Lv.2] kinds (빈도: 1)
+   발음기호: /kaɪndz/
+   강세: 1/1음절 (●)
+   뜻: 종류, 0종 · [명] A type, race or category; a group of entities that have common characteristics such that they may be grouped together.; A makeshift or otherwise atypical specimen.
+   용례: This is a strange kind of tobacco.
+   용례해석: 이건 좀 특이한 담배네요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/kinds-us.mp3
+
+13. [Lv.2] performance (빈도: 1)
+   발음기호: /[pɚ.ˈfɔɹ.məns]/
+   강세: [pɚ-['fɔɹ]-məns] · ○●○
+   뜻: 성과, 성능, 변화추이를 분석한다., 살펴보면... · [명] The act of performing; carrying into execution or action; execution; achievement; accomplishment; representation by action.; That which is performed or accomplished; a thing done or carried through; an achievement; a deed; an act; a feat; especially, an action of an elaborate or public character.
+   용례: the performance of an undertaking or a duty
+   용례해석: 약속 또는 의무의 이행
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/performance-us.mp3
+
+14. [Lv.2] remember (빈도: 1)
+   발음기호: /ɹɪˈmɛmbɚ/
+   강세: ɹɪ-['mɛmbɚ] · ○●
+   뜻: 기억하세요, 기억하기 · [동] To recall from one's memory; to have an image in one's memory.; To memorize; to put something into memory. | [동] To reconstitute or reassemble that which has been dismembered.
+   용례: Please remember this formula!
+   용례해석: 이 공식을 기억하세요!
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/remember-1-us.mp3
+
+15. [Lv.2] rules (빈도: 3)
+   발음기호: /ˈɹuːlz/
+   강세: ['ɹuːlz] · ●
+   뜻: 규칙 · [명] A regulation, law, guideline.; A ruler; device for measuring, a straightedge, a measure. | [동] To regulate, be in charge of, make decisions for, reign over.; To excel.
+   용례: All participants must adhere to the rules.
+   용례해석: 모든 참가자는 규칙을 준수해야 합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/rules-us.mp3
+
+16. [Lv.2] safety (빈도: 2)
+   발음기호: /ˈseɪfti/
+   강세: ['seɪfti] · ●
+   뜻: 안전 · [명] The condition or feeling of being safe; security; certainty.; A mechanism on a weapon or dangerous equipment designed to prevent accidental firing. | [동] To secure (a mechanical component, as in aviation) to keep it from becoming detached even under vibration.; To secure a firing pin, as in guns, to keep the gun from firing
+   용례: If you push it to the limit, safety is not guaranteed.
+   용례해석: 한계까지 밀어붙이면 안전이 보장되지 않습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/safety-us.mp3
+
+17. [Lv.2] street (빈도: 1)
+   발음기호: /ʃtɹiːt/
+   강세: 1/1음절 (●)
+   뜻: 거리, 상세주소 · [명] A paved part of road, usually in a village or a town.; A road as above but including the sidewalks (pavements) and buildings. | [동] To build or equip with streets.; To eject; to throw onto the streets.
+   용례: Walk down the street until you see a hotel on the right.
+   용례해석: 오른쪽에 호텔이 보일 때까지 거리를 따라 걸어가세요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/street-us.mp3
+
+18. [Lv.1] always (빈도: 1)
+   발음기호: /ˈɔl.weɪz/
+   강세: ['ɔl]-weɪz · ●○
+   뜻: 늘, 항상 · [부] At all times; throughout all time; since the beginning.; Constantly during a certain period, or regularly at stated intervals (opposed to sometimes or occasionally).
+   용례: Airplanes did not always exist as a form of transportation.
+   용례해석: 비행기는 항상 교통수단의 한 형태로 존재했던 것은 아닙니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/always-us.mp3
+
+19. [Lv.1] life (빈도: 1)
+   발음기호: /laɪf/
+   강세: 1/1음절 (●)
+   뜻: 인생, 생명 · [명] The state of organisms preceding their death, characterized by biological processes such as metabolism and reproduction and distinguishing them from inanimate objects; the state of being alive and living.; The animating principle or force that keeps an inorganic thing or concept metaphorically alive (dynamic, relevant, etc) and makes it a "living document", "living constitution", etc.
+   용례: Having experienced both, the vampire decided that he preferred (un)death to life.  He gave up on life.
+   용례해석: 두 가지를 모두 경험한 뱀파이어는 삶보다 (불)사를 선호하기로 했습니다.  그는 삶을 포기했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/life-us.mp3
+
+20. [Lv.1] often (빈도: 1)
+   발음기호: /ˈɔf(t)ən/
+   강세: ['ɔf(t)ən] · ●
+   뜻: 자주 · [형] Frequent. | [부] Frequently, many times.
+   용례: I often walk to work when the weather is nice.
+   용례해석: 날씨가 좋을 때는 종종 걸어서 출근합니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/often-us.mp3
+
+21. [Lv.1] people (빈도: 1)
+   발음기호: /ˈpipl̩/
+   강세: ['pipl̩] · ●
+   뜻: 백성, 명), 사람 · [명] Used as plural of person; a body of human beings considered generally or collectively; a group of two or more persons.; Persons forming or belonging to a particular group, such as a nation, class, ethnic group, country, family, etc. | [동] To stock with people or inhabitants; to fill as with people; to populate.; To become populous or populated.
+   용례: There were so many people at the restaurant last night.
+   용례해석: 어젯밤 레스토랑에 사람이 정말 많았어요.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/people-us.mp3
+
+22. [Lv.1] things (빈도: 1)
+   발음기호: /θɪŋz/
+   강세: 1/1음절 (●)
+   뜻: 것 · [명] That which is considered to exist as a separate entity, object, quality or concept.; A word, symbol, sign, or other referent that can be used to refer to any entity. | [동] To express as a thing; to reify.
+   용례: Bacon pie? Is that a thing?
+   용례해석: 베이컨 파이요? 그런 게 있나요?
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/things-us.mp3
+
+23. [Lv.1] very (빈도: 1)
+   발음기호: /ˈvɛɹi/
+   강세: ['vɛɹi] · ●
+   뜻: 대단히, 정말로, 관련이 · [형] True, real, actual.; The same; identical. | [부] To a great extent or degree.; Conforming to fact, reality or rule; true.
+   용례: He tried his very best.
+   용례해석: 그는 최선을 다했습니다.
+   오디오: https://api.dictionaryapi.dev/media/pronunciations/en/very-us.mp3
